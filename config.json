@@ -1,0 +1,5 @@
+{
+  "supabaseUrl": "https://ctwekfmjkxatixpfbour.supabase.co",
+  "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN0d2VrZm1qa3hhdGl4cGZib3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU4NzU0NTIsImV4cCI6MjExMTQ1MTQ1Mn0.eGQPSLeDecKBUWoP74WgcOrS5upxZOCa_yTwuC1qpZs",
+  "election": "2027-presidential"
+}
