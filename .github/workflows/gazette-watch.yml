@@ -20,17 +20,17 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
       - name: Check sources
         run: python3 scripts/watch_gazette.py
       - name: Open pull request if anything changed
-        uses: peter-evans/create-pull-request@v6
+        uses: peter-evans/create-pull-request@v7
         with:
           branch: gazette-watch/updates
           delete-branch: true
@@ -38,7 +38,4 @@ jobs:
           title: "Gazette watch: new IEBC notices to review"
           body-path: data/watch/last_run.md
           labels: gazette-watch, needs-review
-          add-paths: |
-            data/watch/**
-            data/polling_stations_2027.csv
-            data/gazetted_2027_summary.json
+          add-paths: data

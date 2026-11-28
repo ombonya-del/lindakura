@@ -9,6 +9,6 @@
   ],
   "link_patterns": ["/uploads/resources/", ".pdf"],
   "keywords_any": ["POLLING STATION", "REGISTRATION CENTRE", "REGISTER OF VOTERS", "TALLYING CENTRE", "INDEPENDENT ELECTORAL"],
-  "max_downloads_per_run": 25,
+  "max_downloads_per_run": 60,
   "max_pdf_mb": 250
 }

@@ -34,6 +34,24 @@ def load(path, default):
         return default
 
 
+def attempts(v):
+    """Failed attempts recorded for a URL: 'error:N' -> N, legacy 'error' -> 1, anything else -> 0."""
+    v = str(v or "")
+    if not v.startswith("error"):
+        return 0
+    tail = v.split(":")[-1]
+    return int(tail) if tail.isdigit() else 1
+
+
+def pdf_title(text):
+    """First substantial line of the PDF, as a readable title for the report."""
+    for line in text.splitlines()[:40]:
+        t = " ".join(line.split())
+        if len(t) >= 12 and sum(c.isalpha() for c in t) > len(t) * .6 and not t.lower().startswith(("page ", "www.", "http")):
+            return t[:140]
+    return ""
+
+
 def find_links(html, base):
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(html, "html.parser")
@@ -46,7 +64,7 @@ def find_links(html, base):
 
 
 def fetch_pdf(session, url):
-    r = session.get(url, headers=UA, timeout=120, stream=True)
+    r = session.get(url, headers=UA, timeout=(30, 300), stream=True)
     r.raise_for_status()
     cap = CFG["max_pdf_mb"] * 1024 * 1024
     f = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False)
@@ -118,7 +136,10 @@ def main(argv):
                 r = s.get(src["url"], headers=UA, timeout=60)
                 r.raise_for_status()
                 for u, label in find_links(r.text, src["url"]):
-                    if u not in seen and u not in [x[0] for x in new_items]:
+                    st = seen.get(u)
+                    done = st is not None and not str(st).startswith("error")
+                    gave_up = str(st).startswith("error") and attempts(st) >= 3
+                    if not done and not gave_up and u not in [x[0] for x in new_items]:
                         new_items.append((u, label, src["name"]))
             except Exception as e:  # report and carry on
                 failures.append(f"{src['name']} ({src['url']}): {type(e).__name__}: {e}"[:300])
@@ -138,6 +159,7 @@ def main(argv):
             entry["sha256"] = hashlib.sha256(open(path, "rb").read()).hexdigest()
             rows, text = parse_pdf(path)
             entry["type"] = classify(text) if not rows else "polling_stations"
+            entry["title"] = pdf_title(text) or entry["label"]
             if rows:
                 a, c, total = merge_stations(rows, url)
                 entry.update(rows=len(rows), added=a, changed=c)
@@ -147,7 +169,12 @@ def main(argv):
         finally:
             if path and not local and os.path.exists(path):
                 os.unlink(path)
-        seen[url] = entry.get("sha256", "error")
+        if "sha256" in entry and "error" not in entry:
+            seen[url] = entry["sha256"]
+        else:
+            n = attempts(seen.get(url)) + 1
+            seen[url] = f"error:{n}"
+            entry["attempt"] = n
         notices.append(entry)
 
     summary = write_summary()
@@ -161,7 +188,9 @@ def main(argv):
         tag = n.get("type", "error")
         extra = f" — {n['rows']} stations ({n['added']} new, {n['changed']} changed)" if n.get("rows") else ""
         err = f" — ERROR: {n['error']}" if n.get("error") else ""
-        report.append(f"- **{tag}**: [{n['label'] or n['url']}]({n['url']}){extra}{err}")
+        name = n.get("title") or n.get("label") or n["url"]
+        retry = f" (attempt {n['attempt']} of 3; will retry)" if n.get("error") and n.get("attempt", 3) < 3 else ""
+        report.append(f"- **{tag}**: [{name}]({n['url']}){extra}{err}{retry}")
     if summary:
         report += ["", f"Gazetted 2027 stations on file: **{summary['total_stations']:,}** across {len(summary['counties'])} counties."]
     if failures:
