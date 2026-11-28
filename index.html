@@ -164,6 +164,36 @@ tr.mis td{background:var(--red-soft)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.show{opacity:1}
 [hidden]{display:none!important}
+/* ---------- women on the register ---------- */
+.ati-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:4px 0 12px;list-style:none;padding:0}
+.ati-steps li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;background:#fff}
+.ati-steps li b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.ati-steps li.done{border-color:var(--green-2);background:#E5F2EB}.ati-steps li.done b{color:var(--green-2)}
+.ati-steps li.now{border-color:var(--amber-bright);background:#FFF5DA}.ati-steps li.now b{color:#7a5200}
+.ati-steps li.late{border-color:var(--red);background:var(--red-soft)}.ati-steps li.late b{color:var(--red)}
+.ati-clock{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;align-items:baseline}
+.ati-clock b{font-family:var(--display);font-size:30px;margin-right:4px}
+.src{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.src-official{background:var(--green);color:#fff}.src-observed{background:#DDEFF2;color:var(--teal)}.src-estimated{background:var(--mist);color:var(--grey);border:1px dashed #9AAAA2}
+.wrow{display:grid;grid-template-columns:150px 1fr 104px;gap:10px;align-items:center;font-size:13px;margin:2px 0}
+.wrow svg{width:100%;height:22px;display:block}
+.wsrc{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--mist);font-size:14px}
+.wsrc .muted{grid-column:2;font-size:12.5px}
+.tally-form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:10px}
+.tally-form .field:nth-child(1),.tally-form .field:nth-child(2){grid-column:span 1}
+.tally-form .primary{grid-column:1/-1}
+.con-tbl td,.con-tbl th{padding:6px 8px}.con-tbl{font-size:13px;background:#fff;border-radius:8px}
+.st-info{grid-column:1/-1;background:var(--mist);border-radius:10px;padding:10px 12px;font-size:13px;margin:-4px 0 14px}
+.sample-box{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.sample-item{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--mist);background:none;padding:8px 0;font-size:13px}
+.sample-item:hover{background:var(--mist)}
+.ward-row>td{background:#F7FAF8;padding:6px 10px 2px}.ward-tbl{font-size:12.5px}.con-row{cursor:pointer}.con-row:hover td{background:#F7FAF8}.caret{color:var(--grey);font-size:11px}
+.flag{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.flag-low{background:var(--red-soft);color:var(--red)}.flag-ok{background:#E1F1E8;color:var(--green-2)}.flag-high{background:#DDEFF2;color:var(--teal)}
+.tally-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--mist)}
+@media (max-width:640px){#p-kpis{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:1100px){.ati-steps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.hide-s{display:none}.ati-steps{grid-template-columns:repeat(2,1fr)}.wrow{grid-template-columns:84px 1fr 96px}}
 
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-ov,.two{grid-template-columns:1fr}.narr-body{grid-template-columns:1fr}.side-copy{display:none}}
 @media (max-width:640px){
@@ -251,6 +281,8 @@ tr.mis td{background:var(--red-soft)}
     <button role="tab" data-d="verify" aria-selected="false">Verification desk <span id="q-badge"></span></button>
     <button role="tab" data-d="disinfo" aria-selected="false">Disinformation</button>
     <button role="tab" data-d="register" aria-selected="false">Register red flags</button>
+    <button role="tab" data-d="women" aria-selected="false">Women on the register</button>
+    <button role="tab" data-d="stations" aria-selected="false">Polling stations 2027</button>
     <button role="tab" data-d="results" aria-selected="false">Results watch</button>
   </div>
 
@@ -297,6 +329,85 @@ tr.mis td{background:var(--red-soft)}
         <h2>Voters in the wrong polling station</h2>
         <p class="muted" style="font-size:13px;margin-top:2px">Citizen reports of unexpected station assignments, last 7 days.</p>
         <div id="moved"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="d-women" role="tabpanel" hidden>
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <div><h2>Transparency tracker: IEBC sex-disaggregated data</h2><span class="muted" style="font-size:13px">Access to Information Act request, ref. CMT/LK/ATI/001. IEBC has 21 days to respond once the request is delivered.</span></div>
+        <button class="ghost" id="ati-demo" aria-pressed="false">Preview: delivered 30 days ago</button>
+      </div>
+      <div id="ati"></div>
+    </div>
+    <div class="grid-ov">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Women's share of registered voters, by county</h2><span class="muted" style="font-size:13px">IEBC has not released this by sex, so these are model estimates from census and IEBC totals. If women registered at the same rate as men, about <b id="w-missing"></b> more would have been on the 2022 register. Select a county.</span></div>
+        </div>
+        <div class="filters" id="w-layer"></div>
+        <div class="mapwrap" id="w-wrap"><div id="wmap" role="group" aria-label="Map of women's share of registered voters by county"></div><div class="maptip" id="wtip"></div></div>
+        <div class="legend" id="wlegend"></div>
+        <div class="county-panel" id="wpanel">Select a county to see its estimate, range and source.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Furthest from parity</h2><span class="muted" style="font-size:13px">Dot = best estimate, line = plausible range. Dashed line = 50%.</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip" data-wu="county" aria-pressed="true">Counties</button><button class="chip" data-wu="con" aria-pressed="false">Constituencies</button><button class="ghost" id="w-all" aria-pressed="false">Show all 47</button></div>
+        </div>
+        <div id="wrange"></div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:16px">
+      <div class="panel">
+        <h2>Where the numbers come from</h2>
+        <p class="muted" style="font-size:13px;margin-top:2px">Better sources replace weaker ones as they arrive. Official figures always win.</p>
+        <div id="wsources"></div>
+      </div>
+      <div class="panel">
+        <h2>Observer tally</h2>
+        <p class="muted" style="font-size:13px;margin-top:2px">During the 30-day public inspection of the register, trained observers count names by sex across every stream at sampled registration centres. Counts only: names are never copied or stored.</p>
+        <form id="tally-form" class="tally-form">
+          <div class="field"><label for="t-county">County</label><select id="t-county" required></select></div>
+          <div class="field"><label for="t-station">Registration centre</label><input id="t-station" list="st-list" autocomplete="off" placeholder="Type a centre name or code" required><datalist id="st-list"></datalist></div>
+          <div class="st-info" id="t-info" hidden></div>
+          <div class="field"><label for="t-w">Women</label><input id="t-w" type="number" min="0" required></div>
+          <div class="field"><label for="t-m">Men</label><input id="t-m" type="number" min="0" required></div>
+          <div class="field"><label for="t-u">Unclear</label><input id="t-u" type="number" min="0" value="0"></div>
+          <button class="primary" type="submit">Log tally</button>
+        </form>
+        <div class="sample-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:14px">Which centres to observe?</b><button class="ghost" id="t-draw" type="button">Draw 10 centres in this county</button></div>
+          <p class="muted" style="font-size:12px;margin:4px 0 0">Bigger centres are more likely to be picked, so the sample reflects where voters are. Select one to fill in the form.</p>
+          <div id="t-sample"></div>
+        </div>
+        <div id="tallies"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="d-stations" role="tabpanel" hidden>
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <div><h2>Where the new polling stations are likely to go</h2><span class="muted" style="font-size:13px">IEBC will site new stations after registration closes, wherever a centre passes the voter cap. This applies that rule to the 2022 centres. It reproduces all 45,931 stations of 2022 exactly.</span></div>
+      </div>
+      <div class="filters" id="p-scen"></div>
+      <div class="kpis" id="p-kpis" style="grid-template-columns:repeat(4,1fr)"></div>
+      <p class="muted" style="font-size:12px;margin:0" id="p-note"></p>
+    </div>
+    <div class="grid-ov">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Change in polling stations, by county</h2><span class="muted" style="font-size:13px">Projected 2027 stations against 2022. Select a county.</span></div></div>
+        <div class="mapwrap" id="p-wrap"><div id="pmap" role="group" aria-label="Map of projected change in polling stations by county"></div><div class="maptip" id="ptip"></div></div>
+        <div class="legend" id="plegend"></div>
+        <div class="county-panel" id="ppanel">Select a county to see its constituencies.</div>
+      </div>
+      <div class="panel">
+        <h2>What this changes in our model</h2>
+        <div id="p-impact"></div>
+        <h2 style="margin-top:18px">Most new stations, by constituency</h2>
+        <div class="tbl-wrap"><table id="p-top" class="con-tbl"></table></div>
       </div>
     </div>
   </section>
@@ -628,8 +739,218 @@ function renderResults(){
   $("#res-table").innerHTML=`<thead><tr><th>Station</th><th>County</th><th>IEBC (Form 34A)</th><th>The People's IEBC</th><th>Citizen photo</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.st==="mis"?"mis":""}"><td><b>${esc(r.name)}</b><br><span class="muted" style="font-size:12px">${r.code}</span></td><td>${esc(r.county)}</td><td>${r.iebc??'<span class="muted">Pending</span>'}</td><td>${r.pi}</td><td>${r.ph??'<span class="muted">—</span>'}</td><td>${r.st==="ok"?'<b style="color:var(--green-2)">Match</b>':r.st==="mis"?`<b style="color:var(--red)">Off by ${r.iebc-r.pi}</b><br><button class="ghost" style="margin-top:4px;font-size:12px;padding:4px 8px" data-esc="${r.code}">Escalate</button>`:'<span class="muted">Awaiting IEBC</span>'}</td></tr>`).join("")}</tbody>`;
   $$("[data-esc]").forEach(b=>b.onclick=()=>{b.outerHTML='<span class="st st-escalated">Escalated</span>';toast("Evidence file sent to observer and legal partners");});
 }
+/* ---------- POLLING STATIONS 2027 ---------- */
+// Projection from scripts/project_polling_stations.py (data/polling_projection_2027.json).
+let PROJ=null,pScen="so_far",pCap=700,pSel=null,WARD_CON=null;
+async function loadProj(){if(PROJ)return PROJ;try{PROJ=await (await fetch("data/polling_projection_2027.json")).json();
+  const w=await (await fetch("data/wards_2022.json")).json();WARD_CON={};w.rows.forEach(r=>WARD_CON[r[0]]={n:r[1],con:r[2]});}catch(e){PROJ=null;}return PROJ;}
+function projAgg(){const C={},K={};Object.entries(PROJ.wards).forEach(([wk,v])=>{const con=WARD_CON[wk].con,r=WCODE[con];if(!r)return;
+  const s27=v[`s_${pScen}_${pCap}`],nv=v[`new_${pScen}`];
+  const k=K[con]=K[con]||{con,name:r[1],county:r[0],s22:0,s27:0,nv:0,nwomen:0,nlo:0,nhi:0,wards:[]};
+  k.s22+=v.s22;k.s27+=s27;k.nv+=nv;k.nwomen+=nv*r[5]/100;k.nlo+=nv*r[6]/100;k.nhi+=nv*r[7]/100;k.wards.push({n:WARD_CON[wk].n,s22:v.s22,s27,nv});
+  const c=C[r[0]]=C[r[0]]||{s22:0,s27:0,nv:0,nwomen:0};c.s22+=v.s22;c.s27+=s27;c.nv+=nv;c.nwomen+=nv*r[5]/100;});
+  return {C,K};}
+const PRAMP_UP=["#E3EEF1","#B9D7DE","#7FB3C0","#1F7A8C","#0F4D59"],PRAMP_DN=["#F3E6E7","#E9B8BE","#DC8590","#C8233A","#8E1424"];
+function buildPMap(){ if(buildPMap.el) return; const el={};
+  const NS="http://www.w3.org/2000/svg";const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox",`-70 0 ${KENYA.w+70} ${KENYA.h}`);svg.setAttribute("role","img");
+  const tip=$("#ptip"),wrap=$("#p-wrap");
+  Object.entries(KENYA.paths).forEach(([name,d])=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class","county");
+    p.setAttribute("tabindex","0");p.setAttribute("role","button");
+    const show=e=>{const r=wrap.getBoundingClientRect();const b=p.getBoundingClientRect();const x=e&&e.clientX?e.clientX:b.left+b.width/2,y=e&&e.clientY?e.clientY:b.top+b.height/2;
+      tip.textContent=p.dataset.tip;tip.style.left=(x-r.left)+"px";tip.style.top=(y-r.top)+"px";tip.classList.add("on");};
+    p.addEventListener("mousemove",show);p.addEventListener("focus",()=>show());p.addEventListener("mouseleave",()=>tip.classList.remove("on"));p.addEventListener("blur",()=>tip.classList.remove("on"));
+    const sel=()=>{pSel=name;renderStations();};p.addEventListener("click",sel);p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel();}});
+    svg.appendChild(p);el[name]=p;});
+  $("#pmap").appendChild(svg);buildPMap.el=el;}
+async function renderStations(){
+  const sc=[["so_far","Registered so far (2.6M)"],["target","IEBC target (6.3M)"]],cp=[[700,"Cap 700 (current law)"],[1000,"Cap 1,000 (proposed)"]];
+  $("#p-scen").innerHTML=sc.map(([k,l])=>`<button class="chip" data-ps="${k}" aria-pressed="${pScen===k}">${l}</button>`).join("")+'<span style="width:12px"></span>'+cp.map(([k,l])=>`<button class="chip" data-pc="${k}" aria-pressed="${pCap===k}">${l}</button>`).join("");
+  $$("[data-ps]").forEach(b=>b.onclick=()=>{pScen=b.dataset.ps;renderStations();});$$("[data-pc]").forEach(b=>b.onclick=()=>{pCap=+b.dataset.pc;renderStations();});
+  if(!await loadProj()){$("#p-kpis").innerHTML='<p class="muted">Projection data could not be loaded.</p>';return;}
+  const {C,K}=projAgg();const base=PROJ.baseline_stations,tot=PROJ.totals[`${pScen}_${pCap}`],nv=PROJ.scenarios[pScen];
+  const nw=Object.values(C).reduce((a,c)=>a+c.nwomen,0);
+  $("#p-kpis").innerHTML=[["Stations in 2022",base.toLocaleString(),""],["Projected 2027",tot.toLocaleString(),""],["Change",(tot>=base?"+":"")+(tot-base).toLocaleString(),tot<base?"hot":""],["Women among new voters (est.)","≈"+(nw/1e6).toFixed(2)+"M of "+(nv/1e6).toFixed(1)+"M",""]].map(([l,n,c])=>`<div class="kpi ${c}"><span class="kicker">${l}</span><b>${n}</b></div>`).join("");
+  $("#p-note").textContent=pCap===700?"For comparison, IEBC projects 55,393 stations in 2027 (from 46,229 in 2022, its own count). The gap is mostly new registration centres, which this cannot predict.":"A 1,000-voter cap needs fewer stations than 2022 even after new registrations: more voters per station and longer queues.";
+  buildPMap();const ch=c=>C[c]?C[c].s27-C[c].s22:0;const mx=Math.max(1,...COUNTIES.map(c=>Math.abs(ch(c))));
+  COUNTIES.forEach(c=>{const v=ch(c),el=buildPMap.el[c];const k=v===0?0:Math.min(4,Math.ceil(Math.abs(v)/mx*4));
+    el.style.fill=v>=0?PRAMP_UP[k]:PRAMP_DN[k];el.classList.toggle("sel",pSel===c);
+    el.dataset.tip=`${c} · ${(v>=0?"+":"")+v} stations (${C[c]?C[c].s22:0} → ${C[c]?C[c].s27:0})`;el.setAttribute("aria-label",el.dataset.tip);});
+  $("#plegend").innerHTML=(pCap===1000?"Fewer "+PRAMP_DN.slice().reverse().map(c=>`<i style="background:${c}"></i>`).join("")+" ":"")+"No change "+PRAMP_UP.slice(1).map(c=>`<i style="background:${c}"></i>`).join("")+" More &nbsp;·&nbsp; Projection";
+  const rows=Object.values(K);
+  if(pSel){const cs=rows.filter(r=>r.county===pSel).sort((a,b)=>(b.s27-b.s22)-(a.s27-a.s22));const c=C[pSel];
+    $("#ppanel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--green)">${esc(pSel)}</b> · ${c.s22.toLocaleString()} → ${c.s27.toLocaleString()} stations · about ${Math.round(c.nv).toLocaleString()} new voters, ~${Math.round(c.nwomen).toLocaleString()} of them women
+    <div class="tbl-wrap" style="margin-top:8px"><table class="con-tbl"><thead><tr><th>Constituency</th><th style="text-align:right">Stations</th><th style="text-align:right">New voters</th><th style="text-align:right">Women (est.)</th></tr></thead><tbody>${cs.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td style="text-align:right;white-space:nowrap">${r.s22} → ${r.s27}</td><td style="text-align:right">${Math.round(r.nv).toLocaleString()}</td><td style="text-align:right;white-space:nowrap">${Math.round(r.nlo).toLocaleString()}–${Math.round(r.nhi).toLocaleString()}</td></tr>`).join("")}</tbody></table></div>`;}
+  const top=rows.slice().sort((a,b)=>(b.s27-b.s22)-(a.s27-a.s22)).slice(0,pCap===700?12:0);
+  $("#p-top").innerHTML=top.length?`<thead><tr><th>Constituency</th><th style="text-align:right">Added</th><th style="text-align:right">New voters</th><th style="text-align:right">Women (est.)</th></tr></thead><tbody>${top.map(r=>`<tr><td><b>${esc(r.name)}</b><br><span class="muted" style="font-size:11px">${esc(r.county)}</span></td><td style="text-align:right">+${r.s27-r.s22}</td><td style="text-align:right">${Math.round(r.nv).toLocaleString()}</td><td style="text-align:right;white-space:nowrap">${Math.round(r.nlo).toLocaleString()}–${Math.round(r.nhi).toLocaleString()}</td></tr>`).join("")}</tbody>`:
+    '<tbody><tr><td class="muted">With a 1,000-voter cap, almost no constituency gains stations.</td></tr></tbody>';
+  $("#p-impact").innerHTML=[["Observe centres, not single stations.","IEBC splits each centre into streams alphabetically by first name. Many first names signal sex, so one stream can be mostly women or mostly men. The observer tally now samples and counts whole centres."],
+    ["2022 station codes will change.","Every centre that grows is re-split, so a 2022 stream number may hold different voters in 2027. Centre codes stay the same, so evidence is filed by centre."],
+    ["New stations follow new voters.",`About ${(nw/1e6).toFixed(2)} million of the ${(nv/1e6).toFixed(1)} million new voters are estimated to be women, using each constituency's new-registrant estimate. Areas with many new stations are where that estimate matters most and should be checked first.`]]
+    .map(([h,d])=>`<div class="wsrc" style="grid-template-columns:1fr"><b>${h}</b><span class="muted" style="grid-column:1">${d}</span></div>`).join("");}
+/* ---------- WOMEN ON THE REGISTER ---------- */
+// Modelled estimates, not official figures. Built by scripts/model_women_share.py from
+// KNBS 2019 census (adults by single year of age, sex and county), IEBC 2022 registered
+// voters per constituency, IEBC's national 2022 share of women (49.12%) and the 2017-22
+// fall in female vs male youth enrolment. Row: [register est, lo, hi, new-registrant est, lo, hi,
+// 2022 registered, est. women registered, est. women short of men's registration rate]
+const WEST={"Turkana":[42.6,38.5,46.8,44.5,41.3,47.6,238528,101640,26171],"Marsabit":[43.0,41.6,44.3,45.6,43.5,47.6,166912,71704,8827],"Mandera":[43.7,40.8,46.6,45.1,42.7,47.5,217030,94762,18617],"West Pokot":[48.8,47.9,49.8,50.3,48.2,52.3,220026,107444,11177],"Samburu":[46.3,44.4,48.3,48.1,46.1,50.0,100014,46330,6965],"Isiolo":[43.6,41.4,45.9,46.2,44.3,48.0,89504,39048,6398],"Wajir":[41.2,38.1,44.4,42.8,40.2,45.2,207758,85645,17929],"Trans Nzoia":[48.6,47.4,49.7,50.5,48.4,52.5,398981,193765,22196],"Elgeyo-Marakwet":[48.6,47.7,49.5,50.6,48.3,52.9,213884,103971,6937],"Baringo":[48.1,47.5,48.7,49.6,47.7,51.4,281053,135100,12013],"Laikipia":[48.8,47.9,49.7,50.6,48.1,52.9,263012,128294,8520],"Meru":[48.6,48.1,49.1,51.1,49.3,52.9,772139,375138,31827],"Garissa":[38.9,34.5,43.4,40.1,36.4,43.6,201473,78324,22094],"Bungoma":[49.6,48.4,50.9,51.0,48.9,53.1,646598,320799,37885],"Uasin Gishu":[47.4,46.1,48.8,50.3,48.1,52.5,506138,240061,29086],"Nandi":[48.4,47.8,49.0,50.5,48.5,52.4,406288,196661,17700],"Nyandarua":[50.5,48.9,52.0,50.7,46.8,54.7,361165,182273,7562],"Nyeri":[50.4,48.7,52.1,51.4,45.7,57.1,481632,242878,8259],"Tharaka-Nithi":[50.2,48.6,51.8,51.4,47.0,55.8,231932,116493,4533],"Busia":[52.0,51.1,52.9,52.4,50.1,54.6,416756,216830,14614],"Kakamega":[51.3,50.7,52.0,52.1,50.2,54.0,844551,433454,34339],"Kericho":[48.4,47.7,49.0,50.6,48.6,52.5,428067,207076,16296],"Nakuru":[48.7,48.0,49.3,50.9,48.9,52.9,1054856,513526,40286],"Kirinyaga":[49.7,48.3,51.0,51.9,47.9,56.0,376001,186716,8728],"Embu":[48.5,47.7,49.3,51.0,48.8,53.3,334302,162219,11658],"Tana River":[49.5,48.1,50.9,50.1,46.9,53.2,141096,69789,3264],"Lamu":[45.4,43.5,47.3,48.3,42.5,54.0,81453,36954,946],"Siaya":[53.6,51.8,55.4,51.4,46.7,56.0,533595,286147,8286],"Vihiga":[51.8,50.4,53.2,52.0,48.8,55.2,310043,160651,7680],"Bomet":[48.8,48.0,49.6,50.7,48.7,52.7,376985,183953,18012],"Narok":[47.4,46.0,48.9,49.4,47.3,51.3,398784,189203,24230],"Murang'a":[49.8,48.3,51.2,51.2,47.2,55.2,620929,309099,13958],"Kitui":[51.1,50.5,51.6,51.7,49.8,53.5,532758,272064,22868],"Kisumu":[51.1,49.7,52.5,52.0,48.6,55.3,606754,310177,14632],"Nyamira":[52.4,50.9,53.8,51.5,48.0,55.0,323283,169273,7226],"Kiambu":[49.3,48.7,49.8,52.3,50.4,54.1,1275008,628037,54522],"Nairobi":[48.2,47.5,48.9,52.1,49.9,54.2,2415310,1165156,88560],"Machakos":[47.8,46.8,48.8,50.5,48.3,52.7,687565,328492,35210],"Kilifi":[50.2,49.0,51.3,51.6,49.5,53.7,588602,295195,33968],"Homa Bay":[53.2,51.7,54.7,51.7,48.3,55.0,551071,293140,12393],"Kisii":[52.4,51.2,53.6,52.1,49.3,54.8,637010,333739,18376],"Kajiado":[47.3,45.9,48.8,50.5,48.3,52.8,463273,219216,27975],"Makueni":[48.7,48.0,49.4,50.8,48.7,52.7,479401,233513,22121],"Mombasa":[47.4,46.7,48.1,51.1,49.0,53.1,641913,304108,23307],"Migori":[51.5,50.9,52.1,51.9,50.0,53.7,469019,241435,19565],"Taita-Taveta":[47.2,46.3,48.1,50.1,47.7,52.4,181827,85777,5839],"Kwale":[49.2,47.8,50.6,50.7,48.6,52.8,328253,161496,19846]};
+const CCODE={"Mombasa":"001","Kwale":"002","Kilifi":"003","Tana River":"004","Lamu":"005","Taita-Taveta":"006","Garissa":"007","Wajir":"008","Mandera":"009","Marsabit":"010","Isiolo":"011","Meru":"012","Tharaka-Nithi":"013","Embu":"014","Kitui":"015","Machakos":"016","Makueni":"017","Nyandarua":"018","Nyeri":"019","Kirinyaga":"020","Murang'a":"021","Kiambu":"022","Turkana":"023","West Pokot":"024","Samburu":"025","Trans Nzoia":"026","Uasin Gishu":"027","Elgeyo-Marakwet":"028","Nandi":"029","Baringo":"030","Laikipia":"031","Nakuru":"032","Narok":"033","Kajiado":"034","Kericho":"035","Bomet":"036","Kakamega":"037","Vihiga":"038","Bungoma":"039","Busia":"040","Siaya":"041","Kisumu":"042","Homa Bay":"043","Migori":"044","Kisii":"045","Nyamira":"046","Nairobi":"047"};
+// [county, constituency, register est, lo, hi, new est, lo, hi, 2022 registered, est. women, women short, grouped?, constituency code]
+const WCON=[["Mombasa","Changamwe",46.7,44.3,49.2,50.4,46.3,56.1,93561,43731,295,0,"001"],["Mombasa","Jomvu",45.8,44.5,47.1,51.3,49.3,53.1,75085,34408,4283,0,"002"],["Mombasa","Kisauni",46.7,45.4,48.0,51.9,49.9,53.8,135276,63197,7823,0,"003"],["Mombasa","Nyali",47.6,46.8,48.5,53.1,50.0,56.0,124253,59161,4294,0,"004"],["Mombasa","Likoni",44.2,41.4,47.0,49.5,47.2,51.6,94764,41898,8162,0,"005"],["Mombasa","Mvita",51.9,49.0,54.8,49.8,46.0,53.5,118974,61712,0,0,"006"],["Kwale","Msambweni",47.4,46.5,48.3,50.6,48.3,52.8,82261,39017,3833,0,"007"],["Kwale","Lungalunga",49.0,47.0,51.0,49.9,47.9,51.9,64854,31786,4709,0,"008"],["Kwale","Matuga",49.4,48.6,50.2,51.1,48.9,53.2,83015,41018,3925,0,"009"],["Kwale","Kinango",50.6,47.8,53.4,51.1,48.0,54.1,98123,49676,6899,1,"010"],["Kilifi","Kilifi South",48.9,48.2,49.7,52.6,49.8,55.2,97696,47792,4884,0,"012"],["Kilifi","Kaloleni",50.6,49.0,52.2,52.8,49.9,55.5,73009,36940,5239,0,"013"],["Kilifi","Rabai",50.8,50.0,51.6,53.5,51.3,55.6,59165,30040,2386,0,"014"],["Kilifi","Ganze",55.9,54.4,57.4,52.9,50.1,55.5,67257,37579,1804,0,"015"],["Kilifi","Malindi",45.8,41.5,50.1,49.0,46.5,51.3,94605,43307,11788,0,"016"],["Kilifi","Magarini",50.4,49.9,51.0,52.5,50.0,54.9,80128,40424,3655,0,"017"],["Kilifi","Kilifi North",50.6,48.9,52.4,53.1,49.4,56.7,116742,59113,6076,1,"011"],["Tana River","Garsen",49.5,47.1,51.9,50.1,45.9,54.2,55453,27428,1283,1,"018"],["Tana River","Galole",49.5,47.1,51.9,50.1,45.9,54.2,39965,19767,925,1,"019"],["Tana River","Bura",49.5,47.1,51.9,50.1,45.9,54.2,45678,22593,1057,1,"020"],["Lamu","Lamu West",44.2,43.2,45.3,48.2,42.0,54.2,59406,26286,1722,0,"022"],["Lamu","Lamu East",48.4,43.3,53.5,49.4,46.5,52.2,22047,10668,0,1,"021"],["Taita-Taveta","Taveta",44.4,43.2,45.6,48.3,45.8,50.7,41031,18216,2190,0,"023"],["Taita-Taveta","Mwatate",47.4,46.4,48.3,50.6,48.3,52.9,44411,21035,1424,0,"025"],["Taita-Taveta","Voi",48.1,47.1,49.1,51.7,49.3,54.1,61377,29530,1980,0,"026"],["Taita-Taveta","Wundanyi",48.5,45.6,51.5,50.2,42.9,57.6,35008,16996,482,1,"024"],["Garissa","Dadaab",38.4,32.5,44.6,40.1,35.3,44.9,38185,14672,5436,0,"030"],["Garissa","Fafi",38.1,32.4,44.0,39.8,35.1,44.4,27335,10413,3724,0,"031"],["Garissa","Ijara",35.2,30.7,39.9,36.1,32.4,39.8,29666,10444,3121,0,"032"],["Garissa","Garissa Township",40.3,35.8,44.8,41.7,38.3,45.0,53253,21442,4883,1,"027"],["Garissa","Balambala",40.3,35.8,44.8,41.7,38.3,45.0,26085,10503,2392,1,"028"],["Garissa","Lagdera",40.3,35.8,44.8,41.7,38.3,45.0,26949,10851,2471,1,"029"],["Wajir","Wajir East",41.8,39.7,44.0,43.8,41.9,45.6,35794,14978,2399,0,"034"],["Wajir","Wajir West",39.8,36.9,42.7,41.4,38.9,43.7,31334,12463,2469,0,"036"],["Wajir","Eldas",42.1,39.1,45.2,44.6,42.1,46.9,23359,9846,1988,0,"037"],["Wajir","Wajir North",41.2,36.8,45.8,42.5,38.8,46.2,33927,13991,3178,1,"033"],["Wajir","Tarbaj",41.2,36.8,45.8,42.5,38.8,46.2,25267,10419,2367,1,"035"],["Wajir","Wajir South",41.2,36.8,45.8,42.5,38.8,46.2,58077,23949,5440,1,"038"],["Mandera","Mandera North",42.8,41.5,44.0,42.8,40.6,44.9,45216,19335,2141,0,"041"],["Mandera","Mandera East",43.6,41.2,46.1,45.1,43.2,46.9,48219,21044,3519,0,"043"],["Mandera","Lafey",43.3,39.0,47.6,45.9,42.6,49.0,18564,8032,2054,0,"044"],["Mandera","Mandera West",44.1,39.6,48.7,45.6,41.9,49.2,37637,16610,3658,1,"039"],["Mandera","Banissa",44.1,39.6,48.7,45.6,41.9,49.2,32703,14432,3179,1,"040"],["Mandera","Mandera South",44.1,39.6,48.7,45.6,41.9,49.2,34691,15310,3372,1,"042"],["Marsabit","North Horr",38.1,36.5,39.6,40.3,36.8,43.8,36855,14028,285,0,"046"],["Marsabit","Moyale",44.3,41.5,47.2,46.2,42.9,49.5,66402,29447,3731,1,"045"],["Marsabit","Saku",44.3,41.5,47.2,46.2,42.9,49.5,30209,13397,1697,1,"047"],["Marsabit","Laisamis",44.3,41.5,47.2,46.2,42.9,49.5,33446,14832,1879,1,"048"],["Isiolo","Isiolo North",43.6,40.4,46.9,46.2,43.3,49.0,67323,29371,4812,1,"049"],["Isiolo","Isiolo South",43.6,40.4,46.9,46.2,43.3,49.0,22181,9677,1585,1,"050"],["Meru","Igembe South",48.3,47.6,49.0,51.3,49.3,53.3,77126,37257,3437,0,"051"],["Meru","Igembe Central",47.0,45.7,48.3,49.9,47.7,52.1,93434,43891,5338,0,"052"],["Meru","Igembe North",49.4,48.9,49.9,51.4,49.5,53.3,77050,38037,3238,0,"053"],["Meru","Tigania West",50.8,50.0,51.6,52.1,50.0,54.1,70283,35707,2635,0,"054"],["Meru","Tigania East",48.5,46.8,50.1,51.2,48.3,54.2,83527,40499,3198,1,"055"],["Meru","North Imenti",48.5,46.8,50.1,51.2,48.3,54.2,96241,46664,3685,1,"056"],["Meru","Buuri",48.5,46.8,50.1,51.2,48.3,54.2,82341,39924,3153,1,"057"],["Meru","Central Imenti",48.5,46.8,50.1,51.2,48.3,54.2,76495,37090,2929,1,"058"],["Meru","South Imenti",48.5,46.8,50.1,51.2,48.3,54.2,115642,56070,4428,1,"059"],["Tharaka-Nithi","Maara",49.0,47.3,50.8,51.0,45.1,56.9,73248,35925,1095,0,"060"],["Tharaka-Nithi","Chuka/Igambang'ombe",50.8,48.3,53.3,51.5,46.6,56.4,84674,42991,1801,1,"061"],["Tharaka-Nithi","Tharaka",50.8,48.3,53.3,51.5,46.6,56.4,74010,37577,1574,1,"062"],["Embu","Mbeere South",46.2,45.2,47.3,49.4,47.1,51.7,77264,35714,4003,0,"065"],["Embu","Mbeere North",49.5,48.8,50.3,51.7,49.8,53.6,55124,27311,2112,0,"066"],["Embu","Manyatta",49.1,47.0,51.3,51.9,47.9,56.0,106588,52363,3073,1,"063"],["Embu","Runyenjes",49.1,47.0,51.3,51.9,47.9,56.0,95326,46831,2748,1,"064"],["Kitui","Mwingi Central",53.9,50.8,57.0,48.7,44.8,52.6,74231,40026,0,0,"069"],["Kitui","Kitui Central",52.0,49.0,55.0,50.1,46.2,53.9,77764,40445,0,0,"072"],["Kitui","Mwingi North",50.3,47.8,52.8,51.9,48.8,54.8,68829,34633,4344,1,"067"],["Kitui","Mwingi West",50.3,47.8,52.8,51.9,48.8,54.8,57138,28751,3606,1,"068"],["Kitui","Kitui West",50.3,47.8,52.8,51.9,48.8,54.8,59047,29711,3727,1,"070"],["Kitui","Kitui Rural",50.3,47.8,52.8,51.9,48.8,54.8,55000,27675,3471,1,"071"],["Kitui","Kitui East",50.3,47.8,52.8,51.9,48.8,54.8,65377,32896,4126,1,"073"],["Kitui","Kitui South",50.3,47.8,52.8,51.9,48.8,54.8,75372,37926,4757,1,"074"],["Machakos","Masinga",48.8,47.9,49.7,51.1,48.8,53.3,68879,33618,3509,0,"075"],["Machakos","Yatta",48.3,47.4,49.3,51.2,48.9,53.5,82397,39825,4256,0,"076"],["Machakos","Kangundo",50.0,48.2,51.8,51.0,45.6,56.4,60796,30405,1028,0,"077"],["Machakos","Matungulu",47.1,45.9,48.3,50.4,47.9,52.7,75841,35689,4236,0,"078"],["Machakos","Kathiani",50.3,49.4,51.3,51.6,49.3,53.9,60224,30321,2062,0,"079"],["Machakos","Mwala",48.5,47.7,49.4,50.9,48.6,53.1,89898,43638,4510,0,"082"],["Machakos","Mavoko",46.1,43.4,48.8,49.9,46.4,53.5,132163,60907,8712,1,"080"],["Machakos","Machakos Town",46.1,43.4,48.8,49.9,46.4,53.5,117367,54089,7736,1,"081"],["Makueni","Mbooni",48.7,47.0,50.4,50.8,47.7,53.7,96029,46775,4431,1,"083"],["Makueni","Kilome",48.7,47.0,50.4,50.8,47.7,53.7,59178,28825,2731,1,"084"],["Makueni","Kaiti",48.7,47.0,50.4,50.8,47.7,53.7,65188,31753,3008,1,"085"],["Makueni","Makueni",48.7,47.0,50.4,50.8,47.7,53.7,102712,50030,4739,1,"086"],["Makueni","Kibwezi West",48.7,47.0,50.4,50.8,47.7,53.7,91554,44595,4225,1,"087"],["Makueni","Kibwezi East",48.7,47.0,50.4,50.8,47.7,53.7,64740,31534,2987,1,"088"],["Nyandarua","Kipipiri",50.9,49.1,52.7,50.2,45.2,55.2,54628,27821,837,0,"090"],["Nyandarua","Kinangop",50.4,47.9,52.9,50.8,46.0,55.6,115547,58219,2538,1,"089"],["Nyandarua","Ol Kalou",50.4,47.9,52.9,50.8,46.0,55.6,72997,36780,1603,1,"091"],["Nyandarua","Ol Jorok",50.4,47.9,52.9,50.8,46.0,55.6,60147,30306,1321,1,"092"],["Nyandarua","Ndaragwa",50.4,47.9,52.9,50.8,46.0,55.6,57846,29146,1271,1,"093"],["Nyeri","Tetu",51.6,49.4,53.8,50.4,38.9,60.3,54986,28379,360,0,"094"],["Nyeri","Mukurweini",50.8,48.8,52.8,50.0,42.2,57.9,58534,29746,669,0,"098"],["Nyeri","Kieni",50.2,47.6,52.8,51.6,45.7,57.7,114573,57503,2269,1,"095"],["Nyeri","Mathira",50.2,47.6,52.8,51.6,45.7,57.7,104492,52444,2069,1,"096"],["Nyeri","Othaya",50.2,47.6,52.8,51.6,45.7,57.7,61879,31057,1225,1,"097"],["Nyeri","Nyeri Town",50.2,47.6,52.8,51.6,45.7,57.7,87168,43749,1726,1,"099"],["Kirinyaga","Kirinyaga Central",50.7,48.8,52.5,52.2,45.0,59.4,82049,41574,1160,0,"103"],["Kirinyaga","Mwea",49.4,47.1,51.6,51.9,47.4,56.4,131714,65035,3419,1,"100"],["Kirinyaga","Gichugu",49.4,47.1,51.6,51.9,47.4,56.4,92495,45670,2401,1,"101"],["Kirinyaga","Ndia",49.4,47.1,51.6,51.9,47.4,56.4,69743,34436,1810,1,"102"],["Murang'a","Kangema",50.8,48.9,52.7,51.0,43.9,58.1,52002,26413,701,0,"104"],["Murang'a","Mathioya",50.9,49.1,52.7,51.2,45.1,57.2,58102,29584,897,0,"105"],["Murang'a","Kigumo",50.1,48.4,51.8,51.0,45.9,56.1,82609,41408,1467,0,"107"],["Murang'a","Kandara",50.0,48.4,51.6,51.3,46.5,56.1,105148,52585,1998,0,"109"],["Murang'a","Gatanga",48.2,47.4,49.1,50.8,48.4,53.1,101296,48875,3353,0,"110"],["Murang'a","Kiharu",49.7,47.4,52.0,51.6,47.2,56.0,119389,59344,3093,1,"106"],["Murang'a","Maragwa",49.7,47.4,52.0,51.6,47.2,56.0,102383,50891,2652,1,"108"],["Kiambu","Gatundu South",50.5,48.5,52.5,51.2,43.4,59.1,79860,40347,831,0,"111"],["Kiambu","Gatundu North",50.8,48.7,52.9,51.2,42.3,59.7,71810,36467,584,0,"112"],["Kiambu","Juja",47.7,45.8,49.5,51.5,48.6,54.4,134638,64164,9161,0,"113"],["Kiambu","Ruiru",48.6,47.0,50.2,52.6,49.6,55.5,172088,83661,11168,0,"115"],["Kiambu","Githunguri",49.8,48.1,51.6,51.8,46.3,57.4,104592,52137,1656,0,"116"],["Kiambu","Kiambu",51.7,50.5,52.9,54.8,51.8,57.8,86986,44966,2456,0,"117"],["Kiambu","Kiambaa",47.9,45.9,49.9,51.7,48.8,54.6,104268,49936,7546,0,"118"],["Kiambu","Kabete",48.3,46.5,50.0,52.0,49.0,54.9,91775,44325,6173,0,"119"],["Kiambu","Kikuyu",50.0,49.3,50.6,53.5,50.9,56.0,98758,49340,4481,0,"120"],["Kiambu","Limuru",49.0,47.7,50.3,51.8,48.7,55.0,93019,45611,2260,0,"121"],["Kiambu","Lari",49.9,48.3,51.5,51.9,47.5,56.5,81196,40519,1449,0,"122"],["Kiambu","Thika Town",49.1,47.5,50.6,53.0,49.8,56.3,156018,76563,6195,1,"114"],["Turkana","Turkana West",39.5,32.7,46.6,41.6,35.9,47.1,42673,16841,7283,0,"124"],["Turkana","Turkana Central",45.4,42.3,48.5,48.6,46.5,50.5,55971,25415,5442,0,"125"],["Turkana","Loima",47.0,44.8,49.1,49.3,46.7,51.8,36515,17155,2820,0,"126"],["Turkana","Turkana South",42.0,37.9,46.2,45.6,42.9,48.1,40432,17000,4538,0,"127"],["Turkana","Turkana North",40.1,35.0,45.3,42.8,39.0,46.3,42937,17212,4657,1,"123"],["Turkana","Turkana East",40.1,35.0,45.3,42.8,39.0,46.3,20000,8017,2169,1,"128"],["West Pokot","Kapenguria",48.8,46.9,50.8,50.3,47.2,53.3,66540,32493,3380,1,"129"],["West Pokot","Sigor",48.8,46.9,50.8,50.3,47.2,53.3,43934,21454,2232,1,"130"],["West Pokot","Kacheliba",48.8,46.9,50.8,50.3,47.2,53.3,51146,24976,2598,1,"131"],["West Pokot","Pokot South",48.8,46.9,50.8,50.3,47.2,53.3,58406,28521,2967,1,"132"],["Samburu","Samburu North",47.0,45.5,48.5,47.7,44.9,50.5,29830,14020,531,0,"134"],["Samburu","Samburu East",49.0,47.2,50.8,51.3,48.3,54.3,26794,13126,1812,0,"135"],["Samburu","Samburu West",44.2,39.5,49.0,47.0,44.0,49.9,43390,19184,4462,1,"133"],["Trans Nzoia","Kwanza",48.6,46.9,50.3,50.4,48.2,52.5,75839,36838,4975,0,"136"],["Trans Nzoia","Endebess",48.8,47.6,50.0,49.7,47.1,52.1,50688,24740,1326,0,"137"],["Trans Nzoia","Kiminini",48.9,47.1,50.6,51.0,48.8,53.2,93240,45549,6362,0,"139"],["Trans Nzoia","Saboti",48.3,46.3,50.4,50.4,47.1,53.5,87384,42244,4468,1,"138"],["Trans Nzoia","Cherangany",48.3,46.3,50.4,50.4,47.1,53.5,91830,44393,4696,1,"140"],["Uasin Gishu","Soy",47.5,45.9,49.1,50.1,47.7,52.5,92702,44058,5889,0,"141"],["Uasin Gishu","Turbo",47.2,46.1,48.4,50.9,48.5,53.3,120202,56789,6501,0,"142"],["Uasin Gishu","Moiben",47.1,45.5,48.8,50.6,48.1,53.0,77877,36699,5030,0,"143"],["Uasin Gishu","Ainabkoi",48.3,47.2,49.4,51.3,48.9,53.7,62606,30226,3401,0,"144"],["Uasin Gishu","Kapseret",45.3,42.6,48.1,48.8,46.7,50.8,74809,33922,6433,0,"145"],["Uasin Gishu","Kesses",49.2,48.0,50.5,51.0,48.2,53.9,77942,38366,2062,0,"146"],["Elgeyo-Marakwet","Marakwet East",50.0,48.7,51.2,51.6,48.9,54.4,43672,21816,1115,0,"147"],["Elgeyo-Marakwet","Marakwet West",47.8,47.2,48.5,50.1,48.0,52.0,58568,28016,2602,0,"148"],["Elgeyo-Marakwet","Keiyo North",48.7,47.8,49.6,50.9,48.6,53.1,49247,23985,1625,0,"149"],["Elgeyo-Marakwet","Keiyo South",48.3,47.1,49.6,50.3,47.4,53.2,62397,30154,1620,0,"150"],["Nandi","Tinderet",47.1,46.5,47.6,49.6,47.7,51.4,51446,24215,2016,0,"151"],["Nandi","Chesumei",48.7,47.7,49.7,50.8,48.7,52.9,74201,36107,3853,0,"154"],["Nandi","Aldai",48.6,47.0,50.1,50.6,47.7,53.4,78005,37896,3270,1,"152"],["Nandi","Nandi Hills",48.6,47.0,50.1,50.6,47.7,53.4,57910,28133,2428,1,"153"],["Nandi","Emgwen",48.6,47.0,50.1,50.6,47.7,53.4,66940,32520,2806,1,"155"],["Nandi","Mosop",48.6,47.0,50.1,50.6,47.7,53.4,77786,37789,3261,1,"156"],["Baringo","Baringo North",49.9,48.6,51.3,50.4,47.5,53.3,50287,25114,1295,0,"158"],["Baringo","Baringo Central",48.7,48.1,49.4,51.3,49.4,53.1,45920,22384,1814,0,"159"],["Baringo","Mogotio",47.5,46.7,48.3,49.9,47.8,51.9,38922,18489,1801,0,"161"],["Baringo","Tiaty",47.4,45.4,49.3,48.9,45.8,52.0,39059,18499,1944,1,"157"],["Baringo","Baringo South",47.4,45.4,49.3,48.9,45.8,52.0,42791,20267,2130,1,"160"],["Baringo","Eldama Ravine",47.4,45.4,49.3,48.9,45.8,52.0,64074,30347,3190,1,"162"],["Laikipia","Laikipia West",48.8,46.9,50.7,50.6,47.1,53.9,118865,57981,3850,1,"163"],["Laikipia","Laikipia East",48.8,46.9,50.7,50.6,47.1,53.9,96395,47020,3123,1,"164"],["Laikipia","Laikipia North",48.8,46.9,50.7,50.6,47.1,53.9,47752,23293,1547,1,"165"],["Nakuru","Molo",49.0,48.1,49.9,50.9,48.6,53.2,77027,37725,2673,0,"166"],["Nakuru","Njoro",49.4,48.6,50.2,50.9,48.7,53.0,113274,55969,4142,0,"167"],["Nakuru","Naivasha",46.4,45.0,47.9,50.1,47.8,52.3,157128,72975,9532,0,"168"],["Nakuru","Gilgil",48.4,47.5,49.3,51.1,48.7,53.5,95654,46294,3257,0,"169"],["Nakuru","Kuresoi South",47.8,47.2,48.4,50.2,48.3,52.0,66168,31636,2847,0,"170"],["Nakuru","Kuresoi North",47.9,46.9,48.9,50.1,48.0,52.1,70663,33837,3699,0,"171"],["Nakuru","Subukia",52.1,49.2,55.0,48.4,44.2,52.6,55599,28965,0,0,"172"],["Nakuru","Rongai",47.3,45.8,48.7,50.4,48.2,52.6,84625,40004,5219,0,"173"],["Nakuru","Bahati",49.6,47.5,51.7,52.7,48.8,56.5,97040,48161,3005,1,"174"],["Nakuru","Nakuru Town West",49.6,47.5,51.7,52.7,48.8,56.5,112127,55649,3472,1,"175"],["Nakuru","Nakuru Town East",49.6,47.5,51.7,52.7,48.8,56.5,125551,62311,3887,1,"176"],["Narok","Narok North",45.6,43.7,47.4,48.4,46.3,50.5,88665,40404,5860,0,"179"],["Narok","Narok East",47.5,46.7,48.2,49.4,47.4,51.3,46535,22093,1646,0,"180"],["Narok","Narok South",47.9,46.1,49.6,49.4,47.3,51.4,76065,36399,5041,0,"181"],["Narok","Narok West",48.6,47.3,49.8,49.8,47.7,51.9,66596,32350,3836,0,"182"],["Narok","Kilgoris",47.9,45.3,50.6,49.7,46.7,52.7,76883,36849,4965,1,"177"],["Narok","Emurua Dikirr",47.9,45.3,50.6,49.7,46.7,52.7,44040,21108,2844,1,"178"],["Kajiado","Kajiado North",47.7,45.8,49.6,51.2,48.7,53.6,134880,64393,9444,0,"183"],["Kajiado","Kajiado Central",47.7,47.1,48.2,50.3,48.3,52.2,65823,31367,2759,0,"184"],["Kajiado","Kajiado West",47.9,47.2,48.6,50.8,48.7,52.8,75173,36027,3321,0,"186"],["Kajiado","Kajiado East",46.7,43.9,49.4,50.1,46.8,53.4,116336,54276,7627,1,"185"],["Kajiado","Kajiado South",46.7,43.9,49.4,50.1,46.8,53.4,71061,33153,4658,1,"187"],["Kericho","Bureti",48.9,48.3,49.6,51.1,49.1,53.0,95320,46641,3655,0,"191"],["Kericho","Belgut",48.6,47.6,49.5,50.9,48.4,53.3,75175,36499,2348,0,"192"],["Kericho","Kipkelion East",48.1,46.6,49.7,50.4,47.5,53.2,63679,30640,2545,1,"188"],["Kericho","Kipkelion West",48.1,46.6,49.7,50.4,47.5,53.2,52960,25483,2117,1,"189"],["Kericho","Ainamoi",48.1,46.6,49.7,50.4,47.5,53.2,85024,40911,3398,1,"190"],["Kericho","Sigowet/Soin",48.1,46.6,49.7,50.4,47.5,53.2,55909,26902,2235,1,"193"],["Bomet","Sotik",48.1,46.3,49.8,50.5,48.2,52.7,86681,41652,5989,0,"194"],["Bomet","Chepalungu",51.9,50.5,53.3,51.8,48.9,54.7,80140,41611,2039,0,"195"],["Bomet","Bomet East",50.2,49.7,50.7,51.6,49.6,53.6,63640,31956,2755,0,"196"],["Bomet","Bomet Central",47.1,45.6,48.6,50.1,47.7,52.4,71409,33633,4510,0,"197"],["Bomet","Konoin",46.7,46.2,47.3,50.1,48.0,52.2,75115,35101,3185,0,"198"],["Kakamega","Likuyani",51.3,50.3,52.3,51.7,49.4,54.0,72449,37173,2411,0,"200"],["Kakamega","Navakholo",52.3,51.7,52.8,52.2,50.3,54.0,64743,33857,2816,0,"203"],["Kakamega","Mumias West",52.3,51.4,53.1,52.7,50.5,54.8,53317,27878,1961,0,"204"],["Kakamega","Mumias East",51.7,51.2,52.2,52.1,50.2,53.9,50568,26167,2236,0,"205"],["Kakamega","Matungu",53.2,52.2,54.1,52.4,50.1,54.5,73930,39297,2637,0,"206"],["Kakamega","Butere",51.8,51.0,52.5,52.3,50.2,54.2,70224,36352,2750,0,"207"],["Kakamega","Khwisero",52.9,51.8,53.9,52.8,50.4,55.3,55091,29118,1791,0,"208"],["Kakamega","Lugari",50.4,48.8,51.9,52.0,49.1,54.8,86908,43776,3877,1,"199"],["Kakamega","Malava",50.4,48.8,51.9,52.0,49.1,54.8,94417,47558,4212,1,"201"],["Kakamega","Lurambi",50.4,48.8,51.9,52.0,49.1,54.8,89627,45146,3998,1,"202"],["Kakamega","Shinyalu",50.4,48.8,51.9,52.0,49.1,54.8,76978,38774,3434,1,"209"],["Kakamega","Ikolomani",50.4,48.8,51.9,52.0,49.1,54.8,56299,28358,2511,1,"210"],["Vihiga","Vihiga",52.1,50.6,53.7,52.0,48.1,55.8,52289,27262,1096,0,"211"],["Vihiga","Sabatia",52.0,50.5,53.4,52.6,49.1,56.0,70875,36853,1643,0,"212"],["Vihiga","Hamisi",51.3,50.2,52.4,51.8,49.2,54.4,80384,41248,2439,0,"213"],["Vihiga","Luanda",51.6,50.2,53.0,51.7,48.3,55.0,56310,29053,1323,0,"214"],["Vihiga","Emuhaya",52.3,50.9,53.7,52.1,48.8,55.3,50185,26234,1205,0,"215"],["Bungoma","Bumula",50.9,49.6,52.1,51.7,49.6,53.7,82047,41726,4847,0,"219"],["Bungoma","Webuye West",49.6,48.2,50.9,50.8,48.7,52.8,58632,29063,3535,0,"222"],["Bungoma","Kimilili",49.6,48.1,51.0,51.1,49.0,53.1,61587,30531,3870,0,"223"],["Bungoma","Mt. Elgon",49.4,47.2,51.6,50.9,47.8,54.0,76159,37619,4394,1,"216"],["Bungoma","Sirisia",49.4,47.2,51.6,50.9,47.8,54.0,48717,24064,2811,1,"217"],["Bungoma","Kabuchai",49.4,47.2,51.6,50.9,47.8,54.0,67221,33204,3878,1,"218"],["Bungoma","Kanduyi",49.4,47.2,51.6,50.9,47.8,54.0,118333,58451,6827,1,"220"],["Bungoma","Webuye East",49.4,47.2,51.6,50.9,47.8,54.0,48950,24179,2824,1,"221"],["Bungoma","Tongaren",49.4,47.2,51.6,50.9,47.8,54.0,84952,41962,4901,1,"224"],["Busia","Teso North",50.7,50.1,51.4,52.4,50.4,54.4,59795,30334,2760,0,"225"],["Busia","Teso South",51.1,50.3,51.9,52.4,50.3,54.4,71268,36435,3563,0,"226"],["Busia","Nambale",52.4,51.6,53.3,52.5,50.4,54.5,50545,26498,1862,0,"227"],["Busia","Butula",54.7,53.5,56.0,53.2,50.5,55.8,67377,36875,1952,0,"229"],["Busia","Matayos",51.7,49.4,53.9,52.0,48.1,55.7,67708,34984,1860,1,"228"],["Busia","Funyula",51.7,49.4,53.9,52.0,48.1,55.7,54031,27918,1484,1,"230"],["Busia","Budalangi",51.7,49.4,53.9,52.0,48.1,55.7,46032,23785,1264,1,"231"],["Siaya","Ugenya",55.0,53.5,56.5,52.1,48.5,55.8,69027,37986,1572,0,"232"],["Siaya","Ugunja",54.8,52.5,57.1,49.6,43.1,54.8,60114,32952,282,0,"233"],["Siaya","Gem",53.4,51.8,54.9,51.5,47.7,55.4,93568,49920,1920,0,"235"],["Siaya","Bondo",51.5,49.9,53.1,51.8,47.7,56.0,104035,53581,2003,0,"236"],["Siaya","Rarieda",53.8,51.7,55.8,50.4,44.3,56.6,84849,45611,817,0,"237"],["Siaya","Alego Usonga",54.2,51.3,57.0,51.6,45.5,57.9,122002,66097,1763,1,"234"],["Kisumu","Kisumu East",48.1,46.6,49.7,51.7,49.2,54.2,93177,44846,5995,0,"238"],["Kisumu","Kisumu West",48.4,47.9,48.9,51.9,49.0,54.7,82927,40138,3579,0,"239"],["Kisumu","Kisumu Central",52.6,49.4,55.9,52.9,49.4,56.3,130149,68506,0,0,"240"],["Kisumu","Seme",53.5,52.0,54.9,52.2,47.7,56.6,62045,33182,1574,0,"241"],["Kisumu","Nyando",52.6,51.4,53.8,52.5,48.6,56.3,80757,42492,2461,0,"242"],["Kisumu","Muhoroni",49.2,47.7,50.6,51.1,46.5,55.6,79765,39222,1804,0,"243"],["Kisumu","Nyakach",53.6,52.1,55.2,52.3,47.5,57.0,77934,41791,1754,0,"244"],["Homa Bay","Rangwe",55.1,53.2,56.9,51.6,47.4,55.8,58886,32424,949,0,"248"],["Homa Bay","Ndhiwa",53.3,52.1,54.5,52.0,49.4,54.5,96734,51584,2834,0,"250"],["Homa Bay","Suba North",51.3,50.0,52.6,51.3,48.4,54.1,60674,31113,1641,0,"251"],["Homa Bay","Suba South",51.3,50.3,52.3,51.5,49.2,53.7,54838,28119,1815,0,"252"],["Homa Bay","Kasipul",53.5,50.9,56.2,51.7,46.8,56.6,67513,36151,1299,1,"245"],["Homa Bay","Kabondo Kasipul",53.5,50.9,56.2,51.7,46.8,56.6,59910,32080,1153,1,"246"],["Homa Bay","Karachuonyo",53.5,50.9,56.2,51.7,46.8,56.6,94181,50431,1812,1,"247"],["Homa Bay","Homa Bay Town",53.5,50.9,56.2,51.7,46.8,56.6,58335,31237,1122,1,"249"],["Migori","Rongo",52.7,51.5,53.8,53.1,50.9,55.3,59181,31160,1868,0,"253"],["Migori","Awendo",52.3,50.9,53.6,52.3,49.8,54.8,55972,29246,1523,0,"254"],["Migori","Suna East",51.1,50.4,51.7,52.8,50.7,54.8,54465,27815,2209,0,"255"],["Migori","Suna West",52.2,51.4,53.0,52.9,51.0,54.9,56686,29597,2216,0,"256"],["Migori","Uriri",52.1,50.8,53.4,51.8,49.4,54.2,65063,33928,1789,0,"257"],["Migori","Nyatike",52.0,51.4,52.6,52.5,50.3,54.8,73432,38194,3424,0,"258"],["Migori","Kuria West",48.0,45.1,50.9,50.1,48.2,51.9,62244,29875,5851,0,"259"],["Migori","Kuria East",51.5,50.2,52.8,51.7,49.3,54.0,41976,21619,1152,0,"260"],["Kisii","Bonchari",52.4,50.2,54.6,52.1,48.3,55.8,64630,33861,1864,1,"261"],["Kisii","South Mugirango",52.4,50.2,54.6,52.1,48.3,55.8,79004,41391,2279,1,"262"],["Kisii","Bomachoge Borabu",52.4,50.2,54.6,52.1,48.3,55.8,56991,29858,1644,1,"263"],["Kisii","Bobasi",52.4,50.2,54.6,52.1,48.3,55.8,106060,55566,3059,1,"264"],["Kisii","Bomachoge Chache",52.4,50.2,54.6,52.1,48.3,55.8,49301,25830,1422,1,"265"],["Kisii","Nyaribari Masaba",52.4,50.2,54.6,52.1,48.3,55.8,68593,35937,1979,1,"266"],["Kisii","Nyaribari Chache",52.4,50.2,54.6,52.1,48.3,55.8,88553,46394,2554,1,"267"],["Kisii","Kitutu Chache North",52.4,50.2,54.6,52.1,48.3,55.8,56970,29847,1643,1,"268"],["Kisii","Kitutu Chache South",52.4,50.2,54.6,52.1,48.3,55.8,66908,35054,1930,1,"269"],["Nyamira","Kitutu Masaba",52.4,49.9,54.8,51.5,47.0,56.0,106269,55643,2375,1,"270"],["Nyamira","West Mugirango",52.4,49.9,54.8,51.5,47.0,56.0,88199,46181,1971,1,"271"],["Nyamira","North Mugirango",52.4,49.9,54.8,51.5,47.0,56.0,64750,33903,1447,1,"272"],["Nyamira","Borabu",52.4,49.9,54.8,51.5,47.0,56.0,64065,33545,1432,1,"273"],["Nairobi","Westlands",47.4,46.1,48.7,51.7,49.5,53.9,160739,76260,8857,0,"274"],["Nairobi","Langata",51.4,49.0,53.7,51.1,40.6,60.1,145649,74812,213,0,"277"],["Nairobi","Kibra",48.7,46.2,51.1,50.7,43.6,57.6,128282,62420,79,0,"278"],["Nairobi","Makadara",48.5,46.5,50.5,51.5,41.1,62.1,129627,62833,1148,0,"287"],["Nairobi","Kamukunji",46.1,44.9,47.3,50.5,48.3,52.6,128516,59229,6670,0,"288"],["Nairobi","Starehe",48.1,45.1,51.1,50.2,46.2,54.3,169575,81498,0,0,"289"],["Nairobi","Mathare",46.3,44.9,47.6,51.5,47.1,55.9,123163,56998,2560,0,"290"],["Nairobi","Dagoretti North",48.3,46.5,50.2,52.4,49.5,55.4,157659,76208,7408,1,"275"],["Nairobi","Dagoretti South",48.3,46.5,50.2,52.4,49.5,55.4,114930,55554,5400,1,"276"],["Nairobi","Roysambu",48.3,46.5,50.2,52.4,49.5,55.4,153772,74329,7225,1,"279"],["Nairobi","Kasarani",48.3,46.5,50.2,52.4,49.5,55.4,155250,75043,7295,1,"280"],["Nairobi","Ruaraka",48.3,46.5,50.2,52.4,49.5,55.4,124482,60171,5849,1,"281"],["Nairobi","Embakasi South",48.3,46.5,50.2,52.4,49.5,55.4,167953,81184,7892,1,"282"],["Nairobi","Embakasi North",48.3,46.5,50.2,52.4,49.5,55.4,113344,54787,5326,1,"283"],["Nairobi","Embakasi Central",48.3,46.5,50.2,52.4,49.5,55.4,145892,70520,6855,1,"284"],["Nairobi","Embakasi East",48.3,46.5,50.2,52.4,49.5,55.4,154599,74729,7264,1,"285"],["Nairobi","Embakasi West",48.3,46.5,50.2,52.4,49.5,55.4,141878,68580,6666,1,"286"]];
+const W={};Object.entries(WEST).forEach(([c,a])=>{W[c]={all:{est:a[0],lo:a[1],hi:a[2],src:"estimated"},fresh:{est:a[3],lo:a[4],hi:a[5],src:"estimated"},reg:a[6],women:a[7],missing:a[8]};});
+const WC={};WCON.forEach(r=>{(WC[r[0]]=WC[r[0]]||[]).push({c:r[0],n:r[1],all:{est:r[2],lo:r[3],hi:r[4],src:"estimated"},fresh:{est:r[5],lo:r[6],hi:r[7],src:"estimated"},reg:r[8],women:r[9],missing:r[10],grouped:!!r[11],code:r[12]});});
+const WCODE={};WCON.forEach(r=>WCODE[r[12]]=r);
+let wUnit="county";
+const W_MISSING=Object.values(W).reduce((t,v)=>t+v.missing,0);
+const ATI={ref:"CMT/LK/ATI/001",delivered:null,escalated:null,outcome:null,demo:false};
+const DAY=864e5, fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+let wLayer="fresh", wSrc="all", wSel=null, wAll=false; const tallies=[];
+const WBIN=[[0,42,"#8E1424"],[42,45,"#C8233A"],[45,48,"#E9B8BE"],[48,50,"#D7E6DE"],[50,101,"#0B6E45"]];
+const wColor=v=>WBIN.find(b=>v>=b[0]&&v<b[1])[2];
+const SRC_LABEL={official:"Official",observed:"Observed",estimated:"Estimated"};
+const srcPill=s=>`<span class="src src-${s}">${SRC_LABEL[s]}</span>`;
+
+function renderAti(){
+  const d=ATI.delivered;const now=Date.now();
+  const due=d?new Date(d.getTime()+21*DAY):null;
+  const elapsed=d?Math.floor((now-d.getTime())/DAY):0;
+  const late=d&&now>due.getTime()&&!ATI.outcome;
+  const steps=[
+    ["Drafted","Letter ready for signature","done"],
+    ["Delivered",d?fmtD(d):"Not yet delivered",d?"done":"now"],
+    ["Due",due?fmtD(due):"Delivery + 21 days",!d?"":late?"late":"now"],
+    ["Overdue",late?(elapsed-21)+" days":"—",late?"late":""],
+    ["Escalated to CAJ",ATI.escalated?fmtD(ATI.escalated):late?"Can file now":"If no reply",ATI.escalated?"done":late?"now":""],
+    ["Outcome",ATI.outcome||"Awaiting reply",ATI.outcome?"done":""]];
+  $("#ati").innerHTML=`<ol class="ati-steps">${steps.map(([h,s,c])=>`<li class="${c}"><b>${h}</b>${esc(s)}</li>`).join("")}</ol>
+  <div class="ati-clock">${d?`<span><b>${elapsed}</b>days since delivery</span><span><b style="color:${late?"var(--red)":"var(--ink)"}">${late?elapsed-21:21-elapsed}</b>${late?"days past the legal deadline":"days left before the deadline"}</span>`:
+  `<span class="muted">The clock starts on the date IEBC stamps the delivered copy. Hand-deliver and email it the same day.</span>`}</div>`;
+}
+function buildWMap(){ if(buildWMap.el) return; const el={};
+  const NS="http://www.w3.org/2000/svg";const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox",`-70 0 ${KENYA.w+70} ${KENYA.h}`);svg.setAttribute("role","img");
+  const tip=$("#wtip"),wrap=$("#w-wrap");
+  Object.entries(KENYA.paths).forEach(([name,d])=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class","county");
+    p.setAttribute("tabindex","0");p.setAttribute("role","button");
+    const show=e=>{const r=wrap.getBoundingClientRect();const b=p.getBoundingClientRect();const x=e&&e.clientX?e.clientX:b.left+b.width/2,y=e&&e.clientY?e.clientY:b.top+b.height/2;
+      tip.textContent=p.dataset.tip;tip.style.left=(x-r.left)+"px";tip.style.top=(y-r.top)+"px";tip.classList.add("on");};
+    p.addEventListener("mousemove",show);p.addEventListener("focus",()=>show());p.addEventListener("mouseleave",()=>tip.classList.remove("on"));p.addEventListener("blur",()=>tip.classList.remove("on"));
+    const sel=()=>{wSel=name;renderWomen();};p.addEventListener("click",sel);p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel();}});
+    svg.appendChild(p);el[name]=p;});
+  $("#wmap").appendChild(svg);buildWMap.el=el;
+}
+/* wards and polling stations: loaded on demand */
+let WARDS=null,STATIONS=null,openCon=null;
+async function loadWards(){if(WARDS)return WARDS;try{const j=await (await fetch("data/wards_2022.json")).json();WARDS={};j.rows.forEach(r=>(WARDS[r[2]]=WARDS[r[2]]||[]).push({code:r[0],n:r[1],v22:r[3],v17:r[4]}));}catch(e){WARDS={};}return WARDS;}
+async function loadStations(){if(STATIONS)return STATIONS;try{const t=await (await fetch("data/polling_stations_2022.csv")).text();
+  const row=l=>{const o=[];let f="",q=false;for(let i=0;i<l.length;i++){const ch=l[i];if(q){if(ch==='"'){if(l[i+1]==='"'){f+='"';i++;}else q=false;}else f+=ch;}else if(ch==='"')q=true;else if(ch===","){o.push(f);f="";}else f+=ch;}o.push(f);return o;};
+  const st=t.trim().split("\n").slice(1).map(l=>{const a=row(l);return {code:a[0],n:a[1],ward:a[2],v:+a[3]};});
+  const C={};st.forEach(x=>{const k=x.code.slice(0,13);const c=C[k]=C[k]||{code:k,n:x.n.replace(/ - Stream \d+$/,""),ward:x.ward,v:0,s:0};c.v+=x.v;c.s++;});
+  STATIONS=Object.values(C);}catch(e){STATIONS=[];}return STATIONS;}
+const wardName={};
+function wardTable(code){const ws=(WARDS&&WARDS[code])||[];const r=WCODE[code];if(!ws.length)return '<p class="muted" style="font-size:12px">Ward data could not be loaded.</p>';
+  const sh=r[2],lo=r[3],hi=r[4];
+  return `<table class="con-tbl ward-tbl"><thead><tr><th>Ward</th><th style="text-align:right">2022 voters</th><th style="text-align:right" class="hide-s">Since 2017</th><th style="text-align:right">Women (est.)</th></tr></thead><tbody>${ws.slice().sort((a,b)=>b.v22-a.v22).map(w=>{const ch=w.v17?((w.v22/w.v17-1)*100):null;
+    return `<tr><td>${esc(w.n)}</td><td style="text-align:right">${w.v22.toLocaleString()}</td><td style="text-align:right" class="hide-s">${ch==null?"—":(ch>=0?"+":"")+ch.toFixed(0)+"%"}</td><td style="text-align:right;white-space:nowrap">≈ ${(Math.round(w.v22*sh/100/100)*100).toLocaleString()}</td></tr>`;}).join("")}</tbody></table>
+  <p class="muted" style="font-size:12px;margin:4px 0 8px">Wards take their constituency's share (${sh}%, range ${lo}–${hi}%): no source gives adults by sex per ward. Observer counts are how real ward differences show up.</p>`;}
+const miniBar=(lo,est,hi)=>{const X0=30,X1=62,x=v=>(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0)*120;
+  return `<svg viewBox="0 0 120 14" width="120" height="14" aria-hidden="true"><line x1="${x(50)}" y1="0" x2="${x(50)}" y2="14" stroke="#14201B" stroke-dasharray="2 2"/><line x1="${x(lo)}" y1="7" x2="${x(hi)}" y2="7" stroke="${wColor(est)}" stroke-width="3" opacity=".55" stroke-linecap="round"/><circle cx="${x(est)}" cy="7" r="4" fill="${wColor(est)}" stroke="#fff"/></svg>`;};
+function conTable(county){const rows=(WC[county]||[]).slice().sort((a,b)=>a[wLayer].est-b[wLayer].est);if(!rows.length)return "";
+  const grouped=rows.filter(r=>r.grouped);
+  return `<div class="tbl-wrap" style="margin-top:10px"><table class="con-tbl"><thead><tr><th>Constituency</th><th>Women</th><th class="hide-s">Range</th><th style="text-align:right">2022 voters</th></tr></thead><tbody>${rows.map(r=>{const v=r[wLayer];
+    return `<tr class="con-row" data-con="${r.code}" tabindex="0" role="button" aria-expanded="${openCon===r.code}"><td><span class="caret">${openCon===r.code?"▾":"▸"}</span> <b>${esc(r.n)}</b>${r.grouped?' <span class="src src-estimated" title="Shares one estimate with the other grouped constituencies in this county">Grouped</span>':""}</td><td style="white-space:nowrap">${v.est}%</td><td class="hide-s">${miniBar(v.lo,v.est,v.hi)}</td><td style="text-align:right">${r.reg.toLocaleString()}</td></tr>${openCon===r.code?`<tr class="ward-row"><td colspan="4">${wardTable(r.code)}</td></tr>`:""}`;}).join("")}</tbody></table></div>
+  <p class="muted" style="font-size:12px;margin:6px 0 0">Select a constituency to see its wards.</p>
+  ${grouped.length?`<p class="muted" style="font-size:12px;margin:6px 0 0">Grouped: the census sub-counties here don't line up with these ${grouped.length} constituencies, so they share one estimate until ward-level data is loaded.</p>`:""}`;}
+function renderWomen(){
+  renderAti();
+  const layers=[["fresh","New registrants, 2025–26"],["all","2022 register"]];
+  const srcs=[["all","All sources"],["official","Official"],["observed","Observed"],["estimated","Estimated"]];
+  $("#w-layer").innerHTML=layers.map(([k,l])=>`<button class="chip" data-wl="${k}" aria-pressed="${wLayer===k}">${esc(l)}</button>`).join("")+
+    '<span style="width:12px"></span>'+srcs.map(([k,l])=>`<button class="chip" data-ws="${k}" aria-pressed="${wSrc===k}">${esc(l)}</button>`).join("");
+  $$("[data-wl]").forEach(b=>b.onclick=()=>{wLayer=b.dataset.wl;renderWomen();});
+  $$("[data-ws]").forEach(b=>b.onclick=()=>{wSrc=b.dataset.ws;renderWomen();});
+  buildWMap();
+  COUNTIES.forEach(c=>{const v=W[c][wLayer];const el=buildWMap.el[c];const on=wSrc==="all"||v.src===wSrc;
+    el.style.fill=on?wColor(v.est):"#EEF3EF";el.classList.toggle("sel",wSel===c);
+    el.dataset.tip=`${c} · ${on?v.est+"% women ("+SRC_LABEL[v.src].toLowerCase()+")":"no "+wSrc+" data"}`;
+    el.setAttribute("aria-label",el.dataset.tip);});
+  $("#wlegend").innerHTML=WBIN.map((b,i)=>`<i style="background:${b[2]}"></i>${i===0?"under 42%":i===4?"50%+":b[0]+"–"+b[1]+"%"}`).join(" ")+" &nbsp;·&nbsp; Model estimates";
+  $("#w-missing").textContent=Math.round(W_MISSING/1000).toLocaleString()+",000";
+  if(wSel){const v=W[wSel][wLayer];const t=tallies.filter(x=>x.county===wSel);
+    const tw=t.reduce((a,x)=>a+x.w,0),tm=t.reduce((a,x)=>a+x.m,0);
+    $("#wpanel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--green)">${esc(wSel)}</b> ${srcPill(v.src)}
+      <div style="margin:6px 0">Best estimate <b>${v.est}%</b> women · plausible range ${v.lo}–${v.hi}%</div>
+      <div style="font-size:13px;margin-bottom:4px">2022 register: ${W[wSel].reg.toLocaleString()} voters, of whom about ${W[wSel].women.toLocaleString()} women. If women here registered at men's rate, about <b>${W[wSel].missing.toLocaleString()}</b> more women would be on the roll.</div>
+      <div class="muted" style="font-size:13px">${wLayer==="fresh"?"New registrants: the 2019 census cohort now turning 18, plus adults still unregistered, adjusted for the faster fall in female youth enrolment seen in 2017–22.":"Census adults by sex, scaled so the national total matches IEBC's 49.12% women in 2022. Where registration coverage is low, women are assumed to be left out more."} Constituency figures below are adjusted to add up to this county estimate.</div>
+      ${conTable(wSel)}
+      ${t.length?`<div style="margin-top:6px;font-size:13px">Your tallies here: ${t.length} station${t.length>1?"s":""}, ${tw} women / ${tm} men (${(tw/Math.max(1,tw+tm)*100).toFixed(1)}%)</div>`:""}`;}
+  $$(".con-row").forEach(tr=>{const go=async()=>{const c=tr.dataset.con;openCon=openCon===c?null:c;if(openCon)await loadWards();renderWomen();};
+    tr.onclick=go;tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
+  // range chart
+  const rows=(wUnit==="county"?COUNTIES.map(c=>({c,...W[c][wLayer]})):WCON.map((r,i)=>({c:r[1],sub:r[0],grouped:!!r[11],est:wLayer==="all"?r[2]:r[5],lo:wLayer==="all"?r[3]:r[6],hi:wLayer==="all"?r[4]:r[7],src:"estimated"}))).filter(r=>wSrc==="all"||r.src===wSrc).sort((a,b)=>a.est-b.est);
+  const shown=wAll?rows:rows.slice(0,12);const unitN=rows.length;const X0=34,X1=58,x=v=>(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0)*300;
+  $("#wrange").innerHTML=rows.length?`<div class="wrow" style="color:var(--grey);font-size:11px"><span></span><svg viewBox="0 0 300 22" preserveAspectRatio="none">${[35,40,45,50,55].map(v=>`<text x="${x(v)}" y="15" text-anchor="middle" font-size="10" fill="#55655D">${v}%</text>`).join("")}</svg><span></span></div>`+
+    shown.map(r=>`<div class="wrow"><b class="wrap-any">${esc(r.c)}${r.sub?`<small class="muted" style="display:block;font-weight:600;font-size:11px">${esc(r.sub)}${r.grouped?" · grouped":""}</small>`:""}</b><svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-label="${esc(r.c)}: ${r.est}%, range ${r.lo} to ${r.hi}%">
+      <line x1="${x(50)}" y1="0" x2="${x(50)}" y2="22" stroke="#14201B" stroke-dasharray="3 3" stroke-width="1"/>
+      <line x1="${x(r.lo)}" y1="11" x2="${x(r.hi)}" y2="11" stroke="${wColor(r.est)}" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <circle cx="${x(r.est)}" cy="11" r="5" fill="${wColor(r.est)}" stroke="#fff" stroke-width="1.5"/></svg><span style="text-align:right;white-space:nowrap">${r.est}% ${srcPill(r.src).replace("Estimated","Est.").replace("Observed","Obs.")}</span></div>`).join(""):
+    '<p class="muted">No counties have this kind of data yet.</p>';
+  $("#w-all").textContent=wAll?"Show 12 lowest":"Show all "+unitN;
+  $$("[data-wu]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.wu===wUnit));
+  // sources
+  const sources=[["official","IEBC figures by sex","Requested under the Access to Information Act. Nothing released yet; the tracker above shows the clock."],
+    ["observed","Observer counts at sampled registration centres","Opens with the 30-day public inspection of the register. Observers count every stream at a centre. Gives ground truth below ward level."],
+    ["estimated","Census-based model (live now)","KNBS 2019 census adults by age and sex per county, IEBC 2022 registered voters per constituency, calibrated to IEBC's national 49.12% women. Ranges show how much the answer moves under different assumptions."],
+    ["estimated","National ID issuance by sex","Requested from the State Department for Immigration. Shows who can register at all."]];
+  $("#wsources").innerHTML=sources.map(([s,h,d])=>`<div class="wsrc">${srcPill(s)}<b>${esc(h)}</b><span class="muted">${esc(d)}</span></div>`).join("")+
+    '<p class="muted" style="font-size:12px;margin-top:10px">Baseline: women were 46.6% of the 19.6 million registered voters in 2017.</p>';
+  // tallies
+  const FL={low:["flag-low","Below expected"],ok:["flag-ok","Within range"],high:["flag-high","Above expected"]};
+  $("#tallies").innerHTML=tallies.length?tallies.slice(0,6).map(x=>`<div class="tally-row"><span><b>${esc(x.name||x.station)}</b><br><span class="muted">${esc(x.county)}${x.name?" · "+esc(x.station):""}</span></span><span style="text-align:right">${x.w} W / ${x.m} M${x.u?" / "+x.u+" ?":""} · ${(x.w/Math.max(1,x.w+x.m)*100).toFixed(1)}%${x.flag?`<br><span class="flag ${FL[x.flag][0]}">${FL[x.flag][1]}</span>`:""}</span></div>`).join(""):
+    '<p class="muted" style="font-size:13px;margin-top:8px">No tallies logged in this session.</p>';
+}
+$("#t-county").innerHTML=[...COUNTIES].sort().map(c=>`<option>${esc(c)}</option>`).join("");
+let tStation=null;
+const stExpect=st=>{const r=WCODE[st.code.slice(3,6)];if(!r)return null;
+  const pw=PROJ&&PROJ.wards[st.ward];const nv=pw&&pw.v22?pw.new_so_far*st.v/pw.v22:0;const v27=st.v+nv;
+  const f=(a,b)=>(st.v*a+nv*b)/v27;
+  return {con:r[1],v27:Math.round(v27),nv:Math.round(nv),lo:f(r[3],r[6]),hi:f(r[4],r[7]),est:f(r[2],r[5])};};
+function showStation(st){const box=$("#t-info");tStation=st;if(!st){box.hidden=true;return;}
+  const e=stExpect(st);box.hidden=false;
+  box.innerHTML=`<b>${esc(st.n)}</b> · centre ${st.code}<br>${esc(wardName[st.ward]||"Ward "+st.ward)} · ${e?esc(e.con)+" · ":""}${st.v.toLocaleString()} voters in ${st.s} stream${st.s>1?"s":""} (2022)`+
+    (e?`<br>Projected 2027: about ${e.v27.toLocaleString()} voters (${e.nv.toLocaleString()} new). Expected women across all streams: <b>${Math.round(e.v27*e.lo/100).toLocaleString()}–${Math.round(e.v27*e.hi/100).toLocaleString()}</b> (${e.lo.toFixed(1)}–${e.hi.toFixed(1)}%)`:"")+
+    `<br><span class="muted">Count every stream at this centre: streams are split alphabetically by first name, so one stream alone is not representative.</span>`;}
+async function stationLookup(){const q=$("#t-station").value.trim().toLowerCase();const cc=CCODE[$("#t-county").value];
+  if(q.length<3){$("#st-list").innerHTML="";showStation(null);return;}
+  const S=await loadStations();await loadWards();await loadProj();
+  if(!Object.keys(wardName).length)Object.values(WARDS).flat().forEach(w=>wardName[w.code]=w.n+" ward");
+  const exact=S.find(x=>x.code===q||x.code===q.slice(0,13)&&q.length===15);if(exact){showStation(exact);return;}
+  const hits=S.filter(x=>x.code.startsWith(cc)&&(x.code.includes(q)||x.n.toLowerCase().includes(q))).slice(0,25);
+  $("#st-list").innerHTML=hits.map(x=>`<option value="${x.code}">${esc(x.n)} · ${esc(wardName[x.ward]||"")} · ${x.s} stream${x.s>1?"s":""}</option>`).join("");showStation(null);}
+$("#t-station").addEventListener("input",stationLookup);
+$("#t-county").addEventListener("change",()=>{$("#t-station").value="";showStation(null);$("#t-sample").innerHTML="";});
+$("#t-draw").onclick=async()=>{const cc=CCODE[$("#t-county").value];const S=(await loadStations()).filter(x=>x.code.startsWith(cc)&&x.v>0);await loadWards();await loadProj();
+  if(!Object.keys(wardName).length)Object.values(WARDS).flat().forEach(w=>wardName[w.code]=w.n+" ward");
+  if(!S.length){$("#t-sample").innerHTML='<p class="muted">No station data for this county.</p>';return;}
+  const V=S.reduce((a,x)=>a+x.v,0),k=Math.min(10,S.length),step=V/k;let t=Math.random()*step,acc=0,pick=[];
+  for(const x of S){acc+=x.v;while(acc>=t&&pick.length<k){if(pick[pick.length-1]!==x)pick.push(x);t+=step;}}
+  $("#t-sample").innerHTML=pick.map(x=>`<button type="button" class="sample-item" data-st="${x.code}"><span><b>${esc(x.n)}</b><br><span class="muted">${esc(wardName[x.ward]||"")} · ${x.code}</span></span><span>${x.v.toLocaleString()} voters · ${x.s} stream${x.s>1?"s":""}</span></button>`).join("");
+  $$("[data-st]").forEach(b=>b.onclick=()=>{$("#t-station").value=b.dataset.st;showStation(S.find(x=>x.code===b.dataset.st));$("#t-w").focus();});};
+$("#tally-form").onsubmit=e=>{e.preventDefault();
+  const n=id=>Math.max(0,parseInt($(id).value,10)||0);
+  const raw=$("#t-station").value.trim();const st=tStation&&tStation.code===raw?tStation:null;
+  const x={county:$("#t-county").value,station:st?st.code:raw.replace(/[^0-9A-Za-z-]/g,"").slice(0,20),name:st?st.n:"",w:n("#t-w"),m:n("#t-m"),u:n("#t-u")};
+  if(!x.station||x.w+x.m===0){toast("Add a station and at least one count");return;}
+  const ex=st&&stExpect(st);if(ex){const sh=x.w/(x.w+x.m)*100;x.flag=sh<ex.lo?"low":sh>ex.hi?"high":"ok";}
+  tallies.unshift(x);wSel=x.county;const keep=x.county;e.target.reset();$("#t-county").value=keep;showStation(null);
+  toast("Tally logged for "+(x.name||x.station)+". Counts only, no names.");renderWomen();};
+$$("[data-wu]").forEach(b=>b.onclick=()=>{wUnit=b.dataset.wu;wAll=false;$("#w-all").setAttribute("aria-pressed",false);renderWomen();});
+$("#w-all").onclick=()=>{wAll=!wAll;$("#w-all").setAttribute("aria-pressed",wAll);renderWomen();};
+$("#ati-demo").onclick=()=>{ATI.demo=!ATI.demo;ATI.delivered=ATI.demo?new Date(Date.now()-30*DAY):null;
+  $("#ati-demo").setAttribute("aria-pressed",ATI.demo);$("#ati-demo").textContent=ATI.demo?"Back to current status":"Preview: delivered 30 days ago";renderAti();};
 $("#res-filter").onchange=renderResults;
-$$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);});
+$$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);if(dTab==="women")renderWomen();if(dTab==="stations")renderStations();});
 $("#pause").onclick=()=>{paused=!paused;$("#pause").textContent=paused?"Resume feed":"Pause feed";};
 
 // simulated live activity
@@ -648,7 +969,7 @@ function route(){const h=location.hash.replace("#","");const v=h==="dashboard"?"
 window.addEventListener("hashchange",route);
 const chrome=()=>document.documentElement.style.setProperty("--chrome",($(".shell-top").offsetHeight+$(".proto").offsetHeight)+"px");
 window.addEventListener("resize",chrome);chrome();
-renderNarratives();renderRegister();renderResults();route();
+renderNarratives();renderRegister();renderResults();renderWomen();route();
 })();
 </script>
 </body>
