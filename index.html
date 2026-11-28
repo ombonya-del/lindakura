@@ -256,8 +256,8 @@ tr.mis td{background:var(--red-soft)}
     <div>Theluthi<small>Who gets to compete · powered by LindaKura</small></div>
   </div>
   <nav class="switch" aria-label="Choose view">
-    <a href="#app" data-view="app">Public app</a>
     <a href="#dashboard" data-view="dash">Dashboard</a>
+    <a href="#app" data-view="app">Citizen app</a>
   </nav>
 </header>
 <div class="proto" role="note">Prototype · "Theluthi" is a working name · estimates and simulated data are labelled<span class="long"> · convened by Baraza Media Lab and CoMeT</span></div>
@@ -1174,7 +1174,7 @@ setInterval(()=>{if(paused)return;
 },7000);
 
 /* ---------- routing ---------- */
-function route(){const h=location.hash.replace("#","");const v=h==="dashboard"?"dash":"app";
+function route(){const h=location.hash.replace("#","");const v=h==="app"?"app":"dash";
   $("#view-app").hidden=v!=="app";$("#view-dash").hidden=v!=="dash";
   $$(".switch a").forEach(a=>a.setAttribute("aria-current",a.dataset.view===v?"page":"false"));
   if(v==="dash")renderDash();else renderApp();window.scrollTo(0,0);}
