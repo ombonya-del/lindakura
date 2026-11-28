@@ -37,6 +37,21 @@ Constituencies: each constituency is paired with the census sub-county of the sa
 
 Wards and polling stations: `scripts/build_ward_station_data.py` writes `data/wards_2022.json` (1,450 wards, 2022 and 2017 voters) and `data/polling_stations_2022.csv` (45,931 stations). Both come from public compilations of IEBC schedules in github.com/pitsolu/iebc-data: the Kura254 ward register, which matches IEBC's constituency totals exactly, and CitizenGuide.KE's polling-station list, which covers 99.6% of voters (13 constituencies differ slightly; Eldas is missing about 6,000). No source gives adults by sex per ward, so wards and stations take their constituency's share. Their value is the voter counts, which turn that share into an expected range of women per station. Observer tallies are checked against that range and flagged as below, within or above it. The station sampler picks stations with probability proportional to their size.
 
+## Polling stations 2027 (projection)
+
+`scripts/project_polling_stations.py` writes `data/polling_projection_2027.json`.
+
+- IEBC splits each registration centre into streams of at most 700 voters after the register closes. Applied to the 2022 centres, ceil(voters ÷ 700) reproduces all 45,931 stations in the data, matching all 27,188 centres.
+- New voters per ward follow the ward's 2017–22 growth, with a 2% floor for wards that shrank. Within a ward they are spread across centres in proportion to 2022 size.
+- Scenarios: 2,612,725 new voters (registered September 2025 to April 2026) or 6.3 million (IEBC's target); cap of 700 (Section 38A, current law) or 1,000 (the Elections (Amendment) Bill, 2024).
+- Check: with 6.3 million new voters and the 700 cap, the projection gives 54,468 stations, against IEBC's own projection of 55,393. The gap is mostly new centres, which the method cannot predict.
+- Limits: past growth may not repeat (fast-growing areas in 2017–22, such as Banissa, drive large projections). Deletions of dead voters and transfers are ignored.
+
+What it changes:
+- **Observer tallies are taken per registration centre, across all streams.** IEBC streams voters alphabetically by first name, and first names often signal sex, so a single stream is not representative.
+- Expected women at a centre now uses the projected 2027 register: 2022 voters at the constituency register share, plus projected new voters at the new-registrant share.
+- Station (stream) codes from 2022 will not hold the same voters in 2027. Evidence is filed by centre code.
+
 Limits: no published 2017 or 2022 register figures by sex exist below national level, so θ's link to coverage is an assumption, not a fitted result. People who migrated between 2019 and 2022, or who registered somewhere other than where they live, add error. The first official or observed figures should be used to check and recalibrate β.
 
 ## Rules
