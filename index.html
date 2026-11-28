@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14201B">
+<meta name="theme-color" content="#0A0D10">
 <title>Theluthi · the gendered electoral pipeline — prototype</title>
 <meta name="description" content="Where women and young people drop out of Kenya's electoral pipeline, from eligible voter to seated legislator, and the levers that can still be pulled before 2027. Non-partisan. Powered by LindaKura.">
 <link rel="canonical" href="https://theluthi.org/">
@@ -15,15 +15,15 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#14201B; --ink-2:#1E2D27; --ink-3:#2A3B34;
-  --green:#0B4D33; --green-2:#0B6E45; --mist:#EEF3EF; --line:#D5DFD9;
-  --red:#C8233A; --red-soft:#FBE9EB; --amber:#B97800; --amber-bright:#E89B0C; --teal:#1F7A8C;
-  --grey:#55655D; --sage:#A9C9BB; --white:#fff;
-  --display:"Lora",Georgia,serif; --body:"Nunito Sans",system-ui,sans-serif;
-  --r:14px;
+  --ink:#0A0D10; --ink-2:#12171C; --ink-3:#1E252C;
+  --green:#0F1720; --green-2:#2E7D5B; --mist:#EEF1F3; --line:#D5DBE0; --steel:#D5DBE0;
+  --red:#E8251A; --red-soft:#FDECEA; --amber:#A86F00; --amber-bright:#F2A900; --teal:#2B6C8F;
+  --grey:#5B6670; --sage:#9AA6B0; --white:#fff;
+  --display:"Inter Tight","Inter",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --r:8px;
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -31,8 +31,8 @@ body{font-family:var(--body);color:var(--ink);background:var(--mist);font-size:1
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--amber-bright);outline-offset:2px}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2;color:var(--green)}
-.kicker{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.15;color:var(--ink);font-weight:700;letter-spacing:-.015em}
+.kicker{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
 .muted{color:var(--grey)}
 .wrap-any{overflow-wrap:anywhere}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -43,14 +43,14 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2;color:var(--green)}
 .brand svg{flex:none}
 .brand small{display:block;font-family:var(--body);font-weight:600;font-size:11px;color:var(--sage);letter-spacing:.04em}
 .switch{margin-left:auto;display:flex;background:var(--ink-3);border-radius:999px;padding:3px}
-.switch a{color:#cfe0d7;text-decoration:none;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
+.switch a{color:#C9D1D8;text-decoration:none;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px;white-space:nowrap}
 .switch a[aria-current="page"]{background:#fff;color:var(--ink)}
 .proto{background:var(--amber-bright);color:var(--ink);font-size:12px;font-weight:700;text-align:center;padding:6px 12px}
 
 /* ---------- PUBLIC APP ---------- */
 #view-app{display:flex;justify-content:center;gap:48px;padding:32px 20px 48px;align-items:flex-start}
 .phone{width:390px;max-width:100%;height:780px;background:var(--ink);border-radius:44px;padding:12px;box-shadow:0 20px 60px rgba(20,32,27,.25);flex:none}
-.screen{background:#F7FAF8;border-radius:34px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.screen{background:#F6F7F8;border-radius:34px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .app-head{padding:18px 20px 10px;display:flex;align-items:center;justify-content:space-between}
 .app-head .t{font-family:var(--display);font-weight:700;color:var(--green);font-size:17px}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
@@ -99,8 +99,8 @@ details.lesson[open] summary{border-bottom:1px solid var(--line)}
 .quiz button.wrong{border-color:var(--red);background:var(--red-soft)}
 .side-copy{max-width:420px;padding-top:40px}
 .side-copy h1{font-size:40px;margin:10px 0 14px}
-.side-copy p{font-size:17px;color:#33433C}
-.side-copy ol{padding-left:20px;font-size:15px;color:#33433C}
+.side-copy p{font-size:17px;color:#2E363D}
+.side-copy ol{padding-left:20px;font-size:15px;color:#2E363D}
 .side-copy li{margin-bottom:8px}
 .side-copy a.cta{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;padding:12px 18px;border-radius:12px}
 
@@ -110,7 +110,7 @@ details.lesson[open] summary{border-bottom:1px solid var(--line)}
 .dash-head h1{font-size:30px}
 .live{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--red)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,35,58,.5)}70%{box-shadow:0 0 0 10px rgba(200,35,58,0)}100%{box-shadow:0 0 0 0 rgba(200,35,58,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,37,26,.5)}70%{box-shadow:0 0 0 10px rgba(232,37,26,0)}100%{box-shadow:0 0 0 0 rgba(232,37,26,0)}}
 .dtabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:4px;scrollbar-width:none}
 .dtabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px;white-space:nowrap}
 .dtabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -127,11 +127,11 @@ details.lesson[open] summary{border-bottom:1px solid var(--line)}
 .mapwrap{position:relative;max-width:540px;margin:0 auto}
 #map svg{width:100%;height:auto;display:block}
 .county{stroke:#fff;stroke-width:.8;cursor:pointer;transition:fill .3s}
-.county:hover{stroke:#14201B;stroke-width:1.6}
-.county.sel{stroke:#14201B;stroke-width:2.4}
-.county:focus-visible{outline:none;stroke:#E89B0C;stroke-width:3}
-.callout{font:800 12px var(--body);fill:#14201B;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
-.maptip{position:absolute;pointer-events:none;background:#14201B;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .12s}
+.county:hover{stroke:#0A0D10;stroke-width:1.6}
+.county.sel{stroke:#0A0D10;stroke-width:2.4}
+.county:focus-visible{outline:none;stroke:#F2A900;stroke-width:3}
+.callout{font:800 12px var(--body);fill:#0A0D10;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.maptip{position:absolute;pointer-events:none;background:#0A0D10;color:#fff;font-size:12px;font-weight:700;padding:5px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-120%);opacity:0;transition:opacity .12s}
 .maptip.on{opacity:1}
 .legend{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--grey);margin-top:10px;flex-wrap:wrap}
 .legend i{width:22px;height:10px;border-radius:3px;display:inline-block}
@@ -195,7 +195,7 @@ tr.mis td{background:var(--red-soft)}
 .sample-box{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
 .sample-item{display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--mist);background:none;padding:8px 0;font-size:13px}
 .sample-item:hover{background:var(--mist)}
-.ward-row>td{background:#F7FAF8;padding:6px 10px 2px}.ward-tbl{font-size:12.5px}.con-row{cursor:pointer}.con-row:hover td{background:#F7FAF8}.caret{color:var(--grey);font-size:11px}
+.ward-row>td{background:#F6F7F8;padding:6px 10px 2px}.ward-tbl{font-size:12.5px}.con-row{cursor:pointer}.con-row:hover td{background:#F6F7F8}.caret{color:var(--grey);font-size:11px}
 .flag{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .flag-low{background:var(--red-soft);color:var(--red)}.flag-ok{background:#E1F1E8;color:var(--green-2)}.flag-high{background:#DDEFF2;color:var(--teal)}
 .cand-row{display:grid;grid-template-columns:110px 1fr 140px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
@@ -203,19 +203,19 @@ tr.mis td{background:var(--red-soft)}
 .pl-pick{display:flex;flex-direction:column;gap:4px}.pl-pick select{font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:200px}
 .pipe{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:st}
 .pipe li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-height:270px}
-.pipe li:hover,.pipe li:focus-visible{border-color:var(--green-2);box-shadow:0 4px 14px rgba(11,77,51,.10)}
-.pipe li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:44px;width:8px;height:14px;background:var(--green-2);clip-path:polygon(0 0,100% 50%,0 100%);z-index:1}
+.pipe li:hover,.pipe li:focus-visible{border-color:var(--green-2);box-shadow:0 4px 14px rgba(15,23,32,.10)}
+.pipe li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:44px;width:8px;height:14px;background:var(--sage);clip-path:polygon(0 0,100% 50%,0 100%);z-index:1}
 .pipe .stg{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
 .pipe h3{font-size:16px;color:var(--ink)}
 .pipe .big{font-family:var(--display);font-size:28px;font-weight:700;color:var(--green);line-height:1.05}
 .pipe .big.hot{color:var(--red)}
-.pipe .sub{font-size:13px;color:#33433C}
+.pipe .sub{font-size:13px;color:#2E363D}
 .pipe .who{font-size:12px;color:var(--grey);margin-top:auto;border-top:1px solid var(--mist);padding-top:8px}
 .pipe .lever{font-size:12.5px}
 .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
 .kit div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .kit b{display:block;font-family:var(--display);color:var(--green);font-size:16px;margin-bottom:4px}
-.kit span{font-size:13.5px;color:#33433C}
+.kit span{font-size:13.5px;color:#2E363D}
 .rules{padding-left:20px;margin:8px 0 0;font-size:14px}.rules li{margin-bottom:6px}
 .bar2{height:12px;background:var(--mist);border-radius:999px;position:relative;overflow:hidden}.bar2 i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:999px}
 .mini-bar{display:inline-block;width:60px;height:8px;background:var(--mist);border-radius:999px;position:relative;vertical-align:middle;margin-right:6px;overflow:hidden}.mini-bar i{position:absolute;inset:0 auto 0 0;background:var(--red)}
@@ -245,6 +245,104 @@ tr.mis td{background:var(--red-soft)}
   .narr summary{grid-template-columns:1fr}.narr .meta{text-align:left}
   .queue-item{grid-template-columns:1fr}.queue-actions{justify-content:flex-start}
 }
+
+/* ---------- electoral-intelligence shell ---------- */
+body{font-size:14.5px;background:var(--mist)}
+.shell-top{background:var(--ink);border-bottom:2px solid var(--red);padding:10px 24px;gap:18px;flex-wrap:nowrap}
+.brand{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.14em}
+.brand small{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.06em;color:var(--sage);text-transform:uppercase;margin-top:1px}
+.switch{background:var(--ink-3);border-radius:4px;padding:2px}
+.switch a{border-radius:3px;font-size:12.5px;padding:6px 12px;color:#C9D1D8}
+.switch a[aria-current="page"]{background:var(--steel);color:var(--ink)}
+.signout{display:flex;align-items:center;gap:6px;border:1px solid #2E363D;background:none;color:#C9D1D8;border-radius:4px;padding:6px 10px;font-size:12.5px;font-weight:600}
+.signout:hover{border-color:var(--steel);color:#fff}
+.proto{background:var(--ink-2);color:var(--sage);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:center;gap:18px;padding:5px 12px;border-bottom:1px solid #1E252C}
+.proto span:first-child{color:var(--amber-bright)}
+.panel,.kpi,.card,.narr,.kit div,.pipe li,.ati-steps li{border-radius:var(--r)}
+.panel h2{font-size:17px}
+.kpi b,.pipe .big,.sum b,.ati-clock b,.rung b,.count b{font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi b{font-size:28px}
+.pipe .big{color:var(--ink)}.pipe .big.hot{color:var(--red)}
+.kit b{color:var(--ink);font-size:15px}
+.dash-head{border-bottom:1px solid var(--line);padding-bottom:14px}
+.dash-head h1{font-size:28px}
+.live{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.06em}
+.ghost{border-radius:4px}
+.primary{border-radius:6px;background:var(--ink)}
+.chip{border-radius:4px}.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+/* dashboard frame: sidebar on wide screens */
+.dash-grid{display:block}
+.dtabs button{border-radius:4px}
+@media (min-width:1100px){
+  #view-dash{max-width:1480px}
+  .dash-grid{display:grid;grid-template-columns:210px minmax(0,1fr);gap:24px;align-items:start}
+  .dtabs{position:sticky;top:var(--chrome,80px);flex-direction:column;gap:2px;overflow:visible;margin:0;padding:4px 0 0}
+  .dtabs button{border:0;background:none;text-align:left;padding:8px 12px;font-weight:600;font-size:13.5px;color:#2E363D;border-left:2px solid transparent;border-radius:0}
+  .dtabs button:hover{background:#E3E7EA}
+  .dtabs button[aria-selected="true"]{background:#fff;color:var(--ink);border-left-color:var(--red);font-weight:700}
+  .dtabs .tab-sep{border:0;text-align:left;margin:14px 0 4px;padding:0 12px;font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.1em}
+  .dtabs .tab-sep.first{margin-top:0}
+}
+@media (max-width:1099px){.dtabs .tab-sep.first{display:none}}
+/* mobile bottom nav + sheet */
+.mnav,.sheet{display:none}
+@media (max-width:640px){
+  body.dash-on{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  body.dash-on .mnav{display:grid}
+  .mnav{position:fixed;left:0;right:0;bottom:0;z-index:40;grid-template-columns:repeat(5,1fr);background:var(--ink);border-top:1px solid #1E252C;padding-bottom:env(safe-area-inset-bottom)}
+  .mnav button{border:0;background:none;color:#8C97A1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:10.5px;font-weight:600;letter-spacing:.02em;position:relative}
+  .mnav button svg{width:21px;height:21px}
+  .mnav button[aria-current="page"]{color:#fff}
+  .mnav button[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:2px;background:var(--red)}
+  .dtabs{display:none}
+  .sheet:not([hidden]){display:block;position:fixed;inset:0;z-index:60}
+  .sheet-scrim{position:absolute;inset:0;background:rgba(10,13,16,.55)}
+  .sheet-panel{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:14px 14px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));max-height:78vh;overflow-y:auto;animation:up .18s ease-out}
+  @keyframes up{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet-grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:4px auto 10px}
+  .sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .sheet-head b{font-family:var(--display);font-size:17px}
+  .sheet-list button{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--mist);background:none;text-align:left;padding:14px 4px;font-size:15px;font-weight:600}
+  .sheet-list button[aria-selected="true"]{color:var(--red)}
+  .sheet-list button::after{content:"›";color:var(--grey);font-size:18px}
+  .shell-top{padding:8px 12px;gap:10px}
+  .brand{font-size:13.5px}
+  .signout span{display:none}.signout{padding:6px 7px}
+  .proto{gap:10px;font-size:10px}
+  .dash-head{padding-bottom:10px;margin-bottom:12px}
+  .dash-head h1{font-size:21px}
+  .dash-head .kicker{display:none}
+  .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+.two>*,.grid-ov>*,.dash-body,.panel{min-width:0}
+.switch .s{display:none}
+@media (max-width:640px){.brand>div{display:none}.switch{margin-left:auto}.switch a{padding:6px 9px;font-size:12px}.switch .l{display:none}.switch .s{display:inline}}
+.cty-pick{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.cty-pick select{flex:1;max-width:280px;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.res-strip{display:flex;align-items:center;gap:16px;width:100%;text-align:left;margin:0 0 16px;padding:12px 16px;background:var(--ink);color:#fff;border:0;border-left:3px solid var(--red);border-radius:var(--r)}
+.res-strip .kicker{color:var(--amber-bright);white-space:nowrap}
+.res-strip span:nth-child(2){flex:1;font-size:14px;color:#C9D1D8}.res-strip b{color:#fff}
+.res-strip .go{font-weight:700;font-size:13px;white-space:nowrap}
+.res-strip:hover{background:var(--ink-2)}
+@media (max-width:640px){.res-strip{flex-wrap:wrap;gap:4px 10px}.res-strip span:nth-child(2){flex-basis:100%;order:3}.cty-pick select{max-width:none}}
+/* resource library */
+.lib-filters{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.lib-filters button{border:1px solid var(--line);background:#fff;border-radius:4px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.lib-filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lib-filters .sep{width:1px;background:var(--line);margin:0 4px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.lib-grid.compact{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.res{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border-top:3px solid var(--steel)}
+.res:hover{border-color:#9AA6B0;border-top-color:var(--ink)}
+.res.partner{border-top-color:var(--red)}
+.res .meta{display:flex;gap:6px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--grey)}
+.res .meta .p{color:var(--red)}
+.res b{font-family:var(--display);font-size:15px;line-height:1.25}
+.res .org{font-size:12.5px;color:var(--grey);font-weight:600}
+.res p{margin:0;font-size:13.5px;color:#2E363D}
+.res .go{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--ink);padding-top:4px}
+.res .contact{font-family:var(--mono);font-size:12.5px;background:var(--mist);border-radius:4px;padding:5px 8px}
+@media (max-width:640px){.lib-grid,.lib-grid.compact{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -252,22 +350,24 @@ tr.mis td{background:var(--red-soft)}
 
 <header class="shell-top">
   <div class="brand">
-    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#C8233A"/><path d="M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z" fill="#fff"/><path d="M16 6v20c-4.6-1.7-8-6-8-11V9z" fill="#F3C9CF"/></svg>
-    <div>Theluthi<small>Who gets to compete · powered by LindaKura</small></div>
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" rx="3" fill="none" stroke="#3A444D"/><rect x="5" y="6" width="3.5" height="14" fill="#E8251A"/><rect x="11.25" y="6" width="3.5" height="14" fill="#D5DBE0"/><rect x="17.5" y="6" width="3.5" height="14" fill="#D5DBE0"/></svg>
+    <div>THELUTHI<small>Electoral intelligence · Kenya 2027</small></div>
   </div>
-  <nav class="switch" aria-label="Choose view">
-    <a href="#dashboard" data-view="dash">Dashboard</a>
-    <a href="#app" data-view="app">Citizen app</a>
+  <nav class="switch" aria-label="Products">
+    <a href="#theluthi" data-view="theluthi">Theluthi</a>
+    <a href="#watch" data-view="watch"><span class="l">Electoral Watch</span><span class="s">Watch</span></a>
+    <a href="#app" data-view="app">KuraMaisha</a>
   </nav>
+  <button class="signout" id="signout" type="button" title="Sign out" aria-label="Sign out"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Sign out</span></button>
 </header>
-<div class="proto" role="note">Prototype · "Theluthi" is a working name · estimates and simulated data are labelled<span class="long"> · convened by Baraza Media Lab and CoMeT</span></div>
+<div class="proto" role="note"><span>Prototype</span><span class="long">Invite-only preview</span><span>Estimates and simulated data are labelled</span></div>
 
 <!-- ================= PUBLIC APP ================= -->
 <main id="view-app" hidden>
   <div class="phone">
     <div class="screen">
       <div class="app-head">
-        <span class="t">Kura Ya Maisha Yako</span>
+        <span class="t">KuraMaisha</span>
         <div class="lang" role="group" aria-label="Language">
           <button data-lang="en" aria-pressed="true">EN</button>
           <button data-lang="sw" aria-pressed="false">SW</button>
@@ -286,13 +386,13 @@ tr.mis td{background:var(--red-soft)}
   <aside class="side-copy">
     <span class="kicker">The public face</span>
     <h1>Report, check, learn, before the lie spreads</h1>
-    <p>Kura Ya Maisha Yako is the citizen app. It works offline, installs from a link, and keeps reporters anonymous by default.</p>
+    <p>KuraMaisha is the public app, because a vote shapes lives. It works offline, installs from a link, and keeps reporters anonymous by default.</p>
     <ol>
       <li>Submit a report: vote buying, intimidation, a polling-station problem or a rumour.</li>
-      <li>Switch to the dashboard and watch it arrive in the verification queue.</li>
-      <li>Verify it there, and it goes live on the county map.</li>
+      <li>Switch to Electoral Watch and see it arrive at the verification desk.</li>
+      <li>Verify it there, and it goes live on the incidents map.</li>
     </ol>
-    <a class="cta" href="#dashboard">Open the dashboard →</a>
+    <a class="cta" href="#watch/verify">Open Electoral Watch →</a>
   </aside>
 </main>
 
@@ -300,29 +400,36 @@ tr.mis td{background:var(--red-soft)}
 <main id="view-dash" hidden>
   <div class="dash-head">
     <div>
-      <span class="kicker">Theluthi · the gendered electoral pipeline</span>
-      <h1>Who gets to compete in 2027</h1>
+      <span class="kicker" id="prod-k">Theluthi · the gendered electoral pipeline</span>
+      <h1 id="prod-h">Who gets to compete in 2027</h1>
     </div>
     <div style="text-align:right">
       <span class="live"><span class="dot"></span>LIVE (simulated)</span>
       <div class="muted" style="font-size:13px"><span id="days-left"></span> days to 10 August 2027 · <button class="ghost" id="pause" style="padding:3px 9px;font-size:12px">Pause feed</button></div>
     </div>
   </div>
-  <div class="dtabs" role="tablist" aria-label="Dashboard sections">
-    <button role="tab" data-d="pipeline" aria-selected="true">The pipeline</button>
-    <button role="tab" data-d="aspirants" aria-selected="false">For aspirants</button>
-    <span class="tab-sep" aria-hidden="true">Layers</span>
-    <button role="tab" data-d="women" aria-selected="false">1 · Register</button>
-    <button role="tab" data-d="overview" aria-selected="false">2 · Incidents</button>
-    <button role="tab" data-d="disinfo" aria-selected="false">2 · Disinformation</button>
-    <button role="tab" data-d="nominations" aria-selected="false">3 · Nominations</button>
-    <button role="tab" data-d="stations" aria-selected="false">4 · Polling stations</button>
-    <button role="tab" data-d="results" aria-selected="false">4 · Results</button>
-    <button role="tab" data-d="verify" aria-selected="false">Verification desk <span id="q-badge"></span></button>
-    <button role="tab" data-d="register" aria-selected="false">Register red flags</button>
+  <div class="dash-grid">
+  <div class="dtabs" role="tablist" aria-label="Sections">
+    <span class="tab-sep first" data-p="theluthi" aria-hidden="true">Theluthi</span>
+    <button role="tab" data-d="pipeline" data-p="theluthi" aria-selected="true">The pipeline</button>
+    <button role="tab" data-d="women" data-p="theluthi" aria-selected="false">Women on the register</button>
+    <button role="tab" data-d="nominations" data-p="theluthi" aria-selected="false">Nominations</button>
+    <span class="tab-sep" data-p="theluthi" aria-hidden="true">Support</span>
+    <button role="tab" data-d="aspirants" data-p="theluthi" aria-selected="false">For aspirants</button>
+    <button role="tab" data-d="library" data-p="theluthi" aria-selected="false">Resource library</button>
+    <span class="tab-sep first" data-p="watch" aria-hidden="true">Electoral Watch</span>
+    <button role="tab" data-d="overview" data-p="watch" aria-selected="false">Incidents</button>
+    <button role="tab" data-d="disinfo" data-p="watch" aria-selected="false">Disinformation</button>
+    <button role="tab" data-d="stations" data-p="watch" aria-selected="false">Polling stations</button>
+    <button role="tab" data-d="results" data-p="watch" aria-selected="false">Results</button>
+    <span class="tab-sep" data-p="watch" aria-hidden="true">Desk</span>
+    <button role="tab" data-d="verify" data-p="watch" data-g="desk" aria-selected="false">Verification desk <span id="q-badge"></span></button>
+    <button role="tab" data-d="register" data-p="watch" data-g="desk" aria-selected="false">Register red flags</button>
   </div>
 
+  <div class="dash-body">
   <section id="d-pipeline" role="tabpanel">
+    <button type="button" class="res-strip" data-golib="protect"><span class="kicker">Digital resilience</span><span><b>Under attack online?</b> Toolkits from She Persisted, NDI and PEN America, plus 24/7 helplines.</span><span class="go">Open resources →</span></button>
     <div class="panel" style="margin-bottom:16px">
       <div class="panel-head">
         <div><h2>Where women and young people drop out</h2><span class="muted" style="font-size:13px">Five stages from eligible voter to seated legislator. Each shows the evidence, who is responsible, and the lever that can still be pulled. Select a stage to open its layer.</span></div>
@@ -348,6 +455,10 @@ tr.mis td{background:var(--red-soft)}
       <h2>Aspirant resilience kit</h2>
       <p style="max-width:760px">For women and young aspirants in every party, on equal terms. Practical protection and local evidence, not endorsement. Delivered with partners; this prototype shows the structure.</p>
       <div class="kit" id="kit"></div>
+    </div>
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-head"><div><span class="kicker">Start here</span><h2>Protection guides and helplines</h2></div><button class="ghost" type="button" data-golib="protect">All resources →</button></div>
+      <div class="lib-grid compact" id="lib-asp"></div>
     </div>
     <div class="two">
       <div class="panel">
@@ -400,9 +511,10 @@ tr.mis td{background:var(--red-soft)}
     <div class="grid-ov">
       <div class="panel">
         <div class="panel-head">
-          <div><h2>Verified incidents by county</h2><span class="muted" style="font-size:13px">Shaded by number of verified incidents. Select a county.</span></div>
+          <div><h2>Verified incidents by county</h2><span class="muted" style="font-size:13px">Shaded by number of verified incidents. Choose a county from the list or the map.</span></div>
         </div>
         <div class="filters" id="filters"></div>
+        <label class="cty-pick"><span class="kicker">County</span><select id="cp-inc" aria-label="Choose a county"></select></label>
         <div class="mapwrap"><div id="map" role="group" aria-label="Map of Kenya's 47 counties"></div><div class="maptip" id="maptip"></div></div>
         <div class="legend" id="legend"></div>
         <div class="county-panel" id="county-panel">Select a county to see its verified incidents.</div>
@@ -425,6 +537,10 @@ tr.mis td{background:var(--red-soft)}
   <section id="d-disinfo" role="tabpanel" hidden>
     <div class="panel-head"><div><h2 style="font-size:22px">Narratives we're tracking</h2><span class="muted" style="font-size:13px">Each narrative is named, debunked and linked to the accounts amplifying it. Flags target behaviour, not opinion. Fictional examples.</span></div></div>
     <div id="narratives"></div>
+    <div class="panel" style="margin-top:16px">
+      <div class="panel-head"><div><span class="kicker">Evidence base</span><h2>Research behind this layer</h2></div><button class="ghost" type="button" data-golib="research">All research →</button></div>
+      <div class="lib-grid compact" id="lib-dis"></div>
+    </div>
   </section>
 
   <section id="d-register" role="tabpanel" hidden>
@@ -453,9 +569,10 @@ tr.mis td{background:var(--red-soft)}
     <div class="grid-ov">
       <div class="panel">
         <div class="panel-head">
-          <div><h2>Women's share of registered voters, by county</h2><span class="muted" style="font-size:13px">IEBC has not released this by sex, so these are model estimates from census and IEBC totals. If women registered at the same rate as men, about <b id="w-missing"></b> more would have been on the 2022 register. Select a county.</span></div>
+          <div><h2>Women's share of registered voters, by county</h2><span class="muted" style="font-size:13px">IEBC has not released this by sex, so these are model estimates from census and IEBC totals. If women registered at the same rate as men, about <b id="w-missing"></b> more would have been on the 2022 register. Choose a county from the list or the map.</span></div>
         </div>
         <div class="filters" id="w-layer"></div>
+        <label class="cty-pick"><span class="kicker">County</span><select id="cp-w" aria-label="Choose a county"></select></label>
         <div class="mapwrap" id="w-wrap"><div id="wmap" role="group" aria-label="Map of women's share of registered voters by county"></div><div class="maptip" id="wtip"></div></div>
         <div class="legend" id="wlegend"></div>
         <div class="county-panel" id="wpanel">Select a county to see its estimate, range and source.</div>
@@ -507,7 +624,8 @@ tr.mis td{background:var(--red-soft)}
     </div>
     <div class="grid-ov">
       <div class="panel">
-        <div class="panel-head"><div><h2>Change in polling stations, by county</h2><span class="muted" style="font-size:13px">Projected 2027 stations against 2022. Select a county.</span></div></div>
+        <div class="panel-head"><div><h2>Change in polling stations, by county</h2><span class="muted" style="font-size:13px">Projected 2027 stations against 2022. Choose a county from the list or the map.</span></div></div>
+        <label class="cty-pick"><span class="kicker">County</span><select id="cp-p" aria-label="Choose a county"></select></label>
         <div class="mapwrap" id="p-wrap"><div id="pmap" role="group" aria-label="Map of projected change in polling stations by county"></div><div class="maptip" id="ptip"></div></div>
         <div class="legend" id="plegend"></div>
         <div class="county-panel" id="ppanel">Select a county to see its constituencies.</div>
@@ -547,10 +665,30 @@ tr.mis td{background:var(--red-soft)}
       </div>
     </div>
   </section>
+  <section id="d-library" role="tabpanel" hidden>
+    <div class="panel lib-hero" style="margin-bottom:16px">
+      <span class="kicker">Resource library</span>
+      <h2>Tested tools from people who do this work</h2>
+      <p class="muted" style="max-width:760px;margin:6px 0 0">Guides, research and helplines on gendered disinformation, online abuse and digital safety for women in politics. Kenyan, African and global sources. Every link goes to the publisher's own page.</p>
+      <div class="lib-filters" id="lib-filters" role="group" aria-label="Filter resources"></div>
+    </div>
+    <div class="lib-grid" id="lib-list"></div>
+  </section>
+  </div>
+  </div>
 </main>
+<nav class="mnav" id="mnav" aria-label="Sections"></nav>
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-scrim" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head"><b id="sheet-t">Layers</b><button type="button" class="ghost" data-close>Close</button></div>
+    <div class="sheet-list" id="sheet-list"></div>
+  </div>
+</div>
 
 <footer class="foot">
-  <span>Theluthi (working name), powered by LindaKura — a joint proposal convened by Baraza Media Lab and Community Media Trust (CoMeT). Prototype for discussion. Non-partisan: it measures institutions and processes, not candidates' politics.</span>
+  <span>Theluthi · LindaKura Electoral Watch · KuraMaisha. Prototype for discussion. Non-partisan: it measures institutions and processes, not candidates' politics.</span>
   <span>Privacy: reports are anonymous by default; the live service would comply with Kenya's Data Protection Act 2019.</span>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -578,12 +716,12 @@ const GRID=[["Turkana",0,1],["Marsabit",0,4],["Mandera",0,7],
 ["Migori",8,0],["Taita-Taveta",8,5],["Kwale",8,6]];
 const COUNTIES=GRID.map(g=>g[0]);
 const TYPES={
-  disinfo:{label:"Disinformation",color:"#C8233A",icon:'<path d="M4 5h16v10H8l-4 4z"/><path d="M9 9h6"/>'},
+  disinfo:{label:"Disinformation",color:"#E8251A",icon:'<path d="M4 5h16v10H8l-4 4z"/><path d="M9 9h6"/>'},
   bribery:{label:"Vote buying",color:"#B97800",icon:'<rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="12" cy="12" r="2.5"/>'},
-  intimidation:{label:"Intimidation",color:"#14201B",icon:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'},
-  registration:{label:"Registration",color:"#1F7A8C",icon:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'},
-  station:{label:"Polling station",color:"#0B4D33",icon:'<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'},
-  results:{label:"Results",color:"#0B6E45",icon:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'}
+  intimidation:{label:"Intimidation",color:"#0A0D10",icon:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>'},
+  registration:{label:"Registration",color:"#2B6C8F",icon:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/>'},
+  station:{label:"Polling station",color:"#0F1720",icon:'<path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'},
+  results:{label:"Results",color:"#2E7D5B",icon:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'}
 };
 const SOURCES=["App","WhatsApp","USSD","Field monitor","App","App"];
 const TEMPLATES={
@@ -616,7 +754,7 @@ function buildMap(){ if(MAPEL) return; MAPEL={};
     svg.appendChild(p);MAPEL[name]=p;});
   // callouts for the two small city counties
   [["Nairobi",-34,44],["Mombasa",-8,40]].forEach(([n,dx,dy])=>{const [cx,cy]=KENYA.centroids[n];
-    const l=document.createElementNS(NS,"line");l.setAttribute("x1",cx);l.setAttribute("y1",cy);l.setAttribute("x2",cx+dx);l.setAttribute("y2",cy+dy);l.setAttribute("stroke","#14201B");l.setAttribute("stroke-width","1");l.style.pointerEvents="none";svg.appendChild(l);
+    const l=document.createElementNS(NS,"line");l.setAttribute("x1",cx);l.setAttribute("y1",cy);l.setAttribute("x2",cx+dx);l.setAttribute("y2",cy+dy);l.setAttribute("stroke","#0A0D10");l.setAttribute("stroke-width","1");l.style.pointerEvents="none";svg.appendChild(l);
     const t=document.createElementNS(NS,"text");t.setAttribute("x",cx+dx+(dx<0?-4:4));t.setAttribute("y",cy+dy+(dy<0?-3:12));t.setAttribute("text-anchor",dx<0?"end":"start");t.setAttribute("class","callout");t.textContent=n;svg.appendChild(t);});
   $("#map").appendChild(svg);
 }
@@ -667,7 +805,7 @@ const STR={
   b_report:"Report an incident",b_report_s:"Anonymous by default",b_station:"Check my polling station",b_station_s:"Spot a forced transfer early",b_true:"Is this true?",b_true_s:"Search rumours we've checked",b_learn:"Today's 2-minute lesson",b_learn_s:"Learn to spot manipulation",latest:"Latest alert",
   r_title:"Report an incident",r_what:"What happened?",next:"Next",back:"Back",r_county:"County",r_choose:"Choose county",r_place:"Place or polling station (optional)",r_place_ph:"e.g. Kariobangi North Primary",r_when:"When?",r_when_o:["Just now","Earlier today","Yesterday","This week"],
   r_desc:"Describe what you saw",r_desc_ph:"Who, what, where. Don't include anyone's phone number.",r_file:"Photo, video or screenshot (optional)",r_note:"Anonymous by default. Location data is removed from photos before upload. Only verified partners see raw reports.",r_send:"Send report",
-  rc_title:"Report received",rc_body:"Keep this code to follow your report. We'll show its status here as partners verify it. Your name and number are not stored.",rc_new:"Report something else",rc_dash:"See it arrive on the dashboard →",t_sent:"Report {id} sent to the verification desk",
+  rc_title:"Report received",rc_body:"Keep this code to follow your report. We'll show its status here as partners verify it. Your name and number are not stored.",rc_new:"Report something else",rc_dash:"See it arrive at the Electoral Watch desk →",t_sent:"Report {id} sent to the verification desk",
   c_true:"Is this true?",c_search:"Search a rumour, e.g. Huduma, ink, video",c_none:"Not checked yet.",c_none_s:"Send it to us and partners will look into it.",c_send:"Send this rumour",
   c_station:"Check my polling station",c_id:"ID number (demo, any digits)",c_id_ph:"e.g. 12345678",c_go:"Check",c_short:"Enter at least 6 digits for this demo.",c_demo:"Demo result",c_place:"{c} County · Station {n}",
   c_moved:"This station is far from where most voters with your registration details are listed.",c_ok_txt:"Registered and matched to a nearby station.",c_yes:"Yes, this is right",c_bad:"This isn't where I registered",t_ready:"Great. You're ready to vote.",
@@ -679,7 +817,7 @@ const STR={
   b_report:"Ripoti tukio",b_report_s:"Bila kujitambulisha",b_station:"Hakiki kituo changu cha kupigia kura",b_station_s:"Gundua uhamisho usio halali mapema",b_true:"Je, hii ni kweli?",b_true_s:"Tafuta uvumi tuliokwisha hakiki",b_learn:"Somo la leo la dakika 2",b_learn_s:"Jifunze kutambua upotoshaji",latest:"Arifa ya hivi karibuni",
   r_title:"Ripoti tukio",r_what:"Nini kilitokea?",next:"Endelea",back:"Rudi",r_county:"Kaunti",r_choose:"Chagua kaunti",r_place:"Mahali au kituo cha kupigia kura (si lazima)",r_place_ph:"mf. Shule ya Msingi ya Kariobangi North",r_when:"Lini?",r_when_o:["Sasa hivi","Mapema leo","Jana","Wiki hii"],
   r_desc:"Eleza ulichoona",r_desc_ph:"Nani, nini, wapi. Usiweke nambari ya simu ya mtu yeyote.",r_file:"Picha, video au picha ya skrini (si lazima)",r_note:"Ripoti yako haina jina lako. Taarifa za mahali huondolewa kwenye picha kabla ya kutumwa. Ni washirika walioidhinishwa pekee wanaoona ripoti kamili.",r_send:"Tuma ripoti",
-  rc_title:"Ripoti imepokelewa",rc_body:"Hifadhi nambari hii ili kufuatilia ripoti yako. Tutaonyesha hali yake hapa washirika wanapoithibitisha. Jina na nambari yako ya simu hazihifadhiwi.",rc_new:"Ripoti jambo jingine",rc_dash:"Iangalie ikifika kwenye dashibodi →",t_sent:"Ripoti {id} imetumwa kwa dawati la uthibitishaji",
+  rc_title:"Ripoti imepokelewa",rc_body:"Hifadhi nambari hii ili kufuatilia ripoti yako. Tutaonyesha hali yake hapa washirika wanapoithibitisha. Jina na nambari yako ya simu hazihifadhiwi.",rc_new:"Ripoti jambo jingine",rc_dash:"Iangalie ikifika kwenye dawati la Electoral Watch →",t_sent:"Ripoti {id} imetumwa kwa dawati la uthibitishaji",
   c_true:"Je, hii ni kweli?",c_search:"Tafuta uvumi, mf. Huduma, wino, video",c_none:"Bado haijahakikiwa.",c_none_s:"Tutumie, na washirika wataichunguza.",c_send:"Tuma uvumi huu",
   c_station:"Hakiki kituo changu cha kupigia kura",c_id:"Nambari ya kitambulisho (onyesho, tarakimu zozote)",c_id_ph:"mf. 12345678",c_go:"Hakiki",c_short:"Weka angalau tarakimu 6 kwa onyesho hili.",c_demo:"Matokeo ya onyesho",c_place:"Kaunti ya {c} · Kituo {n}",
   c_moved:"Kituo hiki kiko mbali na mahali ambapo wapiga kura wengi wenye maelezo kama yako ya usajili wameorodheshwa.",c_ok_txt:"Umesajiliwa na umeunganishwa na kituo kilicho karibu.",c_yes:"Ndiyo, ni sahihi",c_bad:"Sikujisajili hapa",t_ready:"Vizuri. Uko tayari kupiga kura.",
@@ -716,11 +854,11 @@ function home(){
   <div class="card" style="margin-top:6px">${vpill(ALERTS[0].v)}<div style="font-weight:800;margin-top:6px">${esc(a.t)}</div><div class="muted" style="font-size:13px">${esc(a.d)}</div></div>`;
 }
 function report(){
-  if(draft.done) return `<div class="receipt"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0B6E45" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg>
+  if(draft.done) return `<div class="receipt"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg>
     <h2 style="margin-top:8px">${esc(t("rc_title"))}</h2><div class="code">${esc(draft.done)}</div>
     <p class="muted" style="font-size:14px">${esc(t("rc_body"))}</p>
     <button class="primary" id="r-new">${esc(t("rc_new"))}</button>
-    <p style="margin-top:14px"><a href="#dashboard" style="color:var(--green);font-weight:800">${esc(t("rc_dash"))}</a></p></div>`;
+    <p style="margin-top:14px"><a href="#watch/verify" style="color:var(--green);font-weight:800">${esc(t("rc_dash"))}</a></p></div>`;
   const step=draft.step||1;
   let h=`<h2 style="font-size:21px;margin-top:6px">${esc(t("r_title"))}</h2><div class="steps">${[1,2,3].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div>`;
   if(step===1){
@@ -799,7 +937,7 @@ $$(".lang button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.lang===la
 
 /* ---------- DASHBOARD ---------- */
 let dTab="pipeline", filter="all", selCounty=null, paused=false;
-const RAMP=["#F3E6E7","#E9B8BE","#DC8590","#C8233A","#8E1424"];
+const RAMP=["#F3E6E7","#E9B8BE","#DC8590","#E8251A","#9E1810"];
 const pub=i=>i.status==="verified"||i.status==="escalated";
 function counts(){const m={};COUNTIES.forEach(c=>m[c]=0);incidents.filter(i=>pub(i)&&(filter==="all"||i.type===filter)).forEach(i=>m[i.county]++);return m;}
 function renderDash(newItem){
@@ -826,7 +964,7 @@ function renderDash(newItem){
   renderVerify();
 }
 function renderVerify(){
-  const cols={received:"#55655D",corroborated:"#1F7A8C",verified:"#0B6E45",escalated:"#14201B"};
+  const cols={received:"#5B6670",corroborated:"#2B6C8F",verified:"#2E7D5B",escalated:"#0A0D10"};
   const desc={received:"Logged, not public",corroborated:"Two independent sources",verified:"Published on the map",escalated:"Sent to observers, platforms or counsel"};
   $("#ladder").innerHTML=STATUS.map(s=>`<div class="rung" style="background:${cols[s]}"><span class="kicker" style="color:#fff;opacity:.85">${s}</span><b>${incidents.filter(i=>i.status===s).length}</b><span style="font-size:12px;opacity:.9">${desc[s]}</span></div>`).join("");
   const q=incidents.filter(i=>i.status==="received"||i.status==="corroborated").slice(0,12);
@@ -839,7 +977,7 @@ function renderVerify(){
 }
 function renderNarratives(){
   $("#narratives").innerHTML=NARRATIVES.map((n,ix)=>{const mx=Math.max(...n.trend);
-    const spark=`<svg viewBox="0 0 140 36" width="140" height="36" aria-label="Reach trend, last 7 days"><polyline fill="none" stroke="#C8233A" stroke-width="2.5" points="${n.trend.map((v,i)=>`${i*23},${34-v/mx*30}`).join(" ")}"/></svg>`;
+    const spark=`<svg viewBox="0 0 140 36" width="140" height="36" aria-label="Reach trend, last 7 days"><polyline fill="none" stroke="#E8251A" stroke-width="2.5" points="${n.trend.map((v,i)=>`${i*23},${34-v/mx*30}`).join(" ")}"/></svg>`;
     return `<details class="narr" ${ix===0?"open":""}><summary>${vpill(n.verdict)}<span class="q">"${esc(n.claim)}"</span><span class="meta">${esc(n.id)} · first seen ${esc(n.first)}<br>~${(n.reach/1000).toFixed(0)}k reach</span></summary>
     <div class="narr-body"><div><span class="kicker">Debunk</span><p style="margin:4px 0 12px">${esc(n.debunk)}</p><span class="kicker">Action taken</span><p style="margin:4px 0 12px">${esc(n.action)}</p><span class="kicker">Reach, last 7 days</span><div>${spark}</div></div>
     <div><span class="kicker">Amplifying accounts (fictional handles)</span>${n.accounts.map(a=>`<div class="acc"><span class="wrap-any"><b>${esc(a[0])}</b><br><span class="muted" style="font-size:12px">${esc(a[1])}</span></span><span style="min-width:90px;text-align:right;font-size:12px">Coordination ${a[2]}<div class="bar"><i style="width:${a[2]}%"></i></div></span></div>`).join("")}
@@ -897,7 +1035,7 @@ const NA={seats:349,women:81,parts:"29 constituency MPs, 47 county woman represe
 const DEADLINE=new Date("2015-08-27T00:00:00+03:00");
 let plArea="national";
 const fmtM=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"k":String(n);
-function goLayer(t){const b=$(`.dtabs button[data-d="${t}"]`);if(b)b.click();window.scrollTo({top:0,behavior:"smooth"});}
+function goLayer(t){const p=TABP[t]||"theluthi";const h="#"+p+"/"+t;if(location.hash===h)route();else location.hash=h;window.scrollTo({top:0,behavior:"smooth"});}
 function renderPipeline(){
   const sel=$("#pl-county");if(!sel.options.length){sel.innerHTML='<option value="national">All Kenya</option>'+[...COUNTIES].sort().map(c=>`<option>${esc(c)}</option>`).join("");sel.onchange=()=>{plArea=sel.value;renderPipeline();};}
   sel.value=plArea;const nat=plArea==="national";
@@ -909,7 +1047,7 @@ function renderPipeline(){
   const c3=nat?chSum(CH_NAT["2022"].mp,CH_NAT["2022"].mca):(CH_CTY[CCODE[plArea]]||[0,0,0,0]);
   const stages=[
     {n:1,t:"Eligible → registered",layer:"women",big:`${regW}%`,hot:regW<eligW-1,sub:`women on the 2022 register${regLo?` (range ${regLo}–${regHi}%)`:""}, against ${eligW.toFixed(1)}% of eligible adults. About <b>${fmtM(miss)}</b> fewer women than at men's rate. ${yShare.toFixed(0)}% of 2026 eligible voters are 18–34; ${yWomen.toFixed(1)}% of them women.`,lever:"ATI request for registration by sex and age; drives where the gap is widest",who:"IEBC",st:["Model estimate","src-estimated"]},
-    {n:2,t:"Registered → aspirant",layer:"overview",big:"Collecting",sub:"Violence, harassment and gendered disinformation against women and young aspirants, online and offline. Verified incidents appear here and on the Incidents layer.",lever:"Rapid referral; evidence packs for NCIC and police; platform escalation",who:"NCIC, police, platforms, ORPP",st:["Setting up","src-estimated"]},
+    {n:2,t:"Registered → aspirant",layer:"overview",big:"Collecting",sub:"Violence, harassment and gendered disinformation against women and young aspirants, online and offline. Verified incidents appear here and in Electoral Watch.",lever:"Rapid referral; evidence packs for NCIC and police; platform escalation",who:"NCIC, police, platforms, ORPP",st:["Setting up","src-estimated"]},
     {n:3,t:"Aspirant → nominated",layer:"nominations",big:`${pct(c3[1],c3[0]).toFixed(1)}%`,hot:true,sub:`of 2022 MP and MCA candidates${nat?"":" here"} were women (estimated). The biggest drop-off in the pipeline. 2027 party primaries will replace this baseline.`,lever:"Party scorecards; complaints to ORPP and the Political Parties Disputes Tribunal",who:"Political parties, ORPP, PPDT",st:["2022, estimated","src-estimated"]},
     {n:4,t:"Nominated → elected",layer:"results",big:`${c3[3]} / ${c3[2]}`,sub:`MP and MCA seats won by women in 2022${nat?"":" here"} (estimated). ${nat?"Women won "+pct(c3[3],c3[1]).toFixed(1)+"% of the races they entered; men "+pct(c3[2]-c3[3],c3[0]-c3[1]).toFixed(1)+"%. Also 7 of 47 governors and 3 of 47 senators.":"Women won "+c3[3]+" of the "+c3[1]+" races they entered."}`,lever:"Results checks on every station; documented cases for petitions",who:"IEBC",st:["2022, estimated","src-estimated"]},
     {n:5,t:"Elected → seated",layer:null,big:`${NA.women} / ${NA.seats}`,hot:true,sub:`women in the National Assembly (${(NA.women/NA.seats*100).toFixed(0)}%). The floor is ${Math.ceil(NA.seats/3)}: <b>${Math.ceil(NA.seats/3)-NA.women} short</b>, and ${days.toLocaleString()} days past the courts' 2015 deadline.`,lever:"Compliance counter; track Bill No. 29 of 2025",who:"Parliament, Attorney General",st:["National","src-official"]}];
@@ -959,7 +1097,7 @@ function projAgg(){const C={},K={};Object.entries(PROJ.wards).forEach(([wk,v])=>
   k.s22+=v.s22;k.s27+=s27;k.nv+=nv;k.nwomen+=nv*r[5]/100;k.nlo+=nv*r[6]/100;k.nhi+=nv*r[7]/100;k.wards.push({n:WARD_CON[wk].n,s22:v.s22,s27,nv});
   const c=C[r[0]]=C[r[0]]||{s22:0,s27:0,nv:0,nwomen:0};c.s22+=v.s22;c.s27+=s27;c.nv+=nv;c.nwomen+=nv*r[5]/100;});
   return {C,K};}
-const PRAMP_UP=["#E3EEF1","#B9D7DE","#7FB3C0","#1F7A8C","#0F4D59"],PRAMP_DN=["#F3E6E7","#E9B8BE","#DC8590","#C8233A","#8E1424"];
+const PRAMP_UP=["#E3EEF1","#B9D7DE","#7FB3C0","#2B6C8F","#0F4D59"],PRAMP_DN=["#F3E6E7","#E9B8BE","#DC8590","#E8251A","#9E1810"];
 function buildPMap(){ if(buildPMap.el) return; const el={};
   const NS="http://www.w3.org/2000/svg";const svg=document.createElementNS(NS,"svg");
   svg.setAttribute("viewBox",`-70 0 ${KENYA.w+70} ${KENYA.h}`);svg.setAttribute("role","img");
@@ -1018,7 +1156,7 @@ const W_MISSING=Object.values(W).reduce((t,v)=>t+v.missing,0);
 const ATI={ref:"CMT/LK/ATI/001",delivered:null,escalated:null,outcome:null,demo:false};
 const DAY=864e5, fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
 let wLayer="fresh", wSrc="all", wSel=null, wAll=false; const tallies=[];
-const WBIN=[[0,42,"#8E1424"],[42,45,"#C8233A"],[45,48,"#E9B8BE"],[48,50,"#D7E6DE"],[50,101,"#0B6E45"]];
+const WBIN=[[0,42,"#9E1810"],[42,45,"#E8251A"],[45,48,"#E9B8BE"],[48,50,"#D7E6DE"],[50,101,"#2E7D5B"]];
 const wColor=v=>WBIN.find(b=>v>=b[0]&&v<b[1])[2];
 const SRC_LABEL={official:"Official",observed:"Observed",estimated:"Estimated"};
 const srcPill=s=>`<span class="src src-${s}">${SRC_LABEL[s]}</span>`;
@@ -1067,7 +1205,7 @@ function wardTable(code){const ws=(WARDS&&WARDS[code])||[];const r=WCODE[code];i
     return `<tr><td>${esc(w.n)}</td><td style="text-align:right">${w.v22.toLocaleString()}</td><td style="text-align:right" class="hide-s">${ch==null?"—":(ch>=0?"+":"")+ch.toFixed(0)+"%"}</td><td style="text-align:right;white-space:nowrap">≈ ${(Math.round(w.v22*sh/100/100)*100).toLocaleString()}</td></tr>`;}).join("")}</tbody></table>
   <p class="muted" style="font-size:12px;margin:4px 0 8px">Wards take their constituency's share (${sh}%, range ${lo}–${hi}%): no source gives adults by sex per ward. Observer counts are how real ward differences show up.</p>`;}
 const miniBar=(lo,est,hi)=>{const X0=30,X1=62,x=v=>(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0)*120;
-  return `<svg viewBox="0 0 120 14" width="120" height="14" aria-hidden="true"><line x1="${x(50)}" y1="0" x2="${x(50)}" y2="14" stroke="#14201B" stroke-dasharray="2 2"/><line x1="${x(lo)}" y1="7" x2="${x(hi)}" y2="7" stroke="${wColor(est)}" stroke-width="3" opacity=".55" stroke-linecap="round"/><circle cx="${x(est)}" cy="7" r="4" fill="${wColor(est)}" stroke="#fff"/></svg>`;};
+  return `<svg viewBox="0 0 120 14" width="120" height="14" aria-hidden="true"><line x1="${x(50)}" y1="0" x2="${x(50)}" y2="14" stroke="#0A0D10" stroke-dasharray="2 2"/><line x1="${x(lo)}" y1="7" x2="${x(hi)}" y2="7" stroke="${wColor(est)}" stroke-width="3" opacity=".55" stroke-linecap="round"/><circle cx="${x(est)}" cy="7" r="4" fill="${wColor(est)}" stroke="#fff"/></svg>`;};
 function conTable(county){const rows=(WC[county]||[]).slice().sort((a,b)=>a[wLayer].est-b[wLayer].est);if(!rows.length)return "";
   const grouped=rows.filter(r=>r.grouped);
   return `<div class="tbl-wrap" style="margin-top:10px"><table class="con-tbl"><thead><tr><th>Constituency</th><th>Women</th><th class="hide-s">Range</th><th style="text-align:right">2022 voters</th></tr></thead><tbody>${rows.map(r=>{const v=r[wLayer];
@@ -1084,7 +1222,7 @@ function renderWomen(){
   $$("[data-ws]").forEach(b=>b.onclick=()=>{wSrc=b.dataset.ws;renderWomen();});
   buildWMap();
   COUNTIES.forEach(c=>{const v=W[c][wLayer];const el=buildWMap.el[c];const on=wSrc==="all"||v.src===wSrc;
-    el.style.fill=on?wColor(v.est):"#EEF3EF";el.classList.toggle("sel",wSel===c);
+    el.style.fill=on?wColor(v.est):"#EEF1F3";el.classList.toggle("sel",wSel===c);
     el.dataset.tip=`${c} · ${on?v.est+"% women ("+SRC_LABEL[v.src].toLowerCase()+")":"no "+wSrc+" data"}`;
     el.setAttribute("aria-label",el.dataset.tip);});
   $("#wlegend").innerHTML=WBIN.map((b,i)=>`<i style="background:${b[2]}"></i>${i===0?"under 42%":i===4?"50%+":b[0]+"–"+b[1]+"%"}`).join(" ")+" &nbsp;·&nbsp; Model estimates";
@@ -1102,9 +1240,9 @@ function renderWomen(){
   // range chart
   const rows=(wUnit==="county"?COUNTIES.map(c=>({c,...W[c][wLayer]})):WCON.map((r,i)=>({c:r[1],sub:r[0],grouped:!!r[11],est:wLayer==="all"?r[2]:r[5],lo:wLayer==="all"?r[3]:r[6],hi:wLayer==="all"?r[4]:r[7],src:"estimated"}))).filter(r=>wSrc==="all"||r.src===wSrc).sort((a,b)=>a.est-b.est);
   const shown=wAll?rows:rows.slice(0,12);const unitN=rows.length;const X0=34,X1=58,x=v=>(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0)*300;
-  $("#wrange").innerHTML=rows.length?`<div class="wrow" style="color:var(--grey);font-size:11px"><span></span><svg viewBox="0 0 300 22" preserveAspectRatio="none">${[35,40,45,50,55].map(v=>`<text x="${x(v)}" y="15" text-anchor="middle" font-size="10" fill="#55655D">${v}%</text>`).join("")}</svg><span></span></div>`+
+  $("#wrange").innerHTML=rows.length?`<div class="wrow" style="color:var(--grey);font-size:11px"><span></span><svg viewBox="0 0 300 22" preserveAspectRatio="none">${[35,40,45,50,55].map(v=>`<text x="${x(v)}" y="15" text-anchor="middle" font-size="10" fill="#5B6670">${v}%</text>`).join("")}</svg><span></span></div>`+
     shown.map(r=>`<div class="wrow"><b class="wrap-any">${esc(r.c)}${r.sub?`<small class="muted" style="display:block;font-weight:600;font-size:11px">${esc(r.sub)}${r.grouped?" · grouped":""}</small>`:""}</b><svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-label="${esc(r.c)}: ${r.est}%, range ${r.lo} to ${r.hi}%">
-      <line x1="${x(50)}" y1="0" x2="${x(50)}" y2="22" stroke="#14201B" stroke-dasharray="3 3" stroke-width="1"/>
+      <line x1="${x(50)}" y1="0" x2="${x(50)}" y2="22" stroke="#0A0D10" stroke-dasharray="3 3" stroke-width="1"/>
       <line x1="${x(r.lo)}" y1="11" x2="${x(r.hi)}" y2="11" stroke="${wColor(r.est)}" stroke-width="3" stroke-linecap="round" opacity=".55"/>
       <circle cx="${x(r.est)}" cy="11" r="5" fill="${wColor(r.est)}" stroke="#fff" stroke-width="1.5"/></svg><span style="text-align:right;white-space:nowrap">${r.est}% ${srcPill(r.src).replace("Estimated","Est.").replace("Observed","Obs.")}</span></div>`).join(""):
     '<p class="muted">No counties have this kind of data yet.</p>';
@@ -1173,10 +1311,103 @@ setInterval(()=>{if(paused)return;
   if(!$("#view-dash").hidden)renderDash(true);
 },7000);
 
+
+
+/* ---------- county pickers (alongside the maps) ---------- */
+const CPICK=[["cp-inc",()=>selCounty,v=>{selCounty=v;renderDash();},"county-panel","Select a county to see its verified incidents."],["cp-w",()=>wSel,v=>{wSel=v;renderWomen();},"wpanel","Select a county to see its estimate, range and source."],["cp-p",()=>pSel,v=>{pSel=v;renderStations();},"ppanel","Select a county to see its constituencies."]];
+const CTY_OPTS='<option value="">All counties</option>'+Object.keys(KENYA.paths).sort().map(c=>`<option>${esc(c)}</option>`).join("");
+CPICK.forEach(([id,get,set,panel,msg])=>{const el=$("#"+id);el.innerHTML=CTY_OPTS;el.onchange=async()=>{const v=el.value||null;await set(v);if(!v)$("#"+panel).textContent=msg;};});
+function syncPick(){CPICK.forEach(([id,get])=>{const el=$("#"+id);if(el&&el.value!==(get()||""))el.value=get()||"";});}
+{const _a=renderDash,_b=renderWomen,_c=renderStations;
+ renderDash=function(...x){const r=_a.apply(this,x);syncPick();return r;};
+ renderWomen=function(...x){const r=_b.apply(this,x);syncPick();return r;};
+ renderStations=function(...x){const r=_c.apply(this,x);syncPick();return r;};}
+/* ---------- resource library ---------- */
+const LIB=[
+ {t:"Digital Resilience Toolkit (2nd edition)",org:"She Persisted",k:"protect",sc:"Global",partner:1,u:"https://she-persisted.org/wp-content/uploads/2026/05/ShePersisted_Digital_Resilience_Toolkit.pdf",d:"Step-by-step protection for women leaders facing gendered disinformation and online abuse: preparing, responding and recovering."},
+ {t:"Supporting women leaders",org:"She Persisted",k:"protect",sc:"Global",partner:1,u:"https://she-persisted.org/supporting-women-leaders/",d:"She Persisted's hub of support for women in politics, including the toolkit and training."},
+ {t:"Monetizing Misogyny",org:"She Persisted · 2023",k:"research",sc:"Global",partner:1,u:"https://she-persisted.org/wp-content/uploads/2023/02/ShePersisted_MonetizingMisogyny.pdf",d:"How gendered disinformation is used to undermine women's rights and democracy, across several country case studies."},
+ {t:"Empower & Lead: a guide for women in politics and the media",org:"NDI · IWMF",k:"protect",sc:"Global",u:"https://www.ndi.org/sites/default/files/ENGLISH%20Empower%20and%20Lead.pdf",d:"Using the media and social platforms safely and effectively, for women politicians, activists and journalists."},
+ {t:"Online Harassment Field Manual",org:"PEN America",k:"protect",sc:"Global",u:"https://onlineharassmentfieldmanual.pen.org/",d:"Practical guides on account security, doxing, self-care and when to involve law enforcement."},
+ {t:"Addressing Online Misogyny and Gendered Disinformation: a how-to guide",org:"NDI · 2021",k:"respond",sc:"Global",u:"https://ndi.org/node/26268",d:"Interventions for platforms, governments, parties and civil society, from NDI's research on online violence against women in politics."},
+ {t:"Interventions for Ending Online Violence Against Women in Politics",org:"NDI · 2022",k:"respond",sc:"Global",u:"https://www.ndi.org/sites/default/files/NDI%20Interventions%20to%20End%20OVAW-P.pdf",d:"A menu of concrete measures, organised by who can act on them."},
+ {t:"Gender Disinformation Playbook",org:"Centre for Information Resilience · 2024",k:"respond",sc:"Global",u:"https://info-res.org/app/uploads/2024/11/CIR-Gender-Disinformation-Playbook.pdf",d:"Methods for investigating and documenting gendered disinformation campaigns."},
+ {t:"Addressing Gendered Disinformation: review of current recommendations",org:"IREX · 2023",k:"research",sc:"Global",u:"https://www.irex.org/sites/default/files/node/resource/Addressing%20Gendered%20Disinformation%20Review%20and%20Analysis.pdf",d:"A review of about twenty reports, showing who is expected to act and where the gaps are."},
+ {t:"Gendered disinformation and its implications for freedom of expression (A/78/288)",org:"UN Special Rapporteur on freedom of expression · 2023",k:"research",sc:"Global",u:"https://www.ohchr.org/en/documents/thematic-reports/a78288-gendered-disinformation-and-its-implications-right-freedom",d:"The UN human-rights framing of gendered disinformation, with recommendations to states and platforms."},
+ {t:"Sexism, harassment and violence against women in parliaments in Africa",org:"IPU · APU · 2021",k:"research",sc:"Africa",u:"https://www.ipu.org/resources/publications/issue-briefs/2021-11/sexism-harassment-and-violence-against-women-in-parliaments-in-africa",d:"Confidential interviews with 224 women in 50 African countries' parliaments. Most had faced psychological violence."},
+ {t:"Trends of online violence against women in politics in Kenya",org:"KICTANet · 2020",k:"research",sc:"Kenya",u:"https://africaninternetrights.org/sites/default/files/Trends-of-Online-Violence-against-Women-in-Politics-During-the-COVID19-pandemic-in-Kenya.pdf",d:"A policy brief with Kenyan case studies of online attacks on women politicians."},
+ {t:"Creating safe online spaces for women",org:"KICTANet · 2020",k:"research",sc:"Kenya",u:"https://old-www.apc.org/sites/default/files/creating-safe-online-spaces-for-women.pdf",d:"A policy brief on Kenya's social-media landscape and how it treats women in public life."},
+ {t:"Online harassment risks pushing Kenyan women out of politics",org:"UN Women · 2023",k:"research",sc:"Kenya",u:"https://africa.unwomen.org/en/stories/news/2023/10/online-harassment-risks-pushing-kenyan-women-out-of-politics",d:"Accounts from 2022 candidates, and UN Women's social-media training for women candidates."},
+ {t:"'Too aggressive' or 'slay queens': gendered attacks, threats and disinformation in Kenyan elections",org:"The Round Table · 2025",k:"research",sc:"Kenya",u:"https://doi.org/10.1080/00358533.2025.2588589",d:"Peer-reviewed study of the gendered attacks and disinformation aimed at Kenyan women politicians."},
+ {t:"Digital Security Helpline",org:"Access Now",k:"helpline",sc:"Global",u:"https://www.accessnow.org/help/",c:"help@accessnow.org · 24/7",d:"Free technical help for activists, journalists and civil society. Responds within two hours, after a vetting check."},
+ {t:"Digital security and protection for human rights defenders",org:"DefendDefenders",k:"helpline",sc:"Africa",u:"https://defenddefenders.org/our-work/technology-and-digital-safety",d:"Digital-security support, protection and risk assessment for defenders in the East and Horn of Africa."},
+ {t:"National GBV Helpline 1195",org:"State Department for Gender · HAK",k:"helpline",sc:"Kenya",u:"https://migecah.go.ke/gbv-prevention-and-response",c:"Dial 1195 · toll-free · 24 hours",d:"Round-the-clock counselling and referral for survivors of gender-based violence, including psychological abuse."}
+];
+const LIBK={protect:"Protect",respond:"Respond",research:"Research",helpline:"Helplines"};
+let libK="all",libS="all";
+const resCard=r=>`<a class="res${r.partner?" partner":""}" href="${esc(r.u)}" target="_blank" rel="noopener"><span class="meta">${r.partner?'<span class="p">Partner</span>':""}<span>${esc(LIBK[r.k])}</span><span>${esc(r.sc)}</span></span><b>${esc(r.t)}</b><span class="org">${esc(r.org)}</span><p>${esc(r.d)}</p>${r.c?`<span class="contact">${esc(r.c)}</span>`:""}<span class="go">Open ↗</span></a>`;
+function renderLibrary(){
+  const f=$("#lib-filters");
+  const btn=(g,v,l,on)=>`<button type="button" data-${g}="${v}" aria-pressed="${on}">${esc(l)}</button>`;
+  f.innerHTML=btn("k","all","All",libK==="all")+Object.entries(LIBK).map(([v,l])=>btn("k",v,l,libK===v)).join("")+'<span class="sep" aria-hidden="true"></span>'+["all","Kenya","Africa","Global"].map(v=>btn("s",v,v==="all"?"Everywhere":v,libS===v)).join("");
+  $$("#lib-filters [data-k]").forEach(b=>b.onclick=()=>{libK=b.dataset.k;renderLibrary();});
+  $$("#lib-filters [data-s]").forEach(b=>b.onclick=()=>{libS=b.dataset.s;renderLibrary();});
+  const rows=LIB.filter(r=>(libK==="all"||r.k===libK)&&(libS==="all"||r.sc===libS));
+  $("#lib-list").innerHTML=rows.length?rows.map(resCard).join(""):'<p class="muted">Nothing in this combination yet.</p>';
+}
+const pickT=ts=>ts.map(t=>LIB.find(r=>r.t.startsWith(t))).filter(Boolean);
+$("#lib-asp").innerHTML=pickT(["Digital Resilience Toolkit","Empower & Lead","Digital Security Helpline","National GBV Helpline"]).map(resCard).join("");
+$("#lib-dis").innerHTML=pickT(["Monetizing Misogyny","Addressing Online Misogyny","Gender Disinformation Playbook","Trends of online violence","'Too aggressive'"]).map(resCard).join("");
+$$("[data-golib]").forEach(b=>b.onclick=()=>{libK=b.dataset.golib;libS="all";renderLibrary();goLayer("library");});
+renderLibrary();
+
+/* ---------- products + mobile nav ---------- */
+const MICON={pipeline:'<path d="M3 6h18M6 12h12M10 18h4"/>',women:'<circle cx="12" cy="8" r="4"/><path d="M12 12v9M9 18h6"/>',nominations:'<path d="M5 4h14v16H5z"/><path d="M9 9l2 2 4-4M9 15h6"/>',aspirants:'<path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/>',library:'<path d="M4 4h5v16H4zM11 4h4v16h-4zM17 5l3 .8-3.6 14.6-3-.8z"/>',
+  overview:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',disinfo:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 9l6 4M15 9l-6 4"/>',stations:'<path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',results:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',desk:'<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4"/>'};
+const PROD={theluthi:{k:"Theluthi · the gendered electoral pipeline",h:"Who gets to compete in 2027",def:"pipeline",m:[["pipeline","Pipeline"],["women","Register"],["nominations","Nominations"],["aspirants","Aspirants"],["library","Library"]]},
+  watch:{k:"LindaKura Electoral Watch",h:"Watching Kenya's 2027 election",def:"overview",m:[["overview","Incidents"],["disinfo","Disinfo"],["stations","Stations"],["results","Results"],["desk","Desk"]]}};
+const TABP={};$$(".dtabs button").forEach(b=>TABP[b.dataset.d]=b.dataset.p);
+let prod="theluthi";
+function setProduct(p){prod=p;document.body.dataset.prod=p;
+  $$(".dtabs [data-p]").forEach(e=>e.hidden=e.dataset.p!==p);
+  $("#prod-k").textContent=PROD[p].k;$("#prod-h").textContent=PROD[p].h;
+  $("#mnav").innerHTML=PROD[p].m.map(([k,l])=>`<button type="button" data-m="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${MICON[k]}</svg><span>${esc(l)}</span></button>`).join("");
+  $$("#mnav button").forEach(m=>m.onclick=()=>{const k=m.dataset.m;if(k==="desk")openSheet("desk");else goLayer(k);});}
+function syncMnav(){const b=$(`.dtabs button[data-d="${dTab}"]`);const key=b&&b.dataset.g==="desk"?"desk":dTab;
+  $$("#mnav button").forEach(m=>m.setAttribute("aria-current",m.dataset.m===key?"page":"false"));
+  const h="#"+prod+"/"+dTab;if(!$("#view-dash").hidden&&location.hash!==h)history.replaceState(null,"",h);}
+function openSheet(g){$("#sheet-t").textContent="Desk";
+  $("#sheet-list").innerHTML=$$(`.dtabs button[data-g="${g}"]`).map(b=>`<button type="button" role="tab" data-to="${b.dataset.d}" aria-selected="${b.dataset.d===dTab}">${esc(b.textContent.trim())}</button>`).join("");
+  $$("#sheet-list [data-to]").forEach(x=>x.onclick=()=>{closeSheet();goLayer(x.dataset.to);});
+  $("#sheet").hidden=false;$("#sheet-list button").focus();}
+function closeSheet(){$("#sheet").hidden=true;}
+$$("#sheet [data-close]").forEach(x=>x.onclick=closeSheet);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheet").hidden)closeSheet();});
+$$(".dtabs button").forEach(b=>b.addEventListener("click",syncMnav));
+
+/* ---------- session (invite-only gate; see middleware.js) ---------- */
+(function(){
+  const setC=(at,exp)=>{document.cookie="tl_at="+encodeURIComponent(at)+"; Path=/; Max-Age="+exp+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");};
+  let cfgP=null;const cfg=()=>cfgP||(cfgP=fetch("/config.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null));
+  async function refresh(){const rt=localStorage.getItem("tl_rt");const c=await cfg();if(!rt||!c||!c.supabaseUrl)return;
+    try{const r=await fetch(c.supabaseUrl+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:c.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:rt})});
+      if(!r.ok)return;const s=await r.json();const exp=Math.max(60,(+s.expires_in||3600)-60);setC(s.access_token,exp);
+      if(s.refresh_token)localStorage.setItem("tl_rt",s.refresh_token);localStorage.setItem("tl_exp",String(Date.now()+exp*1000));plan();}catch(e){}}
+  function plan(){const exp=+localStorage.getItem("tl_exp")||0;if(!exp)return;setTimeout(refresh,Math.max(5e3,exp-Date.now()-5*60e3));}
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(+localStorage.getItem("tl_exp")||0)-Date.now()<5*60e3)refresh();});
+  plan();
+  $("#signout").onclick=async()=>{const m=document.cookie.match(/(?:^|; )tl_at=([^;]+)/);const c=await cfg();
+    if(m&&c&&c.supabaseUrl){try{await fetch(c.supabaseUrl+"/auth/v1/logout",{method:"POST",headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+decodeURIComponent(m[1])}});}catch(e){}}
+    document.cookie="tl_at=; Path=/; Max-Age=0";["tl_rt","tl_exp","tl_next"].forEach(k=>localStorage.removeItem(k));location.href="/login.html";};
+})();
 /* ---------- routing ---------- */
-function route(){const h=location.hash.replace("#","");const v=h==="app"?"app":"dash";
-  $("#view-app").hidden=v!=="app";$("#view-dash").hidden=v!=="dash";
-  $$(".switch a").forEach(a=>a.setAttribute("aria-current",a.dataset.view===v?"page":"false"));
+function route(){const [a,b]=location.hash.replace("#","").split("/");
+  const v=(a==="app"||a==="kuramaisha")?"app":"dash";
+  $("#view-app").hidden=v!=="app";$("#view-dash").hidden=v!=="dash";document.body.classList.toggle("dash-on",v==="dash");
+  if(v==="dash"){const p=a==="watch"?"watch":"theluthi";if(p!==prod||!$("#mnav").children.length)setProduct(p);
+    const t=(b&&TABP[b]===p)?b:(TABP[dTab]===p?dTab:PROD[p].def);
+    const btn=$(`.dtabs button[data-d="${t}"]`);if(btn)btn.click();}
+  const cur=v==="app"?"app":prod;$$(".switch a").forEach(x=>x.setAttribute("aria-current",x.dataset.view===cur?"page":"false"));
   if(v==="dash")renderDash();else renderApp();window.scrollTo(0,0);}
 window.addEventListener("hashchange",route);
 const chrome=()=>document.documentElement.style.setProperty("--chrome",($(".shell-top").offsetHeight+$(".proto").offsetHeight)+"px");

@@ -4,7 +4,7 @@
 | --- | --- |
 | theluthi.org | Main site (canonical address in `index.html`) |
 | www.theluthi.org | Redirects to theluthi.org (`vercel.json`) |
-| lindakura.org, www.lindakura.org | Redirect to the dashboard, theluthi.org/#dashboard (`vercel.json`) |
+| lindakura.org, www.lindakura.org | Redirect to LindaKura Electoral Watch, theluthi.org/#watch (`vercel.json`) |
 | lindakura.theluthi.org | Redirects to the dashboard for now; becomes the partner portal once logins are needed |
 | lindakura.vercel.app | Keeps working as the prototype address |
 

@@ -8,7 +8,7 @@
           "value": "lindakura.org"
         }
       ],
-      "destination": "https://theluthi.org/#dashboard",
+      "destination": "https://theluthi.org/#watch",
       "permanent": false
     },
     {
@@ -19,7 +19,7 @@
           "value": "www.lindakura.org"
         }
       ],
-      "destination": "https://theluthi.org/#dashboard",
+      "destination": "https://theluthi.org/#watch",
       "permanent": false
     },
     {
@@ -30,7 +30,7 @@
           "value": "lindakura.theluthi.org"
         }
       ],
-      "destination": "https://theluthi.org/#dashboard",
+      "destination": "https://theluthi.org/#watch",
       "permanent": false
     },
     {

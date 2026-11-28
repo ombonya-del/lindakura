@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Sign in · Theluthi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0D10;--ink-2:#12171C;--steel:#D5DBE0;--red:#E8251A;--grey:#5B6670;--sage:#9AA6B0;--mist:#EEF1F3}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:#fff;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+.bar{border-bottom:2px solid var(--red);padding:14px 24px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:.14em;font-size:15px}
+.bar small{display:block;font:500 10.5px "IBM Plex Mono",monospace;letter-spacing:.06em;color:var(--sage);text-transform:uppercase}
+main{flex:1;display:grid;place-items:center;padding:24px}
+.box{width:100%;max-width:400px}
+.k{font:600 11px "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--sage)}
+h1{font-family:"Inter Tight",sans-serif;font-size:30px;letter-spacing:-.02em;margin:8px 0 10px;line-height:1.1}
+p{color:#C9D1D8;font-size:15px;line-height:1.55;margin:0 0 22px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--steel)}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:6px;border:1px solid #2E363D;background:var(--ink-2);color:#fff}
+input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+button{width:100%;margin-top:12px;font:inherit;font-weight:700;font-size:15px;padding:13px;border:0;border-radius:6px;background:var(--steel);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.msg{margin-top:16px;font-size:14px;padding:12px 14px;border-radius:6px;background:var(--ink-2);border-left:3px solid var(--sage);color:#C9D1D8}
+.msg.err{border-left-color:var(--red)}
+.fine{margin-top:28px;font-size:12.5px;color:var(--grey)}
+.fine a{color:var(--sage)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar">
+  <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" rx="3" fill="none" stroke="#3A444D"/><rect x="5" y="6" width="3.5" height="14" fill="#E8251A"/><rect x="11.25" y="6" width="3.5" height="14" fill="#D5DBE0"/><rect x="17.5" y="6" width="3.5" height="14" fill="#D5DBE0"/></svg>
+  <div>THELUTHI<small>Electoral intelligence · Kenya 2027</small></div>
+</div>
+<main>
+  <div class="box">
+    <span class="k">Invite-only preview</span>
+    <h1 id="h">Sign in</h1>
+    <p id="lead">Theluthi is open to invited partners while it is in development. Enter the email address your invitation was sent to and we'll email you a sign-in link.</p>
+    <form id="f" novalidate>
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      <button id="go" type="submit">Email me a sign-in link</button>
+    </form>
+    <div class="msg" id="msg" role="status" aria-live="polite" hidden></div>
+    <div class="fine">No invitation yet? Write to <a href="mailto:admin@theluthi.org">admin@theluthi.org</a>.</div>
+  </div>
+</main>
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const msg=(t,err)=>{const m=$("#msg");m.textContent=t;m.className="msg"+(err?" err":"");m.hidden=!t;};
+const safeNext=n=>(typeof n==="string"&&n.startsWith("/")&&!n.startsWith("//")&&!n.startsWith("/login.html"))?n:"/";
+const q=new URLSearchParams(location.search);
+if(q.get("next"))localStorage.setItem("tl_next",safeNext(q.get("next")));
+const h0=location.hash;if(/^#(theluthi|watch|app|kuramaisha)\b/.test(h0))localStorage.setItem("tl_hash",h0);
+function setSession(s){
+  const exp=Math.max(60,(+s.expires_in||3600)-60);
+  document.cookie="tl_at="+encodeURIComponent(s.access_token)+"; Path=/; Max-Age="+exp+"; SameSite=Lax"+(location.protocol==="https:"?"; Secure":"");
+  if(s.refresh_token)localStorage.setItem("tl_rt",s.refresh_token);
+  localStorage.setItem("tl_exp",String(Date.now()+exp*1000));
+}
+function go(){const n=safeNext(localStorage.getItem("tl_next"));const h=localStorage.getItem("tl_hash")||"";localStorage.removeItem("tl_next");localStorage.removeItem("tl_hash");location.replace(n+(/^#[\w/-]+$/.test(h)?h:""));}
+async function cfg(){const r=await fetch("/config.json",{cache:"no-store"});if(!r.ok)throw new Error("config");return r.json();}
+async function start(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(h.get("error_description")){history.replaceState(null,"",location.pathname);msg("That link has expired or was already used. Request a new one below.",true);return;}
+  if(h.get("access_token")){
+    setSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:h.get("expires_in")});
+    history.replaceState(null,"",location.pathname);
+    $("#h").textContent=h.get("type")==="invite"?"Welcome to Theluthi":"Signed in";$("#f").hidden=true;$("#lead").textContent="Opening the platform…";go();return;
+  }
+  const rt=localStorage.getItem("tl_rt");
+  if(rt){try{const c=await cfg();const r=await fetch(c.supabaseUrl+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:c.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:rt})});
+    if(r.ok){setSession(await r.json());go();return;}localStorage.removeItem("tl_rt");}catch(e){}}
+}
+$("#f").onsubmit=async e=>{e.preventDefault();const email=$("#email").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg("Enter a valid email address.",true);return;}
+  $("#go").disabled=true;msg("");
+  try{const c=await cfg();
+    const r=await fetch(c.supabaseUrl+"/auth/v1/otp?redirect_to="+encodeURIComponent(location.origin+"/login.html"),{method:"POST",headers:{apikey:c.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({email,create_user:false})});
+    if(r.status===429)msg("Too many requests. Wait a minute and try again.",true);
+    else msg("If this address has been invited, a sign-in link is on its way from admin@theluthi.org. It works once and expires within the hour.");
+  }catch(err){msg("Couldn't reach the sign-in service. Check your connection and try again.",true);}
+  $("#go").disabled=false;};
+start();
+})();
+</script>
+</body>
+</html>
