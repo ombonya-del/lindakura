@@ -1,0 +1,772 @@
+{
+ "method": "Source: Kura254 historical results (IEBC results 2013, 2017, 2022), via github.com/pitsolu/iebc-data.\nCredit Kura254 and the original sources.",
+ "national": {
+  "2013": {
+   "governor": {
+    "cand": 237,
+    "women": 8,
+    "won": 47,
+    "women_won": 0
+   },
+   "senator": {
+    "cand": 244,
+    "women": 17,
+    "won": 47,
+    "women_won": 1
+   },
+   "women_rep": {
+    "cand": 303,
+    "women": 303,
+    "won": 47,
+    "women_won": 47
+   },
+   "mp": {
+    "cand": 2098,
+    "women": 179,
+    "won": 290,
+    "women_won": 25
+   },
+   "mca": {
+    "cand": 9877,
+    "women": 818,
+    "won": 1450,
+    "women_won": 104
+   }
+  },
+  "2017": {
+   "governor": {
+    "cand": 211,
+    "women": 14,
+    "won": 47,
+    "women_won": 4
+   },
+   "senator": {
+    "cand": 259,
+    "women": 15,
+    "won": 47,
+    "women_won": 3
+   },
+   "women_rep": {
+    "cand": 299,
+    "women": 299,
+    "won": 47,
+    "women_won": 47
+   },
+   "mp": {
+    "cand": 1885,
+    "women": 144,
+    "won": 288,
+    "women_won": 23
+   },
+   "mca": {
+    "cand": 11847,
+    "women": 983,
+    "won": 1447,
+    "women_won": 105
+   }
+  },
+  "2022": {
+   "governor": {
+    "cand": 266,
+    "women": 26,
+    "won": 47,
+    "women_won": 6
+   },
+   "senator": {
+    "cand": 342,
+    "women": 44,
+    "won": 47,
+    "women_won": 5
+   },
+   "women_rep": {
+    "cand": 360,
+    "women": 360,
+    "won": 47,
+    "women_won": 47
+   },
+   "mp": {
+    "cand": 2134,
+    "women": 223,
+    "won": 290,
+    "women_won": 28
+   },
+   "mca": {
+    "cand": 12985,
+    "women": 1345,
+    "won": 1450,
+    "women_won": 123
+   }
+  }
+ },
+ "party_2022": {
+  "IND": {
+   "mp": {
+    "cand": 555,
+    "women": 41,
+    "won": 9,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 3799,
+    "women": 366,
+    "won": 117,
+    "women_won": 14
+   },
+   "all": {
+    "cand": 4461,
+    "women": 418,
+    "won": 128,
+    "women_won": 15
+   }
+  },
+  "UDA": {
+   "mp": {
+    "cand": 261,
+    "women": 21,
+    "won": 119,
+    "women_won": 10
+   },
+   "mca": {
+    "cand": 1290,
+    "women": 148,
+    "won": 515,
+    "women_won": 60
+   },
+   "all": {
+    "cand": 1632,
+    "women": 177,
+    "won": 676,
+    "women_won": 75
+   }
+  },
+  "ODM": {
+   "mp": {
+    "cand": 181,
+    "women": 16,
+    "won": 73,
+    "women_won": 8
+   },
+   "mca": {
+    "cand": 806,
+    "women": 78,
+    "won": 313,
+    "women_won": 25
+   },
+   "all": {
+    "cand": 1041,
+    "women": 101,
+    "won": 414,
+    "women_won": 35
+   }
+  },
+  "JP": {
+   "mp": {
+    "cand": 179,
+    "women": 29,
+    "won": 24,
+    "women_won": 4
+   },
+   "mca": {
+    "cand": 804,
+    "women": 116,
+    "won": 76,
+    "women_won": 3
+   },
+   "all": {
+    "cand": 1041,
+    "women": 153,
+    "won": 105,
+    "women_won": 8
+   }
+  },
+  "ANC": {
+   "mp": {
+    "cand": 71,
+    "women": 9,
+    "won": 6,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 493,
+    "women": 60,
+    "won": 33,
+    "women_won": 6
+   },
+   "all": {
+    "cand": 591,
+    "women": 70,
+    "won": 40,
+    "women_won": 6
+   }
+  },
+  "KANU": {
+   "mp": {
+    "cand": 79,
+    "women": 10,
+    "won": 5,
+    "women_won": 1
+   },
+   "mca": {
+    "cand": 434,
+    "women": 45,
+    "won": 27,
+    "women_won": 2
+   },
+   "all": {
+    "cand": 532,
+    "women": 57,
+    "won": 32,
+    "women_won": 3
+   }
+  },
+  "DAP-K": {
+   "mp": {
+    "cand": 61,
+    "women": 2,
+    "won": 5,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 430,
+    "women": 31,
+    "won": 28,
+    "women_won": 1
+   },
+   "all": {
+    "cand": 509,
+    "women": 35,
+    "won": 34,
+    "women_won": 1
+   }
+  },
+  "USAWA": {
+   "mp": {
+    "cand": 67,
+    "women": 11,
+    "won": 0,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 345,
+    "women": 47,
+    "won": 0,
+    "women_won": 0
+   },
+   "all": {
+    "cand": 426,
+    "women": 62,
+    "won": 0,
+    "women_won": 0
+   }
+  },
+  "WDM": {
+   "mp": {
+    "cand": 69,
+    "women": 7,
+    "won": 21,
+    "women_won": 3
+   },
+   "mca": {
+    "cand": 328,
+    "women": 24,
+    "won": 69,
+    "women_won": 2
+   },
+   "all": {
+    "cand": 419,
+    "women": 36,
+    "won": 96,
+    "women_won": 7
+   }
+  },
+  "FORD-KENYA": {
+   "mp": {
+    "cand": 34,
+    "women": 4,
+    "won": 5,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 226,
+    "women": 19,
+    "won": 33,
+    "women_won": 2
+   },
+   "all": {
+    "cand": 271,
+    "women": 24,
+    "won": 40,
+    "women_won": 2
+   }
+  },
+  "TSP": {
+   "mp": {
+    "cand": 34,
+    "women": 8,
+    "won": 1,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 201,
+    "women": 23,
+    "won": 7,
+    "women_won": 0
+   },
+   "all": {
+    "cand": 246,
+    "women": 33,
+    "won": 8,
+    "women_won": 0
+   }
+  },
+  "SAFINA": {
+   "mp": {
+    "cand": 43,
+    "women": 3,
+    "won": 0,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 175,
+    "women": 25,
+    "won": 3,
+    "women_won": 0
+   },
+   "all": {
+    "cand": 237,
+    "women": 31,
+    "won": 3,
+    "women_won": 0
+   }
+  },
+  "KAZI": {
+   "mp": {
+    "cand": 25,
+    "women": 5,
+    "won": 0,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 181,
+    "women": 37,
+    "won": 7,
+    "women_won": 0
+   },
+   "all": {
+    "cand": 214,
+    "women": 43,
+    "won": 7,
+    "women_won": 0
+   }
+  },
+  "MCCP": {
+   "mp": {
+    "cand": 23,
+    "women": 2,
+    "won": 2,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 179,
+    "women": 14,
+    "won": 20,
+    "women_won": 1
+   },
+   "all": {
+    "cand": 206,
+    "women": 16,
+    "won": 22,
+    "women_won": 1
+   }
+  },
+  "UPIA": {
+   "mp": null,
+   "mca": {
+    "cand": 145,
+    "women": 6,
+    "won": 18,
+    "women_won": 0
+   },
+   "all": {
+    "cand": 172,
+    "women": 8,
+    "won": 20,
+    "women_won": 1
+   }
+  },
+  "DP": {
+   "mp": {
+    "cand": 23,
+    "women": 5,
+    "won": 1,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 134,
+    "women": 19,
+    "won": 3,
+    "women_won": 0
+   },
+   "all": {
+    "cand": 169,
+    "women": 24,
+    "won": 5,
+    "women_won": 0
+   }
+  },
+  "JIBEBE": {
+   "mp": null,
+   "mca": {
+    "cand": 142,
+    "women": 20,
+    "won": 5,
+    "women_won": 1
+   },
+   "all": {
+    "cand": 162,
+    "women": 24,
+    "won": 5,
+    "women_won": 1
+   }
+  },
+  "UDP": {
+   "mp": null,
+   "mca": {
+    "cand": 132,
+    "women": 11,
+    "won": 4,
+    "women_won": 0
+   },
+   "all": {
+    "cand": 158,
+    "women": 12,
+    "won": 4,
+    "women_won": 0
+   }
+  },
+  "NARC-KENYA": {
+   "mp": {
+    "cand": 26,
+    "women": 6,
+    "won": 0,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 115,
+    "women": 23,
+    "won": 8,
+    "women_won": 0
+   },
+   "all": {
+    "cand": 156,
+    "women": 30,
+    "won": 8,
+    "women_won": 0
+   }
+  },
+  "UDM": {
+   "mp": {
+    "cand": 22,
+    "women": 0,
+    "won": 6,
+    "women_won": 0
+   },
+   "mca": {
+    "cand": 124,
+    "women": 7,
+    "won": 36,
+    "women_won": 1
+   },
+   "all": {
+    "cand": 156,
+    "women": 7,
+    "won": 46,
+    "women_won": 1
+   }
+  }
+ },
+ "county_2022": {
+  "001": {
+   "cand": 463,
+   "women": 47,
+   "won": 36,
+   "women_won": 4
+  },
+  "002": {
+   "cand": 294,
+   "women": 17,
+   "won": 24,
+   "women_won": 0
+  },
+  "003": {
+   "cand": 487,
+   "women": 30,
+   "won": 42,
+   "women_won": 4
+  },
+  "004": {
+   "cand": 168,
+   "women": 8,
+   "won": 18,
+   "women_won": 1
+  },
+  "005": {
+   "cand": 104,
+   "women": 12,
+   "won": 12,
+   "women_won": 1
+  },
+  "006": {
+   "cand": 238,
+   "women": 16,
+   "won": 24,
+   "women_won": 2
+  },
+  "007": {
+   "cand": 190,
+   "women": 8,
+   "won": 36,
+   "women_won": 0
+  },
+  "008": {
+   "cand": 240,
+   "women": 19,
+   "won": 36,
+   "women_won": 2
+  },
+  "009": {
+   "cand": 250,
+   "women": 9,
+   "won": 36,
+   "women_won": 1
+  },
+  "010": {
+   "cand": 145,
+   "women": 26,
+   "won": 24,
+   "women_won": 3
+  },
+  "011": {
+   "cand": 120,
+   "women": 22,
+   "won": 12,
+   "women_won": 2
+  },
+  "012": {
+   "cand": 668,
+   "women": 67,
+   "won": 54,
+   "women_won": 3
+  },
+  "013": {
+   "cand": 163,
+   "women": 22,
+   "won": 18,
+   "women_won": 0
+  },
+  "014": {
+   "cand": 205,
+   "women": 35,
+   "won": 24,
+   "women_won": 3
+  },
+  "015": {
+   "cand": 377,
+   "women": 29,
+   "won": 48,
+   "women_won": 2
+  },
+  "016": {
+   "cand": 469,
+   "women": 47,
+   "won": 48,
+   "women_won": 2
+  },
+  "017": {
+   "cand": 306,
+   "women": 20,
+   "won": 36,
+   "women_won": 2
+  },
+  "018": {
+   "cand": 234,
+   "women": 33,
+   "won": 30,
+   "women_won": 2
+  },
+  "019": {
+   "cand": 318,
+   "women": 54,
+   "won": 36,
+   "women_won": 5
+  },
+  "020": {
+   "cand": 218,
+   "women": 34,
+   "won": 24,
+   "women_won": 3
+  },
+  "021": {
+   "cand": 458,
+   "women": 81,
+   "won": 42,
+   "women_won": 11
+  },
+  "022": {
+   "cand": 802,
+   "women": 159,
+   "won": 72,
+   "women_won": 13
+  },
+  "023": {
+   "cand": 216,
+   "women": 19,
+   "won": 36,
+   "women_won": 0
+  },
+  "024": {
+   "cand": 117,
+   "women": 11,
+   "won": 24,
+   "women_won": 2
+  },
+  "025": {
+   "cand": 107,
+   "women": 6,
+   "won": 18,
+   "women_won": 1
+  },
+  "026": {
+   "cand": 346,
+   "women": 30,
+   "won": 30,
+   "women_won": 4
+  },
+  "027": {
+   "cand": 168,
+   "women": 19,
+   "won": 36,
+   "women_won": 4
+  },
+  "028": {
+   "cand": 79,
+   "women": 7,
+   "won": 24,
+   "women_won": 3
+  },
+  "029": {
+   "cand": 155,
+   "women": 9,
+   "won": 36,
+   "women_won": 2
+  },
+  "030": {
+   "cand": 155,
+   "women": 11,
+   "won": 36,
+   "women_won": 1
+  },
+  "031": {
+   "cand": 193,
+   "women": 39,
+   "won": 18,
+   "women_won": 5
+  },
+  "032": {
+   "cand": 591,
+   "women": 91,
+   "won": 66,
+   "women_won": 13
+  },
+  "033": {
+   "cand": 236,
+   "women": 12,
+   "won": 36,
+   "women_won": 3
+  },
+  "034": {
+   "cand": 238,
+   "women": 25,
+   "won": 30,
+   "women_won": 0
+  },
+  "035": {
+   "cand": 148,
+   "women": 11,
+   "won": 36,
+   "women_won": 1
+  },
+  "036": {
+   "cand": 137,
+   "women": 11,
+   "won": 30,
+   "women_won": 2
+  },
+  "037": {
+   "cand": 661,
+   "women": 34,
+   "won": 72,
+   "women_won": 1
+  },
+  "038": {
+   "cand": 322,
+   "women": 21,
+   "won": 30,
+   "women_won": 3
+  },
+  "039": {
+   "cand": 600,
+   "women": 38,
+   "won": 54,
+   "women_won": 3
+  },
+  "040": {
+   "cand": 385,
+   "women": 27,
+   "won": 42,
+   "women_won": 3
+  },
+  "041": {
+   "cand": 188,
+   "women": 14,
+   "won": 36,
+   "women_won": 4
+  },
+  "042": {
+   "cand": 263,
+   "women": 33,
+   "won": 42,
+   "women_won": 6
+  },
+  "043": {
+   "cand": 320,
+   "women": 23,
+   "won": 48,
+   "women_won": 7
+  },
+  "044": {
+   "cand": 356,
+   "women": 34,
+   "won": 48,
+   "women_won": 5
+  },
+  "045": {
+   "cand": 721,
+   "women": 58,
+   "won": 54,
+   "women_won": 4
+  },
+  "046": {
+   "cand": 331,
+   "women": 25,
+   "won": 24,
+   "women_won": 0
+  },
+  "047": {
+   "cand": 1169,
+   "women": 165,
+   "won": 102,
+   "women_won": 8
+  }
+ }
+}
