@@ -33,6 +33,8 @@ Steps:
 4. New registrants (2025–26) come from the pool of people aged 11–14 in 2019 (now of voting age) plus adults still unregistered in 2022. They are weighted by θ × 0.95, the ratio implied by the faster fall in female youth enrolment.
 5. Ranges cover β ∈ {0, 0.3, 0.6} and youth factor ∈ {0.90, 0.95, 1.00}, plus 0.5 points either side.
 
+Constituencies: each constituency is paired with the census sub-county of the same name. A pairing is kept only if its registration coverage is within 0.6–1.5× the county's; otherwise the name matches but the area probably doesn't. Each county's unpaired constituencies are pooled with its leftover sub-counties and share one estimate, marked "Grouped" (130 of 290 constituencies at present). Constituency estimates are then scaled so they add up to the county estimate. Ranges for grouped constituencies are widened by a further 1 point. To give every constituency its own figure, map census sub-locations to IEBC wards.
+
 Limits: no published 2017 or 2022 register figures by sex exist below national level, so θ's link to coverage is an assumption, not a fitted result. People who migrated between 2019 and 2022, or who registered somewhere other than where they live, add error. The first official or observed figures should be used to check and recalibrate β.
 
 ## Rules

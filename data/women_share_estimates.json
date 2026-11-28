@@ -1,336 +1,19 @@
 {
- "theta": {
-  "0": 0.9218005510504972,
-  "0.3": 0.9194937132765368,
-  "0.6": 0.9170829167459187
- },
- "covn": 0.761615056445406,
- "R": 22102532,
- "E": 29020608.0,
  "counties": {
-  "baringo": {
+  "mombasa": {
    "all": {
-    "est": 48.1,
-    "lo": 47.5,
-    "hi": 48.7
+    "est": 47.4,
+    "lo": 46.7,
+    "hi": 48.1
    },
    "fresh": {
-    "est": 49.6,
-    "lo": 47.7,
-    "hi": 51.4
-   },
-   "reg": 281053,
-   "women": 135100,
-   "missing": 12013,
-   "cov": 75.8,
-   "eligW": 186018,
-   "eligM": 184552
-  },
-  "bomet": {
-   "all": {
-    "est": 48.8,
-    "lo": 48.0,
-    "hi": 49.6
-   },
-   "fresh": {
-    "est": 50.7,
-    "lo": 48.7,
-    "hi": 52.7
-   },
-   "reg": 376985,
-   "women": 183953,
-   "missing": 18012,
-   "cov": 73.8,
-   "eligW": 261216,
-   "eligM": 249661
-  },
-  "bungoma": {
-   "all": {
-    "est": 49.6,
-    "lo": 48.4,
-    "hi": 50.9
-   },
-   "fresh": {
-    "est": 51.0,
-    "lo": 48.9,
+    "est": 51.1,
+    "lo": 49.0,
     "hi": 53.1
    },
-   "reg": 646598,
-   "women": 320799,
-   "missing": 37885,
-   "cov": 69.4,
-   "eligW": 487912,
-   "eligM": 443179
-  },
-  "busia": {
-   "all": {
-    "est": 52.0,
-    "lo": 51.1,
-    "hi": 52.9
-   },
-   "fresh": {
-    "est": 52.4,
-    "lo": 50.1,
-    "hi": 54.6
-   },
-   "reg": 416756,
-   "women": 216830,
-   "missing": 14614,
-   "cov": 81.1,
-   "eligW": 275844,
-   "eligM": 238279
-  },
-  "elgeyomarakwet": {
-   "all": {
-    "est": 48.6,
-    "lo": 47.7,
-    "hi": 49.5
-   },
-   "fresh": {
-    "est": 50.6,
-    "lo": 48.3,
-    "hi": 52.9
-   },
-   "reg": 213884,
-   "women": 103971,
-   "missing": 6937,
-   "cov": 81.2,
-   "eligW": 132240,
-   "eligM": 131053
-  },
-  "embu": {
-   "all": {
-    "est": 48.5,
-    "lo": 47.7,
-    "hi": 49.3
-   },
-   "fresh": {
-    "est": 51.0,
-    "lo": 48.8,
-    "hi": 53.3
-   },
-   "reg": 334302,
-   "women": 162219,
-   "missing": 11658,
-   "cov": 79.9,
-   "eligW": 210176,
-   "eligM": 208008
-  },
-  "garissa": {
-   "all": {
-    "est": 38.9,
-    "lo": 34.5,
-    "hi": 43.4
-   },
-   "fresh": {
-    "est": 40.1,
-    "lo": 36.4,
-    "hi": 43.6
-   },
-   "reg": 201473,
-   "women": 78324,
-   "missing": 22094,
-   "cov": 44.0,
-   "eligW": 205635,
-   "eligM": 252184
-  },
-  "homabay": {
-   "all": {
-    "est": 53.2,
-    "lo": 51.7,
-    "hi": 54.7
-   },
-   "fresh": {
-    "est": 51.7,
-    "lo": 48.3,
-    "hi": 55.0
-   },
-   "reg": 551071,
-   "women": 293140,
-   "missing": 12393,
-   "cov": 87.8,
-   "eligW": 340489,
-   "eligM": 287440
-  },
-  "isiolo": {
-   "all": {
-    "est": 43.6,
-    "lo": 41.4,
-    "hi": 45.9
-   },
-   "fresh": {
-    "est": 46.2,
-    "lo": 44.3,
-    "hi": 48.0
-   },
-   "reg": 89504,
-   "women": 39048,
-   "missing": 6398,
-   "cov": 60.8,
-   "eligW": 69810,
-   "eligM": 77506
-  },
-  "kajiado": {
-   "all": {
-    "est": 47.3,
-    "lo": 45.9,
-    "hi": 48.8
-   },
-   "fresh": {
-    "est": 50.5,
-    "lo": 48.3,
-    "hi": 52.8
-   },
-   "reg": 463273,
-   "women": 219216,
-   "missing": 27975,
-   "cov": 67.5,
-   "eligW": 345302,
-   "eligM": 340924
-  },
-  "kakamega": {
-   "all": {
-    "est": 51.3,
-    "lo": 50.7,
-    "hi": 52.0
-   },
-   "fresh": {
-    "est": 52.1,
-    "lo": 50.2,
-    "hi": 54.0
-   },
-   "reg": 844551,
-   "women": 433454,
-   "missing": 34339,
-   "cov": 78.1,
-   "eligW": 575275,
-   "eligM": 505552
-  },
-  "kericho": {
-   "all": {
-    "est": 48.4,
-    "lo": 47.7,
-    "hi": 49.0
-   },
-   "fresh": {
-    "est": 50.6,
-    "lo": 48.6,
-    "hi": 52.5
-   },
-   "reg": 428067,
-   "women": 207076,
-   "missing": 16296,
-   "cov": 78.3,
-   "eligW": 274933,
-   "eligM": 272003
-  },
-  "kiambu": {
-   "all": {
-    "est": 49.3,
-    "lo": 48.7,
-    "hi": 49.8
-   },
-   "fresh": {
-    "est": 52.3,
-    "lo": 50.4,
-    "hi": 54.1
-   },
-   "reg": 1275008,
-   "women": 628037,
-   "missing": 54522,
-   "cov": 76.3,
-   "eligW": 857495,
-   "eligM": 812786
-  },
-  "kilifi": {
-   "all": {
-    "est": 50.2,
-    "lo": 49.0,
-    "hi": 51.3
-   },
-   "fresh": {
-    "est": 51.6,
-    "lo": 49.5,
-    "hi": 53.7
-   },
-   "reg": 588602,
-   "women": 295195,
-   "missing": 33968,
-   "cov": 70.1,
-   "eligW": 444099,
-   "eligM": 395858
-  },
-  "kirinyaga": {
-   "all": {
-    "est": 49.7,
-    "lo": 48.3,
-    "hi": 51.0
-   },
-   "fresh": {
-    "est": 51.9,
-    "lo": 47.9,
-    "hi": 56.0
-   },
-   "reg": 376001,
-   "women": 186716,
-   "missing": 8728,
-   "cov": 86.5,
-   "eligW": 220778,
-   "eligM": 213821
-  },
-  "kisii": {
-   "all": {
-    "est": 52.4,
-    "lo": 51.2,
-    "hi": 53.6
-   },
-   "fresh": {
-    "est": 52.1,
-    "lo": 49.3,
-    "hi": 54.8
-   },
-   "reg": 637010,
-   "women": 333739,
-   "missing": 18376,
-   "cov": 84.3,
-   "eligW": 406148,
-   "eligM": 349809
-  },
-  "kisumu": {
-   "all": {
-    "est": 51.1,
-    "lo": 49.7,
-    "hi": 52.5
-   },
-   "fresh": {
-    "est": 52.0,
-    "lo": 48.6,
-    "hi": 55.3
-   },
-   "reg": 606754,
-   "women": 310177,
-   "missing": 14632,
-   "cov": 86.4,
-   "eligW": 367086,
-   "eligM": 335180
-  },
-  "kitui": {
-   "all": {
-    "est": 51.1,
-    "lo": 50.5,
-    "hi": 51.6
-   },
-   "fresh": {
-    "est": 51.7,
-    "lo": 49.8,
-    "hi": 53.5
-   },
-   "reg": 532758,
-   "women": 272064,
-   "missing": 22868,
-   "cov": 77.0,
-   "eligW": 367340,
-   "eligM": 324696
+   "reg": 641913,
+   "women": 304108,
+   "missing": 23307
   },
   "kwale": {
    "all": {
@@ -345,370 +28,22 @@
    },
    "reg": 328253,
    "women": 161496,
-   "missing": 19846,
-   "cov": 68.5,
-   "eligW": 249780,
-   "eligM": 229689
+   "missing": 19846
   },
-  "laikipia": {
+  "kilifi": {
    "all": {
-    "est": 48.8,
-    "lo": 47.9,
-    "hi": 49.7
-   },
-   "fresh": {
-    "est": 50.6,
-    "lo": 48.1,
-    "hi": 52.9
-   },
-   "reg": 263012,
-   "women": 128294,
-   "missing": 8520,
-   "cov": 81.3,
-   "eligW": 162976,
-   "eligM": 160479
-  },
-  "lamu": {
-   "all": {
-    "est": 45.4,
-    "lo": 43.5,
-    "hi": 47.3
-   },
-   "fresh": {
-    "est": 48.3,
-    "lo": 42.5,
-    "hi": 54.0
-   },
-   "reg": 81453,
-   "women": 36954,
-   "missing": 946,
-   "cov": 92.6,
-   "eligW": 40456,
-   "eligM": 47499
-  },
-  "machakos": {
-   "all": {
-    "est": 47.8,
-    "lo": 46.8,
-    "hi": 48.8
-   },
-   "fresh": {
-    "est": 50.5,
-    "lo": 48.3,
-    "hi": 52.7
-   },
-   "reg": 687565,
-   "women": 328492,
-   "missing": 35210,
-   "cov": 71.8,
-   "eligW": 482192,
-   "eligM": 476055
-  },
-  "makueni": {
-   "all": {
-    "est": 48.7,
-    "lo": 48.0,
-    "hi": 49.4
-   },
-   "fresh": {
-    "est": 50.8,
-    "lo": 48.7,
-    "hi": 52.7
-   },
-   "reg": 479401,
-   "women": 233513,
-   "missing": 22121,
-   "cov": 74.5,
-   "eligW": 327954,
-   "eligM": 315451
-  },
-  "mandera": {
-   "all": {
-    "est": 43.7,
-    "lo": 40.8,
-    "hi": 46.6
-   },
-   "fresh": {
-    "est": 45.1,
-    "lo": 42.7,
-    "hi": 47.5
-   },
-   "reg": 217030,
-   "women": 94762,
-   "missing": 18617,
-   "cov": 55.4,
-   "eligW": 188460,
-   "eligM": 203234
-  },
-  "marsabit": {
-   "all": {
-    "est": 43.0,
-    "lo": 41.6,
-    "hi": 44.3
-   },
-   "fresh": {
-    "est": 45.6,
-    "lo": 43.5,
-    "hi": 47.6
-   },
-   "reg": 166912,
-   "women": 71704,
-   "missing": 8827,
-   "cov": 68.4,
-   "eligW": 111790,
-   "eligM": 132164
-  },
-  "meru": {
-   "all": {
-    "est": 48.6,
-    "lo": 48.1,
-    "hi": 49.1
-   },
-   "fresh": {
-    "est": 51.1,
-    "lo": 49.3,
-    "hi": 52.9
-   },
-   "reg": 772139,
-   "women": 375138,
-   "missing": 31827,
-   "cov": 76.8,
-   "eligW": 508935,
-   "eligM": 496474
-  },
-  "migori": {
-   "all": {
-    "est": 51.5,
-    "lo": 50.9,
-    "hi": 52.1
-   },
-   "fresh": {
-    "est": 51.9,
-    "lo": 50.0,
-    "hi": 53.7
-   },
-   "reg": 469019,
-   "women": 241435,
-   "missing": 19565,
-   "cov": 77.7,
-   "eligW": 322444,
-   "eligM": 281162
-  },
-  "mombasa": {
-   "all": {
-    "est": 47.4,
-    "lo": 46.7,
-    "hi": 48.1
-   },
-   "fresh": {
-    "est": 51.1,
+    "est": 50.2,
     "lo": 49.0,
-    "hi": 53.1
-   },
-   "reg": 641913,
-   "women": 304108,
-   "missing": 23307,
-   "cov": 78.8,
-   "eligW": 401117,
-   "eligM": 413847
-  },
-  "muranga": {
-   "all": {
-    "est": 49.8,
-    "lo": 48.3,
-    "hi": 51.2
-   },
-   "fresh": {
-    "est": 51.2,
-    "lo": 47.2,
-    "hi": 55.2
-   },
-   "reg": 620929,
-   "women": 309099,
-   "missing": 13958,
-   "cov": 87.0,
-   "eligW": 363350,
-   "eligM": 350722
-  },
-  "nairobi": {
-   "all": {
-    "est": 48.2,
-    "lo": 47.5,
-    "hi": 48.9
-   },
-   "fresh": {
-    "est": 52.1,
-    "lo": 49.9,
-    "hi": 54.2
-   },
-   "reg": 2415310,
-   "women": 1165156,
-   "missing": 88560,
-   "cov": 78.9,
-   "eligW": 1532395,
-   "eligM": 1528041
-  },
-  "nakuru": {
-   "all": {
-    "est": 48.7,
-    "lo": 48.0,
-    "hi": 49.3
-   },
-   "fresh": {
-    "est": 50.9,
-    "lo": 48.9,
-    "hi": 52.9
-   },
-   "reg": 1054856,
-   "women": 513526,
-   "missing": 40286,
-   "cov": 78.3,
-   "eligW": 681050,
-   "eligM": 665701
-  },
-  "nandi": {
-   "all": {
-    "est": 48.4,
-    "lo": 47.8,
-    "hi": 49.0
-   },
-   "fresh": {
-    "est": 50.5,
-    "lo": 48.5,
-    "hi": 52.4
-   },
-   "reg": 406288,
-   "women": 196661,
-   "missing": 17700,
-   "cov": 75.6,
-   "eligW": 271736,
-   "eligM": 265734
-  },
-  "narok": {
-   "all": {
-    "est": 47.4,
-    "lo": 46.0,
-    "hi": 48.9
-   },
-   "fresh": {
-    "est": 49.4,
-    "lo": 47.3,
     "hi": 51.3
    },
-   "reg": 398784,
-   "women": 189203,
-   "missing": 24230,
-   "cov": 67.4,
-   "eligW": 298436,
-   "eligM": 293050
-  },
-  "nyamira": {
-   "all": {
-    "est": 52.4,
-    "lo": 50.9,
-    "hi": 53.8
-   },
    "fresh": {
-    "est": 51.5,
-    "lo": 48.0,
-    "hi": 55.0
+    "est": 51.6,
+    "lo": 49.5,
+    "hi": 53.7
    },
-   "reg": 323283,
-   "women": 169273,
-   "missing": 7226,
-   "cov": 87.6,
-   "eligW": 196976,
-   "eligM": 171879
-  },
-  "nyandarua": {
-   "all": {
-    "est": 50.5,
-    "lo": 48.9,
-    "hi": 52.0
-   },
-   "fresh": {
-    "est": 50.7,
-    "lo": 46.8,
-    "hi": 54.7
-   },
-   "reg": 361165,
-   "women": 182273,
-   "missing": 7562,
-   "cov": 88.0,
-   "eligW": 211341,
-   "eligM": 199159
-  },
-  "nyeri": {
-   "all": {
-    "est": 50.4,
-    "lo": 48.7,
-    "hi": 52.1
-   },
-   "fresh": {
-    "est": 51.4,
-    "lo": 45.7,
-    "hi": 57.1
-   },
-   "reg": 481632,
-   "women": 242878,
-   "missing": 8259,
-   "cov": 90.1,
-   "eligW": 273966,
-   "eligM": 260458
-  },
-  "samburu": {
-   "all": {
-    "est": 46.3,
-    "lo": 44.4,
-    "hi": 48.3
-   },
-   "fresh": {
-    "est": 48.1,
-    "lo": 46.1,
-    "hi": 50.0
-   },
-   "reg": 100014,
-   "women": 46330,
-   "missing": 6965,
-   "cov": 63.2,
-   "eligW": 78878,
-   "eligM": 79453
-  },
-  "siaya": {
-   "all": {
-    "est": 53.6,
-    "lo": 51.8,
-    "hi": 55.4
-   },
-   "fresh": {
-    "est": 51.4,
-    "lo": 46.7,
-    "hi": 56.0
-   },
-   "reg": 533595,
-   "women": 286147,
-   "missing": 8286,
-   "cov": 91.6,
-   "eligW": 316503,
-   "eligM": 265996
-  },
-  "taitataveta": {
-   "all": {
-    "est": 47.2,
-    "lo": 46.3,
-    "hi": 48.1
-   },
-   "fresh": {
-    "est": 50.1,
-    "lo": 47.7,
-    "hi": 52.4
-   },
-   "reg": 181827,
-   "women": 85777,
-   "missing": 5839,
-   "cov": 80.9,
-   "eligW": 109734,
-   "eligM": 115045
+   "reg": 588602,
+   "women": 295195,
+   "missing": 33968
   },
   "tanariver": {
    "all": {
@@ -723,100 +58,52 @@
    },
    "reg": 141096,
    "women": 69789,
-   "missing": 3264,
-   "cov": 86.5,
-   "eligW": 82535,
-   "eligM": 80563
+   "missing": 3264
   },
-  "tharakanithi": {
+  "lamu": {
    "all": {
-    "est": 50.2,
-    "lo": 48.6,
-    "hi": 51.8
+    "est": 45.4,
+    "lo": 43.5,
+    "hi": 47.3
    },
    "fresh": {
-    "est": 51.4,
-    "lo": 47.0,
-    "hi": 55.8
+    "est": 48.3,
+    "lo": 42.5,
+    "hi": 54.0
    },
-   "reg": 231932,
-   "women": 116493,
-   "missing": 4533,
-   "cov": 88.7,
-   "eligW": 133814,
-   "eligM": 127636
+   "reg": 81453,
+   "women": 36954,
+   "missing": 946
   },
-  "transnzoia": {
+  "taitataveta": {
    "all": {
-    "est": 48.6,
-    "lo": 47.4,
-    "hi": 49.7
+    "est": 47.2,
+    "lo": 46.3,
+    "hi": 48.1
    },
    "fresh": {
-    "est": 50.5,
-    "lo": 48.4,
-    "hi": 52.5
+    "est": 50.1,
+    "lo": 47.7,
+    "hi": 52.4
    },
-   "reg": 398981,
-   "women": 193765,
-   "missing": 22196,
-   "cov": 70.2,
-   "eligW": 291492,
-   "eligM": 276989
+   "reg": 181827,
+   "women": 85777,
+   "missing": 5839
   },
-  "turkana": {
+  "garissa": {
    "all": {
-    "est": 42.6,
-    "lo": 38.5,
-    "hi": 46.8
+    "est": 38.9,
+    "lo": 34.5,
+    "hi": 43.4
    },
    "fresh": {
-    "est": 44.5,
-    "lo": 41.3,
-    "hi": 47.6
+    "est": 40.1,
+    "lo": 36.4,
+    "hi": 43.6
    },
-   "reg": 238528,
-   "women": 101640,
-   "missing": 26171,
-   "cov": 46.9,
-   "eligW": 245357,
-   "eligM": 262783
-  },
-  "uasingishu": {
-   "all": {
-    "est": 47.4,
-    "lo": 46.1,
-    "hi": 48.8
-   },
-   "fresh": {
-    "est": 50.3,
-    "lo": 48.1,
-    "hi": 52.5
-   },
-   "reg": 506138,
-   "women": 240061,
-   "missing": 29086,
-   "cov": 68.8,
-   "eligW": 369865,
-   "eligM": 365646
-  },
-  "vihiga": {
-   "all": {
-    "est": 51.8,
-    "lo": 50.4,
-    "hi": 53.2
-   },
-   "fresh": {
-    "est": 52.0,
-    "lo": 48.8,
-    "hi": 55.2
-   },
-   "reg": 310043,
-   "women": 160651,
-   "missing": 7680,
-   "cov": 86.2,
-   "eligW": 190502,
-   "eligM": 169069
+   "reg": 201473,
+   "women": 78324,
+   "missing": 22094
   },
   "wajir": {
    "all": {
@@ -831,10 +118,232 @@
    },
    "reg": 207758,
    "women": 85645,
-   "missing": 17929,
-   "cov": 53.5,
-   "eligW": 178327,
-   "eligM": 210246
+   "missing": 17929
+  },
+  "mandera": {
+   "all": {
+    "est": 43.7,
+    "lo": 40.8,
+    "hi": 46.6
+   },
+   "fresh": {
+    "est": 45.1,
+    "lo": 42.7,
+    "hi": 47.5
+   },
+   "reg": 217030,
+   "women": 94762,
+   "missing": 18617
+  },
+  "marsabit": {
+   "all": {
+    "est": 43.0,
+    "lo": 41.6,
+    "hi": 44.3
+   },
+   "fresh": {
+    "est": 45.6,
+    "lo": 43.5,
+    "hi": 47.6
+   },
+   "reg": 166912,
+   "women": 71704,
+   "missing": 8827
+  },
+  "isiolo": {
+   "all": {
+    "est": 43.6,
+    "lo": 41.4,
+    "hi": 45.9
+   },
+   "fresh": {
+    "est": 46.2,
+    "lo": 44.3,
+    "hi": 48.0
+   },
+   "reg": 89504,
+   "women": 39048,
+   "missing": 6398
+  },
+  "meru": {
+   "all": {
+    "est": 48.6,
+    "lo": 48.1,
+    "hi": 49.1
+   },
+   "fresh": {
+    "est": 51.1,
+    "lo": 49.3,
+    "hi": 52.9
+   },
+   "reg": 772139,
+   "women": 375138,
+   "missing": 31827
+  },
+  "tharakanithi": {
+   "all": {
+    "est": 50.2,
+    "lo": 48.6,
+    "hi": 51.8
+   },
+   "fresh": {
+    "est": 51.4,
+    "lo": 47.0,
+    "hi": 55.8
+   },
+   "reg": 231932,
+   "women": 116493,
+   "missing": 4533
+  },
+  "embu": {
+   "all": {
+    "est": 48.5,
+    "lo": 47.7,
+    "hi": 49.3
+   },
+   "fresh": {
+    "est": 51.0,
+    "lo": 48.8,
+    "hi": 53.3
+   },
+   "reg": 334302,
+   "women": 162219,
+   "missing": 11658
+  },
+  "kitui": {
+   "all": {
+    "est": 51.1,
+    "lo": 50.5,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 49.8,
+    "hi": 53.5
+   },
+   "reg": 532758,
+   "women": 272064,
+   "missing": 22868
+  },
+  "machakos": {
+   "all": {
+    "est": 47.8,
+    "lo": 46.8,
+    "hi": 48.8
+   },
+   "fresh": {
+    "est": 50.5,
+    "lo": 48.3,
+    "hi": 52.7
+   },
+   "reg": 687565,
+   "women": 328492,
+   "missing": 35210
+  },
+  "makueni": {
+   "all": {
+    "est": 48.7,
+    "lo": 48.0,
+    "hi": 49.4
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 48.7,
+    "hi": 52.7
+   },
+   "reg": 479401,
+   "women": 233513,
+   "missing": 22121
+  },
+  "nyandarua": {
+   "all": {
+    "est": 50.5,
+    "lo": 48.9,
+    "hi": 52.0
+   },
+   "fresh": {
+    "est": 50.7,
+    "lo": 46.8,
+    "hi": 54.7
+   },
+   "reg": 361165,
+   "women": 182273,
+   "missing": 7562
+  },
+  "nyeri": {
+   "all": {
+    "est": 50.4,
+    "lo": 48.7,
+    "hi": 52.1
+   },
+   "fresh": {
+    "est": 51.4,
+    "lo": 45.7,
+    "hi": 57.1
+   },
+   "reg": 481632,
+   "women": 242878,
+   "missing": 8259
+  },
+  "kirinyaga": {
+   "all": {
+    "est": 49.7,
+    "lo": 48.3,
+    "hi": 51.0
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 47.9,
+    "hi": 56.0
+   },
+   "reg": 376001,
+   "women": 186716,
+   "missing": 8728
+  },
+  "muranga": {
+   "all": {
+    "est": 49.8,
+    "lo": 48.3,
+    "hi": 51.2
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 47.2,
+    "hi": 55.2
+   },
+   "reg": 620929,
+   "women": 309099,
+   "missing": 13958
+  },
+  "kiambu": {
+   "all": {
+    "est": 49.3,
+    "lo": 48.7,
+    "hi": 49.8
+   },
+   "fresh": {
+    "est": 52.3,
+    "lo": 50.4,
+    "hi": 54.1
+   },
+   "reg": 1275008,
+   "women": 628037,
+   "missing": 54522
+  },
+  "turkana": {
+   "all": {
+    "est": 42.6,
+    "lo": 38.5,
+    "hi": 46.8
+   },
+   "fresh": {
+    "est": 44.5,
+    "lo": 41.3,
+    "hi": 47.6
+   },
+   "reg": 238528,
+   "women": 101640,
+   "missing": 26171
   },
   "westpokot": {
    "all": {
@@ -849,10 +358,6589 @@
    },
    "reg": 220026,
    "women": 107444,
-   "missing": 11177,
-   "cov": 72.4,
-   "eligW": 155835,
-   "eligM": 147901
+   "missing": 11177
+  },
+  "samburu": {
+   "all": {
+    "est": 46.3,
+    "lo": 44.4,
+    "hi": 48.3
+   },
+   "fresh": {
+    "est": 48.1,
+    "lo": 46.1,
+    "hi": 50.0
+   },
+   "reg": 100014,
+   "women": 46330,
+   "missing": 6965
+  },
+  "transnzoia": {
+   "all": {
+    "est": 48.6,
+    "lo": 47.4,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 50.5,
+    "lo": 48.4,
+    "hi": 52.5
+   },
+   "reg": 398981,
+   "women": 193765,
+   "missing": 22196
+  },
+  "uasingishu": {
+   "all": {
+    "est": 47.4,
+    "lo": 46.1,
+    "hi": 48.8
+   },
+   "fresh": {
+    "est": 50.3,
+    "lo": 48.1,
+    "hi": 52.5
+   },
+   "reg": 506138,
+   "women": 240061,
+   "missing": 29086
+  },
+  "elgeyomarakwet": {
+   "all": {
+    "est": 48.6,
+    "lo": 47.7,
+    "hi": 49.5
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 48.3,
+    "hi": 52.9
+   },
+   "reg": 213884,
+   "women": 103971,
+   "missing": 6937
+  },
+  "nandi": {
+   "all": {
+    "est": 48.4,
+    "lo": 47.8,
+    "hi": 49.0
+   },
+   "fresh": {
+    "est": 50.5,
+    "lo": 48.5,
+    "hi": 52.4
+   },
+   "reg": 406288,
+   "women": 196661,
+   "missing": 17700
+  },
+  "baringo": {
+   "all": {
+    "est": 48.1,
+    "lo": 47.5,
+    "hi": 48.7
+   },
+   "fresh": {
+    "est": 49.6,
+    "lo": 47.7,
+    "hi": 51.4
+   },
+   "reg": 281053,
+   "women": 135100,
+   "missing": 12013
+  },
+  "laikipia": {
+   "all": {
+    "est": 48.8,
+    "lo": 47.9,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 48.1,
+    "hi": 52.9
+   },
+   "reg": 263012,
+   "women": 128294,
+   "missing": 8520
+  },
+  "nakuru": {
+   "all": {
+    "est": 48.7,
+    "lo": 48.0,
+    "hi": 49.3
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 48.9,
+    "hi": 52.9
+   },
+   "reg": 1054856,
+   "women": 513526,
+   "missing": 40286
+  },
+  "narok": {
+   "all": {
+    "est": 47.4,
+    "lo": 46.0,
+    "hi": 48.9
+   },
+   "fresh": {
+    "est": 49.4,
+    "lo": 47.3,
+    "hi": 51.3
+   },
+   "reg": 398784,
+   "women": 189203,
+   "missing": 24230
+  },
+  "kajiado": {
+   "all": {
+    "est": 47.3,
+    "lo": 45.9,
+    "hi": 48.8
+   },
+   "fresh": {
+    "est": 50.5,
+    "lo": 48.3,
+    "hi": 52.8
+   },
+   "reg": 463273,
+   "women": 219216,
+   "missing": 27975
+  },
+  "kericho": {
+   "all": {
+    "est": 48.4,
+    "lo": 47.7,
+    "hi": 49.0
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 48.6,
+    "hi": 52.5
+   },
+   "reg": 428067,
+   "women": 207076,
+   "missing": 16296
+  },
+  "bomet": {
+   "all": {
+    "est": 48.8,
+    "lo": 48.0,
+    "hi": 49.6
+   },
+   "fresh": {
+    "est": 50.7,
+    "lo": 48.7,
+    "hi": 52.7
+   },
+   "reg": 376985,
+   "women": 183953,
+   "missing": 18012
+  },
+  "kakamega": {
+   "all": {
+    "est": 51.3,
+    "lo": 50.7,
+    "hi": 52.0
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 50.2,
+    "hi": 54.0
+   },
+   "reg": 844551,
+   "women": 433454,
+   "missing": 34339
+  },
+  "vihiga": {
+   "all": {
+    "est": 51.8,
+    "lo": 50.4,
+    "hi": 53.2
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 48.8,
+    "hi": 55.2
+   },
+   "reg": 310043,
+   "women": 160651,
+   "missing": 7680
+  },
+  "bungoma": {
+   "all": {
+    "est": 49.6,
+    "lo": 48.4,
+    "hi": 50.9
+   },
+   "fresh": {
+    "est": 51.0,
+    "lo": 48.9,
+    "hi": 53.1
+   },
+   "reg": 646598,
+   "women": 320799,
+   "missing": 37885
+  },
+  "busia": {
+   "all": {
+    "est": 52.0,
+    "lo": 51.1,
+    "hi": 52.9
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 50.1,
+    "hi": 54.6
+   },
+   "reg": 416756,
+   "women": 216830,
+   "missing": 14614
+  },
+  "siaya": {
+   "all": {
+    "est": 53.6,
+    "lo": 51.8,
+    "hi": 55.4
+   },
+   "fresh": {
+    "est": 51.4,
+    "lo": 46.7,
+    "hi": 56.0
+   },
+   "reg": 533595,
+   "women": 286147,
+   "missing": 8286
+  },
+  "kisumu": {
+   "all": {
+    "est": 51.1,
+    "lo": 49.7,
+    "hi": 52.5
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 48.6,
+    "hi": 55.3
+   },
+   "reg": 606754,
+   "women": 310177,
+   "missing": 14632
+  },
+  "homabay": {
+   "all": {
+    "est": 53.2,
+    "lo": 51.7,
+    "hi": 54.7
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 48.3,
+    "hi": 55.0
+   },
+   "reg": 551071,
+   "women": 293140,
+   "missing": 12393
+  },
+  "migori": {
+   "all": {
+    "est": 51.5,
+    "lo": 50.9,
+    "hi": 52.1
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 50.0,
+    "hi": 53.7
+   },
+   "reg": 469019,
+   "women": 241435,
+   "missing": 19565
+  },
+  "kisii": {
+   "all": {
+    "est": 52.4,
+    "lo": 51.2,
+    "hi": 53.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 49.3,
+    "hi": 54.8
+   },
+   "reg": 637010,
+   "women": 333739,
+   "missing": 18376
+  },
+  "nyamira": {
+   "all": {
+    "est": 52.4,
+    "lo": 50.9,
+    "hi": 53.8
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 48.0,
+    "hi": 55.0
+   },
+   "reg": 323283,
+   "women": 169273,
+   "missing": 7226
+  },
+  "nairobi": {
+   "all": {
+    "est": 48.2,
+    "lo": 47.5,
+    "hi": 48.9
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 49.9,
+    "hi": 54.2
+   },
+   "reg": 2415310,
+   "women": 1165156,
+   "missing": 88560
   }
+ },
+ "constituencies": [
+  {
+   "county": "mombasa",
+   "name": "CHANGAMWE",
+   "reg": 93561,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 46.7,
+    "lo": 44.3,
+    "hi": 49.2
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 46.3,
+    "hi": 56.1
+   },
+   "women": 43731,
+   "missing": 295
+  },
+  {
+   "county": "mombasa",
+   "name": "JOMVU",
+   "reg": 75085,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 45.8,
+    "lo": 44.5,
+    "hi": 47.1
+   },
+   "fresh": {
+    "est": 51.3,
+    "lo": 49.3,
+    "hi": 53.1
+   },
+   "women": 34408,
+   "missing": 4283
+  },
+  {
+   "county": "mombasa",
+   "name": "KISAUNI",
+   "reg": 135276,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 46.7,
+    "lo": 45.4,
+    "hi": 48.0
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 49.9,
+    "hi": 53.8
+   },
+   "women": 63197,
+   "missing": 7823
+  },
+  {
+   "county": "mombasa",
+   "name": "NYALI",
+   "reg": 124253,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.6,
+    "lo": 46.8,
+    "hi": 48.5
+   },
+   "fresh": {
+    "est": 53.1,
+    "lo": 50.0,
+    "hi": 56.0
+   },
+   "women": 59161,
+   "missing": 4294
+  },
+  {
+   "county": "mombasa",
+   "name": "LIKONI",
+   "reg": 94764,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 44.2,
+    "lo": 41.4,
+    "hi": 47.0
+   },
+   "fresh": {
+    "est": 49.5,
+    "lo": 47.2,
+    "hi": 51.6
+   },
+   "women": 41898,
+   "missing": 8162
+  },
+  {
+   "county": "mombasa",
+   "name": "MVITA",
+   "reg": 118974,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.9,
+    "lo": 49.0,
+    "hi": 54.8
+   },
+   "fresh": {
+    "est": 49.8,
+    "lo": 46.0,
+    "hi": 53.5
+   },
+   "women": 61712,
+   "missing": 0
+  },
+  {
+   "county": "kwale",
+   "name": "MSAMBWENI",
+   "reg": 82261,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.4,
+    "lo": 46.5,
+    "hi": 48.3
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 48.3,
+    "hi": 52.8
+   },
+   "women": 39017,
+   "missing": 3833
+  },
+  {
+   "county": "kwale",
+   "name": "LUNGALUNGA",
+   "reg": 64854,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.0,
+    "lo": 47.0,
+    "hi": 51.0
+   },
+   "fresh": {
+    "est": 49.9,
+    "lo": 47.9,
+    "hi": 51.9
+   },
+   "women": 31786,
+   "missing": 4709
+  },
+  {
+   "county": "kwale",
+   "name": "MATUGA",
+   "reg": 83015,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.4,
+    "lo": 48.6,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 51.1,
+    "lo": 48.9,
+    "hi": 53.2
+   },
+   "women": 41018,
+   "missing": 3925
+  },
+  {
+   "county": "kwale",
+   "name": "KINANGO",
+   "reg": 98123,
+   "grouped": true,
+   "group": [
+    "KINANGO"
+   ],
+   "all": {
+    "est": 50.6,
+    "lo": 47.8,
+    "hi": 53.4
+   },
+   "fresh": {
+    "est": 51.1,
+    "lo": 48.0,
+    "hi": 54.1
+   },
+   "women": 49676,
+   "missing": 6899
+  },
+  {
+   "county": "kilifi",
+   "name": "KILIFI SOUTH",
+   "reg": 97696,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.9,
+    "lo": 48.2,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 52.6,
+    "lo": 49.8,
+    "hi": 55.2
+   },
+   "women": 47792,
+   "missing": 4884
+  },
+  {
+   "county": "kilifi",
+   "name": "KALOLENI",
+   "reg": 73009,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.6,
+    "lo": 49.0,
+    "hi": 52.2
+   },
+   "fresh": {
+    "est": 52.8,
+    "lo": 49.9,
+    "hi": 55.5
+   },
+   "women": 36940,
+   "missing": 5239
+  },
+  {
+   "county": "kilifi",
+   "name": "RABAI",
+   "reg": 59165,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.8,
+    "lo": 50.0,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 53.5,
+    "lo": 51.3,
+    "hi": 55.6
+   },
+   "women": 30040,
+   "missing": 2386
+  },
+  {
+   "county": "kilifi",
+   "name": "GANZE",
+   "reg": 67257,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 55.9,
+    "lo": 54.4,
+    "hi": 57.4
+   },
+   "fresh": {
+    "est": 52.9,
+    "lo": 50.1,
+    "hi": 55.5
+   },
+   "women": 37579,
+   "missing": 1804
+  },
+  {
+   "county": "kilifi",
+   "name": "MALINDI",
+   "reg": 94605,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 45.8,
+    "lo": 41.5,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 49.0,
+    "lo": 46.5,
+    "hi": 51.3
+   },
+   "women": 43307,
+   "missing": 11788
+  },
+  {
+   "county": "kilifi",
+   "name": "MAGARINI",
+   "reg": 80128,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.4,
+    "lo": 49.9,
+    "hi": 51.0
+   },
+   "fresh": {
+    "est": 52.5,
+    "lo": 50.0,
+    "hi": 54.9
+   },
+   "women": 40424,
+   "missing": 3655
+  },
+  {
+   "county": "kilifi",
+   "name": "KILIFI NORTH",
+   "reg": 116742,
+   "grouped": true,
+   "group": [
+    "KILIFI NORTH"
+   ],
+   "all": {
+    "est": 50.6,
+    "lo": 48.9,
+    "hi": 52.4
+   },
+   "fresh": {
+    "est": 53.1,
+    "lo": 49.4,
+    "hi": 56.7
+   },
+   "women": 59113,
+   "missing": 6076
+  },
+  {
+   "county": "tanariver",
+   "name": "GARSEN",
+   "reg": 55453,
+   "grouped": true,
+   "group": [
+    "GARSEN",
+    "GALOLE",
+    "BURA"
+   ],
+   "all": {
+    "est": 49.5,
+    "lo": 47.1,
+    "hi": 51.9
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 45.9,
+    "hi": 54.2
+   },
+   "women": 27428,
+   "missing": 1283
+  },
+  {
+   "county": "tanariver",
+   "name": "GALOLE",
+   "reg": 39965,
+   "grouped": true,
+   "group": [
+    "GARSEN",
+    "GALOLE",
+    "BURA"
+   ],
+   "all": {
+    "est": 49.5,
+    "lo": 47.1,
+    "hi": 51.9
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 45.9,
+    "hi": 54.2
+   },
+   "women": 19767,
+   "missing": 925
+  },
+  {
+   "county": "tanariver",
+   "name": "BURA",
+   "reg": 45678,
+   "grouped": true,
+   "group": [
+    "GARSEN",
+    "GALOLE",
+    "BURA"
+   ],
+   "all": {
+    "est": 49.5,
+    "lo": 47.1,
+    "hi": 51.9
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 45.9,
+    "hi": 54.2
+   },
+   "women": 22593,
+   "missing": 1057
+  },
+  {
+   "county": "lamu",
+   "name": "LAMU WEST",
+   "reg": 59406,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 44.2,
+    "lo": 43.2,
+    "hi": 45.3
+   },
+   "fresh": {
+    "est": 48.2,
+    "lo": 42.0,
+    "hi": 54.2
+   },
+   "women": 26286,
+   "missing": 1722
+  },
+  {
+   "county": "lamu",
+   "name": "LAMU EAST",
+   "reg": 22047,
+   "grouped": true,
+   "group": [
+    "LAMU EAST"
+   ],
+   "all": {
+    "est": 48.4,
+    "lo": 43.3,
+    "hi": 53.5
+   },
+   "fresh": {
+    "est": 49.4,
+    "lo": 46.5,
+    "hi": 52.2
+   },
+   "women": 10668,
+   "missing": 0
+  },
+  {
+   "county": "taitataveta",
+   "name": "TAVETA",
+   "reg": 41031,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 44.4,
+    "lo": 43.2,
+    "hi": 45.6
+   },
+   "fresh": {
+    "est": 48.3,
+    "lo": 45.8,
+    "hi": 50.7
+   },
+   "women": 18216,
+   "missing": 2190
+  },
+  {
+   "county": "taitataveta",
+   "name": "MWATATE",
+   "reg": 44411,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.4,
+    "lo": 46.4,
+    "hi": 48.3
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 48.3,
+    "hi": 52.9
+   },
+   "women": 21035,
+   "missing": 1424
+  },
+  {
+   "county": "taitataveta",
+   "name": "VOI",
+   "reg": 61377,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.1,
+    "lo": 47.1,
+    "hi": 49.1
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 49.3,
+    "hi": 54.1
+   },
+   "women": 29530,
+   "missing": 1980
+  },
+  {
+   "county": "taitataveta",
+   "name": "WUNDANYI",
+   "reg": 35008,
+   "grouped": true,
+   "group": [
+    "WUNDANYI"
+   ],
+   "all": {
+    "est": 48.5,
+    "lo": 45.6,
+    "hi": 51.5
+   },
+   "fresh": {
+    "est": 50.2,
+    "lo": 42.9,
+    "hi": 57.6
+   },
+   "women": 16996,
+   "missing": 482
+  },
+  {
+   "county": "garissa",
+   "name": "DADAAB",
+   "reg": 38185,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 38.4,
+    "lo": 32.5,
+    "hi": 44.6
+   },
+   "fresh": {
+    "est": 40.1,
+    "lo": 35.3,
+    "hi": 44.9
+   },
+   "women": 14672,
+   "missing": 5436
+  },
+  {
+   "county": "garissa",
+   "name": "FAFI",
+   "reg": 27335,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 38.1,
+    "lo": 32.4,
+    "hi": 44.0
+   },
+   "fresh": {
+    "est": 39.8,
+    "lo": 35.1,
+    "hi": 44.4
+   },
+   "women": 10413,
+   "missing": 3724
+  },
+  {
+   "county": "garissa",
+   "name": "IJARA",
+   "reg": 29666,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 35.2,
+    "lo": 30.7,
+    "hi": 39.9
+   },
+   "fresh": {
+    "est": 36.1,
+    "lo": 32.4,
+    "hi": 39.8
+   },
+   "women": 10444,
+   "missing": 3121
+  },
+  {
+   "county": "garissa",
+   "name": "GARISSA TOWNSHIP",
+   "reg": 53253,
+   "grouped": true,
+   "group": [
+    "GARISSA TOWNSHIP",
+    "BALAMBALA",
+    "LAGDERA"
+   ],
+   "all": {
+    "est": 40.3,
+    "lo": 35.8,
+    "hi": 44.8
+   },
+   "fresh": {
+    "est": 41.7,
+    "lo": 38.3,
+    "hi": 45.0
+   },
+   "women": 21442,
+   "missing": 4883
+  },
+  {
+   "county": "garissa",
+   "name": "BALAMBALA",
+   "reg": 26085,
+   "grouped": true,
+   "group": [
+    "GARISSA TOWNSHIP",
+    "BALAMBALA",
+    "LAGDERA"
+   ],
+   "all": {
+    "est": 40.3,
+    "lo": 35.8,
+    "hi": 44.8
+   },
+   "fresh": {
+    "est": 41.7,
+    "lo": 38.3,
+    "hi": 45.0
+   },
+   "women": 10503,
+   "missing": 2392
+  },
+  {
+   "county": "garissa",
+   "name": "LAGDERA",
+   "reg": 26949,
+   "grouped": true,
+   "group": [
+    "GARISSA TOWNSHIP",
+    "BALAMBALA",
+    "LAGDERA"
+   ],
+   "all": {
+    "est": 40.3,
+    "lo": 35.8,
+    "hi": 44.8
+   },
+   "fresh": {
+    "est": 41.7,
+    "lo": 38.3,
+    "hi": 45.0
+   },
+   "women": 10851,
+   "missing": 2471
+  },
+  {
+   "county": "wajir",
+   "name": "WAJIR EAST",
+   "reg": 35794,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 41.8,
+    "lo": 39.7,
+    "hi": 44.0
+   },
+   "fresh": {
+    "est": 43.8,
+    "lo": 41.9,
+    "hi": 45.6
+   },
+   "women": 14978,
+   "missing": 2399
+  },
+  {
+   "county": "wajir",
+   "name": "WAJIR WEST",
+   "reg": 31334,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 39.8,
+    "lo": 36.9,
+    "hi": 42.7
+   },
+   "fresh": {
+    "est": 41.4,
+    "lo": 38.9,
+    "hi": 43.7
+   },
+   "women": 12463,
+   "missing": 2469
+  },
+  {
+   "county": "wajir",
+   "name": "ELDAS",
+   "reg": 23359,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 42.1,
+    "lo": 39.1,
+    "hi": 45.2
+   },
+   "fresh": {
+    "est": 44.6,
+    "lo": 42.1,
+    "hi": 46.9
+   },
+   "women": 9846,
+   "missing": 1988
+  },
+  {
+   "county": "wajir",
+   "name": "WAJIR NORTH",
+   "reg": 33927,
+   "grouped": true,
+   "group": [
+    "WAJIR NORTH",
+    "TARBAJ",
+    "WAJIR SOUTH"
+   ],
+   "all": {
+    "est": 41.2,
+    "lo": 36.8,
+    "hi": 45.8
+   },
+   "fresh": {
+    "est": 42.5,
+    "lo": 38.8,
+    "hi": 46.2
+   },
+   "women": 13991,
+   "missing": 3178
+  },
+  {
+   "county": "wajir",
+   "name": "TARBAJ",
+   "reg": 25267,
+   "grouped": true,
+   "group": [
+    "WAJIR NORTH",
+    "TARBAJ",
+    "WAJIR SOUTH"
+   ],
+   "all": {
+    "est": 41.2,
+    "lo": 36.8,
+    "hi": 45.8
+   },
+   "fresh": {
+    "est": 42.5,
+    "lo": 38.8,
+    "hi": 46.2
+   },
+   "women": 10419,
+   "missing": 2367
+  },
+  {
+   "county": "wajir",
+   "name": "WAJIR SOUTH",
+   "reg": 58077,
+   "grouped": true,
+   "group": [
+    "WAJIR NORTH",
+    "TARBAJ",
+    "WAJIR SOUTH"
+   ],
+   "all": {
+    "est": 41.2,
+    "lo": 36.8,
+    "hi": 45.8
+   },
+   "fresh": {
+    "est": 42.5,
+    "lo": 38.8,
+    "hi": 46.2
+   },
+   "women": 23949,
+   "missing": 5440
+  },
+  {
+   "county": "mandera",
+   "name": "MANDERA NORTH",
+   "reg": 45216,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 42.8,
+    "lo": 41.5,
+    "hi": 44.0
+   },
+   "fresh": {
+    "est": 42.8,
+    "lo": 40.6,
+    "hi": 44.9
+   },
+   "women": 19335,
+   "missing": 2141
+  },
+  {
+   "county": "mandera",
+   "name": "MANDERA EAST",
+   "reg": 48219,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 43.6,
+    "lo": 41.2,
+    "hi": 46.1
+   },
+   "fresh": {
+    "est": 45.1,
+    "lo": 43.2,
+    "hi": 46.9
+   },
+   "women": 21044,
+   "missing": 3519
+  },
+  {
+   "county": "mandera",
+   "name": "LAFEY",
+   "reg": 18564,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 43.3,
+    "lo": 39.0,
+    "hi": 47.6
+   },
+   "fresh": {
+    "est": 45.9,
+    "lo": 42.6,
+    "hi": 49.0
+   },
+   "women": 8032,
+   "missing": 2054
+  },
+  {
+   "county": "mandera",
+   "name": "MANDERA WEST",
+   "reg": 37637,
+   "grouped": true,
+   "group": [
+    "MANDERA WEST",
+    "BANISSA",
+    "MANDERA SOUTH"
+   ],
+   "all": {
+    "est": 44.1,
+    "lo": 39.6,
+    "hi": 48.7
+   },
+   "fresh": {
+    "est": 45.6,
+    "lo": 41.9,
+    "hi": 49.2
+   },
+   "women": 16610,
+   "missing": 3658
+  },
+  {
+   "county": "mandera",
+   "name": "BANISSA",
+   "reg": 32703,
+   "grouped": true,
+   "group": [
+    "MANDERA WEST",
+    "BANISSA",
+    "MANDERA SOUTH"
+   ],
+   "all": {
+    "est": 44.1,
+    "lo": 39.6,
+    "hi": 48.7
+   },
+   "fresh": {
+    "est": 45.6,
+    "lo": 41.9,
+    "hi": 49.2
+   },
+   "women": 14432,
+   "missing": 3179
+  },
+  {
+   "county": "mandera",
+   "name": "MANDERA SOUTH",
+   "reg": 34691,
+   "grouped": true,
+   "group": [
+    "MANDERA WEST",
+    "BANISSA",
+    "MANDERA SOUTH"
+   ],
+   "all": {
+    "est": 44.1,
+    "lo": 39.6,
+    "hi": 48.7
+   },
+   "fresh": {
+    "est": 45.6,
+    "lo": 41.9,
+    "hi": 49.2
+   },
+   "women": 15310,
+   "missing": 3372
+  },
+  {
+   "county": "marsabit",
+   "name": "NORTH HORR",
+   "reg": 36855,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 38.1,
+    "lo": 36.5,
+    "hi": 39.6
+   },
+   "fresh": {
+    "est": 40.3,
+    "lo": 36.8,
+    "hi": 43.8
+   },
+   "women": 14028,
+   "missing": 285
+  },
+  {
+   "county": "marsabit",
+   "name": "MOYALE",
+   "reg": 66402,
+   "grouped": true,
+   "group": [
+    "MOYALE",
+    "SAKU",
+    "LAISAMIS"
+   ],
+   "all": {
+    "est": 44.3,
+    "lo": 41.5,
+    "hi": 47.2
+   },
+   "fresh": {
+    "est": 46.2,
+    "lo": 42.9,
+    "hi": 49.5
+   },
+   "women": 29447,
+   "missing": 3731
+  },
+  {
+   "county": "marsabit",
+   "name": "SAKU",
+   "reg": 30209,
+   "grouped": true,
+   "group": [
+    "MOYALE",
+    "SAKU",
+    "LAISAMIS"
+   ],
+   "all": {
+    "est": 44.3,
+    "lo": 41.5,
+    "hi": 47.2
+   },
+   "fresh": {
+    "est": 46.2,
+    "lo": 42.9,
+    "hi": 49.5
+   },
+   "women": 13397,
+   "missing": 1697
+  },
+  {
+   "county": "marsabit",
+   "name": "LAISAMIS",
+   "reg": 33446,
+   "grouped": true,
+   "group": [
+    "MOYALE",
+    "SAKU",
+    "LAISAMIS"
+   ],
+   "all": {
+    "est": 44.3,
+    "lo": 41.5,
+    "hi": 47.2
+   },
+   "fresh": {
+    "est": 46.2,
+    "lo": 42.9,
+    "hi": 49.5
+   },
+   "women": 14832,
+   "missing": 1879
+  },
+  {
+   "county": "isiolo",
+   "name": "ISIOLO NORTH",
+   "reg": 67323,
+   "grouped": true,
+   "group": [
+    "ISIOLO NORTH",
+    "ISIOLO SOUTH"
+   ],
+   "all": {
+    "est": 43.6,
+    "lo": 40.4,
+    "hi": 46.9
+   },
+   "fresh": {
+    "est": 46.2,
+    "lo": 43.3,
+    "hi": 49.0
+   },
+   "women": 29371,
+   "missing": 4812
+  },
+  {
+   "county": "isiolo",
+   "name": "ISIOLO SOUTH",
+   "reg": 22181,
+   "grouped": true,
+   "group": [
+    "ISIOLO NORTH",
+    "ISIOLO SOUTH"
+   ],
+   "all": {
+    "est": 43.6,
+    "lo": 40.4,
+    "hi": 46.9
+   },
+   "fresh": {
+    "est": 46.2,
+    "lo": 43.3,
+    "hi": 49.0
+   },
+   "women": 9677,
+   "missing": 1585
+  },
+  {
+   "county": "meru",
+   "name": "IGEMBE SOUTH",
+   "reg": 77126,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.3,
+    "lo": 47.6,
+    "hi": 49.0
+   },
+   "fresh": {
+    "est": 51.3,
+    "lo": 49.3,
+    "hi": 53.3
+   },
+   "women": 37257,
+   "missing": 3437
+  },
+  {
+   "county": "meru",
+   "name": "IGEMBE CENTRAL",
+   "reg": 93434,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.0,
+    "lo": 45.7,
+    "hi": 48.3
+   },
+   "fresh": {
+    "est": 49.9,
+    "lo": 47.7,
+    "hi": 52.1
+   },
+   "women": 43891,
+   "missing": 5338
+  },
+  {
+   "county": "meru",
+   "name": "IGEMBE NORTH",
+   "reg": 77050,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.4,
+    "lo": 48.9,
+    "hi": 49.9
+   },
+   "fresh": {
+    "est": 51.4,
+    "lo": 49.5,
+    "hi": 53.3
+   },
+   "women": 38037,
+   "missing": 3238
+  },
+  {
+   "county": "meru",
+   "name": "TIGANIA WEST",
+   "reg": 70283,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.8,
+    "lo": 50.0,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 50.0,
+    "hi": 54.1
+   },
+   "women": 35707,
+   "missing": 2635
+  },
+  {
+   "county": "meru",
+   "name": "TIGANIA EAST",
+   "reg": 83527,
+   "grouped": true,
+   "group": [
+    "TIGANIA EAST",
+    "NORTH IMENTI",
+    "BUURI",
+    "CENTRAL IMENTI",
+    "SOUTH IMENTI"
+   ],
+   "all": {
+    "est": 48.5,
+    "lo": 46.8,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 48.3,
+    "hi": 54.2
+   },
+   "women": 40499,
+   "missing": 3198
+  },
+  {
+   "county": "meru",
+   "name": "NORTH IMENTI",
+   "reg": 96241,
+   "grouped": true,
+   "group": [
+    "TIGANIA EAST",
+    "NORTH IMENTI",
+    "BUURI",
+    "CENTRAL IMENTI",
+    "SOUTH IMENTI"
+   ],
+   "all": {
+    "est": 48.5,
+    "lo": 46.8,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 48.3,
+    "hi": 54.2
+   },
+   "women": 46664,
+   "missing": 3685
+  },
+  {
+   "county": "meru",
+   "name": "BUURI",
+   "reg": 82341,
+   "grouped": true,
+   "group": [
+    "TIGANIA EAST",
+    "NORTH IMENTI",
+    "BUURI",
+    "CENTRAL IMENTI",
+    "SOUTH IMENTI"
+   ],
+   "all": {
+    "est": 48.5,
+    "lo": 46.8,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 48.3,
+    "hi": 54.2
+   },
+   "women": 39924,
+   "missing": 3153
+  },
+  {
+   "county": "meru",
+   "name": "CENTRAL IMENTI",
+   "reg": 76495,
+   "grouped": true,
+   "group": [
+    "TIGANIA EAST",
+    "NORTH IMENTI",
+    "BUURI",
+    "CENTRAL IMENTI",
+    "SOUTH IMENTI"
+   ],
+   "all": {
+    "est": 48.5,
+    "lo": 46.8,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 48.3,
+    "hi": 54.2
+   },
+   "women": 37090,
+   "missing": 2929
+  },
+  {
+   "county": "meru",
+   "name": "SOUTH IMENTI",
+   "reg": 115642,
+   "grouped": true,
+   "group": [
+    "TIGANIA EAST",
+    "NORTH IMENTI",
+    "BUURI",
+    "CENTRAL IMENTI",
+    "SOUTH IMENTI"
+   ],
+   "all": {
+    "est": 48.5,
+    "lo": 46.8,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 48.3,
+    "hi": 54.2
+   },
+   "women": 56070,
+   "missing": 4428
+  },
+  {
+   "county": "tharakanithi",
+   "name": "MAARA",
+   "reg": 73248,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.0,
+    "lo": 47.3,
+    "hi": 50.8
+   },
+   "fresh": {
+    "est": 51.0,
+    "lo": 45.1,
+    "hi": 56.9
+   },
+   "women": 35925,
+   "missing": 1095
+  },
+  {
+   "county": "tharakanithi",
+   "name": "CHUKA/IGAMBANG'OMBE",
+   "reg": 84674,
+   "grouped": true,
+   "group": [
+    "CHUKA/IGAMBANG'OMBE",
+    "THARAKA"
+   ],
+   "all": {
+    "est": 50.8,
+    "lo": 48.3,
+    "hi": 53.3
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 46.6,
+    "hi": 56.4
+   },
+   "women": 42991,
+   "missing": 1801
+  },
+  {
+   "county": "tharakanithi",
+   "name": "THARAKA",
+   "reg": 74010,
+   "grouped": true,
+   "group": [
+    "CHUKA/IGAMBANG'OMBE",
+    "THARAKA"
+   ],
+   "all": {
+    "est": 50.8,
+    "lo": 48.3,
+    "hi": 53.3
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 46.6,
+    "hi": 56.4
+   },
+   "women": 37577,
+   "missing": 1574
+  },
+  {
+   "county": "embu",
+   "name": "MBEERE SOUTH",
+   "reg": 77264,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 46.2,
+    "lo": 45.2,
+    "hi": 47.3
+   },
+   "fresh": {
+    "est": 49.4,
+    "lo": 47.1,
+    "hi": 51.7
+   },
+   "women": 35714,
+   "missing": 4003
+  },
+  {
+   "county": "embu",
+   "name": "MBEERE NORTH",
+   "reg": 55124,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.5,
+    "lo": 48.8,
+    "hi": 50.3
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 49.8,
+    "hi": 53.6
+   },
+   "women": 27311,
+   "missing": 2112
+  },
+  {
+   "county": "embu",
+   "name": "MANYATTA",
+   "reg": 106588,
+   "grouped": true,
+   "group": [
+    "MANYATTA",
+    "RUNYENJES"
+   ],
+   "all": {
+    "est": 49.1,
+    "lo": 47.0,
+    "hi": 51.3
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 47.9,
+    "hi": 56.0
+   },
+   "women": 52363,
+   "missing": 3073
+  },
+  {
+   "county": "embu",
+   "name": "RUNYENJES",
+   "reg": 95326,
+   "grouped": true,
+   "group": [
+    "MANYATTA",
+    "RUNYENJES"
+   ],
+   "all": {
+    "est": 49.1,
+    "lo": 47.0,
+    "hi": 51.3
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 47.9,
+    "hi": 56.0
+   },
+   "women": 46831,
+   "missing": 2748
+  },
+  {
+   "county": "kitui",
+   "name": "MWINGI CENTRAL",
+   "reg": 74231,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 53.9,
+    "lo": 50.8,
+    "hi": 57.0
+   },
+   "fresh": {
+    "est": 48.7,
+    "lo": 44.8,
+    "hi": 52.6
+   },
+   "women": 40026,
+   "missing": 0
+  },
+  {
+   "county": "kitui",
+   "name": "KITUI CENTRAL",
+   "reg": 77764,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.0,
+    "lo": 49.0,
+    "hi": 55.0
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 46.2,
+    "hi": 53.9
+   },
+   "women": 40445,
+   "missing": 0
+  },
+  {
+   "county": "kitui",
+   "name": "MWINGI NORTH",
+   "reg": 68829,
+   "grouped": true,
+   "group": [
+    "MWINGI NORTH",
+    "MWINGI WEST",
+    "KITUI WEST",
+    "KITUI RURAL",
+    "KITUI EAST",
+    "KITUI SOUTH"
+   ],
+   "all": {
+    "est": 50.3,
+    "lo": 47.8,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 48.8,
+    "hi": 54.8
+   },
+   "women": 34633,
+   "missing": 4344
+  },
+  {
+   "county": "kitui",
+   "name": "MWINGI WEST",
+   "reg": 57138,
+   "grouped": true,
+   "group": [
+    "MWINGI NORTH",
+    "MWINGI WEST",
+    "KITUI WEST",
+    "KITUI RURAL",
+    "KITUI EAST",
+    "KITUI SOUTH"
+   ],
+   "all": {
+    "est": 50.3,
+    "lo": 47.8,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 48.8,
+    "hi": 54.8
+   },
+   "women": 28751,
+   "missing": 3606
+  },
+  {
+   "county": "kitui",
+   "name": "KITUI WEST",
+   "reg": 59047,
+   "grouped": true,
+   "group": [
+    "MWINGI NORTH",
+    "MWINGI WEST",
+    "KITUI WEST",
+    "KITUI RURAL",
+    "KITUI EAST",
+    "KITUI SOUTH"
+   ],
+   "all": {
+    "est": 50.3,
+    "lo": 47.8,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 48.8,
+    "hi": 54.8
+   },
+   "women": 29711,
+   "missing": 3727
+  },
+  {
+   "county": "kitui",
+   "name": "KITUI RURAL",
+   "reg": 55000,
+   "grouped": true,
+   "group": [
+    "MWINGI NORTH",
+    "MWINGI WEST",
+    "KITUI WEST",
+    "KITUI RURAL",
+    "KITUI EAST",
+    "KITUI SOUTH"
+   ],
+   "all": {
+    "est": 50.3,
+    "lo": 47.8,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 48.8,
+    "hi": 54.8
+   },
+   "women": 27675,
+   "missing": 3471
+  },
+  {
+   "county": "kitui",
+   "name": "KITUI EAST",
+   "reg": 65377,
+   "grouped": true,
+   "group": [
+    "MWINGI NORTH",
+    "MWINGI WEST",
+    "KITUI WEST",
+    "KITUI RURAL",
+    "KITUI EAST",
+    "KITUI SOUTH"
+   ],
+   "all": {
+    "est": 50.3,
+    "lo": 47.8,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 48.8,
+    "hi": 54.8
+   },
+   "women": 32896,
+   "missing": 4126
+  },
+  {
+   "county": "kitui",
+   "name": "KITUI SOUTH",
+   "reg": 75372,
+   "grouped": true,
+   "group": [
+    "MWINGI NORTH",
+    "MWINGI WEST",
+    "KITUI WEST",
+    "KITUI RURAL",
+    "KITUI EAST",
+    "KITUI SOUTH"
+   ],
+   "all": {
+    "est": 50.3,
+    "lo": 47.8,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 48.8,
+    "hi": 54.8
+   },
+   "women": 37926,
+   "missing": 4757
+  },
+  {
+   "county": "machakos",
+   "name": "MASINGA",
+   "reg": 68879,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.8,
+    "lo": 47.9,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 51.1,
+    "lo": 48.8,
+    "hi": 53.3
+   },
+   "women": 33618,
+   "missing": 3509
+  },
+  {
+   "county": "machakos",
+   "name": "YATTA",
+   "reg": 82397,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.3,
+    "lo": 47.4,
+    "hi": 49.3
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 48.9,
+    "hi": 53.5
+   },
+   "women": 39825,
+   "missing": 4256
+  },
+  {
+   "county": "machakos",
+   "name": "KANGUNDO",
+   "reg": 60796,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.0,
+    "lo": 48.2,
+    "hi": 51.8
+   },
+   "fresh": {
+    "est": 51.0,
+    "lo": 45.6,
+    "hi": 56.4
+   },
+   "women": 30405,
+   "missing": 1028
+  },
+  {
+   "county": "machakos",
+   "name": "MATUNGULU",
+   "reg": 75841,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.1,
+    "lo": 45.9,
+    "hi": 48.3
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 47.9,
+    "hi": 52.7
+   },
+   "women": 35689,
+   "missing": 4236
+  },
+  {
+   "county": "machakos",
+   "name": "KATHIANI",
+   "reg": 60224,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.3,
+    "lo": 49.4,
+    "hi": 51.3
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 49.3,
+    "hi": 53.9
+   },
+   "women": 30321,
+   "missing": 2062
+  },
+  {
+   "county": "machakos",
+   "name": "MWALA",
+   "reg": 89898,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.5,
+    "lo": 47.7,
+    "hi": 49.4
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 48.6,
+    "hi": 53.1
+   },
+   "women": 43638,
+   "missing": 4510
+  },
+  {
+   "county": "machakos",
+   "name": "MAVOKO",
+   "reg": 132163,
+   "grouped": true,
+   "group": [
+    "MAVOKO",
+    "MACHAKOS TOWN"
+   ],
+   "all": {
+    "est": 46.1,
+    "lo": 43.4,
+    "hi": 48.8
+   },
+   "fresh": {
+    "est": 49.9,
+    "lo": 46.4,
+    "hi": 53.5
+   },
+   "women": 60907,
+   "missing": 8712
+  },
+  {
+   "county": "machakos",
+   "name": "MACHAKOS TOWN",
+   "reg": 117367,
+   "grouped": true,
+   "group": [
+    "MAVOKO",
+    "MACHAKOS TOWN"
+   ],
+   "all": {
+    "est": 46.1,
+    "lo": 43.4,
+    "hi": 48.8
+   },
+   "fresh": {
+    "est": 49.9,
+    "lo": 46.4,
+    "hi": 53.5
+   },
+   "women": 54089,
+   "missing": 7736
+  },
+  {
+   "county": "makueni",
+   "name": "MBOONI",
+   "reg": 96029,
+   "grouped": true,
+   "group": [
+    "MBOONI",
+    "KILOME",
+    "KAITI",
+    "MAKUENI",
+    "KIBWEZI WEST",
+    "KIBWEZI EAST"
+   ],
+   "all": {
+    "est": 48.7,
+    "lo": 47.0,
+    "hi": 50.4
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 47.7,
+    "hi": 53.7
+   },
+   "women": 46775,
+   "missing": 4431
+  },
+  {
+   "county": "makueni",
+   "name": "KILOME",
+   "reg": 59178,
+   "grouped": true,
+   "group": [
+    "MBOONI",
+    "KILOME",
+    "KAITI",
+    "MAKUENI",
+    "KIBWEZI WEST",
+    "KIBWEZI EAST"
+   ],
+   "all": {
+    "est": 48.7,
+    "lo": 47.0,
+    "hi": 50.4
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 47.7,
+    "hi": 53.7
+   },
+   "women": 28825,
+   "missing": 2731
+  },
+  {
+   "county": "makueni",
+   "name": "KAITI",
+   "reg": 65188,
+   "grouped": true,
+   "group": [
+    "MBOONI",
+    "KILOME",
+    "KAITI",
+    "MAKUENI",
+    "KIBWEZI WEST",
+    "KIBWEZI EAST"
+   ],
+   "all": {
+    "est": 48.7,
+    "lo": 47.0,
+    "hi": 50.4
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 47.7,
+    "hi": 53.7
+   },
+   "women": 31753,
+   "missing": 3008
+  },
+  {
+   "county": "makueni",
+   "name": "MAKUENI",
+   "reg": 102712,
+   "grouped": true,
+   "group": [
+    "MBOONI",
+    "KILOME",
+    "KAITI",
+    "MAKUENI",
+    "KIBWEZI WEST",
+    "KIBWEZI EAST"
+   ],
+   "all": {
+    "est": 48.7,
+    "lo": 47.0,
+    "hi": 50.4
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 47.7,
+    "hi": 53.7
+   },
+   "women": 50030,
+   "missing": 4739
+  },
+  {
+   "county": "makueni",
+   "name": "KIBWEZI WEST",
+   "reg": 91554,
+   "grouped": true,
+   "group": [
+    "MBOONI",
+    "KILOME",
+    "KAITI",
+    "MAKUENI",
+    "KIBWEZI WEST",
+    "KIBWEZI EAST"
+   ],
+   "all": {
+    "est": 48.7,
+    "lo": 47.0,
+    "hi": 50.4
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 47.7,
+    "hi": 53.7
+   },
+   "women": 44595,
+   "missing": 4225
+  },
+  {
+   "county": "makueni",
+   "name": "KIBWEZI EAST",
+   "reg": 64740,
+   "grouped": true,
+   "group": [
+    "MBOONI",
+    "KILOME",
+    "KAITI",
+    "MAKUENI",
+    "KIBWEZI WEST",
+    "KIBWEZI EAST"
+   ],
+   "all": {
+    "est": 48.7,
+    "lo": 47.0,
+    "hi": 50.4
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 47.7,
+    "hi": 53.7
+   },
+   "women": 31534,
+   "missing": 2987
+  },
+  {
+   "county": "nyandarua",
+   "name": "KIPIPIRI",
+   "reg": 54628,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.9,
+    "lo": 49.1,
+    "hi": 52.7
+   },
+   "fresh": {
+    "est": 50.2,
+    "lo": 45.2,
+    "hi": 55.2
+   },
+   "women": 27821,
+   "missing": 837
+  },
+  {
+   "county": "nyandarua",
+   "name": "KINANGOP",
+   "reg": 115547,
+   "grouped": true,
+   "group": [
+    "KINANGOP",
+    "OL KALOU",
+    "OL JOROK",
+    "NDARAGWA"
+   ],
+   "all": {
+    "est": 50.4,
+    "lo": 47.9,
+    "hi": 52.9
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 46.0,
+    "hi": 55.6
+   },
+   "women": 58219,
+   "missing": 2538
+  },
+  {
+   "county": "nyandarua",
+   "name": "OL KALOU",
+   "reg": 72997,
+   "grouped": true,
+   "group": [
+    "KINANGOP",
+    "OL KALOU",
+    "OL JOROK",
+    "NDARAGWA"
+   ],
+   "all": {
+    "est": 50.4,
+    "lo": 47.9,
+    "hi": 52.9
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 46.0,
+    "hi": 55.6
+   },
+   "women": 36780,
+   "missing": 1603
+  },
+  {
+   "county": "nyandarua",
+   "name": "OL JOROK",
+   "reg": 60147,
+   "grouped": true,
+   "group": [
+    "KINANGOP",
+    "OL KALOU",
+    "OL JOROK",
+    "NDARAGWA"
+   ],
+   "all": {
+    "est": 50.4,
+    "lo": 47.9,
+    "hi": 52.9
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 46.0,
+    "hi": 55.6
+   },
+   "women": 30306,
+   "missing": 1321
+  },
+  {
+   "county": "nyandarua",
+   "name": "NDARAGWA",
+   "reg": 57846,
+   "grouped": true,
+   "group": [
+    "KINANGOP",
+    "OL KALOU",
+    "OL JOROK",
+    "NDARAGWA"
+   ],
+   "all": {
+    "est": 50.4,
+    "lo": 47.9,
+    "hi": 52.9
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 46.0,
+    "hi": 55.6
+   },
+   "women": 29146,
+   "missing": 1271
+  },
+  {
+   "county": "nyeri",
+   "name": "TETU",
+   "reg": 54986,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.6,
+    "lo": 49.4,
+    "hi": 53.8
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 38.9,
+    "hi": 60.3
+   },
+   "women": 28379,
+   "missing": 360
+  },
+  {
+   "county": "nyeri",
+   "name": "MUKURWEINI",
+   "reg": 58534,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.8,
+    "lo": 48.8,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 50.0,
+    "lo": 42.2,
+    "hi": 57.9
+   },
+   "women": 29746,
+   "missing": 669
+  },
+  {
+   "county": "nyeri",
+   "name": "KIENI",
+   "reg": 114573,
+   "grouped": true,
+   "group": [
+    "KIENI",
+    "MATHIRA",
+    "OTHAYA",
+    "NYERI TOWN"
+   ],
+   "all": {
+    "est": 50.2,
+    "lo": 47.6,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 45.7,
+    "hi": 57.7
+   },
+   "women": 57503,
+   "missing": 2269
+  },
+  {
+   "county": "nyeri",
+   "name": "MATHIRA",
+   "reg": 104492,
+   "grouped": true,
+   "group": [
+    "KIENI",
+    "MATHIRA",
+    "OTHAYA",
+    "NYERI TOWN"
+   ],
+   "all": {
+    "est": 50.2,
+    "lo": 47.6,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 45.7,
+    "hi": 57.7
+   },
+   "women": 52444,
+   "missing": 2069
+  },
+  {
+   "county": "nyeri",
+   "name": "OTHAYA",
+   "reg": 61879,
+   "grouped": true,
+   "group": [
+    "KIENI",
+    "MATHIRA",
+    "OTHAYA",
+    "NYERI TOWN"
+   ],
+   "all": {
+    "est": 50.2,
+    "lo": 47.6,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 45.7,
+    "hi": 57.7
+   },
+   "women": 31057,
+   "missing": 1225
+  },
+  {
+   "county": "nyeri",
+   "name": "NYERI TOWN",
+   "reg": 87168,
+   "grouped": true,
+   "group": [
+    "KIENI",
+    "MATHIRA",
+    "OTHAYA",
+    "NYERI TOWN"
+   ],
+   "all": {
+    "est": 50.2,
+    "lo": 47.6,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 45.7,
+    "hi": 57.7
+   },
+   "women": 43749,
+   "missing": 1726
+  },
+  {
+   "county": "kirinyaga",
+   "name": "KIRINYAGA CENTRAL",
+   "reg": 82049,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.7,
+    "lo": 48.8,
+    "hi": 52.5
+   },
+   "fresh": {
+    "est": 52.2,
+    "lo": 45.0,
+    "hi": 59.4
+   },
+   "women": 41574,
+   "missing": 1160
+  },
+  {
+   "county": "kirinyaga",
+   "name": "MWEA",
+   "reg": 131714,
+   "grouped": true,
+   "group": [
+    "MWEA",
+    "GICHUGU",
+    "NDIA"
+   ],
+   "all": {
+    "est": 49.4,
+    "lo": 47.1,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 47.4,
+    "hi": 56.4
+   },
+   "women": 65035,
+   "missing": 3419
+  },
+  {
+   "county": "kirinyaga",
+   "name": "GICHUGU",
+   "reg": 92495,
+   "grouped": true,
+   "group": [
+    "MWEA",
+    "GICHUGU",
+    "NDIA"
+   ],
+   "all": {
+    "est": 49.4,
+    "lo": 47.1,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 47.4,
+    "hi": 56.4
+   },
+   "women": 45670,
+   "missing": 2401
+  },
+  {
+   "county": "kirinyaga",
+   "name": "NDIA",
+   "reg": 69743,
+   "grouped": true,
+   "group": [
+    "MWEA",
+    "GICHUGU",
+    "NDIA"
+   ],
+   "all": {
+    "est": 49.4,
+    "lo": 47.1,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 47.4,
+    "hi": 56.4
+   },
+   "women": 34436,
+   "missing": 1810
+  },
+  {
+   "county": "muranga",
+   "name": "KANGEMA",
+   "reg": 52002,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.8,
+    "lo": 48.9,
+    "hi": 52.7
+   },
+   "fresh": {
+    "est": 51.0,
+    "lo": 43.9,
+    "hi": 58.1
+   },
+   "women": 26413,
+   "missing": 701
+  },
+  {
+   "county": "muranga",
+   "name": "MATHIOYA",
+   "reg": 58102,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.9,
+    "lo": 49.1,
+    "hi": 52.7
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 45.1,
+    "hi": 57.2
+   },
+   "women": 29584,
+   "missing": 897
+  },
+  {
+   "county": "muranga",
+   "name": "KIGUMO",
+   "reg": 82609,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.1,
+    "lo": 48.4,
+    "hi": 51.8
+   },
+   "fresh": {
+    "est": 51.0,
+    "lo": 45.9,
+    "hi": 56.1
+   },
+   "women": 41408,
+   "missing": 1467
+  },
+  {
+   "county": "muranga",
+   "name": "KANDARA",
+   "reg": 105148,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.0,
+    "lo": 48.4,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 51.3,
+    "lo": 46.5,
+    "hi": 56.1
+   },
+   "women": 52585,
+   "missing": 1998
+  },
+  {
+   "county": "muranga",
+   "name": "GATANGA",
+   "reg": 101296,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.2,
+    "lo": 47.4,
+    "hi": 49.1
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 48.4,
+    "hi": 53.1
+   },
+   "women": 48875,
+   "missing": 3353
+  },
+  {
+   "county": "muranga",
+   "name": "KIHARU",
+   "reg": 119389,
+   "grouped": true,
+   "group": [
+    "KIHARU",
+    "MARAGWA"
+   ],
+   "all": {
+    "est": 49.7,
+    "lo": 47.4,
+    "hi": 52.0
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 47.2,
+    "hi": 56.0
+   },
+   "women": 59344,
+   "missing": 3093
+  },
+  {
+   "county": "muranga",
+   "name": "MARAGWA",
+   "reg": 102383,
+   "grouped": true,
+   "group": [
+    "KIHARU",
+    "MARAGWA"
+   ],
+   "all": {
+    "est": 49.7,
+    "lo": 47.4,
+    "hi": 52.0
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 47.2,
+    "hi": 56.0
+   },
+   "women": 50891,
+   "missing": 2652
+  },
+  {
+   "county": "kiambu",
+   "name": "GATUNDU SOUTH",
+   "reg": 79860,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.5,
+    "lo": 48.5,
+    "hi": 52.5
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 43.4,
+    "hi": 59.1
+   },
+   "women": 40347,
+   "missing": 831
+  },
+  {
+   "county": "kiambu",
+   "name": "GATUNDU NORTH",
+   "reg": 71810,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.8,
+    "lo": 48.7,
+    "hi": 52.9
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 42.3,
+    "hi": 59.7
+   },
+   "women": 36467,
+   "missing": 584
+  },
+  {
+   "county": "kiambu",
+   "name": "JUJA",
+   "reg": 134638,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.7,
+    "lo": 45.8,
+    "hi": 49.5
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 48.6,
+    "hi": 54.4
+   },
+   "women": 64164,
+   "missing": 9161
+  },
+  {
+   "county": "kiambu",
+   "name": "RUIRU",
+   "reg": 172088,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.6,
+    "lo": 47.0,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.6,
+    "lo": 49.6,
+    "hi": 55.5
+   },
+   "women": 83661,
+   "missing": 11168
+  },
+  {
+   "county": "kiambu",
+   "name": "GITHUNGURI",
+   "reg": 104592,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.8,
+    "lo": 48.1,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 51.8,
+    "lo": 46.3,
+    "hi": 57.4
+   },
+   "women": 52137,
+   "missing": 1656
+  },
+  {
+   "county": "kiambu",
+   "name": "KIAMBU",
+   "reg": 86986,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.7,
+    "lo": 50.5,
+    "hi": 52.9
+   },
+   "fresh": {
+    "est": 54.8,
+    "lo": 51.8,
+    "hi": 57.8
+   },
+   "women": 44966,
+   "missing": 2456
+  },
+  {
+   "county": "kiambu",
+   "name": "KIAMBAA",
+   "reg": 104268,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.9,
+    "lo": 45.9,
+    "hi": 49.9
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 48.8,
+    "hi": 54.6
+   },
+   "women": 49936,
+   "missing": 7546
+  },
+  {
+   "county": "kiambu",
+   "name": "KABETE",
+   "reg": 91775,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.0
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 49.0,
+    "hi": 54.9
+   },
+   "women": 44325,
+   "missing": 6173
+  },
+  {
+   "county": "kiambu",
+   "name": "KIKUYU",
+   "reg": 98758,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.0,
+    "lo": 49.3,
+    "hi": 50.6
+   },
+   "fresh": {
+    "est": 53.5,
+    "lo": 50.9,
+    "hi": 56.0
+   },
+   "women": 49340,
+   "missing": 4481
+  },
+  {
+   "county": "kiambu",
+   "name": "LIMURU",
+   "reg": 93019,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.0,
+    "lo": 47.7,
+    "hi": 50.3
+   },
+   "fresh": {
+    "est": 51.8,
+    "lo": 48.7,
+    "hi": 55.0
+   },
+   "women": 45611,
+   "missing": 2260
+  },
+  {
+   "county": "kiambu",
+   "name": "LARI",
+   "reg": 81196,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.9,
+    "lo": 48.3,
+    "hi": 51.5
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 47.5,
+    "hi": 56.5
+   },
+   "women": 40519,
+   "missing": 1449
+  },
+  {
+   "county": "kiambu",
+   "name": "THIKA TOWN",
+   "reg": 156018,
+   "grouped": true,
+   "group": [
+    "THIKA TOWN"
+   ],
+   "all": {
+    "est": 49.1,
+    "lo": 47.5,
+    "hi": 50.6
+   },
+   "fresh": {
+    "est": 53.0,
+    "lo": 49.8,
+    "hi": 56.3
+   },
+   "women": 76563,
+   "missing": 6195
+  },
+  {
+   "county": "turkana",
+   "name": "TURKANA WEST",
+   "reg": 42673,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 39.5,
+    "lo": 32.7,
+    "hi": 46.6
+   },
+   "fresh": {
+    "est": 41.6,
+    "lo": 35.9,
+    "hi": 47.1
+   },
+   "women": 16841,
+   "missing": 7283
+  },
+  {
+   "county": "turkana",
+   "name": "TURKANA CENTRAL",
+   "reg": 55971,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 45.4,
+    "lo": 42.3,
+    "hi": 48.5
+   },
+   "fresh": {
+    "est": 48.6,
+    "lo": 46.5,
+    "hi": 50.5
+   },
+   "women": 25415,
+   "missing": 5442
+  },
+  {
+   "county": "turkana",
+   "name": "LOIMA",
+   "reg": 36515,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.0,
+    "lo": 44.8,
+    "hi": 49.1
+   },
+   "fresh": {
+    "est": 49.3,
+    "lo": 46.7,
+    "hi": 51.8
+   },
+   "women": 17155,
+   "missing": 2820
+  },
+  {
+   "county": "turkana",
+   "name": "TURKANA SOUTH",
+   "reg": 40432,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 42.0,
+    "lo": 37.9,
+    "hi": 46.2
+   },
+   "fresh": {
+    "est": 45.6,
+    "lo": 42.9,
+    "hi": 48.1
+   },
+   "women": 17000,
+   "missing": 4538
+  },
+  {
+   "county": "turkana",
+   "name": "TURKANA NORTH",
+   "reg": 42937,
+   "grouped": true,
+   "group": [
+    "TURKANA NORTH",
+    "TURKANA EAST"
+   ],
+   "all": {
+    "est": 40.1,
+    "lo": 35.0,
+    "hi": 45.3
+   },
+   "fresh": {
+    "est": 42.8,
+    "lo": 39.0,
+    "hi": 46.3
+   },
+   "women": 17212,
+   "missing": 4657
+  },
+  {
+   "county": "turkana",
+   "name": "TURKANA EAST",
+   "reg": 20000,
+   "grouped": true,
+   "group": [
+    "TURKANA NORTH",
+    "TURKANA EAST"
+   ],
+   "all": {
+    "est": 40.1,
+    "lo": 35.0,
+    "hi": 45.3
+   },
+   "fresh": {
+    "est": 42.8,
+    "lo": 39.0,
+    "hi": 46.3
+   },
+   "women": 8017,
+   "missing": 2169
+  },
+  {
+   "county": "westpokot",
+   "name": "KAPENGURIA",
+   "reg": 66540,
+   "grouped": true,
+   "group": [
+    "KAPENGURIA",
+    "SIGOR",
+    "KACHELIBA",
+    "POKOT SOUTH"
+   ],
+   "all": {
+    "est": 48.8,
+    "lo": 46.9,
+    "hi": 50.8
+   },
+   "fresh": {
+    "est": 50.3,
+    "lo": 47.2,
+    "hi": 53.3
+   },
+   "women": 32493,
+   "missing": 3380
+  },
+  {
+   "county": "westpokot",
+   "name": "SIGOR",
+   "reg": 43934,
+   "grouped": true,
+   "group": [
+    "KAPENGURIA",
+    "SIGOR",
+    "KACHELIBA",
+    "POKOT SOUTH"
+   ],
+   "all": {
+    "est": 48.8,
+    "lo": 46.9,
+    "hi": 50.8
+   },
+   "fresh": {
+    "est": 50.3,
+    "lo": 47.2,
+    "hi": 53.3
+   },
+   "women": 21454,
+   "missing": 2232
+  },
+  {
+   "county": "westpokot",
+   "name": "KACHELIBA",
+   "reg": 51146,
+   "grouped": true,
+   "group": [
+    "KAPENGURIA",
+    "SIGOR",
+    "KACHELIBA",
+    "POKOT SOUTH"
+   ],
+   "all": {
+    "est": 48.8,
+    "lo": 46.9,
+    "hi": 50.8
+   },
+   "fresh": {
+    "est": 50.3,
+    "lo": 47.2,
+    "hi": 53.3
+   },
+   "women": 24976,
+   "missing": 2598
+  },
+  {
+   "county": "westpokot",
+   "name": "POKOT SOUTH",
+   "reg": 58406,
+   "grouped": true,
+   "group": [
+    "KAPENGURIA",
+    "SIGOR",
+    "KACHELIBA",
+    "POKOT SOUTH"
+   ],
+   "all": {
+    "est": 48.8,
+    "lo": 46.9,
+    "hi": 50.8
+   },
+   "fresh": {
+    "est": 50.3,
+    "lo": 47.2,
+    "hi": 53.3
+   },
+   "women": 28521,
+   "missing": 2967
+  },
+  {
+   "county": "samburu",
+   "name": "SAMBURU NORTH",
+   "reg": 29830,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.0,
+    "lo": 45.5,
+    "hi": 48.5
+   },
+   "fresh": {
+    "est": 47.7,
+    "lo": 44.9,
+    "hi": 50.5
+   },
+   "women": 14020,
+   "missing": 531
+  },
+  {
+   "county": "samburu",
+   "name": "SAMBURU EAST",
+   "reg": 26794,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.0,
+    "lo": 47.2,
+    "hi": 50.8
+   },
+   "fresh": {
+    "est": 51.3,
+    "lo": 48.3,
+    "hi": 54.3
+   },
+   "women": 13126,
+   "missing": 1812
+  },
+  {
+   "county": "samburu",
+   "name": "SAMBURU WEST",
+   "reg": 43390,
+   "grouped": true,
+   "group": [
+    "SAMBURU WEST"
+   ],
+   "all": {
+    "est": 44.2,
+    "lo": 39.5,
+    "hi": 49.0
+   },
+   "fresh": {
+    "est": 47.0,
+    "lo": 44.0,
+    "hi": 49.9
+   },
+   "women": 19184,
+   "missing": 4462
+  },
+  {
+   "county": "transnzoia",
+   "name": "KWANZA",
+   "reg": 75839,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.6,
+    "lo": 46.9,
+    "hi": 50.3
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 48.2,
+    "hi": 52.5
+   },
+   "women": 36838,
+   "missing": 4975
+  },
+  {
+   "county": "transnzoia",
+   "name": "ENDEBESS",
+   "reg": 50688,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.8,
+    "lo": 47.6,
+    "hi": 50.0
+   },
+   "fresh": {
+    "est": 49.7,
+    "lo": 47.1,
+    "hi": 52.1
+   },
+   "women": 24740,
+   "missing": 1326
+  },
+  {
+   "county": "transnzoia",
+   "name": "KIMININI",
+   "reg": 93240,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.9,
+    "lo": 47.1,
+    "hi": 50.6
+   },
+   "fresh": {
+    "est": 51.0,
+    "lo": 48.8,
+    "hi": 53.2
+   },
+   "women": 45549,
+   "missing": 6362
+  },
+  {
+   "county": "transnzoia",
+   "name": "SABOTI",
+   "reg": 87384,
+   "grouped": true,
+   "group": [
+    "SABOTI",
+    "CHERANGANY"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.3,
+    "hi": 50.4
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 47.1,
+    "hi": 53.5
+   },
+   "women": 42244,
+   "missing": 4468
+  },
+  {
+   "county": "transnzoia",
+   "name": "CHERANGANY",
+   "reg": 91830,
+   "grouped": true,
+   "group": [
+    "SABOTI",
+    "CHERANGANY"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.3,
+    "hi": 50.4
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 47.1,
+    "hi": 53.5
+   },
+   "women": 44393,
+   "missing": 4696
+  },
+  {
+   "county": "uasingishu",
+   "name": "SOY",
+   "reg": 92702,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.5,
+    "lo": 45.9,
+    "hi": 49.1
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 47.7,
+    "hi": 52.5
+   },
+   "women": 44058,
+   "missing": 5889
+  },
+  {
+   "county": "uasingishu",
+   "name": "TURBO",
+   "reg": 120202,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.2,
+    "lo": 46.1,
+    "hi": 48.4
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 48.5,
+    "hi": 53.3
+   },
+   "women": 56789,
+   "missing": 6501
+  },
+  {
+   "county": "uasingishu",
+   "name": "MOIBEN",
+   "reg": 77877,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.1,
+    "lo": 45.5,
+    "hi": 48.8
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 48.1,
+    "hi": 53.0
+   },
+   "women": 36699,
+   "missing": 5030
+  },
+  {
+   "county": "uasingishu",
+   "name": "AINABKOI",
+   "reg": 62606,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.3,
+    "lo": 47.2,
+    "hi": 49.4
+   },
+   "fresh": {
+    "est": 51.3,
+    "lo": 48.9,
+    "hi": 53.7
+   },
+   "women": 30226,
+   "missing": 3401
+  },
+  {
+   "county": "uasingishu",
+   "name": "KAPSERET",
+   "reg": 74809,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 45.3,
+    "lo": 42.6,
+    "hi": 48.1
+   },
+   "fresh": {
+    "est": 48.8,
+    "lo": 46.7,
+    "hi": 50.8
+   },
+   "women": 33922,
+   "missing": 6433
+  },
+  {
+   "county": "uasingishu",
+   "name": "KESSES",
+   "reg": 77942,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.2,
+    "lo": 48.0,
+    "hi": 50.5
+   },
+   "fresh": {
+    "est": 51.0,
+    "lo": 48.2,
+    "hi": 53.9
+   },
+   "women": 38366,
+   "missing": 2062
+  },
+  {
+   "county": "elgeyomarakwet",
+   "name": "MARAKWET EAST",
+   "reg": 43672,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.0,
+    "lo": 48.7,
+    "hi": 51.2
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 48.9,
+    "hi": 54.4
+   },
+   "women": 21816,
+   "missing": 1115
+  },
+  {
+   "county": "elgeyomarakwet",
+   "name": "MARAKWET WEST",
+   "reg": 58568,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.8,
+    "lo": 47.2,
+    "hi": 48.5
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 48.0,
+    "hi": 52.0
+   },
+   "women": 28016,
+   "missing": 2602
+  },
+  {
+   "county": "elgeyomarakwet",
+   "name": "KEIYO NORTH",
+   "reg": 49247,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.7,
+    "lo": 47.8,
+    "hi": 49.6
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 48.6,
+    "hi": 53.1
+   },
+   "women": 23985,
+   "missing": 1625
+  },
+  {
+   "county": "elgeyomarakwet",
+   "name": "KEIYO SOUTH",
+   "reg": 62397,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.3,
+    "lo": 47.1,
+    "hi": 49.6
+   },
+   "fresh": {
+    "est": 50.3,
+    "lo": 47.4,
+    "hi": 53.2
+   },
+   "women": 30154,
+   "missing": 1620
+  },
+  {
+   "county": "nandi",
+   "name": "TINDERET",
+   "reg": 51446,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.1,
+    "lo": 46.5,
+    "hi": 47.6
+   },
+   "fresh": {
+    "est": 49.6,
+    "lo": 47.7,
+    "hi": 51.4
+   },
+   "women": 24215,
+   "missing": 2016
+  },
+  {
+   "county": "nandi",
+   "name": "CHESUMEI",
+   "reg": 74201,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.7,
+    "lo": 47.7,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 48.7,
+    "hi": 52.9
+   },
+   "women": 36107,
+   "missing": 3853
+  },
+  {
+   "county": "nandi",
+   "name": "ALDAI",
+   "reg": 78005,
+   "grouped": true,
+   "group": [
+    "ALDAI",
+    "NANDI HILLS",
+    "EMGWEN",
+    "MOSOP"
+   ],
+   "all": {
+    "est": 48.6,
+    "lo": 47.0,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 47.7,
+    "hi": 53.4
+   },
+   "women": 37896,
+   "missing": 3270
+  },
+  {
+   "county": "nandi",
+   "name": "NANDI HILLS",
+   "reg": 57910,
+   "grouped": true,
+   "group": [
+    "ALDAI",
+    "NANDI HILLS",
+    "EMGWEN",
+    "MOSOP"
+   ],
+   "all": {
+    "est": 48.6,
+    "lo": 47.0,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 47.7,
+    "hi": 53.4
+   },
+   "women": 28133,
+   "missing": 2428
+  },
+  {
+   "county": "nandi",
+   "name": "EMGWEN",
+   "reg": 66940,
+   "grouped": true,
+   "group": [
+    "ALDAI",
+    "NANDI HILLS",
+    "EMGWEN",
+    "MOSOP"
+   ],
+   "all": {
+    "est": 48.6,
+    "lo": 47.0,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 47.7,
+    "hi": 53.4
+   },
+   "women": 32520,
+   "missing": 2806
+  },
+  {
+   "county": "nandi",
+   "name": "MOSOP",
+   "reg": 77786,
+   "grouped": true,
+   "group": [
+    "ALDAI",
+    "NANDI HILLS",
+    "EMGWEN",
+    "MOSOP"
+   ],
+   "all": {
+    "est": 48.6,
+    "lo": 47.0,
+    "hi": 50.1
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 47.7,
+    "hi": 53.4
+   },
+   "women": 37789,
+   "missing": 3261
+  },
+  {
+   "county": "baringo",
+   "name": "BARINGO NORTH",
+   "reg": 50287,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.9,
+    "lo": 48.6,
+    "hi": 51.3
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 47.5,
+    "hi": 53.3
+   },
+   "women": 25114,
+   "missing": 1295
+  },
+  {
+   "county": "baringo",
+   "name": "BARINGO CENTRAL",
+   "reg": 45920,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.7,
+    "lo": 48.1,
+    "hi": 49.4
+   },
+   "fresh": {
+    "est": 51.3,
+    "lo": 49.4,
+    "hi": 53.1
+   },
+   "women": 22384,
+   "missing": 1814
+  },
+  {
+   "county": "baringo",
+   "name": "MOGOTIO",
+   "reg": 38922,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.5,
+    "lo": 46.7,
+    "hi": 48.3
+   },
+   "fresh": {
+    "est": 49.9,
+    "lo": 47.8,
+    "hi": 51.9
+   },
+   "women": 18489,
+   "missing": 1801
+  },
+  {
+   "county": "baringo",
+   "name": "TIATY",
+   "reg": 39059,
+   "grouped": true,
+   "group": [
+    "TIATY",
+    "BARINGO SOUTH",
+    "ELDAMA RAVINE"
+   ],
+   "all": {
+    "est": 47.4,
+    "lo": 45.4,
+    "hi": 49.3
+   },
+   "fresh": {
+    "est": 48.9,
+    "lo": 45.8,
+    "hi": 52.0
+   },
+   "women": 18499,
+   "missing": 1944
+  },
+  {
+   "county": "baringo",
+   "name": "BARINGO SOUTH",
+   "reg": 42791,
+   "grouped": true,
+   "group": [
+    "TIATY",
+    "BARINGO SOUTH",
+    "ELDAMA RAVINE"
+   ],
+   "all": {
+    "est": 47.4,
+    "lo": 45.4,
+    "hi": 49.3
+   },
+   "fresh": {
+    "est": 48.9,
+    "lo": 45.8,
+    "hi": 52.0
+   },
+   "women": 20267,
+   "missing": 2130
+  },
+  {
+   "county": "baringo",
+   "name": "ELDAMA RAVINE",
+   "reg": 64074,
+   "grouped": true,
+   "group": [
+    "TIATY",
+    "BARINGO SOUTH",
+    "ELDAMA RAVINE"
+   ],
+   "all": {
+    "est": 47.4,
+    "lo": 45.4,
+    "hi": 49.3
+   },
+   "fresh": {
+    "est": 48.9,
+    "lo": 45.8,
+    "hi": 52.0
+   },
+   "women": 30347,
+   "missing": 3190
+  },
+  {
+   "county": "laikipia",
+   "name": "LAIKIPIA WEST",
+   "reg": 118865,
+   "grouped": true,
+   "group": [
+    "LAIKIPIA WEST",
+    "LAIKIPIA EAST",
+    "LAIKIPIA NORTH"
+   ],
+   "all": {
+    "est": 48.8,
+    "lo": 46.9,
+    "hi": 50.7
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 47.1,
+    "hi": 53.9
+   },
+   "women": 57981,
+   "missing": 3850
+  },
+  {
+   "county": "laikipia",
+   "name": "LAIKIPIA EAST",
+   "reg": 96395,
+   "grouped": true,
+   "group": [
+    "LAIKIPIA WEST",
+    "LAIKIPIA EAST",
+    "LAIKIPIA NORTH"
+   ],
+   "all": {
+    "est": 48.8,
+    "lo": 46.9,
+    "hi": 50.7
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 47.1,
+    "hi": 53.9
+   },
+   "women": 47020,
+   "missing": 3123
+  },
+  {
+   "county": "laikipia",
+   "name": "LAIKIPIA NORTH",
+   "reg": 47752,
+   "grouped": true,
+   "group": [
+    "LAIKIPIA WEST",
+    "LAIKIPIA EAST",
+    "LAIKIPIA NORTH"
+   ],
+   "all": {
+    "est": 48.8,
+    "lo": 46.9,
+    "hi": 50.7
+   },
+   "fresh": {
+    "est": 50.6,
+    "lo": 47.1,
+    "hi": 53.9
+   },
+   "women": 23293,
+   "missing": 1547
+  },
+  {
+   "county": "nakuru",
+   "name": "MOLO",
+   "reg": 77027,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.0,
+    "lo": 48.1,
+    "hi": 49.9
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 48.6,
+    "hi": 53.2
+   },
+   "women": 37725,
+   "missing": 2673
+  },
+  {
+   "county": "nakuru",
+   "name": "NJORO",
+   "reg": 113274,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.4,
+    "lo": 48.6,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 48.7,
+    "hi": 53.0
+   },
+   "women": 55969,
+   "missing": 4142
+  },
+  {
+   "county": "nakuru",
+   "name": "NAIVASHA",
+   "reg": 157128,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 46.4,
+    "lo": 45.0,
+    "hi": 47.9
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 47.8,
+    "hi": 52.3
+   },
+   "women": 72975,
+   "missing": 9532
+  },
+  {
+   "county": "nakuru",
+   "name": "GILGIL",
+   "reg": 95654,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.4,
+    "lo": 47.5,
+    "hi": 49.3
+   },
+   "fresh": {
+    "est": 51.1,
+    "lo": 48.7,
+    "hi": 53.5
+   },
+   "women": 46294,
+   "missing": 3257
+  },
+  {
+   "county": "nakuru",
+   "name": "KURESOI SOUTH",
+   "reg": 66168,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.8,
+    "lo": 47.2,
+    "hi": 48.4
+   },
+   "fresh": {
+    "est": 50.2,
+    "lo": 48.3,
+    "hi": 52.0
+   },
+   "women": 31636,
+   "missing": 2847
+  },
+  {
+   "county": "nakuru",
+   "name": "KURESOI NORTH",
+   "reg": 70663,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.9,
+    "lo": 46.9,
+    "hi": 48.9
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 48.0,
+    "hi": 52.1
+   },
+   "women": 33837,
+   "missing": 3699
+  },
+  {
+   "county": "nakuru",
+   "name": "SUBUKIA",
+   "reg": 55599,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.1,
+    "lo": 49.2,
+    "hi": 55.0
+   },
+   "fresh": {
+    "est": 48.4,
+    "lo": 44.2,
+    "hi": 52.6
+   },
+   "women": 28965,
+   "missing": 0
+  },
+  {
+   "county": "nakuru",
+   "name": "RONGAI",
+   "reg": 84625,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.3,
+    "lo": 45.8,
+    "hi": 48.7
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 48.2,
+    "hi": 52.6
+   },
+   "women": 40004,
+   "missing": 5219
+  },
+  {
+   "county": "nakuru",
+   "name": "BAHATI",
+   "reg": 97040,
+   "grouped": true,
+   "group": [
+    "BAHATI",
+    "NAKURU TOWN WEST",
+    "NAKURU TOWN EAST"
+   ],
+   "all": {
+    "est": 49.6,
+    "lo": 47.5,
+    "hi": 51.7
+   },
+   "fresh": {
+    "est": 52.7,
+    "lo": 48.8,
+    "hi": 56.5
+   },
+   "women": 48161,
+   "missing": 3005
+  },
+  {
+   "county": "nakuru",
+   "name": "NAKURU TOWN WEST",
+   "reg": 112127,
+   "grouped": true,
+   "group": [
+    "BAHATI",
+    "NAKURU TOWN WEST",
+    "NAKURU TOWN EAST"
+   ],
+   "all": {
+    "est": 49.6,
+    "lo": 47.5,
+    "hi": 51.7
+   },
+   "fresh": {
+    "est": 52.7,
+    "lo": 48.8,
+    "hi": 56.5
+   },
+   "women": 55649,
+   "missing": 3472
+  },
+  {
+   "county": "nakuru",
+   "name": "NAKURU TOWN EAST",
+   "reg": 125551,
+   "grouped": true,
+   "group": [
+    "BAHATI",
+    "NAKURU TOWN WEST",
+    "NAKURU TOWN EAST"
+   ],
+   "all": {
+    "est": 49.6,
+    "lo": 47.5,
+    "hi": 51.7
+   },
+   "fresh": {
+    "est": 52.7,
+    "lo": 48.8,
+    "hi": 56.5
+   },
+   "women": 62311,
+   "missing": 3887
+  },
+  {
+   "county": "narok",
+   "name": "NAROK NORTH",
+   "reg": 88665,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 45.6,
+    "lo": 43.7,
+    "hi": 47.4
+   },
+   "fresh": {
+    "est": 48.4,
+    "lo": 46.3,
+    "hi": 50.5
+   },
+   "women": 40404,
+   "missing": 5860
+  },
+  {
+   "county": "narok",
+   "name": "NAROK EAST",
+   "reg": 46535,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.5,
+    "lo": 46.7,
+    "hi": 48.2
+   },
+   "fresh": {
+    "est": 49.4,
+    "lo": 47.4,
+    "hi": 51.3
+   },
+   "women": 22093,
+   "missing": 1646
+  },
+  {
+   "county": "narok",
+   "name": "NAROK SOUTH",
+   "reg": 76065,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.9,
+    "lo": 46.1,
+    "hi": 49.6
+   },
+   "fresh": {
+    "est": 49.4,
+    "lo": 47.3,
+    "hi": 51.4
+   },
+   "women": 36399,
+   "missing": 5041
+  },
+  {
+   "county": "narok",
+   "name": "NAROK WEST",
+   "reg": 66596,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.6,
+    "lo": 47.3,
+    "hi": 49.8
+   },
+   "fresh": {
+    "est": 49.8,
+    "lo": 47.7,
+    "hi": 51.9
+   },
+   "women": 32350,
+   "missing": 3836
+  },
+  {
+   "county": "narok",
+   "name": "KILGORIS",
+   "reg": 76883,
+   "grouped": true,
+   "group": [
+    "KILGORIS",
+    "EMURUA DIKIRR"
+   ],
+   "all": {
+    "est": 47.9,
+    "lo": 45.3,
+    "hi": 50.6
+   },
+   "fresh": {
+    "est": 49.7,
+    "lo": 46.7,
+    "hi": 52.7
+   },
+   "women": 36849,
+   "missing": 4965
+  },
+  {
+   "county": "narok",
+   "name": "EMURUA DIKIRR",
+   "reg": 44040,
+   "grouped": true,
+   "group": [
+    "KILGORIS",
+    "EMURUA DIKIRR"
+   ],
+   "all": {
+    "est": 47.9,
+    "lo": 45.3,
+    "hi": 50.6
+   },
+   "fresh": {
+    "est": 49.7,
+    "lo": 46.7,
+    "hi": 52.7
+   },
+   "women": 21108,
+   "missing": 2844
+  },
+  {
+   "county": "kajiado",
+   "name": "KAJIADO NORTH",
+   "reg": 134880,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.7,
+    "lo": 45.8,
+    "hi": 49.6
+   },
+   "fresh": {
+    "est": 51.2,
+    "lo": 48.7,
+    "hi": 53.6
+   },
+   "women": 64393,
+   "missing": 9444
+  },
+  {
+   "county": "kajiado",
+   "name": "KAJIADO CENTRAL",
+   "reg": 65823,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.7,
+    "lo": 47.1,
+    "hi": 48.2
+   },
+   "fresh": {
+    "est": 50.3,
+    "lo": 48.3,
+    "hi": 52.2
+   },
+   "women": 31367,
+   "missing": 2759
+  },
+  {
+   "county": "kajiado",
+   "name": "KAJIADO WEST",
+   "reg": 75173,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.9,
+    "lo": 47.2,
+    "hi": 48.6
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 48.7,
+    "hi": 52.8
+   },
+   "women": 36027,
+   "missing": 3321
+  },
+  {
+   "county": "kajiado",
+   "name": "KAJIADO EAST",
+   "reg": 116336,
+   "grouped": true,
+   "group": [
+    "KAJIADO EAST",
+    "KAJIADO SOUTH"
+   ],
+   "all": {
+    "est": 46.7,
+    "lo": 43.9,
+    "hi": 49.4
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 46.8,
+    "hi": 53.4
+   },
+   "women": 54276,
+   "missing": 7627
+  },
+  {
+   "county": "kajiado",
+   "name": "KAJIADO SOUTH",
+   "reg": 71061,
+   "grouped": true,
+   "group": [
+    "KAJIADO EAST",
+    "KAJIADO SOUTH"
+   ],
+   "all": {
+    "est": 46.7,
+    "lo": 43.9,
+    "hi": 49.4
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 46.8,
+    "hi": 53.4
+   },
+   "women": 33153,
+   "missing": 4658
+  },
+  {
+   "county": "kericho",
+   "name": "BURETI",
+   "reg": 95320,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.9,
+    "lo": 48.3,
+    "hi": 49.6
+   },
+   "fresh": {
+    "est": 51.1,
+    "lo": 49.1,
+    "hi": 53.0
+   },
+   "women": 46641,
+   "missing": 3655
+  },
+  {
+   "county": "kericho",
+   "name": "BELGUT",
+   "reg": 75175,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.6,
+    "lo": 47.6,
+    "hi": 49.5
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 48.4,
+    "hi": 53.3
+   },
+   "women": 36499,
+   "missing": 2348
+  },
+  {
+   "county": "kericho",
+   "name": "KIPKELION EAST",
+   "reg": 63679,
+   "grouped": true,
+   "group": [
+    "KIPKELION EAST",
+    "KIPKELION WEST",
+    "AINAMOI",
+    "SIGOWET/SOIN"
+   ],
+   "all": {
+    "est": 48.1,
+    "lo": 46.6,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 47.5,
+    "hi": 53.2
+   },
+   "women": 30640,
+   "missing": 2545
+  },
+  {
+   "county": "kericho",
+   "name": "KIPKELION WEST",
+   "reg": 52960,
+   "grouped": true,
+   "group": [
+    "KIPKELION EAST",
+    "KIPKELION WEST",
+    "AINAMOI",
+    "SIGOWET/SOIN"
+   ],
+   "all": {
+    "est": 48.1,
+    "lo": 46.6,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 47.5,
+    "hi": 53.2
+   },
+   "women": 25483,
+   "missing": 2117
+  },
+  {
+   "county": "kericho",
+   "name": "AINAMOI",
+   "reg": 85024,
+   "grouped": true,
+   "group": [
+    "KIPKELION EAST",
+    "KIPKELION WEST",
+    "AINAMOI",
+    "SIGOWET/SOIN"
+   ],
+   "all": {
+    "est": 48.1,
+    "lo": 46.6,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 47.5,
+    "hi": 53.2
+   },
+   "women": 40911,
+   "missing": 3398
+  },
+  {
+   "county": "kericho",
+   "name": "SIGOWET/SOIN",
+   "reg": 55909,
+   "grouped": true,
+   "group": [
+    "KIPKELION EAST",
+    "KIPKELION WEST",
+    "AINAMOI",
+    "SIGOWET/SOIN"
+   ],
+   "all": {
+    "est": 48.1,
+    "lo": 46.6,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 47.5,
+    "hi": 53.2
+   },
+   "women": 26902,
+   "missing": 2235
+  },
+  {
+   "county": "bomet",
+   "name": "SOTIK",
+   "reg": 86681,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.1,
+    "lo": 46.3,
+    "hi": 49.8
+   },
+   "fresh": {
+    "est": 50.5,
+    "lo": 48.2,
+    "hi": 52.7
+   },
+   "women": 41652,
+   "missing": 5989
+  },
+  {
+   "county": "bomet",
+   "name": "CHEPALUNGU",
+   "reg": 80140,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.9,
+    "lo": 50.5,
+    "hi": 53.3
+   },
+   "fresh": {
+    "est": 51.8,
+    "lo": 48.9,
+    "hi": 54.7
+   },
+   "women": 41611,
+   "missing": 2039
+  },
+  {
+   "county": "bomet",
+   "name": "BOMET EAST",
+   "reg": 63640,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.2,
+    "lo": 49.7,
+    "hi": 50.7
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 49.6,
+    "hi": 53.6
+   },
+   "women": 31956,
+   "missing": 2755
+  },
+  {
+   "county": "bomet",
+   "name": "BOMET CENTRAL",
+   "reg": 71409,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.1,
+    "lo": 45.6,
+    "hi": 48.6
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 47.7,
+    "hi": 52.4
+   },
+   "women": 33633,
+   "missing": 4510
+  },
+  {
+   "county": "bomet",
+   "name": "KONOIN",
+   "reg": 75115,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 46.7,
+    "lo": 46.2,
+    "hi": 47.3
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 48.0,
+    "hi": 52.2
+   },
+   "women": 35101,
+   "missing": 3185
+  },
+  {
+   "county": "kakamega",
+   "name": "LIKUYANI",
+   "reg": 72449,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.3,
+    "lo": 50.3,
+    "hi": 52.3
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 49.4,
+    "hi": 54.0
+   },
+   "women": 37173,
+   "missing": 2411
+  },
+  {
+   "county": "kakamega",
+   "name": "NAVAKHOLO",
+   "reg": 64743,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.3,
+    "lo": 51.7,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 52.2,
+    "lo": 50.3,
+    "hi": 54.0
+   },
+   "women": 33857,
+   "missing": 2816
+  },
+  {
+   "county": "kakamega",
+   "name": "MUMIAS WEST",
+   "reg": 53317,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.3,
+    "lo": 51.4,
+    "hi": 53.1
+   },
+   "fresh": {
+    "est": 52.7,
+    "lo": 50.5,
+    "hi": 54.8
+   },
+   "women": 27878,
+   "missing": 1961
+  },
+  {
+   "county": "kakamega",
+   "name": "MUMIAS EAST",
+   "reg": 50568,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.7,
+    "lo": 51.2,
+    "hi": 52.2
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 50.2,
+    "hi": 53.9
+   },
+   "women": 26167,
+   "missing": 2236
+  },
+  {
+   "county": "kakamega",
+   "name": "MATUNGU",
+   "reg": 73930,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 53.2,
+    "lo": 52.2,
+    "hi": 54.1
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 50.1,
+    "hi": 54.5
+   },
+   "women": 39297,
+   "missing": 2637
+  },
+  {
+   "county": "kakamega",
+   "name": "BUTERE",
+   "reg": 70224,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.8,
+    "lo": 51.0,
+    "hi": 52.5
+   },
+   "fresh": {
+    "est": 52.3,
+    "lo": 50.2,
+    "hi": 54.2
+   },
+   "women": 36352,
+   "missing": 2750
+  },
+  {
+   "county": "kakamega",
+   "name": "KHWISERO",
+   "reg": 55091,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.9,
+    "lo": 51.8,
+    "hi": 53.9
+   },
+   "fresh": {
+    "est": 52.8,
+    "lo": 50.4,
+    "hi": 55.3
+   },
+   "women": 29118,
+   "missing": 1791
+  },
+  {
+   "county": "kakamega",
+   "name": "LUGARI",
+   "reg": 86908,
+   "grouped": true,
+   "group": [
+    "LUGARI",
+    "MALAVA",
+    "LURAMBI",
+    "SHINYALU",
+    "IKOLOMANI"
+   ],
+   "all": {
+    "est": 50.4,
+    "lo": 48.8,
+    "hi": 51.9
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 49.1,
+    "hi": 54.8
+   },
+   "women": 43776,
+   "missing": 3877
+  },
+  {
+   "county": "kakamega",
+   "name": "MALAVA",
+   "reg": 94417,
+   "grouped": true,
+   "group": [
+    "LUGARI",
+    "MALAVA",
+    "LURAMBI",
+    "SHINYALU",
+    "IKOLOMANI"
+   ],
+   "all": {
+    "est": 50.4,
+    "lo": 48.8,
+    "hi": 51.9
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 49.1,
+    "hi": 54.8
+   },
+   "women": 47558,
+   "missing": 4212
+  },
+  {
+   "county": "kakamega",
+   "name": "LURAMBI",
+   "reg": 89627,
+   "grouped": true,
+   "group": [
+    "LUGARI",
+    "MALAVA",
+    "LURAMBI",
+    "SHINYALU",
+    "IKOLOMANI"
+   ],
+   "all": {
+    "est": 50.4,
+    "lo": 48.8,
+    "hi": 51.9
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 49.1,
+    "hi": 54.8
+   },
+   "women": 45146,
+   "missing": 3998
+  },
+  {
+   "county": "kakamega",
+   "name": "SHINYALU",
+   "reg": 76978,
+   "grouped": true,
+   "group": [
+    "LUGARI",
+    "MALAVA",
+    "LURAMBI",
+    "SHINYALU",
+    "IKOLOMANI"
+   ],
+   "all": {
+    "est": 50.4,
+    "lo": 48.8,
+    "hi": 51.9
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 49.1,
+    "hi": 54.8
+   },
+   "women": 38774,
+   "missing": 3434
+  },
+  {
+   "county": "kakamega",
+   "name": "IKOLOMANI",
+   "reg": 56299,
+   "grouped": true,
+   "group": [
+    "LUGARI",
+    "MALAVA",
+    "LURAMBI",
+    "SHINYALU",
+    "IKOLOMANI"
+   ],
+   "all": {
+    "est": 50.4,
+    "lo": 48.8,
+    "hi": 51.9
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 49.1,
+    "hi": 54.8
+   },
+   "women": 28358,
+   "missing": 2511
+  },
+  {
+   "county": "vihiga",
+   "name": "VIHIGA",
+   "reg": 52289,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.1,
+    "lo": 50.6,
+    "hi": 53.7
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 48.1,
+    "hi": 55.8
+   },
+   "women": 27262,
+   "missing": 1096
+  },
+  {
+   "county": "vihiga",
+   "name": "SABATIA",
+   "reg": 70875,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.0,
+    "lo": 50.5,
+    "hi": 53.4
+   },
+   "fresh": {
+    "est": 52.6,
+    "lo": 49.1,
+    "hi": 56.0
+   },
+   "women": 36853,
+   "missing": 1643
+  },
+  {
+   "county": "vihiga",
+   "name": "HAMISI",
+   "reg": 80384,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.3,
+    "lo": 50.2,
+    "hi": 52.4
+   },
+   "fresh": {
+    "est": 51.8,
+    "lo": 49.2,
+    "hi": 54.4
+   },
+   "women": 41248,
+   "missing": 2439
+  },
+  {
+   "county": "vihiga",
+   "name": "LUANDA",
+   "reg": 56310,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.6,
+    "lo": 50.2,
+    "hi": 53.0
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 48.3,
+    "hi": 55.0
+   },
+   "women": 29053,
+   "missing": 1323
+  },
+  {
+   "county": "vihiga",
+   "name": "EMUHAYA",
+   "reg": 50185,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.3,
+    "lo": 50.9,
+    "hi": 53.7
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.8,
+    "hi": 55.3
+   },
+   "women": 26234,
+   "missing": 1205
+  },
+  {
+   "county": "bungoma",
+   "name": "BUMULA",
+   "reg": 82047,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.9,
+    "lo": 49.6,
+    "hi": 52.1
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 49.6,
+    "hi": 53.7
+   },
+   "women": 41726,
+   "missing": 4847
+  },
+  {
+   "county": "bungoma",
+   "name": "WEBUYE WEST",
+   "reg": 58632,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.6,
+    "lo": 48.2,
+    "hi": 50.9
+   },
+   "fresh": {
+    "est": 50.8,
+    "lo": 48.7,
+    "hi": 52.8
+   },
+   "women": 29063,
+   "missing": 3535
+  },
+  {
+   "county": "bungoma",
+   "name": "KIMILILI",
+   "reg": 61587,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.6,
+    "lo": 48.1,
+    "hi": 51.0
+   },
+   "fresh": {
+    "est": 51.1,
+    "lo": 49.0,
+    "hi": 53.1
+   },
+   "women": 30531,
+   "missing": 3870
+  },
+  {
+   "county": "bungoma",
+   "name": "MT. ELGON",
+   "reg": 76159,
+   "grouped": true,
+   "group": [
+    "MT. ELGON",
+    "SIRISIA",
+    "KABUCHAI",
+    "KANDUYI",
+    "WEBUYE EAST",
+    "TONGAREN"
+   ],
+   "all": {
+    "est": 49.4,
+    "lo": 47.2,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 47.8,
+    "hi": 54.0
+   },
+   "women": 37619,
+   "missing": 4394
+  },
+  {
+   "county": "bungoma",
+   "name": "SIRISIA",
+   "reg": 48717,
+   "grouped": true,
+   "group": [
+    "MT. ELGON",
+    "SIRISIA",
+    "KABUCHAI",
+    "KANDUYI",
+    "WEBUYE EAST",
+    "TONGAREN"
+   ],
+   "all": {
+    "est": 49.4,
+    "lo": 47.2,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 47.8,
+    "hi": 54.0
+   },
+   "women": 24064,
+   "missing": 2811
+  },
+  {
+   "county": "bungoma",
+   "name": "KABUCHAI",
+   "reg": 67221,
+   "grouped": true,
+   "group": [
+    "MT. ELGON",
+    "SIRISIA",
+    "KABUCHAI",
+    "KANDUYI",
+    "WEBUYE EAST",
+    "TONGAREN"
+   ],
+   "all": {
+    "est": 49.4,
+    "lo": 47.2,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 47.8,
+    "hi": 54.0
+   },
+   "women": 33204,
+   "missing": 3878
+  },
+  {
+   "county": "bungoma",
+   "name": "KANDUYI",
+   "reg": 118333,
+   "grouped": true,
+   "group": [
+    "MT. ELGON",
+    "SIRISIA",
+    "KABUCHAI",
+    "KANDUYI",
+    "WEBUYE EAST",
+    "TONGAREN"
+   ],
+   "all": {
+    "est": 49.4,
+    "lo": 47.2,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 47.8,
+    "hi": 54.0
+   },
+   "women": 58451,
+   "missing": 6827
+  },
+  {
+   "county": "bungoma",
+   "name": "WEBUYE EAST",
+   "reg": 48950,
+   "grouped": true,
+   "group": [
+    "MT. ELGON",
+    "SIRISIA",
+    "KABUCHAI",
+    "KANDUYI",
+    "WEBUYE EAST",
+    "TONGAREN"
+   ],
+   "all": {
+    "est": 49.4,
+    "lo": 47.2,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 47.8,
+    "hi": 54.0
+   },
+   "women": 24179,
+   "missing": 2824
+  },
+  {
+   "county": "bungoma",
+   "name": "TONGAREN",
+   "reg": 84952,
+   "grouped": true,
+   "group": [
+    "MT. ELGON",
+    "SIRISIA",
+    "KABUCHAI",
+    "KANDUYI",
+    "WEBUYE EAST",
+    "TONGAREN"
+   ],
+   "all": {
+    "est": 49.4,
+    "lo": 47.2,
+    "hi": 51.6
+   },
+   "fresh": {
+    "est": 50.9,
+    "lo": 47.8,
+    "hi": 54.0
+   },
+   "women": 41962,
+   "missing": 4901
+  },
+  {
+   "county": "busia",
+   "name": "TESO NORTH",
+   "reg": 59795,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 50.7,
+    "lo": 50.1,
+    "hi": 51.4
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 50.4,
+    "hi": 54.4
+   },
+   "women": 30334,
+   "missing": 2760
+  },
+  {
+   "county": "busia",
+   "name": "TESO SOUTH",
+   "reg": 71268,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.1,
+    "lo": 50.3,
+    "hi": 51.9
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 50.3,
+    "hi": 54.4
+   },
+   "women": 36435,
+   "missing": 3563
+  },
+  {
+   "county": "busia",
+   "name": "NAMBALE",
+   "reg": 50545,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.4,
+    "lo": 51.6,
+    "hi": 53.3
+   },
+   "fresh": {
+    "est": 52.5,
+    "lo": 50.4,
+    "hi": 54.5
+   },
+   "women": 26498,
+   "missing": 1862
+  },
+  {
+   "county": "busia",
+   "name": "BUTULA",
+   "reg": 67377,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 54.7,
+    "lo": 53.5,
+    "hi": 56.0
+   },
+   "fresh": {
+    "est": 53.2,
+    "lo": 50.5,
+    "hi": 55.8
+   },
+   "women": 36875,
+   "missing": 1952
+  },
+  {
+   "county": "busia",
+   "name": "MATAYOS",
+   "reg": 67708,
+   "grouped": true,
+   "group": [
+    "MATAYOS",
+    "FUNYULA",
+    "BUDALANGI"
+   ],
+   "all": {
+    "est": 51.7,
+    "lo": 49.4,
+    "hi": 53.9
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 48.1,
+    "hi": 55.7
+   },
+   "women": 34984,
+   "missing": 1860
+  },
+  {
+   "county": "busia",
+   "name": "FUNYULA",
+   "reg": 54031,
+   "grouped": true,
+   "group": [
+    "MATAYOS",
+    "FUNYULA",
+    "BUDALANGI"
+   ],
+   "all": {
+    "est": 51.7,
+    "lo": 49.4,
+    "hi": 53.9
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 48.1,
+    "hi": 55.7
+   },
+   "women": 27918,
+   "missing": 1484
+  },
+  {
+   "county": "busia",
+   "name": "BUDALANGI",
+   "reg": 46032,
+   "grouped": true,
+   "group": [
+    "MATAYOS",
+    "FUNYULA",
+    "BUDALANGI"
+   ],
+   "all": {
+    "est": 51.7,
+    "lo": 49.4,
+    "hi": 53.9
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 48.1,
+    "hi": 55.7
+   },
+   "women": 23785,
+   "missing": 1264
+  },
+  {
+   "county": "siaya",
+   "name": "UGENYA",
+   "reg": 69027,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 55.0,
+    "lo": 53.5,
+    "hi": 56.5
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.5,
+    "hi": 55.8
+   },
+   "women": 37986,
+   "missing": 1572
+  },
+  {
+   "county": "siaya",
+   "name": "UGUNJA",
+   "reg": 60114,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 54.8,
+    "lo": 52.5,
+    "hi": 57.1
+   },
+   "fresh": {
+    "est": 49.6,
+    "lo": 43.1,
+    "hi": 54.8
+   },
+   "women": 32952,
+   "missing": 282
+  },
+  {
+   "county": "siaya",
+   "name": "GEM",
+   "reg": 93568,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 53.4,
+    "lo": 51.8,
+    "hi": 54.9
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 47.7,
+    "hi": 55.4
+   },
+   "women": 49920,
+   "missing": 1920
+  },
+  {
+   "county": "siaya",
+   "name": "BONDO",
+   "reg": 104035,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.5,
+    "lo": 49.9,
+    "hi": 53.1
+   },
+   "fresh": {
+    "est": 51.8,
+    "lo": 47.7,
+    "hi": 56.0
+   },
+   "women": 53581,
+   "missing": 2003
+  },
+  {
+   "county": "siaya",
+   "name": "RARIEDA",
+   "reg": 84849,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 53.8,
+    "lo": 51.7,
+    "hi": 55.8
+   },
+   "fresh": {
+    "est": 50.4,
+    "lo": 44.3,
+    "hi": 56.6
+   },
+   "women": 45611,
+   "missing": 817
+  },
+  {
+   "county": "siaya",
+   "name": "ALEGO USONGA",
+   "reg": 122002,
+   "grouped": true,
+   "group": [
+    "ALEGO USONGA"
+   ],
+   "all": {
+    "est": 54.2,
+    "lo": 51.3,
+    "hi": 57.0
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 45.5,
+    "hi": 57.9
+   },
+   "women": 66097,
+   "missing": 1763
+  },
+  {
+   "county": "kisumu",
+   "name": "KISUMU EAST",
+   "reg": 93177,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.1,
+    "lo": 46.6,
+    "hi": 49.7
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 49.2,
+    "hi": 54.2
+   },
+   "women": 44846,
+   "missing": 5995
+  },
+  {
+   "county": "kisumu",
+   "name": "KISUMU WEST",
+   "reg": 82927,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.4,
+    "lo": 47.9,
+    "hi": 48.9
+   },
+   "fresh": {
+    "est": 51.9,
+    "lo": 49.0,
+    "hi": 54.7
+   },
+   "women": 40138,
+   "missing": 3579
+  },
+  {
+   "county": "kisumu",
+   "name": "KISUMU CENTRAL",
+   "reg": 130149,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.6,
+    "lo": 49.4,
+    "hi": 55.9
+   },
+   "fresh": {
+    "est": 52.9,
+    "lo": 49.4,
+    "hi": 56.3
+   },
+   "women": 68506,
+   "missing": 0
+  },
+  {
+   "county": "kisumu",
+   "name": "SEME",
+   "reg": 62045,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 53.5,
+    "lo": 52.0,
+    "hi": 54.9
+   },
+   "fresh": {
+    "est": 52.2,
+    "lo": 47.7,
+    "hi": 56.6
+   },
+   "women": 33182,
+   "missing": 1574
+  },
+  {
+   "county": "kisumu",
+   "name": "NYANDO",
+   "reg": 80757,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.6,
+    "lo": 51.4,
+    "hi": 53.8
+   },
+   "fresh": {
+    "est": 52.5,
+    "lo": 48.6,
+    "hi": 56.3
+   },
+   "women": 42492,
+   "missing": 2461
+  },
+  {
+   "county": "kisumu",
+   "name": "MUHORONI",
+   "reg": 79765,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 49.2,
+    "lo": 47.7,
+    "hi": 50.6
+   },
+   "fresh": {
+    "est": 51.1,
+    "lo": 46.5,
+    "hi": 55.6
+   },
+   "women": 39222,
+   "missing": 1804
+  },
+  {
+   "county": "kisumu",
+   "name": "NYAKACH",
+   "reg": 77934,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 53.6,
+    "lo": 52.1,
+    "hi": 55.2
+   },
+   "fresh": {
+    "est": 52.3,
+    "lo": 47.5,
+    "hi": 57.0
+   },
+   "women": 41791,
+   "missing": 1754
+  },
+  {
+   "county": "homabay",
+   "name": "RANGWE",
+   "reg": 58886,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 55.1,
+    "lo": 53.2,
+    "hi": 56.9
+   },
+   "fresh": {
+    "est": 51.6,
+    "lo": 47.4,
+    "hi": 55.8
+   },
+   "women": 32424,
+   "missing": 949
+  },
+  {
+   "county": "homabay",
+   "name": "NDHIWA",
+   "reg": 96734,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 53.3,
+    "lo": 52.1,
+    "hi": 54.5
+   },
+   "fresh": {
+    "est": 52.0,
+    "lo": 49.4,
+    "hi": 54.5
+   },
+   "women": 51584,
+   "missing": 2834
+  },
+  {
+   "county": "homabay",
+   "name": "SUBA NORTH",
+   "reg": 60674,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.3,
+    "lo": 50.0,
+    "hi": 52.6
+   },
+   "fresh": {
+    "est": 51.3,
+    "lo": 48.4,
+    "hi": 54.1
+   },
+   "women": 31113,
+   "missing": 1641
+  },
+  {
+   "county": "homabay",
+   "name": "SUBA SOUTH",
+   "reg": 54838,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.3,
+    "lo": 50.3,
+    "hi": 52.3
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 49.2,
+    "hi": 53.7
+   },
+   "women": 28119,
+   "missing": 1815
+  },
+  {
+   "county": "homabay",
+   "name": "KASIPUL",
+   "reg": 67513,
+   "grouped": true,
+   "group": [
+    "KASIPUL",
+    "KABONDO KASIPUL",
+    "KARACHUONYO",
+    "HOMA BAY TOWN"
+   ],
+   "all": {
+    "est": 53.5,
+    "lo": 50.9,
+    "hi": 56.2
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 46.8,
+    "hi": 56.6
+   },
+   "women": 36151,
+   "missing": 1299
+  },
+  {
+   "county": "homabay",
+   "name": "KABONDO KASIPUL",
+   "reg": 59910,
+   "grouped": true,
+   "group": [
+    "KASIPUL",
+    "KABONDO KASIPUL",
+    "KARACHUONYO",
+    "HOMA BAY TOWN"
+   ],
+   "all": {
+    "est": 53.5,
+    "lo": 50.9,
+    "hi": 56.2
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 46.8,
+    "hi": 56.6
+   },
+   "women": 32080,
+   "missing": 1153
+  },
+  {
+   "county": "homabay",
+   "name": "KARACHUONYO",
+   "reg": 94181,
+   "grouped": true,
+   "group": [
+    "KASIPUL",
+    "KABONDO KASIPUL",
+    "KARACHUONYO",
+    "HOMA BAY TOWN"
+   ],
+   "all": {
+    "est": 53.5,
+    "lo": 50.9,
+    "hi": 56.2
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 46.8,
+    "hi": 56.6
+   },
+   "women": 50431,
+   "missing": 1812
+  },
+  {
+   "county": "homabay",
+   "name": "HOMA BAY TOWN",
+   "reg": 58335,
+   "grouped": true,
+   "group": [
+    "KASIPUL",
+    "KABONDO KASIPUL",
+    "KARACHUONYO",
+    "HOMA BAY TOWN"
+   ],
+   "all": {
+    "est": 53.5,
+    "lo": 50.9,
+    "hi": 56.2
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 46.8,
+    "hi": 56.6
+   },
+   "women": 31237,
+   "missing": 1122
+  },
+  {
+   "county": "migori",
+   "name": "RONGO",
+   "reg": 59181,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.7,
+    "lo": 51.5,
+    "hi": 53.8
+   },
+   "fresh": {
+    "est": 53.1,
+    "lo": 50.9,
+    "hi": 55.3
+   },
+   "women": 31160,
+   "missing": 1868
+  },
+  {
+   "county": "migori",
+   "name": "AWENDO",
+   "reg": 55972,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.3,
+    "lo": 50.9,
+    "hi": 53.6
+   },
+   "fresh": {
+    "est": 52.3,
+    "lo": 49.8,
+    "hi": 54.8
+   },
+   "women": 29246,
+   "missing": 1523
+  },
+  {
+   "county": "migori",
+   "name": "SUNA EAST",
+   "reg": 54465,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.1,
+    "lo": 50.4,
+    "hi": 51.7
+   },
+   "fresh": {
+    "est": 52.8,
+    "lo": 50.7,
+    "hi": 54.8
+   },
+   "women": 27815,
+   "missing": 2209
+  },
+  {
+   "county": "migori",
+   "name": "SUNA WEST",
+   "reg": 56686,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.2,
+    "lo": 51.4,
+    "hi": 53.0
+   },
+   "fresh": {
+    "est": 52.9,
+    "lo": 51.0,
+    "hi": 54.9
+   },
+   "women": 29597,
+   "missing": 2216
+  },
+  {
+   "county": "migori",
+   "name": "URIRI",
+   "reg": 65063,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.1,
+    "lo": 50.8,
+    "hi": 53.4
+   },
+   "fresh": {
+    "est": 51.8,
+    "lo": 49.4,
+    "hi": 54.2
+   },
+   "women": 33928,
+   "missing": 1789
+  },
+  {
+   "county": "migori",
+   "name": "NYATIKE",
+   "reg": 73432,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 52.0,
+    "lo": 51.4,
+    "hi": 52.6
+   },
+   "fresh": {
+    "est": 52.5,
+    "lo": 50.3,
+    "hi": 54.8
+   },
+   "women": 38194,
+   "missing": 3424
+  },
+  {
+   "county": "migori",
+   "name": "KURIA WEST",
+   "reg": 62244,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.0,
+    "lo": 45.1,
+    "hi": 50.9
+   },
+   "fresh": {
+    "est": 50.1,
+    "lo": 48.2,
+    "hi": 51.9
+   },
+   "women": 29875,
+   "missing": 5851
+  },
+  {
+   "county": "migori",
+   "name": "KURIA EAST",
+   "reg": 41976,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.5,
+    "lo": 50.2,
+    "hi": 52.8
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 49.3,
+    "hi": 54.0
+   },
+   "women": 21619,
+   "missing": 1152
+  },
+  {
+   "county": "kisii",
+   "name": "BONCHARI",
+   "reg": 64630,
+   "grouped": true,
+   "group": [
+    "BONCHARI",
+    "SOUTH MUGIRANGO",
+    "BOMACHOGE BORABU",
+    "BOBASI",
+    "BOMACHOGE CHACHE",
+    "NYARIBARI MASABA",
+    "NYARIBARI CHACHE",
+    "KITUTU CHACHE NORTH",
+    "KITUTU CHACHE SOUTH"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 50.2,
+    "hi": 54.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.3,
+    "hi": 55.8
+   },
+   "women": 33861,
+   "missing": 1864
+  },
+  {
+   "county": "kisii",
+   "name": "SOUTH MUGIRANGO",
+   "reg": 79004,
+   "grouped": true,
+   "group": [
+    "BONCHARI",
+    "SOUTH MUGIRANGO",
+    "BOMACHOGE BORABU",
+    "BOBASI",
+    "BOMACHOGE CHACHE",
+    "NYARIBARI MASABA",
+    "NYARIBARI CHACHE",
+    "KITUTU CHACHE NORTH",
+    "KITUTU CHACHE SOUTH"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 50.2,
+    "hi": 54.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.3,
+    "hi": 55.8
+   },
+   "women": 41391,
+   "missing": 2279
+  },
+  {
+   "county": "kisii",
+   "name": "BOMACHOGE BORABU",
+   "reg": 56991,
+   "grouped": true,
+   "group": [
+    "BONCHARI",
+    "SOUTH MUGIRANGO",
+    "BOMACHOGE BORABU",
+    "BOBASI",
+    "BOMACHOGE CHACHE",
+    "NYARIBARI MASABA",
+    "NYARIBARI CHACHE",
+    "KITUTU CHACHE NORTH",
+    "KITUTU CHACHE SOUTH"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 50.2,
+    "hi": 54.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.3,
+    "hi": 55.8
+   },
+   "women": 29858,
+   "missing": 1644
+  },
+  {
+   "county": "kisii",
+   "name": "BOBASI",
+   "reg": 106060,
+   "grouped": true,
+   "group": [
+    "BONCHARI",
+    "SOUTH MUGIRANGO",
+    "BOMACHOGE BORABU",
+    "BOBASI",
+    "BOMACHOGE CHACHE",
+    "NYARIBARI MASABA",
+    "NYARIBARI CHACHE",
+    "KITUTU CHACHE NORTH",
+    "KITUTU CHACHE SOUTH"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 50.2,
+    "hi": 54.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.3,
+    "hi": 55.8
+   },
+   "women": 55566,
+   "missing": 3059
+  },
+  {
+   "county": "kisii",
+   "name": "BOMACHOGE CHACHE",
+   "reg": 49301,
+   "grouped": true,
+   "group": [
+    "BONCHARI",
+    "SOUTH MUGIRANGO",
+    "BOMACHOGE BORABU",
+    "BOBASI",
+    "BOMACHOGE CHACHE",
+    "NYARIBARI MASABA",
+    "NYARIBARI CHACHE",
+    "KITUTU CHACHE NORTH",
+    "KITUTU CHACHE SOUTH"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 50.2,
+    "hi": 54.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.3,
+    "hi": 55.8
+   },
+   "women": 25830,
+   "missing": 1422
+  },
+  {
+   "county": "kisii",
+   "name": "NYARIBARI MASABA",
+   "reg": 68593,
+   "grouped": true,
+   "group": [
+    "BONCHARI",
+    "SOUTH MUGIRANGO",
+    "BOMACHOGE BORABU",
+    "BOBASI",
+    "BOMACHOGE CHACHE",
+    "NYARIBARI MASABA",
+    "NYARIBARI CHACHE",
+    "KITUTU CHACHE NORTH",
+    "KITUTU CHACHE SOUTH"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 50.2,
+    "hi": 54.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.3,
+    "hi": 55.8
+   },
+   "women": 35937,
+   "missing": 1979
+  },
+  {
+   "county": "kisii",
+   "name": "NYARIBARI CHACHE",
+   "reg": 88553,
+   "grouped": true,
+   "group": [
+    "BONCHARI",
+    "SOUTH MUGIRANGO",
+    "BOMACHOGE BORABU",
+    "BOBASI",
+    "BOMACHOGE CHACHE",
+    "NYARIBARI MASABA",
+    "NYARIBARI CHACHE",
+    "KITUTU CHACHE NORTH",
+    "KITUTU CHACHE SOUTH"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 50.2,
+    "hi": 54.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.3,
+    "hi": 55.8
+   },
+   "women": 46394,
+   "missing": 2554
+  },
+  {
+   "county": "kisii",
+   "name": "KITUTU CHACHE NORTH",
+   "reg": 56970,
+   "grouped": true,
+   "group": [
+    "BONCHARI",
+    "SOUTH MUGIRANGO",
+    "BOMACHOGE BORABU",
+    "BOBASI",
+    "BOMACHOGE CHACHE",
+    "NYARIBARI MASABA",
+    "NYARIBARI CHACHE",
+    "KITUTU CHACHE NORTH",
+    "KITUTU CHACHE SOUTH"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 50.2,
+    "hi": 54.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.3,
+    "hi": 55.8
+   },
+   "women": 29847,
+   "missing": 1643
+  },
+  {
+   "county": "kisii",
+   "name": "KITUTU CHACHE SOUTH",
+   "reg": 66908,
+   "grouped": true,
+   "group": [
+    "BONCHARI",
+    "SOUTH MUGIRANGO",
+    "BOMACHOGE BORABU",
+    "BOBASI",
+    "BOMACHOGE CHACHE",
+    "NYARIBARI MASABA",
+    "NYARIBARI CHACHE",
+    "KITUTU CHACHE NORTH",
+    "KITUTU CHACHE SOUTH"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 50.2,
+    "hi": 54.6
+   },
+   "fresh": {
+    "est": 52.1,
+    "lo": 48.3,
+    "hi": 55.8
+   },
+   "women": 35054,
+   "missing": 1930
+  },
+  {
+   "county": "nyamira",
+   "name": "KITUTU MASABA",
+   "reg": 106269,
+   "grouped": true,
+   "group": [
+    "KITUTU MASABA",
+    "WEST MUGIRANGO",
+    "NORTH MUGIRANGO",
+    "BORABU"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 49.9,
+    "hi": 54.8
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 47.0,
+    "hi": 56.0
+   },
+   "women": 55643,
+   "missing": 2375
+  },
+  {
+   "county": "nyamira",
+   "name": "WEST MUGIRANGO",
+   "reg": 88199,
+   "grouped": true,
+   "group": [
+    "KITUTU MASABA",
+    "WEST MUGIRANGO",
+    "NORTH MUGIRANGO",
+    "BORABU"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 49.9,
+    "hi": 54.8
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 47.0,
+    "hi": 56.0
+   },
+   "women": 46181,
+   "missing": 1971
+  },
+  {
+   "county": "nyamira",
+   "name": "NORTH MUGIRANGO",
+   "reg": 64750,
+   "grouped": true,
+   "group": [
+    "KITUTU MASABA",
+    "WEST MUGIRANGO",
+    "NORTH MUGIRANGO",
+    "BORABU"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 49.9,
+    "hi": 54.8
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 47.0,
+    "hi": 56.0
+   },
+   "women": 33903,
+   "missing": 1447
+  },
+  {
+   "county": "nyamira",
+   "name": "BORABU",
+   "reg": 64065,
+   "grouped": true,
+   "group": [
+    "KITUTU MASABA",
+    "WEST MUGIRANGO",
+    "NORTH MUGIRANGO",
+    "BORABU"
+   ],
+   "all": {
+    "est": 52.4,
+    "lo": 49.9,
+    "hi": 54.8
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 47.0,
+    "hi": 56.0
+   },
+   "women": 33545,
+   "missing": 1432
+  },
+  {
+   "county": "nairobi",
+   "name": "WESTLANDS",
+   "reg": 160739,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 47.4,
+    "lo": 46.1,
+    "hi": 48.7
+   },
+   "fresh": {
+    "est": 51.7,
+    "lo": 49.5,
+    "hi": 53.9
+   },
+   "women": 76260,
+   "missing": 8857
+  },
+  {
+   "county": "nairobi",
+   "name": "LANGATA",
+   "reg": 145649,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 51.4,
+    "lo": 49.0,
+    "hi": 53.7
+   },
+   "fresh": {
+    "est": 51.1,
+    "lo": 40.6,
+    "hi": 60.1
+   },
+   "women": 74812,
+   "missing": 213
+  },
+  {
+   "county": "nairobi",
+   "name": "KIBRA",
+   "reg": 128282,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.7,
+    "lo": 46.2,
+    "hi": 51.1
+   },
+   "fresh": {
+    "est": 50.7,
+    "lo": 43.6,
+    "hi": 57.6
+   },
+   "women": 62420,
+   "missing": 79
+  },
+  {
+   "county": "nairobi",
+   "name": "MAKADARA",
+   "reg": 129627,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.5,
+    "lo": 46.5,
+    "hi": 50.5
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 41.1,
+    "hi": 62.1
+   },
+   "women": 62833,
+   "missing": 1148
+  },
+  {
+   "county": "nairobi",
+   "name": "KAMUKUNJI",
+   "reg": 128516,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 46.1,
+    "lo": 44.9,
+    "hi": 47.3
+   },
+   "fresh": {
+    "est": 50.5,
+    "lo": 48.3,
+    "hi": 52.6
+   },
+   "women": 59229,
+   "missing": 6670
+  },
+  {
+   "county": "nairobi",
+   "name": "STAREHE",
+   "reg": 169575,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 48.1,
+    "lo": 45.1,
+    "hi": 51.1
+   },
+   "fresh": {
+    "est": 50.2,
+    "lo": 46.2,
+    "hi": 54.3
+   },
+   "women": 81498,
+   "missing": 0
+  },
+  {
+   "county": "nairobi",
+   "name": "MATHARE",
+   "reg": 123163,
+   "grouped": false,
+   "group": [],
+   "all": {
+    "est": 46.3,
+    "lo": 44.9,
+    "hi": 47.6
+   },
+   "fresh": {
+    "est": 51.5,
+    "lo": 47.1,
+    "hi": 55.9
+   },
+   "women": 56998,
+   "missing": 2560
+  },
+  {
+   "county": "nairobi",
+   "name": "DAGORETTI NORTH",
+   "reg": 157659,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 76208,
+   "missing": 7408
+  },
+  {
+   "county": "nairobi",
+   "name": "DAGORETTI SOUTH",
+   "reg": 114930,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 55554,
+   "missing": 5400
+  },
+  {
+   "county": "nairobi",
+   "name": "ROYSAMBU",
+   "reg": 153772,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 74329,
+   "missing": 7225
+  },
+  {
+   "county": "nairobi",
+   "name": "KASARANI",
+   "reg": 155250,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 75043,
+   "missing": 7295
+  },
+  {
+   "county": "nairobi",
+   "name": "RUARAKA",
+   "reg": 124482,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 60171,
+   "missing": 5849
+  },
+  {
+   "county": "nairobi",
+   "name": "EMBAKASI SOUTH",
+   "reg": 167953,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 81184,
+   "missing": 7892
+  },
+  {
+   "county": "nairobi",
+   "name": "EMBAKASI NORTH",
+   "reg": 113344,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 54787,
+   "missing": 5326
+  },
+  {
+   "county": "nairobi",
+   "name": "EMBAKASI CENTRAL",
+   "reg": 145892,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 70520,
+   "missing": 6855
+  },
+  {
+   "county": "nairobi",
+   "name": "EMBAKASI EAST",
+   "reg": 154599,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 74729,
+   "missing": 7264
+  },
+  {
+   "county": "nairobi",
+   "name": "EMBAKASI WEST",
+   "reg": 141878,
+   "grouped": true,
+   "group": [
+    "DAGORETTI NORTH",
+    "DAGORETTI SOUTH",
+    "ROYSAMBU",
+    "KASARANI",
+    "RUARAKA",
+    "EMBAKASI SOUTH",
+    "EMBAKASI NORTH",
+    "EMBAKASI CENTRAL",
+    "EMBAKASI EAST",
+    "EMBAKASI WEST"
+   ],
+   "all": {
+    "est": 48.3,
+    "lo": 46.5,
+    "hi": 50.2
+   },
+   "fresh": {
+    "est": 52.4,
+    "lo": 49.5,
+    "hi": 55.4
+   },
+   "women": 68580,
+   "missing": 6666
+  }
+ ],
+ "meta": {
+  "registered": 22102532,
+  "eligible": 29020608,
+  "national_share": 0.4912,
+  "theta0": {
+   "0": 0.9218005510504972,
+   "0.3": 0.9194937132765366,
+   "0.6": 0.9170829167459189
+  },
+  "youth_factor": 0.9499536607970344
  }
 }
