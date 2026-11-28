@@ -24,7 +24,7 @@ SEEN_F = os.path.join(WATCH, "seen.json")
 NOTICES_F = os.path.join(WATCH, "notices.json")
 ST27_F = os.path.join(DATA, "polling_stations_2027.csv")
 SUMMARY_F = os.path.join(DATA, "gazetted_2027_summary.json")
-UA = {"User-Agent": "LindaKura-gazette-watch/1.0 (+civic election monitoring; contact via repository)"}
+UA = {"User-Agent": "Theluthi-gazette-watch/1.0 (+https://theluthi.org; non-partisan civic election monitoring, powered by LindaKura)"}
 
 
 def load(path, default):

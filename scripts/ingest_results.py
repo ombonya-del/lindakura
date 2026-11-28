@@ -36,7 +36,7 @@ MAX_FLAGGED = 400
 def read_text(loc):
     if loc.startswith(("http://", "https://")):
         import requests
-        r = requests.get(loc, timeout=60, headers={"User-Agent": "LindaKura-results/1.0"})
+        r = requests.get(loc, timeout=60, headers={"User-Agent": "Theluthi-results/1.0 (+https://theluthi.org; powered by LindaKura)"})
         r.raise_for_status()
         return r.text
     return open(os.path.join(ROOT, loc) if not os.path.isabs(loc) else loc).read()

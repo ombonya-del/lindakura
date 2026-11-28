@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "lindakura.org" }], "destination": "https://theluthi.org/#dashboard", "permanent": false },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.lindakura.org" }], "destination": "https://theluthi.org/#dashboard", "permanent": false },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "www.theluthi.org" }], "destination": "https://theluthi.org/:path*", "permanent": true }
+  ]
+}
