@@ -3,3 +3,6 @@ data/results_test.json
 __pycache__/
 *.pyc
 node_modules/
+.vercel
+.env*
+supabase/.temp/
