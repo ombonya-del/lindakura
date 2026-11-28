@@ -11,7 +11,7 @@ Theluthi is invite-only while it is in development. How it works:
 3. The link signs them in and sets a short-lived cookie. The page renews it
    quietly while they work. **Sign out** clears it.
 
-Mail to admin@theluthi.org is forwarded to the team Gmail inbox. Gmail can also
+Mail to admin@theluthi.org is forwarded to the team Gmail inbox by ImprovMX. Gmail can also
 send *as* admin@theluthi.org through Resend.
 
 ## One-time setup
@@ -47,11 +47,16 @@ Project `ctwekfmjkxatixpfbour`:
      href="{{ .ConfirmationURL }}">Sign in to Theluthi</a>. The link works once
      and expires within the hour. If you didn't ask for it, ignore this email."
 
-### 3. Namecheap: receive mail for admin@theluthi.org
-**Domain List → theluthi.org → Manage → Mail Settings → Email Forwarding.**
-Add the alias `admin` and forward it to the team Gmail address. Namecheap sets
-its own MX records for the bare domain. They don't clash with Resend, which uses
-the `send` subdomain.
+### 3. ImprovMX: receive mail for admin@theluthi.org
+Namecheap's free forwarding can't run alongside Resend (Resend needs Mail Settings on
+**Custom MX**), so receiving goes through ImprovMX (free):
+1. In Namecheap → Advanced DNS, set **Mail Settings** to **Custom MX** and keep Resend's
+   MX record on the host `send`.
+2. Sign up at improvmx.com, add `theluthi.org`, and create the alias `admin` forwarding to
+   the team Gmail address.
+3. Add the two MX records and the SPF TXT record ImprovMX shows, with host `@`. A domain
+   can have only one SPF record on `@`; Resend's is on `send`, so both stay.
+4. Test by emailing admin@theluthi.org from a different address.
 
 ### 4. Gmail: reply as admin@theluthi.org
 **Gmail → Settings → Accounts and Import → Send mail as → Add another email address.**

@@ -1,0 +1,272 @@
+{
+ "updated": "2026-11-29",
+ "note": "Public figures compiled from official bodies, human-rights monitors, observer groups and news reports. Each figure links to where it was published. Figures from different monitors use different methods and are not always comparable.",
+ "areas": [
+  {
+   "id": "violence",
+   "title": "Election and protest violence",
+   "index": {
+    "value": 58,
+    "basis": "Protest-related deaths documented by KNCHR in June–July 2025 (19 on 25 June, 38 at Saba Saba), against the 99 deaths it recorded in the 2017 election, the worst recent cycle.",
+    "src": "Documented, 2025",
+    "short": "57 protest deaths in mid-2025 vs 99 in the 2017 election (KNCHR)"
+   },
+   "then": [
+    {
+     "k": "Election-period deaths, 2022",
+     "v": "7",
+     "d": "KNCHR, down from 99 in 2017; civilian misuse of firearms behind at least 70% of deaths and assaults.",
+     "u": "https://www.the-star.co.ke/news/2022-09-26-knchr-declares-2022-elections-most-peaceful-in-decades"
+    },
+    {
+     "k": "Political violence events, 2022",
+     "v": "990+",
+     "d": "ACLED, with almost 700 reported fatalities, including al-Shabaab and pastoralist-militia violence; Nairobi, Turkana, Mandera, Baringo and Kakamega most affected.",
+     "u": "https://acleddata.com/report/context-assessment-increasing-security-challenges-kenya"
+    },
+    {
+     "k": "Riots, Jan–Aug 2022",
+     "v": "~400",
+     "d": "ACLED, with a spike in violent demonstrations and mob violence during party primaries.",
+     "u": "https://acleddata.com/report/kenyas-political-violence-landscape-lead-2022-elections"
+    }
+   ],
+   "since": [
+    {
+     "k": "2023 opposition protests",
+     "v": "31–67 killed",
+     "d": "HRW and Amnesty Kenya documented at least 31 police killings, March–July 2023; IPOA recorded at least 67.",
+     "u": "https://www.amnestykenya.org/unchecked-injustice-report/"
+    },
+    {
+     "k": "2024 Finance Bill protests",
+     "v": "63 killed",
+     "d": "KNCHR: at least 63 deaths, 610 injuries and 74 enforced disappearances, 26 still missing.",
+     "u": "https://www.aljazeera.com/news/2026/6/25/two-years-on-kenyan-families-still-seek-justice-after-gen-z-protests"
+    },
+    {
+     "k": "25 June 2025 protests",
+     "v": "19 killed",
+     "d": "KNCHR: 531 injured and 15 enforced disappearances.",
+     "u": "https://www.the-star.co.ke/news/2025-06-27-knchr-19-killed-531-injured-in-june-25-protests"
+    },
+    {
+     "k": "Saba Saba, 7 July 2025",
+     "v": "38 killed",
+     "d": "KNCHR: 130 injured, most of those killed under 25.",
+     "u": "https://www.standardmedia.co.ke/sports/amp/national/2001524064/knchr-38-killed-130-injured-during-saba-saba-protests"
+    },
+    {
+     "k": "2024–2025 protests overall",
+     "v": "128 killed",
+     "d": "Amnesty International: 83 forcibly disappeared and more than 3,000 arrested.",
+     "u": "https://eastleighvoice.co.ke/police%20brutality/243123/amnesty-report-shows-at-least-128-killed-3-000-arrested-in-2024-2025-gen-z-protests"
+    },
+    {
+     "k": "27 Nov 2025 by-elections",
+     "v": "3 killed",
+     "d": "KNCHR: two in Kasipul, one in Kabuchai; observers also reported goons, bribery and clashes in Malava and Mbeere North.",
+     "u": "https://citizen.digital/article/knchr-condemns-lack-of-transparency-in-recent-by-elections-reports-57-deaths-n374234"
+    }
+   ]
+  },
+  {
+   "id": "disinfo",
+   "title": "Disinformation and hate speech",
+   "index": null,
+   "then": [
+    {
+     "k": "Hate speech and incitement, 2022",
+     "v": "812 cases",
+     "d": "Validated by NCIC during the 2022 election monitoring period, as reported by Code for Africa.",
+     "u": "https://africacenter.org/wp-content/uploads/2023/01/Disinfo-A-Cheboi.pdf"
+    },
+    {
+     "k": "TikTok, 2022 campaign",
+     "v": "130+ videos",
+     "d": "Mozilla Foundation: hate, incitement and political disinformation from 33 accounts, over 4 million views.",
+     "u": "https://restofworld.org/2022/hate-speech-and-disinformation-spike-on-tiktok-in-kenya-election-run-up/"
+    },
+    {
+     "k": "After polling day, 2022",
+     "v": "Fell short",
+     "d": "Mozilla: misinformation on Facebook, TikTok and Twitter deepened post-election uncertainty.",
+     "u": "https://www.mozillafoundation.org/en/blog/fellow-research-platforms-failed-to-curb-misinformation-after-kenyan-election/"
+    }
+   ],
+   "since": [
+    {
+     "k": "2025 protests",
+     "v": "7 hashtags",
+     "d": "AFP fact-checkers found coordinated hashtag campaigns targeting activists before the June 2025 protests.",
+     "u": "https://www.ibtimes.com/weaponising-feed-inside-kenyas-online-war-against-activists-3781355"
+    },
+    {
+     "k": "AI-made campaigns, 2026",
+     "v": "Astroturfing",
+     "d": "Anthropic's threat report (Dec 2025–Aug 2026) found a Kenyan actor using its AI to mass-produce fake grassroots political posts.",
+     "u": "https://www.businessdailyafrica.com/bd/corporate/technology/ai-fuelling-new-wave-of-misinformation-5591886"
+    },
+    {
+     "k": "Enforcement, 2025–26",
+     "v": "12 investigations",
+     "d": "Joint NPS–NCIC investigations into hate speech, incitement and inflammatory content in a year.",
+     "u": "https://allafrica.com/stories/202602250377.html"
+    }
+   ]
+  },
+  {
+   "id": "registration",
+   "title": "Voter registration",
+   "index": {
+    "value": 53,
+    "basis": "Share of IEBC's new-voter target still unmet: 2,936,516 new voters by 20 August 2026 against the 6.3 million it set out to register.",
+    "src": "Official, Aug 2026",
+    "short": "2.94M of 6.3M new voters registered by Aug 2026 (IEBC)"
+   },
+   "then": [
+    {
+     "k": "Register, 2022",
+     "v": "22,120,458",
+     "d": "Women 49.12% (10,865,569), youth 39.84%; 79.41% of eligible adults registered.",
+     "u": "https://www.standardmedia.co.ke/article/2001449209/eight-reasons-why-youths-are-not-keen-to-take-part-in-polls"
+    },
+    {
+     "k": "Registered vs ID holders, 2022",
+     "v": "74.82%",
+     "d": "Down from 77.44% in 2017.",
+     "u": "https://www.standardmedia.co.ke/article/2001448421/election-2022-to-feature-highest-number-of-registered-voters-polling-stations-in-kenya-s-history"
+    }
+   ],
+   "since": [
+    {
+     "k": "Mass registration, Mar–Apr 2026",
+     "v": "2,345,476",
+     "d": "New voters in 30 days; 2,612,725 since continuous registration resumed on 29 Sept 2025.",
+     "u": "https://www.kenyanews.go.ke/iebc-registers-2-6m-new-voters/"
+    },
+    {
+     "k": "New voters by Aug 2026",
+     "v": "2,936,516",
+     "d": "Against IEBC's national target of 6.3 million new voters.",
+     "u": "https://standardmedia.co.ke/national/article/2001555826/iebc-steps-up-2027-election-preparations-as-voter-registration-hits-294-million"
+    },
+    {
+     "k": "Women among new voters",
+     "v": "49.1%",
+     "d": "As of March 2026, the same share as in 2022.",
+     "u": "https://citizen.digital/article/nairobi-kiambu-lead-as-iebc-registers-250391-new-voters-n379619"
+    },
+    {
+     "k": "IEBC target",
+     "v": "6.3 million",
+     "d": "New voters sought before 2027, set when continuous registration resumed.",
+     "u": "https://www.iebc.or.ke/uploads/resources/ZXbRauWQ2U.pdf"
+    }
+   ]
+  },
+  {
+   "id": "id",
+   "title": "ID cards",
+   "index": {
+    "value": 28,
+    "basis": "Estimated share of ID holders not on the register: about 25.0 million registered (22.1 million in 2022 plus 2.94 million new) against 34.9 million IDs issued. Removals of deceased voters are not counted, so this is approximate.",
+    "src": "Estimated, 2026",
+    "short": "~25.0M on the register vs 34.9M ID holders; 520k IDs uncollected"
+   },
+   "then": [
+    {
+     "k": "ID holders, 2022",
+     "v": "29,566,678",
+     "d": "National Registration Bureau figure at the 2022 register audit.",
+     "u": "https://www.standardmedia.co.ke/article/2001449209/eight-reasons-why-youths-are-not-keen-to-take-part-in-polls"
+    }
+   ],
+   "since": [
+    {
+     "k": "Uncollected IDs, Aug 2024",
+     "v": "476,167",
+     "d": "After court orders paused the Maisha card; Nairobi, Kiambu and Nakuru held the most.",
+     "u": "https://www.the-star.co.ke/news/2024-08-28-counties-with-highest-number-of-uncollected-id-cards"
+    },
+    {
+     "k": "IDs issued to date, 2026",
+     "v": "34.9 million",
+     "d": "4.1 million to new applicants in two and a half years; 1.5 million Jan–May 2026.",
+     "u": "https://the-star.co.ke/news/2026-06-24-the-puzzle-of-520000-uncollected-ids"
+    },
+    {
+     "k": "Uncollected IDs, 2026",
+     "v": "520,000+",
+     "d": "Department of Immigration, June 2026.",
+     "u": "https://the-star.co.ke/news/2026-06-24-the-puzzle-of-520000-uncollected-ids"
+    }
+   ]
+  },
+  {
+   "id": "stations",
+   "title": "Polling stations",
+   "index": {
+    "value": 17,
+    "basis": "Share of projected 2027 stations (9,164 of 55,393) whose locations are not yet public. IEBC gazettes polling stations in early July 2027.",
+    "src": "Official projection",
+    "short": "9,164 of 55,393 projected 2027 stations not yet public (IEBC)"
+   },
+   "then": [
+    {
+     "k": "Polling stations, 2022",
+     "v": "46,229",
+     "d": "Up from 40,883 in 2017; capped at 700 voters each.",
+     "u": "https://www.iebc.or.ke/uploads/resources/eY2ACv8FGq.pdf"
+    }
+   ],
+   "since": [
+    {
+     "k": "Projected for 2027",
+     "v": "55,393",
+     "d": "About 9,000 more, to be mapped after registration; a proposal to raise the cap to 1,000 voters faces resistance.",
+     "u": "https://www.nation.africa/kenya/news/politics/iebc-to-add-9-000-polling-stations-ahead-of-2027-general-election--5628010"
+    },
+    {
+     "k": "Gazettement",
+     "v": "4–8 July 2027",
+     "d": "Polling stations confirmed and gazetted; register displayed 1–3 August 2027.",
+     "u": "https://the-star.co.ke/news/2026-06-25-state-house-race-begins-as-iebc-blows-2027-whistle"
+    }
+   ]
+  },
+  {
+   "id": "gender",
+   "title": "Women in politics",
+   "index": null,
+   "then": [
+    {
+     "k": "Attacks on women candidates",
+     "v": "745 incidents",
+     "d": "FIDA-Kenya, in 14 counties between April and July 2022.",
+     "u": "https://nairobinews.nation.africa/?p=195226"
+    },
+    {
+     "k": "Online abuse, 2022",
+     "v": "55.7% vs 35.4%",
+     "d": "Pollicy: share of women and men candidates facing online violence on Facebook.",
+     "u": "https://pollicy.org/wp-content/uploads/2023/07/Byte_Bullies_Report_on_online_violence_against_women_in_the_2022_Kenya_general_elections_Summary.pdf"
+    },
+    {
+     "k": "Women elected, 2022",
+     "v": "7 · 3 · 29 · 115",
+     "d": "Governors, senators, constituency MPs and MCAs, plus 47 woman representatives.",
+     "u": "https://kenya.unfpa.org/en/node/98652"
+    }
+   ],
+   "since": [
+    {
+     "k": "Online violence, 2025",
+     "v": "Documented",
+     "d": "A 2025 Westminster Foundation for Democracy briefing found cyberstalking, doxxing, image-based abuse, impersonation and coordinated gendered disinformation against Kenyan women politicians.",
+     "u": "https://www.nation.africa/kenya/news/gender/from-sexist-insults-to-online-smear-campaigns-the-changing-face-of-political-violence-against-women-in-kenya-5532080"
+    }
+   ]
+  }
+ ]
+}
