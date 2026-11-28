@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#14201B">
-<title>LindaKura · Kura Ya Maisha Yako — prototype</title>
+<title>Theluthi · the gendered electoral pipeline — prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
@@ -191,11 +191,31 @@ tr.mis td{background:var(--red-soft)}
 .flag{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .flag-low{background:var(--red-soft);color:var(--red)}.flag-ok{background:#E1F1E8;color:var(--green-2)}.flag-high{background:#DDEFF2;color:var(--teal)}
 .cand-row{display:grid;grid-template-columns:110px 1fr 140px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.tab-sep{align-self:center;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);padding:0 4px 0 10px;border-left:1px solid var(--line);margin-left:4px}
+.pl-pick{display:flex;flex-direction:column;gap:4px}.pl-pick select{font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:200px}
+.pipe{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:st}
+.pipe li{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-height:270px}
+.pipe li:hover,.pipe li:focus-visible{border-color:var(--green-2);box-shadow:0 4px 14px rgba(11,77,51,.10)}
+.pipe li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:44px;width:8px;height:14px;background:var(--green-2);clip-path:polygon(0 0,100% 50%,0 100%);z-index:1}
+.pipe .stg{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.pipe h3{font-size:16px;color:var(--ink)}
+.pipe .big{font-family:var(--display);font-size:28px;font-weight:700;color:var(--green);line-height:1.05}
+.pipe .big.hot{color:var(--red)}
+.pipe .sub{font-size:13px;color:#33433C}
+.pipe .who{font-size:12px;color:var(--grey);margin-top:auto;border-top:1px solid var(--mist);padding-top:8px}
+.pipe .lever{font-size:12.5px}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.kit div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kit b{display:block;font-family:var(--display);color:var(--green);font-size:16px;margin-bottom:4px}
+.kit span{font-size:13.5px;color:#33433C}
+.rules{padding-left:20px;margin:8px 0 0;font-size:14px}.rules li{margin-bottom:6px}
+.bar2{height:12px;background:var(--mist);border-radius:999px;position:relative;overflow:hidden}.bar2 i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:999px}
 .tally-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--mist)}
 @media (max-width:640px){#r-kpis{grid-template-columns:repeat(2,1fr)!important}#r-kpis .kpi:last-child,#p-kpis .kpi:last-child{grid-column:auto}#r-kpis .kpi b{font-size:22px}}
 @media (max-width:640px){#p-kpis{grid-template-columns:repeat(2,1fr)!important}}
 @media (max-width:1100px){.ati-steps{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.hide-s{display:none}.cand-row{grid-template-columns:90px 1fr 110px!important}.ati-steps{grid-template-columns:repeat(2,1fr)}.wrow{grid-template-columns:84px 1fr 96px}}
+@media (max-width:1100px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe li:not(:last-child)::after{display:none}.pipe li{min-height:0}}
+@media (max-width:640px){.pipe{grid-template-columns:1fr}.tab-sep{display:none}.hide-s{display:none}.cand-row{grid-template-columns:90px 1fr 110px!important}.ati-steps{grid-template-columns:repeat(2,1fr)}.wrow{grid-template-columns:84px 1fr 96px}}
 
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-ov,.two{grid-template-columns:1fr}.narr-body{grid-template-columns:1fr}.side-copy{display:none}}
 @media (max-width:640px){
@@ -223,14 +243,14 @@ tr.mis td{background:var(--red-soft)}
 <header class="shell-top">
   <div class="brand">
     <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#C8233A"/><path d="M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z" fill="#fff"/><path d="M16 6v20c-4.6-1.7-8-6-8-11V9z" fill="#F3C9CF"/></svg>
-    <div>LindaKura<small>Kura Ya Maisha Yako · The Vote of Your Life</small></div>
+    <div>Theluthi<small>Who gets to compete · powered by LindaKura</small></div>
   </div>
   <nav class="switch" aria-label="Choose view">
     <a href="#app" data-view="app">Public app</a>
-    <a href="#dashboard" data-view="dash">LindaKura dashboard</a>
+    <a href="#dashboard" data-view="dash">Dashboard</a>
   </nav>
 </header>
-<div class="proto" role="note">Pitch prototype · fictional sample data<span class="long"> · convened by Baraza Media Lab and CoMeT</span></div>
+<div class="proto" role="note">Prototype · "Theluthi" is a working name · estimates and simulated data are labelled<span class="long"> · convened by Baraza Media Lab and CoMeT</span></div>
 
 <!-- ================= PUBLIC APP ================= -->
 <main id="view-app" hidden>
@@ -262,7 +282,7 @@ tr.mis td{background:var(--red-soft)}
       <li>Switch to the dashboard and watch it arrive in the verification queue.</li>
       <li>Verify it there, and it goes live on the county map.</li>
     </ol>
-    <a class="cta" href="#dashboard">Open the LindaKura dashboard →</a>
+    <a class="cta" href="#dashboard">Open the dashboard →</a>
   </aside>
 </main>
 
@@ -270,8 +290,8 @@ tr.mis td{background:var(--red-soft)}
 <main id="view-dash" hidden>
   <div class="dash-head">
     <div>
-      <span class="kicker">LindaKura · election integrity dashboard</span>
-      <h1>Kenya 2027: what's happening now</h1>
+      <span class="kicker">Theluthi · the gendered electoral pipeline</span>
+      <h1>Who gets to compete in 2027</h1>
     </div>
     <div style="text-align:right">
       <span class="live"><span class="dot"></span>LIVE (simulated)</span>
@@ -279,16 +299,82 @@ tr.mis td{background:var(--red-soft)}
     </div>
   </div>
   <div class="dtabs" role="tablist" aria-label="Dashboard sections">
-    <button role="tab" data-d="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-d="pipeline" aria-selected="true">The pipeline</button>
+    <button role="tab" data-d="aspirants" aria-selected="false">For aspirants</button>
+    <span class="tab-sep" aria-hidden="true">Layers</span>
+    <button role="tab" data-d="women" aria-selected="false">1 · Register</button>
+    <button role="tab" data-d="overview" aria-selected="false">2 · Incidents</button>
+    <button role="tab" data-d="disinfo" aria-selected="false">2 · Disinformation</button>
+    <button role="tab" data-d="nominations" aria-selected="false">3 · Nominations</button>
+    <button role="tab" data-d="stations" aria-selected="false">4 · Polling stations</button>
+    <button role="tab" data-d="results" aria-selected="false">4 · Results</button>
     <button role="tab" data-d="verify" aria-selected="false">Verification desk <span id="q-badge"></span></button>
-    <button role="tab" data-d="disinfo" aria-selected="false">Disinformation</button>
     <button role="tab" data-d="register" aria-selected="false">Register red flags</button>
-    <button role="tab" data-d="women" aria-selected="false">Women on the register</button>
-    <button role="tab" data-d="stations" aria-selected="false">Polling stations 2027</button>
-    <button role="tab" data-d="results" aria-selected="false">Results watch</button>
   </div>
 
-  <section id="d-overview" role="tabpanel">
+  <section id="d-pipeline" role="tabpanel">
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <div><h2>Where women and young people drop out</h2><span class="muted" style="font-size:13px">Five stages from eligible voter to seated legislator. Each shows the evidence, who is responsible, and the lever that can still be pulled. Select a stage to open its layer.</span></div>
+        <label class="pl-pick"><span class="kicker">Area</span><select id="pl-county" aria-label="Choose national or a county"></select></label>
+      </div>
+      <ol class="pipe" id="pipe"></ol>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h2>Out of compliance: the two-thirds floor</h2>
+        <p class="muted" style="font-size:13px;margin-top:2px">Articles 27(8) and 81(b): no more than two-thirds of any elective body may be of one gender.</p>
+        <div id="pl-comply"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><h2>Where the register gap is widest</h2><span class="muted" style="font-size:13px">Model estimates for the 2022 register, and 2026 eligible voters aged 18–34 from the 2019 census. Select a county.</span></div></div>
+        <div class="tbl-wrap"><table class="con-tbl" id="pl-gap"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="d-aspirants" role="tabpanel" hidden>
+    <div class="panel" style="margin-bottom:16px">
+      <h2>Aspirant resilience kit</h2>
+      <p style="max-width:760px">For women and young aspirants in every party, on equal terms. Practical protection and local evidence, not endorsement. Delivered with partners; this prototype shows the structure.</p>
+      <div class="kit" id="kit"></div>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h2>Safety rules for any listing of aspirants</h2>
+        <ul class="rules">
+          <li>Profiles are opt-in only and can be removed at any time.</li>
+          <li>No home addresses, movements or family details, ever.</li>
+          <li>Who is listed is decided by published rules, applied equally across parties.</li>
+          <li>Contact goes through the platform, never personal numbers.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>When an aspirant is attacked</h2>
+        <ol class="rules">
+          <li>Capture the evidence: screenshots with links, dates and account names; keep originals.</li>
+          <li>Report through the app. A verifier checks it and opens a case.</li>
+          <li>Referral within hours: legal aid, platform escalation, security advice, counselling.</li>
+          <li>Where the law is broken, the evidence pack goes to NCIC or the police, with the aspirant's consent.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="d-nominations" role="tabpanel" hidden>
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-head"><div><h2>Nominations watch</h2><span class="muted" style="font-size:13px">Stage 3. Goes live with party primaries. Every party is scored on the same measures.</span></div><span class="src src-estimated">Setting up</span></div>
+      <div class="tbl-wrap"><table class="con-tbl"><thead><tr><th>Measure</th><th>Why it matters</th><th>Source</th></tr></thead><tbody id="nom-measures"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <h2>Party scorecard (structure)</h2>
+      <p class="muted" style="font-size:13px;margin-top:2px">Filled in from party lists, ORPP records and the IEBC candidate gazette. No figures are shown until they are verified.</p>
+      <div class="tbl-wrap"><table class="con-tbl"><thead><tr><th>Party</th><th>Women among nominees</th><th>Nominees aged 18–34</th><th>Direct tickets to women</th><th>Fee waiver</th><th>Party list compliant</th></tr></thead>
+      <tbody><tr><td colspan="6" class="muted">Awaiting party primaries</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="d-overview" role="tabpanel" hidden>
     <div class="kpis" id="kpis"></div>
     <div class="grid-ov">
       <div class="panel">
@@ -443,7 +529,7 @@ tr.mis td{background:var(--red-soft)}
 </main>
 
 <footer class="foot">
-  <span>Kura Ya Maisha Yako · LindaKura — a joint proposal convened by Baraza Media Lab and Community Media Trust (CoMeT). Prototype for discussion.</span>
+  <span>Theluthi (working name), powered by LindaKura — a joint proposal convened by Baraza Media Lab and Community Media Trust (CoMeT). Prototype for discussion. Non-partisan: it measures institutions and processes, not candidates' politics.</span>
   <span>Privacy: reports are anonymous by default; the live service would comply with Kenya's Data Protection Act 2019.</span>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -691,7 +777,7 @@ $$(".bnav button").forEach(b=>b.onclick=()=>{appTab=b.dataset.tab;if(appTab==="r
 $$(".lang button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.lang===lang);b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("lk_lang",lang);}catch(e){}$$(".lang button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderApp();};});
 
 /* ---------- DASHBOARD ---------- */
-let dTab="overview", filter="all", selCounty=null, paused=false;
+let dTab="pipeline", filter="all", selCounty=null, paused=false;
 const RAMP=["#F3E6E7","#E9B8BE","#DC8590","#C8233A","#8E1424"];
 const pub=i=>i.status==="verified"||i.status==="escalated";
 function counts(){const m={};COUNTIES.forEach(c=>m[c]=0);incidents.filter(i=>pub(i)&&(filter==="all"||i.type===filter)).forEach(i=>m[i.county]++);return m;}
@@ -781,6 +867,45 @@ async function renderResults(){const d=await loadResults();
   const cs=Object.entries(d.counties).map(([c,v])=>({c,n:CNAME[c]||c,p:v.expected?(v.reported.iebc_stream+(v.reported.iebc_portal||0))/v.expected*100:0,fl:v.flags})).sort((a,b)=>a.p-b.p).slice(0,12);
   $("#r-counties").innerHTML=cs.map(x=>`<div class="cand-row" style="grid-template-columns:110px 1fr 110px;font-size:13px"><b>${esc(x.n)}</b><div class="bar" style="height:12px"><i style="width:${Math.min(100,x.p)}%;background:var(--teal)"></i></div><span style="text-align:right">${x.p.toFixed(0)}%${x.fl?` · <span style="color:var(--red)">${x.fl} flags</span>`:""}</span></div>`).join("");
   $("#r-sources").innerHTML=(d.sources||[]).map(x=>`<div class="tally-row"><span><b>${esc(x.name)}</b></span><span>${x.ok?x.rows.toLocaleString()+" rows":'<span style="color:var(--red)">Error</span>'}</span></div>`).join("");}
+/* ---------- PIPELINE ---------- */
+// Eligible 2026 from the 2019 census (scripts/youth_eligible.py):
+// [eligible adults, eligible women, aged 18-34, women aged 18-34, % aged 18-34, % women among 18-34]
+const WY={"Turkana":[610210,292949,366188,168025,60.0,45.9],"Marsabit":[294759,135371,173968,79370,59.0,45.6],"Mandera":[496612,237044,322121,153374,64.9,47.6],"West Pokot":[373685,190470,219639,110809,58.8,50.5],"Samburu":[192534,95241,114553,55344,59.5,48.3],"Isiolo":[175829,83296,98173,46681,55.8,47.5],"Wajir":[480974,218807,293288,132901,61.0,45.3],"Trans Nzoia":[687501,350888,372759,188156,54.2,50.5],"Elgeyo-Marakwet":[315373,158260,172111,85685,54.6,49.8],"Baringo":[447415,223250,250640,122932,56.0,49.0],"Laikipia":[374582,187939,174597,86627,46.6,49.6],"Meru":[1160453,586480,524109,263834,45.2,50.3],"Garissa":[554121,245562,341284,146234,61.6,42.8],"Bungoma":[1143996,594820,640639,326891,56.0,51.0],"Uasin Gishu":[852947,428874,446899,226823,52.4,50.8],"Nandi":[639197,322243,332866,167088,52.1,50.2],"Nyandarua":[477380,243916,215032,105330,45.0,49.0],"Nyeri":[595559,303809,223924,110077,37.6,49.2],"Tharaka-Nithi":[300135,153070,129798,65200,43.2,50.2],"Busia":[624923,331876,343288,177323,54.9,51.7],"Kakamega":[1313692,692886,695102,356288,52.9,51.3],"Kericho":[649059,325945,342577,173338,52.8,50.6],"Nakuru":[1565278,789649,781898,393904,50.0,50.4],"Kirinyaga":[483528,245163,179170,89295,37.1,49.8],"Embu":[473132,237269,198947,97648,42.0,49.1],"Tana River":[198082,99719,110215,55455,55.6,50.3],"Lamu":[102593,47564,50655,23740,49.4,46.9],"Siaya":[702814,376430,360705,185511,51.3,51.4],"Vihiga":[430027,225996,207918,105421,48.3,50.7],"Bomet":[616172,313876,339302,172060,55.1,50.7],"Narok":[727698,365634,416410,209403,57.2,50.3],"Murang'a":[808288,409581,314312,153399,38.9,48.8],"Kitui":[832547,436861,422774,211303,50.8,50.0],"Kisumu":[833169,433340,442863,231601,53.2,52.3],"Nyamira":[442905,233655,215695,111550,48.7,51.7],"Kiambu":[1850156,947984,818289,427603,44.2,52.3],"Nairobi":[3357303,1685045,1581721,851241,47.1,53.8],"Machakos":[1091715,548172,484026,239864,44.3,49.6],"Kilifi":[1003996,526098,544367,277613,54.2,51.0],"Homa Bay":[771368,412077,427658,220765,55.4,51.6],"Kisii":[910289,483134,466629,242808,51.3,52.0],"Kajiado":[785935,396072,393737,205372,50.1,52.2],"Makueni":[753815,382513,354513,172630,47.0,48.7],"Mombasa":[905696,447054,422321,221587,46.6,52.5],"Migori":[744456,393171,430802,224111,57.9,52.0],"Taita-Taveta":[256783,125511,112179,55074,43.7,49.1],"Kwale":[578582,298849,308371,157644,53.3,51.1]};
+const WY_NAT={"adult_f":17263413,"adult_m":16723850,"youth_f":8684932,"youth_m":8494100};
+const NA={seats:349,women:81,parts:"29 constituency MPs, 47 county woman representatives, 5 nominated",bill:"Constitution of Kenya (Amendment) Bill No. 29 of 2025, before the National Assembly"};
+const DEADLINE=new Date("2015-08-27T00:00:00+03:00");
+let plArea="national";
+const fmtM=n=>n>=1e6?(n/1e6).toFixed(1)+"M":n>=1e3?Math.round(n/1e3)+"k":String(n);
+function goLayer(t){const b=$(`.dtabs button[data-d="${t}"]`);if(b)b.click();window.scrollTo({top:0,behavior:"smooth"});}
+function renderPipeline(){
+  const sel=$("#pl-county");if(!sel.options.length){sel.innerHTML='<option value="national">All Kenya</option>'+[...COUNTIES].sort().map(c=>`<option>${esc(c)}</option>`).join("");sel.onchange=()=>{plArea=sel.value;renderPipeline();};}
+  sel.value=plArea;const nat=plArea==="national";
+  let regW,regLo,regHi,miss,reg,elig,eligW,yShare,yWomen;
+  if(nat){reg=Object.values(W).reduce((a,v)=>a+v.reg,0);const wn=Object.values(W).reduce((a,v)=>a+v.women,0);regW=+(wn/reg*100).toFixed(1);miss=W_MISSING;
+    elig=WY_NAT.adult_f+WY_NAT.adult_m;eligW=WY_NAT.adult_f/elig*100;yShare=(WY_NAT.youth_f+WY_NAT.youth_m)/elig*100;yWomen=WY_NAT.youth_f/(WY_NAT.youth_f+WY_NAT.youth_m)*100;}
+  else{const w=W[plArea],y=WY[plArea];reg=w.reg;regW=w.all.est;regLo=w.all.lo;regHi=w.all.hi;miss=w.missing;elig=y[0];eligW=y[1]/y[0]*100;yShare=y[4];yWomen=y[5];}
+  const days=Math.floor((Date.now()-DEADLINE)/864e5);
+  const stages=[
+    {n:1,t:"Eligible → registered",layer:"women",big:`${regW}%`,hot:regW<eligW-1,sub:`women on the 2022 register${regLo?` (range ${regLo}–${regHi}%)`:""}, against ${eligW.toFixed(1)}% of eligible adults. About <b>${fmtM(miss)}</b> fewer women than at men's rate. ${yShare.toFixed(0)}% of 2026 eligible voters are 18–34; ${yWomen.toFixed(1)}% of them women.`,lever:"ATI request for registration by sex and age; drives where the gap is widest",who:"IEBC",st:["Model estimate","src-estimated"]},
+    {n:2,t:"Registered → aspirant",layer:"overview",big:"Collecting",sub:"Violence, harassment and gendered disinformation against women and young aspirants, online and offline. Verified incidents appear here and on the Incidents layer.",lever:"Rapid referral; evidence packs for NCIC and police; platform escalation",who:"NCIC, police, platforms, ORPP",st:["Setting up","src-estimated"]},
+    {n:3,t:"Aspirant → nominated",layer:"nominations",big:"Primaries",sub:"Women's and young people's share of party nominations, by party and seat; direct tickets; fees. Goes live with party primaries.",lever:"Party scorecards; complaints to ORPP and the Political Parties Disputes Tribunal",who:"Political parties, ORPP, PPDT",st:["Setting up","src-estimated"]},
+    {n:4,t:"Nominated → elected",layer:"results",big:"29 / 290",sub:"women elected as constituency MPs in 2022. Also 7 of 47 governors and 3 of 47 senators. 2027 results by candidate sex will replace this baseline.",lever:"Results checks on every station; documented cases for petitions",who:"IEBC",st:["2022 baseline","src-observed"]},
+    {n:5,t:"Elected → seated",layer:null,big:`${NA.women} / ${NA.seats}`,hot:true,sub:`women in the National Assembly (${(NA.women/NA.seats*100).toFixed(0)}%). The floor is ${Math.ceil(NA.seats/3)}: <b>${Math.ceil(NA.seats/3)-NA.women} short</b>, and ${days.toLocaleString()} days past the courts' 2015 deadline.`,lever:"Compliance counter; track Bill No. 29 of 2025",who:"Parliament, Attorney General",st:["National","src-official"]}];
+  $("#pipe").innerHTML=stages.map(x=>`<li tabindex="0" role="button" data-layer="${x.layer||""}" aria-label="Stage ${x.n}: ${esc(x.t)}"><span class="stg">Stage ${x.n} · <span class="src ${x.st[1]}">${x.st[0]}</span></span><h3>${esc(x.t)}</h3><span class="big${x.hot?" hot":""}">${x.big}</span><span class="sub">${x.sub}</span><span class="lever"><b>Lever:</b> ${esc(x.lever)}</span><span class="who"><b>Responsible:</b> ${esc(x.who)}</span></li>`).join("");
+  $$("#pipe li").forEach(li=>{const go=()=>{if(li.dataset.layer){if(li.dataset.layer==="women"){wLayer="all";if(!nat)wSel=plArea;}goLayer(li.dataset.layer);}};li.onclick=go;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
+  const floor=Math.ceil(NA.seats/3);
+  $("#pl-comply").innerHTML=`<div class="cand-row" style="grid-template-columns:150px 1fr 90px"><b>National Assembly</b><div class="bar2"><i style="width:${NA.women/NA.seats*100}%;background:var(--red)"></i><i style="left:${floor/NA.seats*100}%;width:2px;background:var(--ink)"></i></div><span style="text-align:right">${NA.women} of ${NA.seats}</span></div>
+    <p style="font-size:14px;margin:10px 0 4px"><b>${floor-NA.women} more women</b> are needed to reach the floor of ${floor} (the black line). Women members: ${esc(NA.parts)}.</p>
+    <div class="kpis" style="grid-template-columns:repeat(2,1fr);margin-top:10px"><div class="kpi hot"><span class="kicker">Days past the 2015 deadline</span><b>${days.toLocaleString()}</b></div><div class="kpi"><span class="kicker">Pending fix</span><b style="font-size:15px;line-height:1.3">Bill No. 29 of 2025</b></div></div>
+    <p class="muted" style="font-size:12px;margin:8px 0 0">The courts directed Parliament to legislate by 27 August 2015. The High Court has since declined to order dissolution. Figures: 13th Parliament as elected in 2022; update for by-elections and changes.</p>`;
+  const rows=COUNTIES.map(c=>({c,w:W[c].all.est,lo:W[c].all.lo,hi:W[c].all.hi,m:W[c].missing,ys:WY[c][4],yw:WY[c][5]})).sort((a,b)=>a.w-b.w).slice(0,10);
+  $("#pl-gap").innerHTML=`<thead><tr><th>County</th><th style="text-align:right">Women on register</th><th style="text-align:right" class="hide-s">Women short</th><th style="text-align:right">Aged 18–34</th><th style="text-align:right">Women among 18–34</th></tr></thead><tbody>${rows.map(r=>`<tr class="con-row" data-c="${esc(r.c)}" tabindex="0"><td><b>${esc(r.c)}</b></td><td style="text-align:right;white-space:nowrap">${r.w}%</td><td style="text-align:right" class="hide-s">${r.m.toLocaleString()}</td><td style="text-align:right">${r.ys}%</td><td style="text-align:right">${r.yw}%</td></tr>`).join("")}</tbody>`;
+  $$("#pl-gap tr[data-c]").forEach(tr=>{const go=()=>{plArea=tr.dataset.c;renderPipeline();window.scrollTo({top:0,behavior:"smooth"});};tr.onclick=go;tr.onkeydown=e=>{if(e.key==="Enter"){go();}};});
+}
+const KIT=[["Digital safety","Account security, impersonation and deepfake response, safe handling of the campaign's own data."],["Documenting abuse","Capturing evidence so it holds up under the Computer Misuse and Cybercrimes Act and in NCIC and police complaints."],["Rapid referral","A verified route to legal aid, counselling, platform escalation and security advice."],["Ward briefings","Registration gaps, new polling stations and local issues for her own ward, from the platform's data."],["Community engagement","Guidance for safe public meetings and for working with local women's and youth groups."]];
+$("#kit").innerHTML=KIT.map(([h,d])=>`<div><b>${esc(h)}</b><span>${esc(d)}</span></div>`).join("");
+const NOM=[["Women and people aged 18–34 among each party's nominees, by seat","Shows whether parties put women and young people forward where they can win","Party lists; IEBC candidate gazette"],["Direct tickets and uncontested nominations, by sex","Direct tickets often bypass women","Party announcements; ORPP"],["Nomination fees and waivers","Fees screen out women and young aspirants","Party rules; ORPP"],["Party lists for nominated seats: two-thirds and order","Lists decide the top-up seats","IEBC; ORPP"],["Nomination disputes by sex of complainant","Shows where primaries were contested","PPDT decisions"]];
+$("#nom-measures").innerHTML=NOM.map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' style="font-weight:700"':""}>${esc(c)}</td>`).join("")}</tr>`).join("");
 /* ---------- POLLING STATIONS 2027 ---------- */
 // Projection from scripts/project_polling_stations.py (data/polling_projection_2027.json).
 let PROJ=null,pScen="so_far",pCap=700,pSel=null,WARD_CON=null,GAZ=undefined;
@@ -996,7 +1121,7 @@ $("#w-all").onclick=()=>{wAll=!wAll;$("#w-all").setAttribute("aria-pressed",wAll
 $("#ati-demo").onclick=()=>{ATI.demo=!ATI.demo;ATI.delivered=ATI.demo?new Date(Date.now()-30*DAY):null;
   $("#ati-demo").setAttribute("aria-pressed",ATI.demo);$("#ati-demo").textContent=ATI.demo?"Back to current status":"Preview: delivered 30 days ago";renderAti();};
 $("#r-filter").onchange=()=>{RSHOW=15;renderResults();};
-$$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);if(dTab==="women")renderWomen();if(dTab==="stations")renderStations();if(dTab==="results")renderResults();});
+$$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);if(dTab==="women")renderWomen();if(dTab==="pipeline")renderPipeline();if(dTab==="overview")renderDash();if(dTab==="stations")renderStations();if(dTab==="results")renderResults();});
 $("#pause").onclick=()=>{paused=!paused;$("#pause").textContent=paused?"Resume feed":"Pause feed";};
 
 // simulated live activity
@@ -1015,7 +1140,7 @@ function route(){const h=location.hash.replace("#","");const v=h==="dashboard"?"
 window.addEventListener("hashchange",route);
 const chrome=()=>document.documentElement.style.setProperty("--chrome",($(".shell-top").offsetHeight+$(".proto").offsetHeight)+"px");
 window.addEventListener("resize",chrome);chrome();
-renderNarratives();renderRegister();renderWomen();route();loadResults().then(()=>{if(!$("#view-dash").hidden&&dTab==="overview")renderDash();});
+renderNarratives();renderRegister();renderWomen();renderPipeline();route();loadResults().then(()=>{if(!$("#view-dash").hidden&&dTab==="overview")renderDash();});
 })();
 </script>
 </body>

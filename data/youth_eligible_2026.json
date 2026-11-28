@@ -1,0 +1,387 @@
+{
+ "note": "2019 census residents aged 11-27 (18-34 in 2026) and 11+ (adults in 2026)",
+ "national": {
+  "adult_f": 17263413,
+  "adult_m": 16723850,
+  "youth_f": 8684932,
+  "youth_m": 8494100
+ },
+ "counties": {
+  "baringo": {
+   "adult_f": 223250,
+   "adult_m": 224165,
+   "youth_f": 122932,
+   "youth_m": 127708,
+   "youth_share": 56.0,
+   "youth_women_share": 49.0
+  },
+  "bomet": {
+   "adult_f": 313876,
+   "adult_m": 302296,
+   "youth_f": 172060,
+   "youth_m": 167242,
+   "youth_share": 55.1,
+   "youth_women_share": 50.7
+  },
+  "bungoma": {
+   "adult_f": 594820,
+   "adult_m": 549176,
+   "youth_f": 326891,
+   "youth_m": 313748,
+   "youth_share": 56.0,
+   "youth_women_share": 51.0
+  },
+  "busia": {
+   "adult_f": 331876,
+   "adult_m": 293047,
+   "youth_f": 177323,
+   "youth_m": 165965,
+   "youth_share": 54.9,
+   "youth_women_share": 51.7
+  },
+  "elgeyomarakwet": {
+   "adult_f": 158260,
+   "adult_m": 157113,
+   "youth_f": 85685,
+   "youth_m": 86426,
+   "youth_share": 54.6,
+   "youth_women_share": 49.8
+  },
+  "embu": {
+   "adult_f": 237269,
+   "adult_m": 235863,
+   "youth_f": 97648,
+   "youth_m": 101299,
+   "youth_share": 42.0,
+   "youth_women_share": 49.1
+  },
+  "garissa": {
+   "adult_f": 245562,
+   "adult_m": 308559,
+   "youth_f": 146234,
+   "youth_m": 195050,
+   "youth_share": 61.6,
+   "youth_women_share": 42.8
+  },
+  "homabay": {
+   "adult_f": 412077,
+   "adult_m": 359291,
+   "youth_f": 220765,
+   "youth_m": 206893,
+   "youth_share": 55.4,
+   "youth_women_share": 51.6
+  },
+  "isiolo": {
+   "adult_f": 83296,
+   "adult_m": 92533,
+   "youth_f": 46681,
+   "youth_m": 51492,
+   "youth_share": 55.8,
+   "youth_women_share": 47.5
+  },
+  "kajiado": {
+   "adult_f": 396072,
+   "adult_m": 389863,
+   "youth_f": 205372,
+   "youth_m": 188365,
+   "youth_share": 50.1,
+   "youth_women_share": 52.2
+  },
+  "kakamega": {
+   "adult_f": 692886,
+   "adult_m": 620806,
+   "youth_f": 356288,
+   "youth_m": 338814,
+   "youth_share": 52.9,
+   "youth_women_share": 51.3
+  },
+  "kericho": {
+   "adult_f": 325945,
+   "adult_m": 323114,
+   "youth_f": 173338,
+   "youth_m": 169239,
+   "youth_share": 52.8,
+   "youth_women_share": 50.6
+  },
+  "kiambu": {
+   "adult_f": 947984,
+   "adult_m": 902172,
+   "youth_f": 427603,
+   "youth_m": 390686,
+   "youth_share": 44.2,
+   "youth_women_share": 52.3
+  },
+  "kilifi": {
+   "adult_f": 526098,
+   "adult_m": 477898,
+   "youth_f": 277613,
+   "youth_m": 266754,
+   "youth_share": 54.2,
+   "youth_women_share": 51.0
+  },
+  "kirinyaga": {
+   "adult_f": 245163,
+   "adult_m": 238365,
+   "youth_f": 89295,
+   "youth_m": 89875,
+   "youth_share": 37.1,
+   "youth_women_share": 49.8
+  },
+  "kisii": {
+   "adult_f": 483134,
+   "adult_m": 427155,
+   "youth_f": 242808,
+   "youth_m": 223821,
+   "youth_share": 51.3,
+   "youth_women_share": 52.0
+  },
+  "kisumu": {
+   "adult_f": 433340,
+   "adult_m": 399829,
+   "youth_f": 231601,
+   "youth_m": 211262,
+   "youth_share": 53.2,
+   "youth_women_share": 52.3
+  },
+  "kitui": {
+   "adult_f": 436861,
+   "adult_m": 395686,
+   "youth_f": 211303,
+   "youth_m": 211471,
+   "youth_share": 50.8,
+   "youth_women_share": 50.0
+  },
+  "kwale": {
+   "adult_f": 298849,
+   "adult_m": 279733,
+   "youth_f": 157644,
+   "youth_m": 150727,
+   "youth_share": 53.3,
+   "youth_women_share": 51.1
+  },
+  "laikipia": {
+   "adult_f": 187939,
+   "adult_m": 186643,
+   "youth_f": 86627,
+   "youth_m": 87970,
+   "youth_share": 46.6,
+   "youth_women_share": 49.6
+  },
+  "lamu": {
+   "adult_f": 47564,
+   "adult_m": 55029,
+   "youth_f": 23740,
+   "youth_m": 26915,
+   "youth_share": 49.4,
+   "youth_women_share": 46.9
+  },
+  "machakos": {
+   "adult_f": 548172,
+   "adult_m": 543543,
+   "youth_f": 239864,
+   "youth_m": 244162,
+   "youth_share": 44.3,
+   "youth_women_share": 49.6
+  },
+  "makueni": {
+   "adult_f": 382513,
+   "adult_m": 371302,
+   "youth_f": 172630,
+   "youth_m": 181883,
+   "youth_share": 47.0,
+   "youth_women_share": 48.7
+  },
+  "mandera": {
+   "adult_f": 237044,
+   "adult_m": 259568,
+   "youth_f": 153374,
+   "youth_m": 168747,
+   "youth_share": 64.9,
+   "youth_women_share": 47.6
+  },
+  "marsabit": {
+   "adult_f": 135371,
+   "adult_m": 159388,
+   "youth_f": 79370,
+   "youth_m": 94598,
+   "youth_share": 59.0,
+   "youth_women_share": 45.6
+  },
+  "meru": {
+   "adult_f": 586480,
+   "adult_m": 573973,
+   "youth_f": 263834,
+   "youth_m": 260275,
+   "youth_share": 45.2,
+   "youth_women_share": 50.3
+  },
+  "migori": {
+   "adult_f": 393171,
+   "adult_m": 351285,
+   "youth_f": 224111,
+   "youth_m": 206691,
+   "youth_share": 57.9,
+   "youth_women_share": 52.0
+  },
+  "mombasa": {
+   "adult_f": 447054,
+   "adult_m": 458642,
+   "youth_f": 221587,
+   "youth_m": 200734,
+   "youth_share": 46.6,
+   "youth_women_share": 52.5
+  },
+  "muranga": {
+   "adult_f": 409581,
+   "adult_m": 398707,
+   "youth_f": 153399,
+   "youth_m": 160913,
+   "youth_share": 38.9,
+   "youth_women_share": 48.8
+  },
+  "nairobi": {
+   "adult_f": 1685045,
+   "adult_m": 1672258,
+   "youth_f": 851241,
+   "youth_m": 730480,
+   "youth_share": 47.1,
+   "youth_women_share": 53.8
+  },
+  "nakuru": {
+   "adult_f": 789649,
+   "adult_m": 775629,
+   "youth_f": 393904,
+   "youth_m": 387994,
+   "youth_share": 50.0,
+   "youth_women_share": 50.4
+  },
+  "nandi": {
+   "adult_f": 322243,
+   "adult_m": 316954,
+   "youth_f": 167088,
+   "youth_m": 165778,
+   "youth_share": 52.1,
+   "youth_women_share": 50.2
+  },
+  "narok": {
+   "adult_f": 365634,
+   "adult_m": 362064,
+   "youth_f": 209403,
+   "youth_m": 207007,
+   "youth_share": 57.2,
+   "youth_women_share": 50.3
+  },
+  "nyamira": {
+   "adult_f": 233655,
+   "adult_m": 209250,
+   "youth_f": 111550,
+   "youth_m": 104145,
+   "youth_share": 48.7,
+   "youth_women_share": 51.7
+  },
+  "nyandarua": {
+   "adult_f": 243916,
+   "adult_m": 233464,
+   "youth_f": 105330,
+   "youth_m": 109702,
+   "youth_share": 45.0,
+   "youth_women_share": 49.0
+  },
+  "nyeri": {
+   "adult_f": 303809,
+   "adult_m": 291750,
+   "youth_f": 110077,
+   "youth_m": 113847,
+   "youth_share": 37.6,
+   "youth_women_share": 49.2
+  },
+  "samburu": {
+   "adult_f": 95241,
+   "adult_m": 97293,
+   "youth_f": 55344,
+   "youth_m": 59209,
+   "youth_share": 59.5,
+   "youth_women_share": 48.3
+  },
+  "siaya": {
+   "adult_f": 376430,
+   "adult_m": 326384,
+   "youth_f": 185511,
+   "youth_m": 175194,
+   "youth_share": 51.3,
+   "youth_women_share": 51.4
+  },
+  "taitataveta": {
+   "adult_f": 125511,
+   "adult_m": 131272,
+   "youth_f": 55074,
+   "youth_m": 57105,
+   "youth_share": 43.7,
+   "youth_women_share": 49.1
+  },
+  "tanariver": {
+   "adult_f": 99719,
+   "adult_m": 98363,
+   "youth_f": 55455,
+   "youth_m": 54760,
+   "youth_share": 55.6,
+   "youth_women_share": 50.3
+  },
+  "tharakanithi": {
+   "adult_f": 153070,
+   "adult_m": 147065,
+   "youth_f": 65200,
+   "youth_m": 64598,
+   "youth_share": 43.2,
+   "youth_women_share": 50.2
+  },
+  "transnzoia": {
+   "adult_f": 350888,
+   "adult_m": 336613,
+   "youth_f": 188156,
+   "youth_m": 184603,
+   "youth_share": 54.2,
+   "youth_women_share": 50.5
+  },
+  "turkana": {
+   "adult_f": 292949,
+   "adult_m": 317261,
+   "youth_f": 168025,
+   "youth_m": 198163,
+   "youth_share": 60.0,
+   "youth_women_share": 45.9
+  },
+  "uasingishu": {
+   "adult_f": 428874,
+   "adult_m": 424073,
+   "youth_f": 226823,
+   "youth_m": 220076,
+   "youth_share": 52.4,
+   "youth_women_share": 50.8
+  },
+  "vihiga": {
+   "adult_f": 225996,
+   "adult_m": 204031,
+   "youth_f": 105421,
+   "youth_m": 102497,
+   "youth_share": 48.3,
+   "youth_women_share": 50.7
+  },
+  "wajir": {
+   "adult_f": 218807,
+   "adult_m": 262167,
+   "youth_f": 132901,
+   "youth_m": 160387,
+   "youth_share": 61.0,
+   "youth_women_share": 45.3
+  },
+  "westpokot": {
+   "adult_f": 190470,
+   "adult_m": 183215,
+   "youth_f": 110809,
+   "youth_m": 108830,
+   "youth_share": 58.8,
+   "youth_women_share": 50.5
+  }
+ }
+}
