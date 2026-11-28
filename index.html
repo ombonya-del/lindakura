@@ -334,7 +334,7 @@ tr.mis td{background:var(--red-soft)}
     <div class="grid-ov">
       <div class="panel">
         <div class="panel-head">
-          <div><h2>Women's share of registered voters, by county</h2><span class="muted" style="font-size:13px">IEBC has not released this by sex. Each figure is labelled official, observed or estimated. Select a county.</span></div>
+          <div><h2>Women's share of registered voters, by county</h2><span class="muted" style="font-size:13px">IEBC has not released this by sex, so these are model estimates from census and IEBC totals. If women registered at the same rate as men, about <b id="w-missing"></b> more would have been on the 2022 register. Select a county.</span></div>
         </div>
         <div class="filters" id="w-layer"></div>
         <div class="mapwrap" id="w-wrap"><div id="wmap" role="group" aria-label="Map of women's share of registered voters by county"></div><div class="maptip" id="wtip"></div></div>
@@ -699,22 +699,14 @@ function renderResults(){
   $$("[data-esc]").forEach(b=>b.onclick=()=>{b.outerHTML='<span class="st st-escalated">Escalated</span>';toast("Evidence file sent to observer and legal partners");});
 }
 /* ---------- WOMEN ON THE REGISTER ---------- */
-// Sample data only. In the live service these rows come from the
-// registration_estimates table (see docs/women-on-register.md).
-// Separate seed so the rest of the prototype's sample data is unchanged.
-const W=(function(){let s=4711;const r=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646};
-  const ADJ={Mandera:-10,Wajir:-9,Garissa:-8,Turkana:-6,Marsabit:-6,Samburu:-5,"West Pokot":-5,"Tana River":-4,Isiolo:-4,Lamu:-3,Narok:-3,Baringo:-2,Kajiado:-1,Kwale:-2,
-    Nairobi:1,Kiambu:3,Nyeri:4,"Murang'a":3,Kirinyaga:3,Kisumu:2,Nyandarua:2,"Tharaka-Nithi":2,Embu:2,Siaya:3,Vihiga:3,"Homa Bay":2,Kisii:2,Nyamira:2};
-  const REMOTE=["Mandera","Wajir","Garissa","Turkana","Marsabit","Samburu","West Pokot","Tana River","Isiolo","Lamu"];
-  const OBSERVED=["Nairobi","Kisumu","Nakuru","Kakamega"];
-  const out={};
-  COUNTIES.forEach(c=>{const a=ADJ[c]||0;
-    const mk=(base,extra)=>{const est=+(base+a+(r()-.5)*3+extra).toFixed(1);
-      const src=OBSERVED.includes(c)?"observed":"estimated";
-      const half=src==="observed"?1+r()*.6:2.2+r()*2+(REMOTE.includes(c)?2:0);
-      return {est,lo:+(est-half).toFixed(1),hi:+(est+half).toFixed(1),src};};
-    out[c]={all:mk(47.5,0),fresh:mk(48.5,(r()-.5)*2)};});
-  return out;})();
+// Modelled estimates, not official figures. Built by scripts/model_women_share.py from
+// KNBS 2019 census (adults by single year of age, sex and county), IEBC 2022 registered
+// voters per constituency, IEBC's national 2022 share of women (49.12%) and the 2017-22
+// fall in female vs male youth enrolment. Row: [register est, lo, hi, new-registrant est, lo, hi,
+// 2022 registered, est. women registered, est. women short of men's registration rate]
+const WEST={"Turkana":[42.6,38.5,46.8,44.5,41.3,47.6,238528,101640,26171],"Marsabit":[43.0,41.6,44.3,45.6,43.5,47.6,166912,71704,8827],"Mandera":[43.7,40.8,46.6,45.1,42.7,47.5,217030,94762,18617],"West Pokot":[48.8,47.9,49.8,50.3,48.2,52.3,220026,107444,11177],"Samburu":[46.3,44.4,48.3,48.1,46.1,50.0,100014,46330,6965],"Isiolo":[43.6,41.4,45.9,46.2,44.3,48.0,89504,39048,6398],"Wajir":[41.2,38.1,44.4,42.8,40.2,45.2,207758,85645,17929],"Trans Nzoia":[48.6,47.4,49.7,50.5,48.4,52.5,398981,193765,22196],"Elgeyo-Marakwet":[48.6,47.7,49.5,50.6,48.3,52.9,213884,103971,6937],"Baringo":[48.1,47.5,48.7,49.6,47.7,51.4,281053,135100,12013],"Laikipia":[48.8,47.9,49.7,50.6,48.1,52.9,263012,128294,8520],"Meru":[48.6,48.1,49.1,51.1,49.3,52.9,772139,375138,31827],"Garissa":[38.9,34.5,43.4,40.1,36.4,43.6,201473,78324,22094],"Bungoma":[49.6,48.4,50.9,51.0,48.9,53.1,646598,320799,37885],"Uasin Gishu":[47.4,46.1,48.8,50.3,48.1,52.5,506138,240061,29086],"Nandi":[48.4,47.8,49.0,50.5,48.5,52.4,406288,196661,17700],"Nyandarua":[50.5,48.9,52.0,50.7,46.8,54.7,361165,182273,7562],"Nyeri":[50.4,48.7,52.1,51.4,45.7,57.1,481632,242878,8259],"Tharaka-Nithi":[50.2,48.6,51.8,51.4,47.0,55.8,231932,116493,4533],"Busia":[52.0,51.1,52.9,52.4,50.1,54.6,416756,216830,14614],"Kakamega":[51.3,50.7,52.0,52.1,50.2,54.0,844551,433454,34339],"Kericho":[48.4,47.7,49.0,50.6,48.6,52.5,428067,207076,16296],"Nakuru":[48.7,48.0,49.3,50.9,48.9,52.9,1054856,513526,40286],"Kirinyaga":[49.7,48.3,51.0,51.9,47.9,56.0,376001,186716,8728],"Embu":[48.5,47.7,49.3,51.0,48.8,53.3,334302,162219,11658],"Tana River":[49.5,48.1,50.9,50.1,46.9,53.2,141096,69789,3264],"Lamu":[45.4,43.5,47.3,48.3,42.5,54.0,81453,36954,946],"Siaya":[53.6,51.8,55.4,51.4,46.7,56.0,533595,286147,8286],"Vihiga":[51.8,50.4,53.2,52.0,48.8,55.2,310043,160651,7680],"Bomet":[48.8,48.0,49.6,50.7,48.7,52.7,376985,183953,18012],"Narok":[47.4,46.0,48.9,49.4,47.3,51.3,398784,189203,24230],"Murang'a":[49.8,48.3,51.2,51.2,47.2,55.2,620929,309099,13958],"Kitui":[51.1,50.5,51.6,51.7,49.8,53.5,532758,272064,22868],"Kisumu":[51.1,49.7,52.5,52.0,48.6,55.3,606754,310177,14632],"Nyamira":[52.4,50.9,53.8,51.5,48.0,55.0,323283,169273,7226],"Kiambu":[49.3,48.7,49.8,52.3,50.4,54.1,1275008,628037,54522],"Nairobi":[48.2,47.5,48.9,52.1,49.9,54.2,2415310,1165156,88560],"Machakos":[47.8,46.8,48.8,50.5,48.3,52.7,687565,328492,35210],"Kilifi":[50.2,49.0,51.3,51.6,49.5,53.7,588602,295195,33968],"Homa Bay":[53.2,51.7,54.7,51.7,48.3,55.0,551071,293140,12393],"Kisii":[52.4,51.2,53.6,52.1,49.3,54.8,637010,333739,18376],"Kajiado":[47.3,45.9,48.8,50.5,48.3,52.8,463273,219216,27975],"Makueni":[48.7,48.0,49.4,50.8,48.7,52.7,479401,233513,22121],"Mombasa":[47.4,46.7,48.1,51.1,49.0,53.1,641913,304108,23307],"Migori":[51.5,50.9,52.1,51.9,50.0,53.7,469019,241435,19565],"Taita-Taveta":[47.2,46.3,48.1,50.1,47.7,52.4,181827,85777,5839],"Kwale":[49.2,47.8,50.6,50.7,48.6,52.8,328253,161496,19846]};
+const W={};Object.entries(WEST).forEach(([c,a])=>{W[c]={all:{est:a[0],lo:a[1],hi:a[2],src:"estimated"},fresh:{est:a[3],lo:a[4],hi:a[5],src:"estimated"},reg:a[6],women:a[7],missing:a[8]};});
+const W_MISSING=Object.values(W).reduce((t,v)=>t+v.missing,0);
 const ATI={ref:"CMT/LK/ATI/001",delivered:null,escalated:null,outcome:null,demo:false};
 const DAY=864e5, fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
 let wLayer="fresh", wSrc="all", wSel=null, wAll=false; const tallies=[];
@@ -754,7 +746,7 @@ function buildWMap(){ if(buildWMap.el) return; const el={};
 }
 function renderWomen(){
   renderAti();
-  const layers=[["fresh","New registrants, 2025–26"],["all","Whole register"]];
+  const layers=[["fresh","New registrants, 2025–26"],["all","2022 register"]];
   const srcs=[["all","All sources"],["official","Official"],["observed","Observed"],["estimated","Estimated"]];
   $("#w-layer").innerHTML=layers.map(([k,l])=>`<button class="chip" data-wl="${k}" aria-pressed="${wLayer===k}">${esc(l)}</button>`).join("")+
     '<span style="width:12px"></span>'+srcs.map(([k,l])=>`<button class="chip" data-ws="${k}" aria-pressed="${wSrc===k}">${esc(l)}</button>`).join("");
@@ -765,16 +757,18 @@ function renderWomen(){
     el.style.fill=on?wColor(v.est):"#EEF3EF";el.classList.toggle("sel",wSel===c);
     el.dataset.tip=`${c} · ${on?v.est+"% women ("+SRC_LABEL[v.src].toLowerCase()+")":"no "+wSrc+" data"}`;
     el.setAttribute("aria-label",el.dataset.tip);});
-  $("#wlegend").innerHTML=WBIN.map((b,i)=>`<i style="background:${b[2]}"></i>${i===0?"under 42%":i===4?"50%+":b[0]+"–"+b[1]+"%"}`).join(" ")+" &nbsp;·&nbsp; Sample data";
+  $("#wlegend").innerHTML=WBIN.map((b,i)=>`<i style="background:${b[2]}"></i>${i===0?"under 42%":i===4?"50%+":b[0]+"–"+b[1]+"%"}`).join(" ")+" &nbsp;·&nbsp; Model estimates";
+  $("#w-missing").textContent=Math.round(W_MISSING/1000).toLocaleString()+",000";
   if(wSel){const v=W[wSel][wLayer];const t=tallies.filter(x=>x.county===wSel);
     const tw=t.reduce((a,x)=>a+x.w,0),tm=t.reduce((a,x)=>a+x.m,0);
     $("#wpanel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--green)">${esc(wSel)}</b> ${srcPill(v.src)}
       <div style="margin:6px 0">Best estimate <b>${v.est}%</b> women · plausible range ${v.lo}–${v.hi}%</div>
-      <div class="muted" style="font-size:13px">${v.src==="observed"?"Calibrated with observer counts from sampled stations.":"Modelled from 2019 census adults by sex, IEBC ward totals and the 2017/2022 constituency pattern. Ward and polling-station figures load when IEBC ward totals are imported."}</div>
+      <div style="font-size:13px;margin-bottom:4px">2022 register: ${W[wSel].reg.toLocaleString()} voters, of whom about ${W[wSel].women.toLocaleString()} women. If women here registered at men's rate, about <b>${W[wSel].missing.toLocaleString()}</b> more women would be on the roll.</div>
+      <div class="muted" style="font-size:13px">${wLayer==="fresh"?"New registrants: the 2019 census cohort now turning 18, plus adults still unregistered, adjusted for the faster fall in female youth enrolment seen in 2017–22.":"Census adults by sex, scaled so the national total matches IEBC's 49.12% women in 2022. Where registration coverage is low, women are assumed to be left out more."} Ward and polling-station figures follow once IEBC per-ward totals are imported.</div>
       ${t.length?`<div style="margin-top:6px;font-size:13px">Your tallies here: ${t.length} station${t.length>1?"s":""}, ${tw} women / ${tm} men (${(tw/Math.max(1,tw+tm)*100).toFixed(1)}%)</div>`:""}`;}
   // range chart
   const rows=COUNTIES.map(c=>({c,...W[c][wLayer]})).filter(r=>wSrc==="all"||r.src===wSrc).sort((a,b)=>a.est-b.est);
-  const shown=wAll?rows:rows.slice(0,12);const X0=34,X1=56,x=v=>(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0)*300;
+  const shown=wAll?rows:rows.slice(0,12);const X0=34,X1=58,x=v=>(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0)*300;
   $("#wrange").innerHTML=rows.length?`<div class="wrow" style="color:var(--grey);font-size:11px"><span></span><svg viewBox="0 0 300 22" preserveAspectRatio="none">${[35,40,45,50,55].map(v=>`<text x="${x(v)}" y="15" text-anchor="middle" font-size="10" fill="#55655D">${v}%</text>`).join("")}</svg><span></span></div>`+
     shown.map(r=>`<div class="wrow"><b class="wrap-any">${esc(r.c)}</b><svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-label="${esc(r.c)}: ${r.est}%, range ${r.lo} to ${r.hi}%">
       <line x1="${x(50)}" y1="0" x2="${x(50)}" y2="22" stroke="#14201B" stroke-dasharray="3 3" stroke-width="1"/>
@@ -785,7 +779,7 @@ function renderWomen(){
   // sources
   const sources=[["official","IEBC figures by sex","Requested under the Access to Information Act. Nothing released yet; the tracker above shows the clock."],
     ["observed","Observer counts at sampled stations","Opens with the 30-day public inspection of the register. Gives ground truth at polling-station level."],
-    ["estimated","Census-based model","2019 census adults by sex, IEBC totals per ward and station, and the 2017/2022 constituency pattern. Ward level and up."],
+    ["estimated","Census-based model (live now)","KNBS 2019 census adults by age and sex per county, IEBC 2022 registered voters per constituency, calibrated to IEBC's national 49.12% women. Ranges show how much the answer moves under different assumptions."],
     ["estimated","National ID issuance by sex","Requested from the State Department for Immigration. Shows who can register at all."]];
   $("#wsources").innerHTML=sources.map(([s,h,d])=>`<div class="wsrc">${srcPill(s)}<b>${esc(h)}</b><span class="muted">${esc(d)}</span></div>`).join("")+
     '<p class="muted" style="font-size:12px;margin-top:10px">Baseline: women were 46.6% of the 19.6 million registered voters in 2017.</p>';

@@ -15,6 +15,26 @@ official figures arrive.
 
 A stronger source always replaces a weaker one for the same area.
 
+## The county model (live in the prototype)
+
+`scripts/model_women_share.py` produces `data/women_share_estimates.json`.
+
+Inputs:
+- KNBS 2019 census, population by single year of age, sex and county (Vol. III Table 2.3, via the rKenyaCensus package).
+- IEBC registered voters per constituency for 2022 (`data/iebc_2022_registered_voters_per_constituency.csv`, 22,102,532 in total).
+- IEBC's national 2022 figure: 49.12% of registered voters are women.
+- IEBC's 2017–22 youth enrolment change: female −7.75%, male −2.89%.
+
+Steps:
+1. Eligible adults in 2022 per county = census residents aged 15+ in 2019, by sex.
+2. Women's registration rate = θ × men's rate, with θ falling where county coverage (registered ÷ eligible) is low:
+   θ = θ₀ × (coverage ÷ national coverage)^β. θ₀ is calibrated so the national total is 49.12% women. Central β = 0.3.
+3. The 2022 register share of women follows from θ and each county's registered total.
+4. New registrants (2025–26) come from the pool of people aged 11–14 in 2019 (now of voting age) plus adults still unregistered in 2022. They are weighted by θ × 0.95, the ratio implied by the faster fall in female youth enrolment.
+5. Ranges cover β ∈ {0, 0.3, 0.6} and youth factor ∈ {0.90, 0.95, 1.00}, plus 0.5 points either side.
+
+Limits: no published 2017 or 2022 register figures by sex exist below national level, so θ's link to coverage is an assumption, not a fitted result. People who migrated between 2019 and 2022, or who registered somewhere other than where they live, add error. The first official or observed figures should be used to check and recalibrate β.
+
 ## Rules
 
 - Counts only. Observers never copy or photograph names, ID numbers or any other
