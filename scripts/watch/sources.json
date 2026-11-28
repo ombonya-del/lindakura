@@ -1,0 +1,14 @@
+{
+  "_note": "Pages the watcher scans for new PDF notices. Edit if IEBC or Kenya Law move their listings. A source that fails is reported in the run summary; the run carries on.",
+  "sources": [
+    {"name": "IEBC homepage", "url": "https://www.iebc.or.ke/"},
+    {"name": "IEBC press releases", "url": "https://www.iebc.or.ke/media/?press"},
+    {"name": "IEBC reports", "url": "https://www.iebc.or.ke/iebcreports/"},
+    {"name": "IEBC registration", "url": "https://www.iebc.or.ke/registration/"},
+    {"name": "Kenya Law gazettes", "url": "https://new.kenyalaw.org/gazettes/"}
+  ],
+  "link_patterns": ["/uploads/resources/", ".pdf"],
+  "keywords_any": ["POLLING STATION", "REGISTRATION CENTRE", "REGISTER OF VOTERS", "TALLYING CENTRE", "INDEPENDENT ELECTORAL"],
+  "max_downloads_per_run": 25,
+  "max_pdf_mb": 250
+}
