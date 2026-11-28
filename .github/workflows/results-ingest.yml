@@ -1,0 +1,36 @@
+name: Results ingest
+
+# Pulls result feeds (scripts/results/adapters.json), runs the integrity checks, and writes
+# the summary to Supabase, where the live dashboard reads it.
+#
+# Use "Run workflow" to test it. For results week, uncomment the schedule below. GitHub runs
+# scheduled jobs at most every 5 minutes, and sometimes late. On election night it is better to
+# run `python3 scripts/ingest_results.py --watch 60` on a dedicated machine as well (see docs/automation.md).
+
+on:
+  workflow_dispatch: {}
+  # schedule:
+  #   - cron: "*/5 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: results-ingest
+  cancel-in-progress: true
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Ingest and check
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/ingest_results.py --out data/results_live.json

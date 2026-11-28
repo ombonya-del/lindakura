@@ -1,0 +1,4 @@
+data/results_demo/
+data/results_test.json
+__pycache__/
+*.pyc

@@ -1,0 +1,44 @@
+name: Gazette watch
+
+# Checks IEBC and the Kenya Gazette for new election notices once a day,
+# rebuilds the polling-station data, and opens a pull request for a person to review.
+# Nothing goes live until that pull request is merged.
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # 07:17 Nairobi time, daily
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: gazette-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Check sources
+        run: python3 scripts/watch_gazette.py
+      - name: Open pull request if anything changed
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: gazette-watch/updates
+          delete-branch: true
+          commit-message: "Gazette watch: new IEBC notices"
+          title: "Gazette watch: new IEBC notices to review"
+          body-path: data/watch/last_run.md
+          labels: gazette-watch, needs-review
+          add-paths: |
+            data/watch/**
+            data/polling_stations_2027.csv
+            data/gazetted_2027_summary.json
