@@ -190,10 +190,12 @@ tr.mis td{background:var(--red-soft)}
 .ward-row>td{background:#F7FAF8;padding:6px 10px 2px}.ward-tbl{font-size:12.5px}.con-row{cursor:pointer}.con-row:hover td{background:#F7FAF8}.caret{color:var(--grey);font-size:11px}
 .flag{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .flag-low{background:var(--red-soft);color:var(--red)}.flag-ok{background:#E1F1E8;color:var(--green-2)}.flag-high{background:#DDEFF2;color:var(--teal)}
+.cand-row{display:grid;grid-template-columns:110px 1fr 140px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
 .tally-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--mist)}
+@media (max-width:640px){#r-kpis{grid-template-columns:repeat(2,1fr)!important}#r-kpis .kpi:last-child,#p-kpis .kpi:last-child{grid-column:auto}#r-kpis .kpi b{font-size:22px}}
 @media (max-width:640px){#p-kpis{grid-template-columns:repeat(2,1fr)!important}}
 @media (max-width:1100px){.ati-steps{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.hide-s{display:none}.ati-steps{grid-template-columns:repeat(2,1fr)}.wrow{grid-template-columns:84px 1fr 96px}}
+@media (max-width:640px){.hide-s{display:none}.cand-row{grid-template-columns:90px 1fr 110px!important}.ati-steps{grid-template-columns:repeat(2,1fr)}.wrow{grid-template-columns:84px 1fr 96px}}
 
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-ov,.two{grid-template-columns:1fr}.narr-body{grid-template-columns:1fr}.side-copy{display:none}}
 @media (max-width:640px){
@@ -413,13 +415,29 @@ tr.mis td{background:var(--red-soft)}
   </section>
 
   <section id="d-results" role="tabpanel" hidden>
-    <div class="panel">
+    <div class="panel" style="margin-bottom:16px">
       <div class="panel-head">
-        <div><h2>Results cross-tabulation</h2><span class="muted" style="font-size:13px">Official IEBC forms against The People's IEBC tally and citizen photos of posted results. Integration is proposed and subject to partner agreement.</span></div>
-        <select id="res-filter" class="ghost" aria-label="Filter stations"><option value="all">All stations</option><option value="mis">Mismatches only</option><option value="wait">Awaiting IEBC</option></select>
+        <div><h2>Results watch</h2><span class="muted" style="font-size:13px">Polling-station results from IEBC's livestream and portal, checked against The People's IEBC, citizen photos of posted forms and observers. The livestream is for public information; the Form 34A declared at the polling station is the result.</span></div>
+        <span id="r-mode" class="src"></span>
       </div>
-      <div class="sum" id="res-sum"></div>
-      <div class="tbl-wrap"><table id="res-table"></table></div>
+      <div class="kpis" id="r-kpis" style="grid-template-columns:repeat(4,1fr)"></div>
+      <div id="r-cands"></div>
+      <p class="muted" style="font-size:12px;margin:6px 0 0" id="r-note"></p>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Flagged stations</h2><span class="muted" style="font-size:13px">Each flag needs a person to check the form image before anything is said publicly.</span></div>
+        <select id="r-filter" class="ghost" aria-label="Filter flags"><option value="all">All flags</option><option value="over_registered">More votes than voters</option><option value="source_mismatch">Sources disagree</option><option value="sum_mismatch">Totals don't add up</option><option value="missing_image">No form image</option></select></div>
+        <div class="tbl-wrap"><table id="r-flags" class="con-tbl"></table></div>
+        <div id="r-more"></div>
+      </div>
+      <div class="panel">
+        <h2>Reporting by county</h2>
+        <p class="muted" style="font-size:13px;margin-top:2px">Share of expected stations with an IEBC result. Slowest first.</p>
+        <div id="r-counties"></div>
+        <h2 style="margin-top:16px">Feeds</h2>
+        <div id="r-sources"></div>
+      </div>
     </div>
   </section>
 </main>
@@ -682,8 +700,8 @@ function renderDash(newItem){
   const q=incidents.filter(i=>i.status==="received"||i.status==="corroborated").length;
   $("#q-badge").textContent=q?`(${q})`:"";
   const ver=incidents.filter(pub).length;
-  const mis=RESULTS.filter(r=>r.st==="mis").length;
-  $("#kpis").innerHTML=[["Reports received",incidents.length,""],["Verified and public",ver,""],["In verification",q,""],["Narratives tracked",NARRATIVES.length,""],["Results mismatches",mis,"hot"]].map(([l,n,c])=>`<div class="kpi ${c}"><span class="kicker">${l}</span><b>${n.toLocaleString()}</b></div>`).join("");
+  const mis=RDATA?(RDATA.flag_counts.source_mismatch||0):"—";
+  $("#kpis").innerHTML=[["Reports received",incidents.length,""],["Verified and public",ver,""],["In verification",q,""],["Narratives tracked",NARRATIVES.length,""],["Results: sources disagree",mis,"hot"]].map(([l,n,c])=>`<div class="kpi ${c}"><span class="kicker">${l}</span><b>${n.toLocaleString()}</b></div>`).join("");
   // filters
   $("#filters").innerHTML=[["all","All"],...Object.entries(TYPES).map(([k,v])=>[k,v.label])].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${esc(l)}</button>`).join("");
   $$("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderDash();});
@@ -732,16 +750,41 @@ const RESULTS=[];(function(){const names=["Kariobangi North Pri.","Moi Avenue Pr
     if(i===2||i===7||i===10){st="mis";iebc=v+12+Math.floor(rnd()*40);}
     if(i===5||i===9){st="wait";iebc=null;}
     RESULTS.push({code:String(1100+i*17).padStart(5,"0"),name:n,county:["Nairobi","Nairobi","Kisumu","Mombasa","Uasin Gishu","Kisumu","Machakos","Kakamega","Nakuru","Kiambu","Mombasa","Kisii"][i],iebc,pi,ph,st});});})();
-function renderResults(){
-  const f=$("#res-filter").value;const rows=RESULTS.filter(r=>f==="all"||r.st===f);
-  const c=s=>RESULTS.filter(r=>r.st===s).length;
-  $("#res-sum").innerHTML=`<span><b style="color:var(--green-2)">${c("ok")}</b>match</span><span><b style="color:var(--red)">${c("mis")}</b>mismatch</span><span><b style="color:var(--grey)">${c("wait")}</b>awaiting IEBC</span><span class="muted">Votes for Candidate A (anonymised) per station</span>`;
-  $("#res-table").innerHTML=`<thead><tr><th>Station</th><th>County</th><th>IEBC (Form 34A)</th><th>The People's IEBC</th><th>Citizen photo</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.st==="mis"?"mis":""}"><td><b>${esc(r.name)}</b><br><span class="muted" style="font-size:12px">${r.code}</span></td><td>${esc(r.county)}</td><td>${r.iebc??'<span class="muted">Pending</span>'}</td><td>${r.pi}</td><td>${r.ph??'<span class="muted">—</span>'}</td><td>${r.st==="ok"?'<b style="color:var(--green-2)">Match</b>':r.st==="mis"?`<b style="color:var(--red)">Off by ${r.iebc-r.pi}</b><br><button class="ghost" style="margin-top:4px;font-size:12px;padding:4px 8px" data-esc="${r.code}">Escalate</button>`:'<span class="muted">Awaiting IEBC</span>'}</td></tr>`).join("")}</tbody>`;
-  $$("[data-esc]").forEach(b=>b.onclick=()=>{b.outerHTML='<span class="st st-escalated">Escalated</span>';toast("Evidence file sent to observer and legal partners");});
-}
+/* ---------- RESULTS WATCH ---------- */
+// Reads, in order: Supabase results_summary (if config.json has supabaseUrl + supabaseAnonKey),
+// data/results_live.json (if it holds results), else the simulated demo.
+let RDATA=null,RMODE="",RSHOW=15;const CNAME={};
+async function loadResults(){if(RDATA)return RDATA;
+  try{const c=await fetch("config.json");if(c.ok){const cfg=await c.json();if(cfg.supabaseUrl&&cfg.supabaseAnonKey){
+    const r=await fetch(`${cfg.supabaseUrl}/rest/v1/results_summary?election=eq.${encodeURIComponent(cfg.election||"2027-presidential")}&select=summary`,{headers:{apikey:cfg.supabaseAnonKey,Authorization:"Bearer "+cfg.supabaseAnonKey}});
+    if(r.ok){const j=await r.json();if(j[0]&&j[0].summary.stations_any_source>0){RDATA=j[0].summary;RMODE="Live";return RDATA;}}}}}catch(e){}
+  for(const [f,m] of [["data/results_live.json","Live file"],["data/results_demo.json","Simulated demo"]]){
+    try{const r=await fetch(f);if(r.ok){const j=await r.json();if(j.stations_any_source>0){RDATA=j;RMODE=j.simulated?"Simulated demo":m;return RDATA;}}}catch(e){}}
+  return null;}
+const RREASON={over_registered:"More votes than voters",source_mismatch:"Sources disagree",sum_mismatch:"Totals don't add up",missing_image:"No form image",unknown_station:"Unknown station code"};
+const RSRC={iebc_stream:"IEBC livestream",iebc_portal:"IEBC portal",peoples_iebc:"People's IEBC",citizen_photo:"Citizen photo",observer:"Observer"};
+async function renderResults(){const d=await loadResults();
+  if(!d){$("#r-kpis").innerHTML='<p class="muted">No results yet. They appear here once a feed is switched on.</p>';return;}
+  if(!Object.keys(CNAME).length)Object.entries(CCODE).forEach(([n,c])=>CNAME[c]=n);
+  const S=await loadStations();const centre={};S.forEach(x=>centre[x.code]=x);
+  $("#r-mode").textContent=RMODE;$("#r-mode").className="src "+(RMODE==="Live"?"src-official":"src-estimated");
+  const fc=d.flag_counts||{};const pct=d.iebc_reported/d.expected_stations*100;
+  $("#r-kpis").innerHTML=[["IEBC results in",`${d.iebc_reported.toLocaleString()} / ${d.expected_stations.toLocaleString()}`,""],["Share reported",pct.toFixed(1)+"%",""],["Stations flagged",(d.flagged_stations??new Set(d.flagged.map(f=>f.station)).size).toLocaleString(),"hot"],["Sources disagree",(fc.source_mismatch||0).toLocaleString(),fc.source_mismatch?"hot":""]].map(([l,n,c])=>`<div class="kpi ${c}"><span class="kicker">${l}</span><b>${n}</b></div>`).join("");
+  const ct=Object.entries(d.candidate_totals||{});const ctot=ct.reduce((a,[,v])=>a+v,0)||1;
+  $("#r-cands").innerHTML=ct.map(([k,v])=>`<div class="cand-row"><b>Candidate ${esc(k)}</b><div class="bar" style="height:14px"><i style="width:${v/ctot*100}%;background:var(--green-2)"></i></div><span style="text-align:right">${v.toLocaleString()} · ${(v/ctot*100).toFixed(1)}%</span></div>`).join("");
+  $("#r-note").textContent=`Updated ${new Date(d.updated).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}. Station list: ${d.reference}.`+(d.simulated?" Simulated numbers and anonymised candidates, to show how the checks work.":" Provisional: totals cover stations reported so far.");
+  const f=$("#r-filter").value;const all=d.flagged.filter(x=>f==="all"||x.reason===f);const fl=all.slice(0,RSHOW);
+  $("#r-flags").innerHTML=fl.length?`<thead><tr><th>Station</th><th>Flag</th><th class="hide-s">Detail</th></tr></thead><tbody>${fl.map(x=>{const c=centre[x.station.slice(0,13)];
+    return `<tr><td><b>${esc(c?c.n:x.station)}</b><br><span class="muted" style="font-size:11px">${esc(CNAME[x.station.slice(0,3)]||"")} · ${esc(x.station)}</span></td><td><span class="flag ${x.reason==="missing_image"?"flag-high":"flag-low"}">${esc(RREASON[x.reason]||x.reason)}</span><br><span class="muted" style="font-size:11px">${esc(RSRC[x.source]||x.source)}</span></td><td class="hide-s" style="font-size:12.5px">${esc(x.detail||"")}</td></tr>`;}).join("")}</tbody>`:'<tbody><tr><td class="muted">No flags of this kind.</td></tr></tbody>';
+  $("#r-more").innerHTML=all.length>RSHOW?`<button class="ghost" style="margin-top:10px">Show 15 more (${(all.length-RSHOW).toLocaleString()} left)</button>`:"";
+  const mb=$("#r-more button");if(mb)mb.onclick=()=>{RSHOW+=15;renderResults();};
+  const cs=Object.entries(d.counties).map(([c,v])=>({c,n:CNAME[c]||c,p:v.expected?(v.reported.iebc_stream+(v.reported.iebc_portal||0))/v.expected*100:0,fl:v.flags})).sort((a,b)=>a.p-b.p).slice(0,12);
+  $("#r-counties").innerHTML=cs.map(x=>`<div class="cand-row" style="grid-template-columns:110px 1fr 110px;font-size:13px"><b>${esc(x.n)}</b><div class="bar" style="height:12px"><i style="width:${Math.min(100,x.p)}%;background:var(--teal)"></i></div><span style="text-align:right">${x.p.toFixed(0)}%${x.fl?` · <span style="color:var(--red)">${x.fl} flags</span>`:""}</span></div>`).join("");
+  $("#r-sources").innerHTML=(d.sources||[]).map(x=>`<div class="tally-row"><span><b>${esc(x.name)}</b></span><span>${x.ok?x.rows.toLocaleString()+" rows":'<span style="color:var(--red)">Error</span>'}</span></div>`).join("");}
 /* ---------- POLLING STATIONS 2027 ---------- */
 // Projection from scripts/project_polling_stations.py (data/polling_projection_2027.json).
-let PROJ=null,pScen="so_far",pCap=700,pSel=null,WARD_CON=null;
+let PROJ=null,pScen="so_far",pCap=700,pSel=null,WARD_CON=null,GAZ=undefined;
+async function loadGaz(){if(GAZ!==undefined)return GAZ;try{const r=await fetch("data/gazetted_2027_summary.json");GAZ=r.ok?await r.json():null;}catch(e){GAZ=null;}return GAZ;}
 async function loadProj(){if(PROJ)return PROJ;try{PROJ=await (await fetch("data/polling_projection_2027.json")).json();
   const w=await (await fetch("data/wards_2022.json")).json();WARD_CON={};w.rows.forEach(r=>WARD_CON[r[0]]={n:r[1],con:r[2]});}catch(e){PROJ=null;}return PROJ;}
 function projAgg(){const C={},K={};Object.entries(PROJ.wards).forEach(([wk,v])=>{const con=WARD_CON[wk].con,r=WCODE[con];if(!r)return;
@@ -771,6 +814,8 @@ async function renderStations(){
   const {C,K}=projAgg();const base=PROJ.baseline_stations,tot=PROJ.totals[`${pScen}_${pCap}`],nv=PROJ.scenarios[pScen];
   const nw=Object.values(C).reduce((a,c)=>a+c.nwomen,0);
   $("#p-kpis").innerHTML=[["Stations in 2022",base.toLocaleString(),""],["Projected 2027",tot.toLocaleString(),""],["Change",(tot>=base?"+":"")+(tot-base).toLocaleString(),tot<base?"hot":""],["Women among new voters (est.)","≈"+(nw/1e6).toFixed(2)+"M of "+(nv/1e6).toFixed(1)+"M",""]].map(([l,n,c])=>`<div class="kpi ${c}"><span class="kicker">${l}</span><b>${n}</b></div>`).join("");
+  const gz=await loadGaz();
+  if(gz&&gz.total_stations){$("#p-kpis").insertAdjacentHTML("beforeend",`<div class="kpi" style="grid-column:1/-1;border-color:var(--green-2)"><span class="kicker">Gazetted by IEBC so far</span><b>${gz.total_stations.toLocaleString()}</b><span class="muted" style="font-size:12px">stations in ${Object.keys(gz.counties).length} counties · updated ${new Date(gz.updated).toLocaleDateString("en-GB")}</span></div>`);}
   $("#p-note").textContent=pCap===700?"For comparison, IEBC projects 55,393 stations in 2027 (from 46,229 in 2022, its own count). The gap is mostly new registration centres, which this cannot predict.":"A 1,000-voter cap needs fewer stations than 2022 even after new registrations: more voters per station and longer queues.";
   buildPMap();const ch=c=>C[c]?C[c].s27-C[c].s22:0;const mx=Math.max(1,...COUNTIES.map(c=>Math.abs(ch(c))));
   COUNTIES.forEach(c=>{const v=ch(c),el=buildPMap.el[c];const k=v===0?0:Math.min(4,Math.ceil(Math.abs(v)/mx*4));
@@ -779,7 +824,8 @@ async function renderStations(){
   $("#plegend").innerHTML=(pCap===1000?"Fewer "+PRAMP_DN.slice().reverse().map(c=>`<i style="background:${c}"></i>`).join("")+" ":"")+"No change "+PRAMP_UP.slice(1).map(c=>`<i style="background:${c}"></i>`).join("")+" More &nbsp;·&nbsp; Projection";
   const rows=Object.values(K);
   if(pSel){const cs=rows.filter(r=>r.county===pSel).sort((a,b)=>(b.s27-b.s22)-(a.s27-a.s22));const c=C[pSel];
-    $("#ppanel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--green)">${esc(pSel)}</b> · ${c.s22.toLocaleString()} → ${c.s27.toLocaleString()} stations · about ${Math.round(c.nv).toLocaleString()} new voters, ~${Math.round(c.nwomen).toLocaleString()} of them women
+    const g=gz&&gz.counties[CCODE[pSel]];
+    $("#ppanel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--green)">${esc(pSel)}</b> · ${c.s22.toLocaleString()} → ${c.s27.toLocaleString()} stations${g?` (gazetted: <b>${g.stations.toLocaleString()}</b>)`:""} · about ${Math.round(c.nv).toLocaleString()} new voters, ~${Math.round(c.nwomen).toLocaleString()} of them women
     <div class="tbl-wrap" style="margin-top:8px"><table class="con-tbl"><thead><tr><th>Constituency</th><th style="text-align:right">Stations</th><th style="text-align:right">New voters</th><th style="text-align:right">Women (est.)</th></tr></thead><tbody>${cs.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td style="text-align:right;white-space:nowrap">${r.s22} → ${r.s27}</td><td style="text-align:right">${Math.round(r.nv).toLocaleString()}</td><td style="text-align:right;white-space:nowrap">${Math.round(r.nlo).toLocaleString()}–${Math.round(r.nhi).toLocaleString()}</td></tr>`).join("")}</tbody></table></div>`;}
   const top=rows.slice().sort((a,b)=>(b.s27-b.s22)-(a.s27-a.s22)).slice(0,pCap===700?12:0);
   $("#p-top").innerHTML=top.length?`<thead><tr><th>Constituency</th><th style="text-align:right">Added</th><th style="text-align:right">New voters</th><th style="text-align:right">Women (est.)</th></tr></thead><tbody>${top.map(r=>`<tr><td><b>${esc(r.name)}</b><br><span class="muted" style="font-size:11px">${esc(r.county)}</span></td><td style="text-align:right">+${r.s27-r.s22}</td><td style="text-align:right">${Math.round(r.nv).toLocaleString()}</td><td style="text-align:right;white-space:nowrap">${Math.round(r.nlo).toLocaleString()}–${Math.round(r.nhi).toLocaleString()}</td></tr>`).join("")}</tbody>`:
@@ -949,8 +995,8 @@ $$("[data-wu]").forEach(b=>b.onclick=()=>{wUnit=b.dataset.wu;wAll=false;$("#w-al
 $("#w-all").onclick=()=>{wAll=!wAll;$("#w-all").setAttribute("aria-pressed",wAll);renderWomen();};
 $("#ati-demo").onclick=()=>{ATI.demo=!ATI.demo;ATI.delivered=ATI.demo?new Date(Date.now()-30*DAY):null;
   $("#ati-demo").setAttribute("aria-pressed",ATI.demo);$("#ati-demo").textContent=ATI.demo?"Back to current status":"Preview: delivered 30 days ago";renderAti();};
-$("#res-filter").onchange=renderResults;
-$$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);if(dTab==="women")renderWomen();if(dTab==="stations")renderStations();});
+$("#r-filter").onchange=()=>{RSHOW=15;renderResults();};
+$$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);if(dTab==="women")renderWomen();if(dTab==="stations")renderStations();if(dTab==="results")renderResults();});
 $("#pause").onclick=()=>{paused=!paused;$("#pause").textContent=paused?"Resume feed":"Pause feed";};
 
 // simulated live activity
@@ -969,7 +1015,7 @@ function route(){const h=location.hash.replace("#","");const v=h==="dashboard"?"
 window.addEventListener("hashchange",route);
 const chrome=()=>document.documentElement.style.setProperty("--chrome",($(".shell-top").offsetHeight+$(".proto").offsetHeight)+"px");
 window.addEventListener("resize",chrome);chrome();
-renderNarratives();renderRegister();renderResults();renderWomen();route();
+renderNarratives();renderRegister();renderWomen();route();loadResults().then(()=>{if(!$("#view-dash").hidden&&dTab==="overview")renderDash();});
 })();
 </script>
 </body>

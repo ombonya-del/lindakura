@@ -1,0 +1,46 @@
+{
+  "_note": "Live result feeds. Each stays disabled until its address and field names are known. IEBC has not yet published the format of its 2027 livestream: when it does, fill in 'location' and 'fields' for iebc_stream and set enabled to true. Test with --out data/results_test.json first.",
+  "election": "2027-presidential",
+  "adapters": [
+    {
+      "name": "IEBC livestream (Section 39(1G))",
+      "source": "iebc_stream",
+      "kind": "json",
+      "enabled": false,
+      "location": "https://REPLACE-WITH-IEBC-FEED-URL",
+      "list_key": "results",
+      "fields": {
+        "station_code": "polling_station_code",
+        "registered": "registered_voters",
+        "rejected": "rejected_votes",
+        "total_cast": "total_votes_cast",
+        "votes": "candidates",
+        "vote_candidate": "candidate_id",
+        "vote_count": "votes",
+        "image_url": "form_34a_url",
+        "received_at": "timestamp"
+      }
+    },
+    {
+      "name": "People's IEBC tally (partner export)",
+      "source": "peoples_iebc",
+      "kind": "csv",
+      "enabled": false,
+      "location": "https://REPLACE-WITH-PARTNER-CSV-URL"
+    },
+    {
+      "name": "Citizen photos of posted forms (LindaKura app, verified)",
+      "source": "citizen_photo",
+      "kind": "csv",
+      "enabled": false,
+      "location": "https://REPLACE-WITH-VERIFIED-EXPORT-URL"
+    },
+    {
+      "name": "Observer reports",
+      "source": "observer",
+      "kind": "csv",
+      "enabled": false,
+      "location": "https://REPLACE-WITH-OBSERVER-EXPORT-URL"
+    }
+  ]
+}

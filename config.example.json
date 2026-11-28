@@ -1,0 +1,6 @@
+{
+  "_note": "Copy to config.json and fill in. Use the Supabase anon (public) key only, never the service key: the anon key can only read, because of the row-level security in supabase/migrations.",
+  "supabaseUrl": "https://YOUR-PROJECT.supabase.co",
+  "supabaseAnonKey": "YOUR-ANON-KEY",
+  "election": "2027-presidential"
+}

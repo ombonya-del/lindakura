@@ -1,0 +1,55 @@
+# Automation runbook: gazette watch and results watch
+
+Two pipelines keep LindaKura current. Neither publishes by itself: the gazette watch needs a reviewer to merge its pull request, and every results flag needs a person to check the form image before anything is said publicly.
+
+## 1. Gazette watch (daily)
+
+| | |
+| --- | --- |
+| Workflow | `.github/workflows/gazette-watch.yml`, daily at 07:17 Nairobi time, or on demand |
+| Script | `scripts/watch_gazette.py` (parser: `scripts/gazette_parse.py`) |
+| Sources | `scripts/watch/sources.json`: IEBC pages and Kenya Law's gazette listing. Edit if they move. |
+| Output | A pull request "Gazette watch: new IEBC notices to review", with `data/watch/last_run.md` as its description |
+
+What a run does:
+1. Collects PDF links on the source pages that it hasn't seen before (`data/watch/seen.json`).
+2. Downloads each one (up to 25 a run, 250 MB each) and labels it: polling stations, registration centres, register, tallying centres, results, or other.
+3. Parses polling-station schedules (the 2022 gazette layout) into `data/polling_stations_2027.csv`, merged by station code.
+4. Writes `data/gazetted_2027_summary.json`. The Polling stations 2027 tab shows gazetted counts next to the projection once this file exists.
+
+Reviewing the pull request:
+- Open each polling-station notice listed and compare five or six rows with the PDF.
+- If a notice parsed to 0 stations but is a polling-station schedule, IEBC changed the layout: update `LINE` / `_from_table_row` in `scripts/gazette_parse.py` and run the watch again.
+- "Sources that could not be read" usually means a page moved. Update `sources.json`.
+
+Test locally on a PDF: `python3 scripts/watch_gazette.py path/to/notice.pdf`
+
+## 2. Results watch (election night)
+
+| | |
+| --- | --- |
+| Feeds | `scripts/results/adapters.json`: IEBC livestream, People's IEBC, citizen photos, observers (all disabled until their address is known) |
+| Script | `scripts/ingest_results.py` |
+| Database | Supabase: `supabase/migrations/20261128000000_results_watch.sql` (tables `results_station`, `results_summary`; views `results_checks`, `results_source_mismatch`) |
+| Dashboard | Results watch tab. Reads Supabase if `config.json` exists, else `data/results_live.json`, else the simulated demo |
+
+Checks on every station: more votes than registered voters; candidate votes plus rejected not equal to votes cast; IEBC row with no form image; an independent source disagreeing with IEBC; station codes not on the gazetted list.
+
+Legal position: Section 39(1G) of the Elections Act, upheld by the High Court on 22 September 2026, requires IEBC to livestream results as announced at polling stations, for public information only. The Form 34A declared at the polling station is the result. Label everything provisional.
+
+### When IEBC publishes its livestream format
+1. In `scripts/results/adapters.json`, set the `iebc_stream` adapter's `location`, `list_key` and `fields` to match the feed, and set `"enabled": true`.
+2. Test it without touching the live dashboard:
+   `python3 scripts/ingest_results.py --out data/results_test.json`
+3. Check the counts printed and a few stations in `data/results_test.json`.
+
+### Election night
+- Run the ingest every minute on a dedicated machine, with the Supabase keys in its environment:
+  `SUPABASE_URL=... SUPABASE_SERVICE_KEY=... python3 scripts/ingest_results.py --watch 60`
+- As a backup, uncomment the 5-minute schedule in `.github/workflows/results-ingest.yml`.
+- Verification desk: work the "More votes than voters" and "Sources disagree" flags first. Open the form image and the partner's photo before saying anything publicly.
+
+### Demo data
+`python3 scripts/simulate_results.py` then
+`python3 scripts/ingest_results.py --config scripts/results/adapters_demo.json --out data/results_demo.json --simulated`
+regenerates the simulated demo (anonymised candidates A–D, invented numbers).
