@@ -164,6 +164,27 @@ tr.mis td{background:var(--red-soft)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.show{opacity:1}
 [hidden]{display:none!important}
+/* ---------- women on the register ---------- */
+.ati-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:4px 0 12px;list-style:none;padding:0}
+.ati-steps li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;background:#fff}
+.ati-steps li b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+.ati-steps li.done{border-color:var(--green-2);background:#E5F2EB}.ati-steps li.done b{color:var(--green-2)}
+.ati-steps li.now{border-color:var(--amber-bright);background:#FFF5DA}.ati-steps li.now b{color:#7a5200}
+.ati-steps li.late{border-color:var(--red);background:var(--red-soft)}.ati-steps li.late b{color:var(--red)}
+.ati-clock{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;align-items:baseline}
+.ati-clock b{font-family:var(--display);font-size:30px;margin-right:4px}
+.src{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.src-official{background:var(--green);color:#fff}.src-observed{background:#DDEFF2;color:var(--teal)}.src-estimated{background:var(--mist);color:var(--grey);border:1px dashed #9AAAA2}
+.wrow{display:grid;grid-template-columns:110px 1fr 104px;gap:10px;align-items:center;font-size:13px;margin:2px 0}
+.wrow svg{width:100%;height:22px;display:block}
+.wsrc{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--mist);font-size:14px}
+.wsrc .muted{grid-column:2;font-size:12.5px}
+.tally-form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:10px}
+.tally-form .field:nth-child(1),.tally-form .field:nth-child(2){grid-column:span 1}
+.tally-form .primary{grid-column:1/-1}
+.tally-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--mist)}
+@media (max-width:1100px){.ati-steps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.ati-steps{grid-template-columns:repeat(2,1fr)}.wrow{grid-template-columns:84px 1fr 96px}}
 
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-ov,.two{grid-template-columns:1fr}.narr-body{grid-template-columns:1fr}.side-copy{display:none}}
 @media (max-width:640px){
@@ -251,6 +272,7 @@ tr.mis td{background:var(--red-soft)}
     <button role="tab" data-d="verify" aria-selected="false">Verification desk <span id="q-badge"></span></button>
     <button role="tab" data-d="disinfo" aria-selected="false">Disinformation</button>
     <button role="tab" data-d="register" aria-selected="false">Register red flags</button>
+    <button role="tab" data-d="women" aria-selected="false">Women on the register</button>
     <button role="tab" data-d="results" aria-selected="false">Results watch</button>
   </div>
 
@@ -297,6 +319,54 @@ tr.mis td{background:var(--red-soft)}
         <h2>Voters in the wrong polling station</h2>
         <p class="muted" style="font-size:13px;margin-top:2px">Citizen reports of unexpected station assignments, last 7 days.</p>
         <div id="moved"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="d-women" role="tabpanel" hidden>
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <div><h2>Transparency tracker: IEBC sex-disaggregated data</h2><span class="muted" style="font-size:13px">Access to Information Act request, ref. CMT/LK/ATI/001. IEBC has 21 days to respond once the request is delivered.</span></div>
+        <button class="ghost" id="ati-demo" aria-pressed="false">Preview: delivered 30 days ago</button>
+      </div>
+      <div id="ati"></div>
+    </div>
+    <div class="grid-ov">
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Women's share of registered voters, by county</h2><span class="muted" style="font-size:13px">IEBC has not released this by sex. Each figure is labelled official, observed or estimated. Select a county.</span></div>
+        </div>
+        <div class="filters" id="w-layer"></div>
+        <div class="mapwrap" id="w-wrap"><div id="wmap" role="group" aria-label="Map of women's share of registered voters by county"></div><div class="maptip" id="wtip"></div></div>
+        <div class="legend" id="wlegend"></div>
+        <div class="county-panel" id="wpanel">Select a county to see its estimate, range and source.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div><h2>Furthest from parity</h2><span class="muted" style="font-size:13px">Dot = best estimate, line = plausible range. Dashed line = 50%.</span></div>
+          <button class="ghost" id="w-all" aria-pressed="false">Show all 47</button>
+        </div>
+        <div id="wrange"></div>
+      </div>
+    </div>
+    <div class="two" style="margin-top:16px">
+      <div class="panel">
+        <h2>Where the numbers come from</h2>
+        <p class="muted" style="font-size:13px;margin-top:2px">Better sources replace weaker ones as they arrive. Official figures always win.</p>
+        <div id="wsources"></div>
+      </div>
+      <div class="panel">
+        <h2>Observer tally</h2>
+        <p class="muted" style="font-size:13px;margin-top:2px">During the 30-day public inspection of the register, trained observers count names by sex at sampled stations. Counts only: names are never copied or stored.</p>
+        <form id="tally-form" class="tally-form">
+          <div class="field"><label for="t-county">County</label><select id="t-county" required></select></div>
+          <div class="field"><label for="t-station">Polling station code</label><input id="t-station" inputmode="numeric" placeholder="e.g. 047282001101" required></div>
+          <div class="field"><label for="t-w">Women</label><input id="t-w" type="number" min="0" required></div>
+          <div class="field"><label for="t-m">Men</label><input id="t-m" type="number" min="0" required></div>
+          <div class="field"><label for="t-u">Unclear</label><input id="t-u" type="number" min="0" value="0"></div>
+          <button class="primary" type="submit">Log tally</button>
+        </form>
+        <div id="tallies"></div>
       </div>
     </div>
   </section>
@@ -628,8 +698,112 @@ function renderResults(){
   $("#res-table").innerHTML=`<thead><tr><th>Station</th><th>County</th><th>IEBC (Form 34A)</th><th>The People's IEBC</th><th>Citizen photo</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr class="${r.st==="mis"?"mis":""}"><td><b>${esc(r.name)}</b><br><span class="muted" style="font-size:12px">${r.code}</span></td><td>${esc(r.county)}</td><td>${r.iebc??'<span class="muted">Pending</span>'}</td><td>${r.pi}</td><td>${r.ph??'<span class="muted">—</span>'}</td><td>${r.st==="ok"?'<b style="color:var(--green-2)">Match</b>':r.st==="mis"?`<b style="color:var(--red)">Off by ${r.iebc-r.pi}</b><br><button class="ghost" style="margin-top:4px;font-size:12px;padding:4px 8px" data-esc="${r.code}">Escalate</button>`:'<span class="muted">Awaiting IEBC</span>'}</td></tr>`).join("")}</tbody>`;
   $$("[data-esc]").forEach(b=>b.onclick=()=>{b.outerHTML='<span class="st st-escalated">Escalated</span>';toast("Evidence file sent to observer and legal partners");});
 }
+/* ---------- WOMEN ON THE REGISTER ---------- */
+// Sample data only. In the live service these rows come from the
+// registration_estimates table (see docs/women-on-register.md).
+// Separate seed so the rest of the prototype's sample data is unchanged.
+const W=(function(){let s=4711;const r=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646};
+  const ADJ={Mandera:-10,Wajir:-9,Garissa:-8,Turkana:-6,Marsabit:-6,Samburu:-5,"West Pokot":-5,"Tana River":-4,Isiolo:-4,Lamu:-3,Narok:-3,Baringo:-2,Kajiado:-1,Kwale:-2,
+    Nairobi:1,Kiambu:3,Nyeri:4,"Murang'a":3,Kirinyaga:3,Kisumu:2,Nyandarua:2,"Tharaka-Nithi":2,Embu:2,Siaya:3,Vihiga:3,"Homa Bay":2,Kisii:2,Nyamira:2};
+  const REMOTE=["Mandera","Wajir","Garissa","Turkana","Marsabit","Samburu","West Pokot","Tana River","Isiolo","Lamu"];
+  const OBSERVED=["Nairobi","Kisumu","Nakuru","Kakamega"];
+  const out={};
+  COUNTIES.forEach(c=>{const a=ADJ[c]||0;
+    const mk=(base,extra)=>{const est=+(base+a+(r()-.5)*3+extra).toFixed(1);
+      const src=OBSERVED.includes(c)?"observed":"estimated";
+      const half=src==="observed"?1+r()*.6:2.2+r()*2+(REMOTE.includes(c)?2:0);
+      return {est,lo:+(est-half).toFixed(1),hi:+(est+half).toFixed(1),src};};
+    out[c]={all:mk(47.5,0),fresh:mk(48.5,(r()-.5)*2)};});
+  return out;})();
+const ATI={ref:"CMT/LK/ATI/001",delivered:null,escalated:null,outcome:null,demo:false};
+const DAY=864e5, fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+let wLayer="fresh", wSrc="all", wSel=null, wAll=false; const tallies=[];
+const WBIN=[[0,42,"#8E1424"],[42,45,"#C8233A"],[45,48,"#E9B8BE"],[48,50,"#D7E6DE"],[50,101,"#0B6E45"]];
+const wColor=v=>WBIN.find(b=>v>=b[0]&&v<b[1])[2];
+const SRC_LABEL={official:"Official",observed:"Observed",estimated:"Estimated"};
+const srcPill=s=>`<span class="src src-${s}">${SRC_LABEL[s]}</span>`;
+
+function renderAti(){
+  const d=ATI.delivered;const now=Date.now();
+  const due=d?new Date(d.getTime()+21*DAY):null;
+  const elapsed=d?Math.floor((now-d.getTime())/DAY):0;
+  const late=d&&now>due.getTime()&&!ATI.outcome;
+  const steps=[
+    ["Drafted","Letter ready for signature","done"],
+    ["Delivered",d?fmtD(d):"Not yet delivered",d?"done":"now"],
+    ["Due",due?fmtD(due):"Delivery + 21 days",!d?"":late?"late":"now"],
+    ["Overdue",late?(elapsed-21)+" days":"—",late?"late":""],
+    ["Escalated to CAJ",ATI.escalated?fmtD(ATI.escalated):late?"Can file now":"If no reply",ATI.escalated?"done":late?"now":""],
+    ["Outcome",ATI.outcome||"Awaiting reply",ATI.outcome?"done":""]];
+  $("#ati").innerHTML=`<ol class="ati-steps">${steps.map(([h,s,c])=>`<li class="${c}"><b>${h}</b>${esc(s)}</li>`).join("")}</ol>
+  <div class="ati-clock">${d?`<span><b>${elapsed}</b>days since delivery</span><span><b style="color:${late?"var(--red)":"var(--ink)"}">${late?elapsed-21:21-elapsed}</b>${late?"days past the legal deadline":"days left before the deadline"}</span>`:
+  `<span class="muted">The clock starts on the date IEBC stamps the delivered copy. Hand-deliver and email it the same day.</span>`}</div>`;
+}
+function buildWMap(){ if(buildWMap.el) return; const el={};
+  const NS="http://www.w3.org/2000/svg";const svg=document.createElementNS(NS,"svg");
+  svg.setAttribute("viewBox",`-70 0 ${KENYA.w+70} ${KENYA.h}`);svg.setAttribute("role","img");
+  const tip=$("#wtip"),wrap=$("#w-wrap");
+  Object.entries(KENYA.paths).forEach(([name,d])=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);p.setAttribute("class","county");
+    p.setAttribute("tabindex","0");p.setAttribute("role","button");
+    const show=e=>{const r=wrap.getBoundingClientRect();const b=p.getBoundingClientRect();const x=e&&e.clientX?e.clientX:b.left+b.width/2,y=e&&e.clientY?e.clientY:b.top+b.height/2;
+      tip.textContent=p.dataset.tip;tip.style.left=(x-r.left)+"px";tip.style.top=(y-r.top)+"px";tip.classList.add("on");};
+    p.addEventListener("mousemove",show);p.addEventListener("focus",()=>show());p.addEventListener("mouseleave",()=>tip.classList.remove("on"));p.addEventListener("blur",()=>tip.classList.remove("on"));
+    const sel=()=>{wSel=name;renderWomen();};p.addEventListener("click",sel);p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel();}});
+    svg.appendChild(p);el[name]=p;});
+  $("#wmap").appendChild(svg);buildWMap.el=el;
+}
+function renderWomen(){
+  renderAti();
+  const layers=[["fresh","New registrants, 2025–26"],["all","Whole register"]];
+  const srcs=[["all","All sources"],["official","Official"],["observed","Observed"],["estimated","Estimated"]];
+  $("#w-layer").innerHTML=layers.map(([k,l])=>`<button class="chip" data-wl="${k}" aria-pressed="${wLayer===k}">${esc(l)}</button>`).join("")+
+    '<span style="width:12px"></span>'+srcs.map(([k,l])=>`<button class="chip" data-ws="${k}" aria-pressed="${wSrc===k}">${esc(l)}</button>`).join("");
+  $$("[data-wl]").forEach(b=>b.onclick=()=>{wLayer=b.dataset.wl;renderWomen();});
+  $$("[data-ws]").forEach(b=>b.onclick=()=>{wSrc=b.dataset.ws;renderWomen();});
+  buildWMap();
+  COUNTIES.forEach(c=>{const v=W[c][wLayer];const el=buildWMap.el[c];const on=wSrc==="all"||v.src===wSrc;
+    el.style.fill=on?wColor(v.est):"#EEF3EF";el.classList.toggle("sel",wSel===c);
+    el.dataset.tip=`${c} · ${on?v.est+"% women ("+SRC_LABEL[v.src].toLowerCase()+")":"no "+wSrc+" data"}`;
+    el.setAttribute("aria-label",el.dataset.tip);});
+  $("#wlegend").innerHTML=WBIN.map((b,i)=>`<i style="background:${b[2]}"></i>${i===0?"under 42%":i===4?"50%+":b[0]+"–"+b[1]+"%"}`).join(" ")+" &nbsp;·&nbsp; Sample data";
+  if(wSel){const v=W[wSel][wLayer];const t=tallies.filter(x=>x.county===wSel);
+    const tw=t.reduce((a,x)=>a+x.w,0),tm=t.reduce((a,x)=>a+x.m,0);
+    $("#wpanel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--green)">${esc(wSel)}</b> ${srcPill(v.src)}
+      <div style="margin:6px 0">Best estimate <b>${v.est}%</b> women · plausible range ${v.lo}–${v.hi}%</div>
+      <div class="muted" style="font-size:13px">${v.src==="observed"?"Calibrated with observer counts from sampled stations.":"Modelled from 2019 census adults by sex, IEBC ward totals and the 2017/2022 constituency pattern. Ward and polling-station figures load when IEBC ward totals are imported."}</div>
+      ${t.length?`<div style="margin-top:6px;font-size:13px">Your tallies here: ${t.length} station${t.length>1?"s":""}, ${tw} women / ${tm} men (${(tw/Math.max(1,tw+tm)*100).toFixed(1)}%)</div>`:""}`;}
+  // range chart
+  const rows=COUNTIES.map(c=>({c,...W[c][wLayer]})).filter(r=>wSrc==="all"||r.src===wSrc).sort((a,b)=>a.est-b.est);
+  const shown=wAll?rows:rows.slice(0,12);const X0=34,X1=56,x=v=>(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0)*300;
+  $("#wrange").innerHTML=rows.length?`<div class="wrow" style="color:var(--grey);font-size:11px"><span></span><svg viewBox="0 0 300 22" preserveAspectRatio="none">${[35,40,45,50,55].map(v=>`<text x="${x(v)}" y="15" text-anchor="middle" font-size="10" fill="#55655D">${v}%</text>`).join("")}</svg><span></span></div>`+
+    shown.map(r=>`<div class="wrow"><b class="wrap-any">${esc(r.c)}</b><svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-label="${esc(r.c)}: ${r.est}%, range ${r.lo} to ${r.hi}%">
+      <line x1="${x(50)}" y1="0" x2="${x(50)}" y2="22" stroke="#14201B" stroke-dasharray="3 3" stroke-width="1"/>
+      <line x1="${x(r.lo)}" y1="11" x2="${x(r.hi)}" y2="11" stroke="${wColor(r.est)}" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <circle cx="${x(r.est)}" cy="11" r="5" fill="${wColor(r.est)}" stroke="#fff" stroke-width="1.5"/></svg><span style="text-align:right;white-space:nowrap">${r.est}% ${srcPill(r.src).replace("Estimated","Est.").replace("Observed","Obs.")}</span></div>`).join(""):
+    '<p class="muted">No counties have this kind of data yet.</p>';
+  $("#w-all").textContent=wAll?"Show 12 lowest":"Show all 47";
+  // sources
+  const sources=[["official","IEBC figures by sex","Requested under the Access to Information Act. Nothing released yet; the tracker above shows the clock."],
+    ["observed","Observer counts at sampled stations","Opens with the 30-day public inspection of the register. Gives ground truth at polling-station level."],
+    ["estimated","Census-based model","2019 census adults by sex, IEBC totals per ward and station, and the 2017/2022 constituency pattern. Ward level and up."],
+    ["estimated","National ID issuance by sex","Requested from the State Department for Immigration. Shows who can register at all."]];
+  $("#wsources").innerHTML=sources.map(([s,h,d])=>`<div class="wsrc">${srcPill(s)}<b>${esc(h)}</b><span class="muted">${esc(d)}</span></div>`).join("")+
+    '<p class="muted" style="font-size:12px;margin-top:10px">Baseline: women were 46.6% of the 19.6 million registered voters in 2017.</p>';
+  // tallies
+  $("#tallies").innerHTML=tallies.length?tallies.slice(0,6).map(x=>`<div class="tally-row"><span><b>${esc(x.station)}</b> · ${esc(x.county)}</span><span>${x.w} W / ${x.m} M${x.u?" / "+x.u+" ?":""} · ${(x.w/Math.max(1,x.w+x.m)*100).toFixed(1)}%</span></div>`).join(""):
+    '<p class="muted" style="font-size:13px;margin-top:8px">No tallies logged in this session.</p>';
+}
+$("#t-county").innerHTML=[...COUNTIES].sort().map(c=>`<option>${esc(c)}</option>`).join("");
+$("#tally-form").onsubmit=e=>{e.preventDefault();
+  const n=id=>Math.max(0,parseInt($(id).value,10)||0);
+  const x={county:$("#t-county").value,station:$("#t-station").value.trim().replace(/[^0-9A-Za-z-]/g,"").slice(0,20),w:n("#t-w"),m:n("#t-m"),u:n("#t-u")};
+  if(!x.station||x.w+x.m===0){toast("Add a station code and at least one count");return;}
+  tallies.unshift(x);wSel=x.county;e.target.reset();toast("Tally logged for "+x.station+". Counts only, no names.");renderWomen();};
+$("#w-all").onclick=()=>{wAll=!wAll;$("#w-all").setAttribute("aria-pressed",wAll);renderWomen();};
+$("#ati-demo").onclick=()=>{ATI.demo=!ATI.demo;ATI.delivered=ATI.demo?new Date(Date.now()-30*DAY):null;
+  $("#ati-demo").setAttribute("aria-pressed",ATI.demo);$("#ati-demo").textContent=ATI.demo?"Back to current status":"Preview: delivered 30 days ago";renderAti();};
 $("#res-filter").onchange=renderResults;
-$$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);});
+$$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);if(dTab==="women")renderWomen();});
 $("#pause").onclick=()=>{paused=!paused;$("#pause").textContent=paused?"Resume feed":"Pause feed";};
 
 // simulated live activity
@@ -648,7 +822,7 @@ function route(){const h=location.hash.replace("#","");const v=h==="dashboard"?"
 window.addEventListener("hashchange",route);
 const chrome=()=>document.documentElement.style.setProperty("--chrome",($(".shell-top").offsetHeight+$(".proto").offsetHeight)+"px");
 window.addEventListener("resize",chrome);chrome();
-renderNarratives();renderRegister();renderResults();route();
+renderNarratives();renderRegister();renderResults();renderWomen();route();
 })();
 </script>
 </body>
