@@ -53,3 +53,20 @@ Legal position: Section 39(1G) of the Elections Act, upheld by the High Court on
 `python3 scripts/simulate_results.py` then
 `python3 scripts/ingest_results.py --config scripts/results/adapters_demo.json --out data/results_demo.json --simulated`
 regenerates the simulated demo (anonymised candidates A–D, invented numbers).
+
+## Live radar (ticker)
+
+`scripts/radar_scan.py` searches Google News (Kenya edition, English and Swahili) every 15 minutes
+for the key response areas: registration, ID cards, polling stations, disinformation, violence,
+women in politics, nominations and IEBC. It keeps headlines from the last 72 hours, tags each one,
+and stores them in the Supabase table `radar_items`. The dashboards' ticker reads that table every
+minute, together with new IEBC documents from the gazette watch and verified reports.
+
+- Workflow: `.github/workflows/radar-scan.yml` (uses the `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` secrets).
+- Table: `supabase/migrations/20261129000000_radar.sql`. Apply it once with `supabase db push`.
+- Test locally: `python3 scripts/radar_scan.py --dry-run`.
+- Only headlines, outlet names, times and links are stored; the ticker links out to the publisher.
+- Items older than 30 days are deleted on each run.
+
+The integrity indices above the dashboards combine these headlines with verified reports and the
+register model. "How they're calculated" on the dashboard explains each one.
