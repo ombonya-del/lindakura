@@ -537,5 +537,547 @@
   "sha256": "2df59819369f5d503e6478a9f56fd03054c2cafb73826386a2c275aacdafe7d8",
   "type": "other",
   "title": "ACCREDITATION OF OBSERVERS, MEDIA"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/4TdJsQngSN.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:27:57+00:00",
+  "sha256": "23d0430ccc38a60387b08b26d6027cf9006319d4889d285101053c83c6ee9e87",
+  "type": "other",
+  "title": "Independent Electoral and Boundaries Commission"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/LUI3zwu3IK.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:28:05+00:00",
+  "sha256": "db086338e9a3df8ac06bef8466fc1760cded2160519d094c8a6132bc1f5d00df",
+  "type": "other",
+  "title": "CHAIRMAN'S OPENINC REMARKS DURINC THE POST ELECTION"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/s5MljDJY2m.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:28:18+00:00",
+  "sha256": "7078593221f8132b337637785213eb933e2e0041a43adde3f1b98bfb6eac74d3",
+  "type": "other",
+  "title": "FOR IMMEDIATE RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/D2qQlC7cXp.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:28:23+00:00",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='www.iebc.or.ke', port=443): Read timed out. (read timeout=30)",
+  "attempt": 1
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/qWGJXy8s9t.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:28:54+00:00",
+  "sha256": "c3b4f64ce862e659b72673302c394a8fb50cecbebb7c26ff9ae1eef9340113c5",
+  "type": "tallying_centres",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/QLTlLJx0Vr.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:28:59+00:00",
+  "sha256": "7c9fd9b760be9c89e772b51c370a0a2a350b4e0c4f976cb24a04735bebf556a9",
+  "type": "tallying_centres",
+  "title": "DECLARATION OF RESULTS FOR THE ELECTION OF PRESIDENT OF THE REPUBLIC OF KENYA AT THE NATIONAL TALLYING CENTRE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/fn07cc1cns.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:29:04+00:00",
+  "sha256": "a400ccd4796514ec0664d497b83d2d01ad0170b020a9094f0989577800965936",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/wCSLQPCx8L.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:29:29+00:00",
+  "sha256": "2fb516456107118b34ce4c3b706c7ead698e2f7af8ea73961203fd033958fe39",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/awfL9HhqM4.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:29:39+00:00",
+  "sha256": "88749452cb5d13ccb01da42ca50b973cafd5effec5a8c7938bd80e5e83884bec",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/RE9gGtlScf.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:29:44+00:00",
+  "sha256": "9663370c4662027156e78310169b94d5d8d19a8c28857f34b060cc9ae9e7839f",
+  "type": "tallying_centres",
+  "title": "results for Member of National Assembly and Member of County"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/tJ8PKQBsCS.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:29:48+00:00",
+  "sha256": "1f3c24ac736072b8ee95ba320a139da7040cd90a0dca213e28cea8f8620397f9",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/jCLLEN0Nt8.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:29:53+00:00",
+  "sha256": "b53820a304fa2fe7a0e81473ee7110e48e3098c5c54a3a0729bb7921c07e4ca2",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/OpqU8wg7xe.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:29:56+00:00",
+  "sha256": "37323bc732408dbdfb60be8b97b05427446ea357c56f5b195f0d39965924520e",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/ZmpeSxiDjm.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:03+00:00",
+  "sha256": "35f5a7d17c1c897ae449b0254169f34c3395e9c8495665286ebddd701aea2298",
+  "type": "register",
+  "title": "MEDIA RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/KMMcPxdcQn.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:09+00:00",
+  "sha256": "c49b4135da260c202e0b5442a781c4169cc95311c69b986cba66257bdaf56d88",
+  "type": "results",
+  "title": "Kenya 2022 General Election"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Io6hJbK9M1.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:12+00:00",
+  "sha256": "c47f2a318ba9cfb671f416e6abdb6ff9c9c6bec291b3c85a2b83cd48c7bab543",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/0CpUTC8Q5a.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:15+00:00",
+  "sha256": "4909b0dad26a468e1558ef183f5b82ef8b847dc5aebf7bbd76e253b4a8f27bd3",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/4elASq52kB.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:24+00:00",
+  "sha256": "9fe1f69b40021407ccfc30c6a0dcc3d3423cf24c6677c73fbd85bd5a623dee5c",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/YzZglrDY5C.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:28+00:00",
+  "sha256": "12d85f5978a88d0d51f60195f0c1dfc70c34da351fc7e6a1a5dc978c5495ac87",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/RNMB9N2EwU.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:33+00:00",
+  "sha256": "e4eba2fbfa69185b835c9b1c05acc36622d3d7fb9861f7e5b7fdf392daf82c18",
+  "type": "results",
+  "title": "UPDATE TO THE NATION ON DEPLOYMENT OF TECHNOLOGY IN THE 2022 GENERAL"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/DUE7NPsfdE.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:37+00:00",
+  "sha256": "081222d8424e98288d6d7c7a0001ba5a8b33053967a5df61bab4cd62b144e729",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1jajVT8TrV.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:40+00:00",
+  "sha256": "659253ec50b0741b26077257c8a8adedc819dcf486373cec8ffbf18bd0a102b4",
+  "type": "other",
+  "title": "POLLING STATIONS WITHOUT 3G NETWORK"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/wOXc6PIqOh.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:55+00:00",
+  "sha256": "a9cf9a1d072ca4c59b196ac967056b7b83d7d37c78d7113fec6421551333e9e4",
+  "type": "results",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/mL1xCMktBg.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:30:58+00:00",
+  "sha256": "6240158eb3196692dd55bb524cadb8586bbc010d994c45185e1e3bfd66cbfea4",
+  "type": "other",
+  "title": "INDEPENDENT ELECTORAL AND BOUNDARIES COMMISSION (IEBC)"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/ua7yIhUEhG.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:09+00:00",
+  "sha256": "dbae845c03e7da4a467c1bea3bb98804446e5f6106f7792a80f94e6d528f6f15",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/VNfdouQVS4.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:13+00:00",
+  "sha256": "e4662c402df97747851a80b45a30dd503165a8ad24a4b411eae7e5e87c9b1cc6",
+  "type": "register",
+  "title": "PRESS BRIEFING"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/mFFLdlJ4WL.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:17+00:00",
+  "sha256": "cb2c3c581b30bd3e8e2259262fa03dc3f39830e9931c909fb74d60450aca13a6",
+  "type": "other",
+  "title": "MEDIA RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/JqmDO7vRL0.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:21+00:00",
+  "sha256": "f8f616ad3dd2bc0c8fa8b71026845ffb65fb33101bc7e8537b1269ede03738c1",
+  "type": "register",
+  "title": "MEDIA BRIEFING"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/w1CNqG27ca.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:27+00:00",
+  "sha256": "ff3af60cfbf11f450a140ba76c9db823124ba46d23a21bfaf491ff5553e80b2d",
+  "type": "other",
+  "title": "MEDIA RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/V3xRt74JLO.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:30+00:00",
+  "sha256": "69d241582897dc4c1055b82df505da237f3534a2c8f6ba81c9742f17056143c8",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/cWyBL8fhHH.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:38+00:00",
+  "sha256": "43fc94bd1215ae1dbca942acd856cc7ae8cb068df44c88526a69c9e87b9746dd",
+  "type": "register",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/uVAV9tV4gK.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:41+00:00",
+  "sha256": "f7af2ddbbd35b5c77e47f98f5301c5f12025c18d0feca7c1b6d5f422c8c4c578",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/mJaQNgOUVm.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:45+00:00",
+  "sha256": "39fd71289c6386c102ab039d0bdc1d8e213677b673a282a10b4eb971e09a794f",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/tddf7wtPhR.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:52+00:00",
+  "sha256": "06ec7b55ada84642931de6226f9625bdec2cc313428410cead83fa248aa8da12",
+  "type": "register",
+  "title": "Media Release"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/gxpXQOuzb5.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:31:57+00:00",
+  "sha256": "1de125ee503602e9b08be4cc03bbad6ddd4e39953e46805ea2a49083f94bdfe0",
+  "type": "other",
+  "title": "MEDIA RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Kgel1joFNc.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:32:03+00:00",
+  "sha256": "a04c3e718b0fb57db427e84ba23232931ef0d72c2d78a3cf497561500fbd276b",
+  "type": "registration_centres",
+  "title": "MEDIA RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/EGpFf3iF6x.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:32:06+00:00",
+  "sha256": "a4055126d850e84b6bcee79e1d55e978eb6fdcd71b93989d210e5e01678effae",
+  "type": "other",
+  "title": "Scanned with CamScanner"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/LH1cyJ3jh9.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:32:13+00:00",
+  "sha256": "096a39253f8cab5f1c3285bb83050302d3dee41ef4734e8b4381069604dabb55",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Hpm6XSPkZb.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:32:15+00:00",
+  "sha256": "347e296e5d1edfb4cb2b48652857753a6594b83e3962f4a2e5189c4a202b2568",
+  "type": "other",
+  "title": "Are You a Registered Voter"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/c2lLKlQFbN.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:32:22+00:00",
+  "sha256": "4ebabcec61e839b2940f5b3f9ce612233df23f75f548f13322cc50afc2199635",
+  "type": "other",
+  "title": "SHORTLISTED APPLICANTS FOR DEPUTY COMMISSION SECRETARY -"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/9jdpOmG632.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:32:24+00:00",
+  "sha256": "90f5efb621fa4225df65d155def24b25be3d002a3e66cc654802c072782bb080",
+  "type": "other",
+  "title": "APPLICANTS FOR DEPUTY COMMISSION SECRETARY - SUPPORT SERVICES"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/IzjJyEVBtQ.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:32:54+00:00",
+  "sha256": "73463b55bf98c6381cd2b723a795a84a90c77e973d927230b6be36ee3954c50c",
+  "type": "other",
+  "title": "TEMPORARY JOBS ANNOUNCEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/UJ0cnKqfip.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:32:59+00:00",
+  "sha256": "4b91405d4f50126d9c3ae7cf5863fe25a2dc03c95a8fb5942b58e0fe6286a419",
+  "type": "other",
+  "title": "Independent Electoral and Boundaries Commission (IEBC)"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/m6mvABdxdP.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:05+00:00",
+  "sha256": "3f821803a64bdd9d5e1569d1efff8362be01ea6c6ecfa46bb1d78a18baefd83e",
+  "type": "other",
+  "title": "Independent Electoral and Boundaries Commission (IEBC)"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/qpc6MmyBCB.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:09+00:00",
+  "sha256": "9be22df716e7ef1eef54b47f98b74d27d70d4afd456f01064b8ba3c682288486",
+  "type": "other",
+  "title": "Independent Electoral and Boundaries Commission (IEBC)"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/sH0oLFfhUV.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:14+00:00",
+  "sha256": "663ee972d5af3422c186b99b147838b9d47ef47f7ca3ce09a310f1f21b648207",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/44xcFr6xIS.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:18+00:00",
+  "sha256": "bd7c292716f7554349d5e93d2c9c9f4e77b6fa9505eff2b424cf69cc8e598783",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/d5FCwcIl8o.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:21+00:00",
+  "sha256": "6e55273fdba4a86b9f56cd84ec476f64d7c323f4200eb55a1866e7736873aead",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/OiUmCPS7th.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:31+00:00",
+  "sha256": "722e359645073389a1bf3b2fd893c3b9bf1f0025050d05fa15e12ca3e1c805b2",
+  "type": "other",
+  "title": "PRESSRELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/jbj2EHold9.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:33+00:00",
+  "sha256": "0b7a1a78ce589b922fb32c21f40db31d82e72b944ac23c54a50bdcfe07874983",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1ven2VYx1W.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:39+00:00",
+  "sha256": "642c304bb93dd5040f2597d78b4b2a0b017aec6ccd53aa9f0318f5dc82abe123",
+  "type": "other",
+  "title": "Application for Accreditation as Election Observers, Voter"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/RxoWJ1QoeI.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:49+00:00",
+  "sha256": "205ee478e96edcf6720b449bb00b19242b965ed51ffc26dba9b89347cf599c93",
+  "type": "other",
+  "title": "INDEPENDENT ELECTORAL AND BOUNDARIES COMMISSION"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/bFLzpOEEg3.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:51+00:00",
+  "sha256": "307b96656583731d5d82c63b123b77c1e75e1c1de5500d2f245f3319706cb7b3",
+  "type": "other",
+  "title": "'ND PENDENT ELECTORAL AND BOU JDARIES COMMISSIO"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/imaNYRrJCh.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:55+00:00",
+  "sha256": "73330e9861224d25b1711dde9c0de171db6b23ab339e28fa962f3928ce2c3c67",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/rPooywfkW9.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:57+00:00",
+  "sha256": "4983a7bda86d4358a840378bbdab980974d8c20ac295dd7dc8a7928c192ee3fd",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/O8rAt2pMWW.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:33:59+00:00",
+  "sha256": "ace85fdf30dbdf2f12843abbb39d2e80a0eaa9e58c7f0f51c82209ec71c754b3",
+  "type": "other",
+  "title": "ECVR II data as at 6th February,"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/08168kx4IH.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:34:03+00:00",
+  "sha256": "96f31b3a47cb2cb669b24e481ab0598ab801acc30b02b32775e520892462965a",
+  "type": "other",
+  "title": "ECVR II data as at 6th February,"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/cqLuL30Exr.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:34:06+00:00",
+  "sha256": "3a8fa28861f10e191db84f6817d824d553426794e75acfccd6780e3644acb8a0",
+  "type": "other",
+  "title": "ECVR II data as at 6th February, 2022"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/3v9jl8Z9yU.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:34:15+00:00",
+  "sha256": "9119f354dc5a603fee84ebc94ee9ba754fcf60f5d9e02ee5d0cd7a8b53ef2011",
+  "type": "polling_stations",
+  "title": "ECVR II data as at 6th February, 2022",
+  "rows": 31,
+  "added": 31,
+  "changed": 0
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/QTjVCPlez9.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-29T13:34:33+00:00",
+  "sha256": "36301d82c12abacb7b9634b79052ad51749e0493ba65a8a9881cd1551d9d0318",
+  "type": "other",
+  "title": "View / Download"
  }
 ]
