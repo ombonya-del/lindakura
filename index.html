@@ -362,7 +362,8 @@ body{font-size:14.5px;background:var(--bg)}
 
 /* ---------- top bar: live radar ticker ---------- */
 .topbar{position:sticky;top:0;z-index:30}
-.topbar::after{content:"";display:block;height:4px;margin-top:-1px;position:relative;background:var(--flag)}
+.topbar::after{content:"";display:block;height:5px;border-top:1.5px solid #FAF7F0;box-sizing:border-box;position:relative;background:var(--flag)}
+[data-theme="dark"] .topbar::after{height:6.5px;border-bottom:1.5px solid #FAF7F0}
 .shell-top{position:static}
 .ticker{display:flex;align-items:stretch;background:#0B2318;color:#D5DBE0;font-size:13px;height:34px;overflow:hidden}
 body:not(.dash-on) .ticker{display:none}
