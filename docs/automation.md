@@ -1,6 +1,6 @@
 # Automation runbook: gazette watch and results watch
 
-Two pipelines keep LindaKura current. Neither publishes by itself: the gazette watch needs a reviewer to merge its pull request, and every results flag needs a person to check the form image before anything is said publicly.
+The gazette watch, radar scanner and ElectionWatch run publish on their own. The results watch still needs a person to check each form image before anything is said publicly.
 
 ## 1. Gazette watch (daily)
 
@@ -9,7 +9,7 @@ Two pipelines keep LindaKura current. Neither publishes by itself: the gazette w
 | Workflow | `.github/workflows/gazette-watch.yml`, daily at 07:17 Nairobi time, or on demand |
 | Script | `scripts/watch_gazette.py` (parser: `scripts/gazette_parse.py`) |
 | Sources | `scripts/watch/sources.json`: IEBC pages and Kenya Law's gazette listing. Edit if they move. |
-| Output | A pull request "Gazette watch: new IEBC notices to review", with `data/watch/last_run.md` as its description |
+| Output | A commit to `main` ("Gazette watch: new IEBC notices") touching only `data/`, with the run summary in `data/watch/last_run.md`. Vercel deploys it. |
 
 What a run does:
 1. Collects PDF links on the source pages that it hasn't seen before (`data/watch/seen.json`).
@@ -17,8 +17,8 @@ What a run does:
 3. Parses polling-station schedules (the 2022 gazette layout) into `data/polling_stations_2027.csv`, merged by station code.
 4. Writes `data/gazetted_2027_summary.json`. The Polling stations 2027 tab shows gazetted counts next to the projection once this file exists.
 
-Reviewing the pull request:
-- Open each polling-station notice listed and compare five or six rows with the PDF.
+Checking a run (after it is live):
+- Open each polling-station notice listed in `data/watch/last_run.md` and compare five or six rows with the PDF. To undo a bad run: `git revert <commit>` and push.
 - If a notice parsed to 0 stations but is a polling-station schedule, IEBC changed the layout: update `LINE` / `_from_table_row` in `scripts/gazette_parse.py` and run the watch again.
 - "Sources that could not be read" usually means a page moved. Update `sources.json`.
 
