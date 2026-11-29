@@ -70,7 +70,7 @@ PLACES = {
     "rongo": "Migori", "awendo": "Migori", "kuria": "Migori", "mbita": "Homa Bay", "ndhiwa": "Homa Bay", "kasipul": "Homa Bay", "rangwe": "Homa Bay",
     "bobasi": "Kisii", "bomachoge": "Kisii", "nyaribari": "Kisii", "south mugirango": "Kisii", "kitutu": "Kisii", "borabu": "Nyamira", "kitutu masaba": "Nyamira",
     "sotik": "Bomet", "chepalungu": "Bomet", "konoin": "Bomet", "kipkelion": "Kericho", "londiani": "Kericho", "ainamoi": "Kericho", "belgut": "Kericho",
-    "emuhaya": "Vihiga", "hamisi": "Vihiga", "luanda": "Vihiga", "maua": "Meru", "igembe": "Meru", "tigania": "Meru", "imenti": "Meru",
+    "emuhaya": "Vihiga", "sabatia": "Vihiga", "hamisi": "Vihiga", "luanda": "Vihiga", "maua": "Meru", "igembe": "Meru", "tigania": "Meru", "imenti": "Meru",
     "mwingi": "Kitui", "mutomo": "Kitui", "dadaab": "Garissa", "fafi": "Garissa", "eldas": "Wajir", "tarbaj": "Wajir", "elwak": "Mandera", "lafey": "Mandera",
     "kibra": "Nairobi", "kibera": "Nairobi", "embakasi": "Nairobi", "kasarani": "Nairobi", "westlands": "Nairobi", "mathare": "Nairobi", "dagoretti": "Nairobi",
     "langata": "Nairobi", "lang'ata": "Nairobi", "starehe": "Nairobi", "kamukunji": "Nairobi", "makadara": "Nairobi", "ruaraka": "Nairobi", "roysambu": "Nairobi",
@@ -87,7 +87,14 @@ def county_of(title):
     return None
 
 
-def classify(title, default):
+NOISE = re.compile(r"\b(heart attack|kcse|kcpe|kpsea|exam(s|ination)?|football|fifa|premier league|road accident|crash kills)\b", re.I)
+SOCIAL = {"Facebook", "Instagram", "YouTube", "TikTok", "X", "Twitter", "LinkedIn", "Threads"}
+
+
+def classify(title, default=None):
+    """The incident type a headline's own words support, or None (then it is left out)."""
+    if NOISE.search(title):
+        return None
     t = title.lower()
     for typ, rx in RULES:
         if re.search(rx, t):
@@ -141,11 +148,14 @@ def parse(xml_bytes, default_type, a, b):
         d = pub.astimezone(timezone.utc).date()
         if not (a <= d < b) or not title or not link:
             continue
-        if not RELEVANT.search(title) or not (KENYA.search(title) or KENYA.search(src) or county_of(title)):
+        if src in SOCIAL or not RELEVANT.search(title) or not (KENYA.search(title) or KENYA.search(src) or county_of(title)):
+            continue
+        typ = classify(title)
+        if not typ:
             continue
         key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
         out.append({"id": hashlib.sha1(key.encode()).hexdigest()[:16], "d": d.isoformat(),
-                    "type": classify(title, default_type), "county": county_of(title),
+                    "type": typ, "county": county_of(title),
                     "title": title[:240], "src": src[:80], "url": link})
     return out
 
@@ -159,7 +169,9 @@ def main():
     items = {}
     if a.recent and os.path.exists(OUT):
         for x in json.load(open(OUT, encoding="utf-8")).get("items", []):
-            items[x["id"]] = x
+            t = classify(x["title"])  # re-check older rows against today's rules
+            if t and x.get("src") not in SOCIAL:
+                items[x["id"]] = dict(x, type=t, county=county_of(x["title"]))
     start = START
     if a.recent:
         y, m = today.year, today.month - (a.recent - 1)
@@ -179,9 +191,10 @@ def main():
         time.sleep(1)
     rows = sorted(items.values(), key=lambda x: (x["d"], x["id"]), reverse=True)
     out = {"updated": datetime.now(timezone.utc).replace(microsecond=0).isoformat(), "from": START.isoformat(),
-           "note": "Election incidents reported in Kenyan and international news since January 2022, found by searching "
-                   "Google News month by month. Each is a published report, not an incident we have verified. "
-                   "Counties are given only where the headline names one.",
+           "note": "Election news reports since January 2022 (violence and intimidation, vote buying, disinformation, "
+                   "register and ID cards, polling stations, results), found by searching Google News month by month "
+                   "and kept only when the headline itself names the issue. Each is a published report, not an incident we "
+                   "have verified. Counties are given only where the headline names one.",
            "items": rows}
     print(f"{len(rows)} reports; {sum(1 for r in rows if r['county'])} with a county", flush=True)
     by = {}

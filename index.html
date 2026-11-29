@@ -677,7 +677,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     <div class="grid-ov">
       <div class="panel">
         <div class="panel-head">
-          <div><h2>Election incidents reported in the news, by county</h2><span class="muted" style="font-size:13px">Shaded by the number of news reports naming each county. Choose a period, a type, or a county from the list or the map.</span></div>
+          <div><h2>Election news by county</h2><span class="muted" style="font-size:13px">Shaded by the number of news reports on violence, vote buying, disinformation, the register, polling stations or results that name each county. Choose a period, a type, or a county from the list or the map.</span></div>
         </div>
         <div class="filters" id="periods"></div><div class="filters" id="filters"></div>
         <label class="cty-pick"><span class="kicker">County</span><select id="cp-inc" aria-label="Choose a county"></select></label>
@@ -686,7 +686,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
         <div class="county-panel" id="county-panel">Select a county to see its reports.</div>
       </div>
       <div class="panel">
-        <div class="panel-head"><div><h2>Latest reports</h2><span class="muted" style="font-size:13px">Newest election incidents in the news. Each opens the original article.</span></div></div>
+        <div class="panel-head"><div><h2>Latest reports</h2><span class="muted" style="font-size:13px">Newest election news on these issues. Each opens the original article.</span></div></div>
         <ul class="feed" id="feed"></ul>
       </div>
     </div>
@@ -1602,6 +1602,8 @@ function renderIndices(){
   const regW=regWn/regAll*100,eligW=WY_NAT.adult_f/(WY_NAT.adult_f+WY_NAT.adult_m)*100,gap=eligW-regW;
   const c=chSum(CH_NAT["2022"].mp,CH_NAT["2022"].mca),nomW=c[1]/c[0]*100;
   const H22=(cat,label)=>{const h=hist(cat);if(!h)return null;const rad=RADAR.filter(x=>x.cat===cat&&now()-x.t<72*H).length;
+    if(HIST.derived){const n30=HIST.days[cat]?Object.entries(HIST.days[cat]).filter(([d])=>Date.now()-Date.parse(d)<30*HD).reduce((a,[,v])=>a+v,0):0;
+      return {nt_add:`${h.w} news report${h.w===1?"":"s"} in the last 7 days, ${n30} in 30 days`+(rad?` · ${rad} radar headlines now`:"")};}
     const nt=h.mode==="now"?`${h.w} ${label} in the last 7 days; 2022's worst week had ${h.peak}, and ${h.then} at this point in that cycle${h.srcs?" · "+h.srcs:""}`
       :`No records in the last 30 days, so showing 2022 at this point (week to ${h.date}): ${h.w} ${label}, worst week ${h.peak}${h.srcs?" · "+h.srcs:""}`;
     return {v:h.v,d:h.d,nt:nt+` · ${rad} radar headlines now`,src:[h.mode==="now"?"Records to date":"2022 replay","src-observed"]};};
@@ -1621,6 +1623,7 @@ function renderIndices(){
     Object.assign({k:"ID cards",go:"baseline"},fromBase("id",(rad("id")?`${rad("id")} radar headlines in 72 h`:"")+xwn("id")),H22("id","events")||{}),
     Object.assign({k:"Station transfers",go:"stations"},fromBase("stations",(rad("stations")?`${rad("stations")} radar headlines in 72 h`:"")+xwn("stations")),H22("stations","reports")||{}),
     {k:"Women's nominations",v:Math.max(0,Math.round((1-nomW/33.3)*100)),nt:`${nomW.toFixed(1)}% of 2022 MP and MCA candidates were women; the floor is 33.3%`,src:["2022, estimated","src-estimated"],go:"nominations"}];
+  T.forEach(x=>{if(x.nt_add){x.nt=(x.nt?x.nt+" · ":"")+x.nt_add;delete x.nt_add;}});
   $("#idx-row").innerHTML=T.map((x,i)=>{const [lv,col]=band(x.v);const tr=x.d==null?"":x.d>0?`<span class="tr up" title="Up on the previous 24 hours">▲ ${x.d}</span>`:x.d<0?`<span class="tr dn" title="Down on the previous 24 hours">▼ ${-x.d}</span>`:'<span class="tr eq" title="No change on the previous 24 hours">■</span>';
     return `<button type="button" class="idx" data-i="${i}" style="--lv:${col}" aria-label="${esc(x.k)} index: ${x.v==null?"awaiting data":x.v+", "+lv}"><span class="nm">${esc(x.k)}</span><span class="row"><span class="sc">${x.v==null?"—":x.v}</span><span class="lv">${esc(lv)}</span>${tr}</span><span class="nt">${esc(x.nt)}</span><span class="src ${x.src[1]}">${esc(x.src[0])}</span></button>`;}).join("");
   $$("#idx-row .idx").forEach(b=>b.onclick=()=>{const x=T[+b.dataset.i];if(x.f)filter=x.f;goLayer(x.go);});}
