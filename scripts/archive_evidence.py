@@ -218,18 +218,20 @@ def store(sb, kind, ref, url, cap, meta, dry):
 
 # ---------- Wayback ----------
 def wayback_existing(url, since=None):
-    """A Wayback snapshot of url taken at or after `since` (datetime), if one exists.
-    With since=None, the snapshot closest to now, however old."""
-    stamp = (since or now_utc()).strftime("%Y%m%d%H%M%S")
+    """The most recent Wayback snapshot of url, if it was taken at or after `since` (datetime).
+    With since=None, any snapshot, however old."""
     st, _, _, b = http("https://archive.org/wayback/available?" + urllib.parse.urlencode(
-        {"url": url, "timestamp": stamp}), timeout=20, limit=65536)
+        {"url": url, "timestamp": now_utc().strftime("%Y%m%d%H%M%S")}), timeout=20, limit=65536)
     try:
         snap = json.loads(b)["archived_snapshots"]["closest"]
     except (ValueError, KeyError, TypeError):
         return None
-    if snap.get("available") and (since is None or snap.get("timestamp", "") >= stamp):
+    if snap.get("available") and (since is None or snap.get("timestamp", "") >= since.strftime("%Y%m%d%H%M%S")):
         return snap["url"].replace("http://", "https://", 1)
     return None
+
+
+SPN_ERRORS = []
 
 
 def wayback_submit(url):
@@ -237,10 +239,16 @@ def wayback_submit(url):
     the save carries on at archive.org and a later run picks up the link via wayback_existing()."""
     acc, sec = os.environ.get("ARCHIVE_ORG_ACCESS"), os.environ.get("ARCHIVE_ORG_SECRET")
     if acc and sec:
-        http("https://web.archive.org/save", "POST",
-             {"Authorization": f"LOW {acc}:{sec}", "Accept": "application/json",
-              "Content-Type": "application/x-www-form-urlencoded"},
-             urllib.parse.urlencode({"url": url, "skip_first_archive": "1"}).encode(), timeout=30, limit=65536)
+        st, _, _, b = http("https://web.archive.org/save", "POST",
+                           {"Authorization": f"LOW {acc}:{sec}", "Accept": "application/json",
+                            "Content-Type": "application/x-www-form-urlencoded"},
+                           urllib.parse.urlencode({"url": url, "skip_first_archive": "1"}).encode(), timeout=30, limit=65536)
+        try:
+            ok = st == 200 and "job_id" in json.loads(b)
+        except ValueError:
+            ok = False
+        if not ok and len(SPN_ERRORS) < 3:
+            SPN_ERRORS.append(f"{st} {b[:160]!r}")
         return None
     st, final, hdr, _ = http("https://web.archive.org/save/" + url, timeout=25, limit=1024)
     loc = hdr.get("Content-Location") or ""
@@ -265,7 +273,7 @@ def via_wayback(url, meta):
     raw = re.sub(r"/web/(\d{14})[a-z_]*/", r"/web/\1id_/", link, count=1)  # id_ = the page as archived, no Wayback toolbar
     st, final, hdr, body = http(raw, timeout=60)
     if st != 200 or not body:
-        meta["wayback"] = f"snapshot unreadable ({st}): {link}"
+        meta["wayback"] = f"snapshot unreadable ({st} {body[:80]!r}): {link}"
         return None, meta
     ctype = (hdr.get("Content-Type") or "application/octet-stream").split(";")[0].strip()
     return (body, ctype, "wayback-copy"), {"via": "wayback", "wayback_url": link, "direct_fetch": meta}
@@ -484,6 +492,8 @@ def main():
                         "resolution=ignore-duplicates,return=minimal")
                 found += 1
         print(f"Wayback: {found} copies recorded, {asked} saves requested, {max(0, len(queue) - found)} still waiting")
+        for e in SPN_ERRORS:
+            print(f"  ! Wayback refused a save: {e}")
 
     if a.anchor and not a.dry_run:
         head = sb.get("evidence_head?select=*")[0]
