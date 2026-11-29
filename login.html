@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Sign in · Theluthi</title>
+<title>Sign in · theluthi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#00663C;--ink-2:#0B7A4B;--steel:#F6F1E6;--red:#C8102E;--grey:#9FB39F;--sage:#B7C8B5;--mist:#F3EEE3}
+:root{--ink:#0F2A1E;--ink-2:#143626;--steel:#F6F1E6;--red:#C8102E;--grey:#9FB39F;--sage:#B7C8B5;--mist:#F3EEE3}
 *{box-sizing:border-box}html,html{font-synthesis-weight:none}
 body{margin:0;height:100%}
 body{font-family:"DM Sans",system-ui,sans-serif;background:var(--ink);color:#fff;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
@@ -21,7 +21,7 @@ main{flex:1;display:grid;place-items:center;padding:24px}
 h1{font-family:"DM Serif Display",Georgia,serif;font-size:32px;letter-spacing:0;margin:8px 0 10px;line-height:1.1}
 p{color:#E4EADF;font-size:15px;line-height:1.55;margin:0 0 22px}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--steel)}
-input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:6px;border:1px solid #3B9268;background:var(--ink-2);color:#fff}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:6px;border:1px solid #2C5240;background:var(--ink-2);color:#fff}
 input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
 button{width:100%;margin-top:12px;font:inherit;font-weight:700;font-size:15px;padding:13px;border:0;border-radius:6px;background:var(--steel);color:var(--ink);cursor:pointer}
 button:disabled{opacity:.5;cursor:wait}
@@ -35,13 +35,13 @@ button:disabled{opacity:.5;cursor:wait}
 <body>
 <div class="bar">
   <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" rx="3" fill="none" stroke="#355A46"/><rect x="5" y="6" width="3.5" height="14" fill="#C8102E"/><rect x="11.25" y="6" width="3.5" height="14" fill="#F6F1E6"/><rect x="17.5" y="6" width="3.5" height="14" fill="#F6F1E6"/></svg>
-  <div>Theluthi<small>Who gets to compete · Kenya 2027</small></div>
+  <div>theluthi<small>Who gets to compete · Kenya 2027</small></div>
 </div>
 <main>
   <div class="box">
     <span class="k">Invite-only preview</span>
     <h1 id="h">Sign in</h1>
-    <p id="lead">Theluthi is open to invited partners while it is in development. Enter the email address your invitation was sent to and we'll email you a sign-in link.</p>
+    <p id="lead">theluthi is open to invited partners while it is in development. Enter the email address your invitation was sent to and we'll email you a sign-in link.</p>
     <form id="f" novalidate>
       <label for="email">Email address</label>
       <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
@@ -73,7 +73,7 @@ async function start(){
   if(h.get("access_token")){
     setSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:h.get("expires_in")});
     history.replaceState(null,"",location.pathname);
-    $("#h").textContent=h.get("type")==="invite"?"Welcome to Theluthi":"Signed in";$("#f").hidden=true;$("#lead").textContent="Opening the platform…";go();return;
+    $("#h").textContent=h.get("type")==="invite"?"Welcome to theluthi":"Signed in";$("#f").hidden=true;$("#lead").textContent="Opening the platform…";go();return;
   }
   const rt=localStorage.getItem("tl_rt");
   if(rt){try{const c=await cfg();const r=await fetch(c.supabaseUrl+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:c.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:rt})});
