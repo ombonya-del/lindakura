@@ -24,11 +24,20 @@ authenticated Save Page Now API, which has higher limits than anonymous saves.
 import argparse, gzip, hashlib, json, math, os, re, sys, time
 import urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
+import functools
+
+print = functools.partial(print, flush=True)  # noqa: A001  (show progress live in the Actions log)
 
 UA = "Mozilla/5.0 (compatible; theluthi-evidence/1.0; +https://theluthi.org)"
 RADAR_CATS = ("disinfo", "violence", "gender")
 MAX_X, MAX_RADAR, MAX_GAZETTE, MAX_WAYBACK = 60, 40, 10, 20
 MAX_BYTES = 30 * 1024 * 1024
+BUDGET_S = int(os.environ.get("ARCHIVE_BUDGET_S", "1080"))  # stop starting new work after 18 min
+START = time.monotonic()
+
+
+def time_left():
+    return BUDGET_S - (time.monotonic() - START)
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -42,13 +51,24 @@ def sha256(b):
 
 # ---------- HTTP ----------
 def http(url, method="GET", headers=None, data=None, timeout=60, limit=MAX_BYTES):
-    """Returns (status, final_url, headers, body). Never raises for HTTP errors."""
+    """Returns (status, final_url, headers, body). Never raises for HTTP errors.
+    `timeout` caps the whole request, not just each socket read."""
     h = {"User-Agent": UA}
     h.update(headers or {})
     req = urllib.request.Request(url, method=method, headers=h, data=data)
+    t0 = time.monotonic()
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = r.read(limit + 1)
+        with urllib.request.urlopen(req, timeout=min(timeout, 30)) as r:
+            chunks, size = [], 0
+            while size <= limit:
+                if time.monotonic() - t0 > timeout:
+                    return 0, url, {}, b"timed out while downloading"
+                c = r.read(65536)
+                if not c:
+                    break
+                chunks.append(c)
+                size += len(c)
+            body = b"".join(chunks)
             if r.headers.get("Content-Encoding") == "gzip":
                 body = gzip.decompress(body)
             return r.status, r.geturl(), dict(r.headers), body[:limit]
@@ -192,36 +212,34 @@ def store(sb, kind, ref, url, cap, meta, dry):
 
 
 # ---------- Wayback ----------
-def wayback(url):
+def wayback_existing(url, since):
+    """A Wayback snapshot of url taken at or after `since` (datetime), if one exists."""
+    st, _, _, b = http("https://archive.org/wayback/available?" + urllib.parse.urlencode(
+        {"url": url, "timestamp": since.strftime("%Y%m%d%H%M%S")}), timeout=20, limit=65536)
+    try:
+        snap = json.loads(b)["archived_snapshots"]["closest"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    if snap.get("available") and snap.get("timestamp", "") >= since.strftime("%Y%m%d%H%M%S"):
+        return snap["url"].replace("http://", "https://", 1)
+    return None
+
+
+def wayback_submit(url):
+    """Ask the Wayback Machine to save url. Returns a snapshot link if it answers quickly; otherwise
+    the save carries on at archive.org and a later run picks up the link via wayback_existing()."""
     acc, sec = os.environ.get("ARCHIVE_ORG_ACCESS"), os.environ.get("ARCHIVE_ORG_SECRET")
     if acc and sec:
-        auth = {"Authorization": f"LOW {acc}:{sec}", "Accept": "application/json",
-                "Content-Type": "application/x-www-form-urlencoded"}
-        st, _, _, b = http("https://web.archive.org/save", "POST", auth,
-                           urllib.parse.urlencode({"url": url, "skip_first_archive": "1"}).encode(), timeout=60)
-        try:
-            job = json.loads(b).get("job_id")
-        except ValueError:
-            job = None
-        for _ in range(12):
-            if not job:
-                break
-            time.sleep(10)
-            st, _, _, b = http(f"https://web.archive.org/save/status/{job}", headers=auth, timeout=30)
-            try:
-                j = json.loads(b)
-            except ValueError:
-                continue
-            if j.get("status") == "success":
-                return f"https://web.archive.org/web/{j['timestamp']}/{j.get('original_url', url)}"
-            if j.get("status") == "error":
-                return None
+        http("https://web.archive.org/save", "POST",
+             {"Authorization": f"LOW {acc}:{sec}", "Accept": "application/json",
+              "Content-Type": "application/x-www-form-urlencoded"},
+             urllib.parse.urlencode({"url": url, "skip_first_archive": "1"}).encode(), timeout=30, limit=65536)
         return None
-    st, final, hdr, _ = http("https://web.archive.org/save/" + url, timeout=120, limit=1024)
+    st, final, hdr, _ = http("https://web.archive.org/save/" + url, timeout=25, limit=1024)
     loc = hdr.get("Content-Location") or ""
     if loc.startswith("/web/"):
         return "https://web.archive.org" + loc
-    if "/web/" in final and re.search(r"/web/\d{14}", final):
+    if re.search(r"/web/\d{14}", final):
         return final
     return None
 
@@ -270,6 +288,9 @@ def main():
         todo = [x for x in xs if x["id"] not in done][:MAX_X]
         print(f"X: {len(todo)} to capture ({len(done)} already archived)")
         for x in todo:
+            if time_left() < 300:
+                print("  time budget reached; the rest wait for the next run")
+                break
             cap, meta = capture_x(x["id"], x["url"])
             if not cap:
                 failed.append(("x", x["url"], meta))
@@ -288,6 +309,9 @@ def main():
         todo = [r for r in rs if r["id"] not in done][:MAX_RADAR]
         print(f"Radar: {len(todo)} to capture ({len(done)} already archived)")
         for r in todo:
+            if time_left() < 240:
+                print("  time budget reached; the rest wait for the next run")
+                break
             cap, meta = capture_page(r["url"])
             if not cap:
                 failed.append(("radar", r["url"], meta))
@@ -308,6 +332,9 @@ def main():
         todo = [(k, n) for k, n in refs.items() if k not in done][:MAX_GAZETTE]
         print(f"Gazette: {len(todo)} to capture ({len(done)} already archived)")
         for k, n in todo:
+            if time_left() < 200:
+                print("  time budget reached; the rest wait for the next run")
+                break
             cap, meta = capture_page(n["url"])
             if not cap:
                 failed.append(("gazette", n["url"], meta))
@@ -321,21 +348,27 @@ def main():
     for kind, url, meta in failed[:20]:
         print(f"  ! {kind} {url} {meta}")
 
-    # Wayback copies for new captures, then for older ones still without one
+    # Wayback copies: record snapshots that now exist, and ask for the missing ones
     if not a.dry_run and not a.no_wayback:
         mirrored = {m["evidence_seq"] for m in sb.get("evidence_mirrors?select=evidence_seq&service=eq.wayback&limit=5000")}
-        recent = sb.get("evidence_items?select=seq,url&order=seq.desc&limit=200")
-        queue = [r for r in recent if r["seq"] not in mirrored][:MAX_WAYBACK]
-        ok = 0
+        recent = sb.get("evidence_items?select=seq,url,captured_at&order=seq.desc&limit=300")
+        queue = [r for r in recent if r["seq"] not in mirrored]
+        found = asked = 0
         for r in queue:
-            link = wayback(r["url"])
+            if time_left() < 60 or asked >= MAX_WAYBACK:
+                break
+            since = datetime.fromisoformat(r["captured_at"].replace("Z", "+00:00")) - timedelta(days=1)
+            link = wayback_existing(r["url"], since)
+            if not link:
+                link = wayback_submit(r["url"])
+                asked += 1
+                time.sleep(3)
             if link:
                 sb.post("evidence_mirrors?on_conflict=evidence_seq,service,mirror_url",
                         {"evidence_seq": r["seq"], "service": "wayback", "mirror_url": link},
                         "resolution=ignore-duplicates,return=minimal")
-                ok += 1
-            time.sleep(8)
-        print(f"Wayback: {ok} of {len(queue)} saved")
+                found += 1
+        print(f"Wayback: {found} copies recorded, {asked} saves requested, {max(0, len(queue) - found)} still waiting")
 
     if a.anchor and not a.dry_run:
         head = sb.get("evidence_head?select=*")[0]

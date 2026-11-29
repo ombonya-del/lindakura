@@ -48,7 +48,7 @@ jobs:
           args=()
           if [ -n "$IN_URL" ]; then args+=(--url "$IN_URL" --label "$IN_LABEL"); fi
           if [ -n "$ANCHOR" ]; then args+=(--anchor "$ANCHOR"); fi
-          python3 scripts/archive_evidence.py "${args[@]}"
+          python3 -u scripts/archive_evidence.py "${args[@]}"
       - name: Publish the daily chain head
         if: github.event.schedule == '53 3 * * *'
         run: |
