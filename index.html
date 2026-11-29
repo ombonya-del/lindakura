@@ -468,7 +468,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
 .data-note b{color:var(--fg)}
 .foot{display:grid;grid-template-columns:1.4fr 1fr;gap:14px 30px;align-items:start;max-width:1480px}
 .foot-main,.foot-contact,.foot-fine{display:flex;flex-direction:column;gap:3px}
-.foot-brand{font-family:var(--display);font-size:18px;color:var(--fg)}
+.foot-brand{font-family:var(--body);font-size:14px;font-weight:700!important;letter-spacing:.02em!important;color:var(--fg)}
 .foot-main b{color:var(--fg)}
 .foot-contact a{color:var(--fg);font-weight:700;text-decoration:none;font-size:13.5px}.foot-contact a:hover{text-decoration:underline}
 .foot-fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;flex-direction:row;flex-wrap:wrap;gap:4px 24px}
@@ -593,7 +593,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     <button role="tab" data-d="verify" data-p="watch" data-g="desk" aria-selected="false">Verification desk <span id="q-badge"></span></button>
     <button role="tab" data-d="register" data-p="watch" data-g="desk" aria-selected="false">Register gaps</button>
     <button role="tab" data-d="reports" data-p="watch" data-g="desk" aria-selected="false">Reports</button>
-    <button role="tab" data-d="archive" data-p="watch" data-g="desk" aria-selected="false" id="tab-archive" hidden>Evidence archive</button>
+    <button role="tab" data-d="archive" data-p="watch" data-g="desk" aria-selected="false" id="tab-archive" hidden>Archival data</button>
   </div>
 
   <div class="dash-body">
@@ -859,7 +859,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
   </section>
   <section id="d-archive" role="tabpanel" hidden>
     <div class="panel" style="margin-bottom:16px">
-      <div class="panel-head"><div><span class="kicker">Editors only</span><h2>Evidence archive</h2>
+      <div class="panel-head"><div><span class="kicker">Editors only</span><h2>Archival data</h2>
         <span class="muted" style="font-size:13px">Everything the watch has flagged, captured as published, fingerprinted (SHA-256), chained and mirrored to the Wayback Machine. Nothing here can be edited or deleted. Only editors can see this page.</span></div>
         <button class="ghost" id="ar-verify" type="button">Check the chain</button></div>
       <div class="kpis" id="ar-kpis" style="grid-template-columns:repeat(4,1fr)"></div>
