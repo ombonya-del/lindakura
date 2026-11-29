@@ -217,15 +217,17 @@ def store(sb, kind, ref, url, cap, meta, dry):
 
 
 # ---------- Wayback ----------
-def wayback_existing(url, since):
-    """A Wayback snapshot of url taken at or after `since` (datetime), if one exists."""
+def wayback_existing(url, since=None):
+    """A Wayback snapshot of url taken at or after `since` (datetime), if one exists.
+    With since=None, the snapshot closest to now, however old."""
+    stamp = (since or now_utc()).strftime("%Y%m%d%H%M%S")
     st, _, _, b = http("https://archive.org/wayback/available?" + urllib.parse.urlencode(
-        {"url": url, "timestamp": since.strftime("%Y%m%d%H%M%S")}), timeout=20, limit=65536)
+        {"url": url, "timestamp": stamp}), timeout=20, limit=65536)
     try:
         snap = json.loads(b)["archived_snapshots"]["closest"]
     except (ValueError, KeyError, TypeError):
         return None
-    if snap.get("available") and snap.get("timestamp", "") >= since.strftime("%Y%m%d%H%M%S"):
+    if snap.get("available") and (since is None or snap.get("timestamp", "") >= stamp):
         return snap["url"].replace("http://", "https://", 1)
     return None
 
@@ -247,6 +249,33 @@ def wayback_submit(url):
     if re.search(r"/web/\d{14}", final):
         return final
     return None
+
+
+def via_wayback(url, meta):
+    """When a site blocks us (or a post is already gone), take the Wayback Machine's copy instead.
+    If there is none yet, ask for one; the item is retried on the next run."""
+    if time_left() < 90:
+        return None, meta
+    link = wayback_existing(url)
+    if not link:
+        link = wayback_submit(url)
+    if not link:
+        meta["wayback"] = "save requested; retried next run"
+        return None, meta
+    raw = re.sub(r"/web/(\d{14})[a-z_]*/", r"/web/\1id_/", link, count=1)  # id_ = the page as archived, no Wayback toolbar
+    st, final, hdr, body = http(raw, timeout=60)
+    if st != 200 or not body:
+        meta["wayback"] = f"snapshot unreadable ({st}): {link}"
+        return None, meta
+    ctype = (hdr.get("Content-Type") or "application/octet-stream").split(";")[0].strip()
+    return (body, ctype, "wayback-copy"), {"via": "wayback", "wayback_url": link, "direct_fetch": meta}
+
+
+def record_mirror(sb, row, meta):
+    if row and meta.get("via") == "wayback":
+        sb.post("evidence_mirrors?on_conflict=evidence_seq,service,mirror_url",
+                {"evidence_seq": row["seq"], "service": "wayback", "mirror_url": meta["wayback_url"]},
+                "resolution=ignore-duplicates,return=minimal")
 
 
 # ---------- main ----------
@@ -322,9 +351,13 @@ def main():
     if a.url:
         ref = (a.label or "").strip()[:80] or hashlib.sha1(a.url.encode()).hexdigest()[:16]
         cap, meta = capture_page(a.url)
+        if not cap and not a.no_wayback:
+            cap, meta = via_wayback(a.url, meta)
         if cap:
             meta["label"] = a.label
             row = store(sb, "manual", ref, a.url, cap, meta, a.dry_run)
+            if not a.dry_run:
+                record_mirror(sb, row, meta)
             if row:
                 new_rows.append(row)
         else:
@@ -340,10 +373,14 @@ def main():
                 print("  time budget reached; the rest wait for the next run")
                 break
             cap, meta = capture_x(x["id"], x["url"])
+            if not cap and not a.no_wayback:
+                cap, meta = via_wayback(x["url"], meta)
             if not cap:
                 failed.append(("x", x["url"], meta))
                 continue
             row = store(sb, "x", x["id"], x["url"], cap, meta, a.dry_run)
+            if not a.dry_run:
+                record_mirror(sb, row, meta)
             if row:
                 new_rows.append(row)
             time.sleep(1)
@@ -360,11 +397,15 @@ def main():
                 print("  time budget reached; the rest wait for the next run")
                 break
             cap, meta = capture_page(r["url"])
+            if not cap and not a.no_wayback:
+                cap, meta = via_wayback(r["url"], meta)
             if not cap:
                 failed.append(("radar", r["url"], meta))
                 continue
             meta.update({"title": r["title"], "outlet": r["source"], "category": r["category"]})
             row = store(sb, "radar", r["id"], r["url"], cap, meta, a.dry_run)
+            if not a.dry_run:
+                record_mirror(sb, row, meta)
             if row:
                 new_rows.append(row)
             time.sleep(1)
@@ -383,11 +424,15 @@ def main():
                 print("  time budget reached; the rest wait for the next run")
                 break
             cap, meta = capture_page(n["url"])
+            if not cap and not a.no_wayback:
+                cap, meta = via_wayback(n["url"], meta)
             if not cap:
                 failed.append(("gazette", n["url"], meta))
                 continue
             meta.update({"title": n.get("title"), "source": n.get("source"), "watch_sha256": n.get("sha256")})
             row = store(sb, "gazette", k, n["url"], cap, meta, a.dry_run)
+            if not a.dry_run:
+                record_mirror(sb, row, meta)
             if row:
                 new_rows.append(row)
 
@@ -402,11 +447,15 @@ def main():
                 print("  time budget reached; the rest wait for the next run")
                 break
             cap, meta = capture_page(x["url"])
+            if not cap and not a.no_wayback:
+                cap, meta = via_wayback(x["url"], meta)
             if not cap:
                 failed.append(("source", x["url"], meta))
                 continue
             meta.update({"origin": x["origin"], "title": x["title"]})
             row = store(sb, "source", k, x["url"], cap, meta, a.dry_run)
+            if not a.dry_run:
+                record_mirror(sb, row, meta)
             if row:
                 new_rows.append(row)
 

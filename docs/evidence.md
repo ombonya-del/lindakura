@@ -15,6 +15,11 @@ election petition.
 | `source` | Reports and articles behind the baseline indices (`data/baseline.json`) and the resource library | First run, then re-checked monthly | The page or PDF; a changed page is stored as a new version, so edits and takedowns show |
 | `manual` | Any link someone reports (TikTok, Facebook, WhatsApp channel, a website) | On demand | The page as served |
 
+If a site blocks our download (some news sites refuse automated requests) or a post is already
+gone, the archive takes the Wayback Machine's copy instead, stored with method `wayback-copy` and
+the snapshot link in `meta`. If no snapshot exists yet, it asks for one and tries again on the
+next run.
+
 Every URL is also submitted to the Internet Archive's Wayback Machine, so an independent copy
 exists outside our control. Its link is recorded in `evidence_mirrors`.
 
@@ -59,9 +64,11 @@ dashboards withhold. So it is private:
 - **Capture a reported link:** GitHub → Actions → Evidence archive → Run workflow, paste the URL
   and a short label. Or run locally:
   `SUPABASE_URL=… SUPABASE_SERVICE_KEY=… python3 scripts/archive_evidence.py --url <link> --label "<label>"`
-- **Failed captures** are listed in the run log ("could not be fetched"). A post that X already
-  returns 404 for was deleted before we reached it. Its Wayback copy, if any, and the
-  ElectionWatch summary are then the record.
+- **Failed captures** are listed in the run log ("could not be fetched"). Most are retried through
+  the Wayback Machine on the next run. A post that was deleted before we reached it and never
+  archived by anyone has only the ElectionWatch summary as its record.
+- **Items stored as `wayback-copy`**: in the certificate, describe the record as retrieved from
+  the Internet Archive's snapshot (give its link and date) rather than from the original site.
 - **Faster Wayback saves:** create a free archive.org account, get its S3 keys
   (archive.org/account/s3.php) and add them as repository secrets `ARCHIVE_ORG_ACCESS` and
   `ARCHIVE_ORG_SECRET`.
