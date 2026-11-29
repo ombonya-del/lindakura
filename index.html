@@ -866,12 +866,13 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     </div>
     <div class="panel">
       <form class="ar-filters" id="ar-form">
-        <label class="field"><span class="kicker">Search</span><input id="ar-q" placeholder="Words in the title, link, account or post number"></label>
+        <label class="field"><span class="kicker">Search</span><input id="ar-q" placeholder="e.g. Sudi war · Kisii goons · fake IEBC notice · 2126717153566974344"></label>
         <label class="field"><span class="kicker">Type</span><select id="ar-kind"><option value="">All</option><option value="x">X posts</option><option value="radar">News</option><option value="gazette">IEBC notices</option><option value="source">Baseline and library sources</option><option value="manual">Reported links</option></select></label>
         <label class="field"><span class="kicker">From</span><input type="date" id="ar-from"></label>
         <label class="field"><span class="kicker">To</span><input type="date" id="ar-to"></label>
         <button class="primary" type="submit">Search</button>
       </form>
+      <p class="muted" style="font-size:12.5px;margin:-4px 0 10px">Type any words: names, places, what was said. It searches our summaries of flagged X posts, news headlines and outlets, account handles, links and post numbers, and lists items matching the most words first. Spelling counts ("Sudi", not "Suidi").</p>
       <div class="tbl-wrap"><table class="con-tbl" id="ar-table"></table></div>
       <div id="ar-more" style="margin-top:10px"></div>
     </div>
@@ -1571,20 +1572,26 @@ async function renderReports(){
     :'<p class="muted">No reports yet. The first is built on the 1st of next month.</p>';
   $$("#rep-list [data-sig]").forEach(b=>b.onclick=()=>openSigned(b.dataset.sig));}
 const AR={offset:0,rows:[],total:0,mirrors:{}};const KIND={x:"X post",radar:"News",gazette:"IEBC notice",source:"Source",manual:"Reported link"};
-function arQuery(){const q=$("#ar-q").value.replace(/[^\p{L}\p{N} @._-]/gu," ").trim(),k=$("#ar-kind").value,f=$("#ar-from").value,t=$("#ar-to").value;
+const STOP=new Set("the and for with that this from are was were has have had its his her their they them who what when where which how not but all any can will would said says say about into over after before than then also just more most some such only even ready must win means".split(" "));
+const arWords=()=>[...new Set($("#ar-q").value.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/'s\b/g,"").split(/[^\p{L}\p{N}@_]+/u).filter(w=>w.length>=3&&!STOP.has(w)))].slice(0,8);
+function arXRefs(ws){if(!XW||!ws.length)return [];return XW.posts.filter(p=>{const t=(p.summary+" "+p.label+" "+(p.handle||"")+" "+p.id).toLowerCase();return ws.some(w=>t.includes(w));}).map(p=>p.id);}
+function arQuery(){const ws=arWords(),k=$("#ar-kind").value,f=$("#ar-from").value,t=$("#ar-to").value;
   let p="select=seq,kind,ref,url,method,content_sha256,bytes,storage_path,meta,captured_at,row_hash&order=seq.desc";
   if(k)p+="&kind=eq."+k;if(f)p+="&captured_at=gte."+f;if(t)p+="&captured_at=lt."+new Date(Date.parse(t)+864e5).toISOString().slice(0,10);
-  if(q){const w=encodeURIComponent("*"+q+"*");p+=`&or=(url.ilike.${w},ref.ilike.${w},meta->>title.ilike.${w},meta->>author.ilike.${w},meta->>outlet.ilike.${w})`;}
+  if(ws.length){const cl=[];ws.forEach(w=>{const x=encodeURIComponent("*"+w+"*");["url","ref","meta->>title","meta->>author","meta->>outlet","meta->>text","meta->>category"].forEach(c=>cl.push(`${c}.ilike.${x}`));});
+    const refs=arXRefs(ws);if(refs.length)cl.push(`ref.in.(${refs.map(r=>encodeURIComponent('"'+r+'"')).join(",")})`);p+=`&or=(${cl.join(",")})`;}
   return p;}
+function arScore(x,ws){if(!ws.length)return 0;const xp=XW&&x.kind==="x"?XW.posts.find(p=>p.id===x.ref):null;const m=x.meta||{};
+  const t=[x.url,x.ref,m.title,m.author,m.outlet,m.text,xp&&xp.summary,xp&&xp.label,xp&&xp.handle].join(" ").toLowerCase();return ws.filter(w=>t.includes(w)).length;}
 async function loadArchive(more){if(!EDITOR)return;if(!more){AR.offset=0;AR.rows=[];}
   try{const r=await sbUser(`/rest/v1/evidence_items?${arQuery()}&limit=50&offset=${AR.offset}`,{headers:{Prefer:"count=exact"}});
-    const rows=await r.json();AR.total=+((r.headers.get("content-range")||"/0").split("/")[1])||rows.length;AR.rows.push(...rows);AR.offset+=rows.length;
+    const rows=await r.json();const ws=arWords();if(ws.length)rows.sort((a,b)=>arScore(b,ws)-arScore(a,ws)||b.seq-a.seq);AR.total=+((r.headers.get("content-range")||"/0").split("/")[1])||rows.length;AR.rows.push(...rows);AR.offset+=rows.length;
     if(rows.length){const ms=await (await sbUser(`/rest/v1/evidence_mirrors?select=evidence_seq,mirror_url&evidence_seq=in.(${rows.map(x=>x.seq).join(",")})`)).json();ms.forEach(m=>AR.mirrors[m.evidence_seq]=m.mirror_url);}
     renderArchive();}catch(e){$("#ar-table").innerHTML=`<tbody><tr><td class="muted">Couldn't load the archive (${esc(e.message)}).</td></tr></tbody>`;}}
 async function archiveKpis(){try{const n=async q=>{const r=await sbUser(`/rest/v1/evidence_items?select=seq${q}&limit=1`,{headers:{Prefer:"count=exact"}});return +((r.headers.get("content-range")||"/0").split("/")[1])||0;};
   const [all,x,news,wk]=await Promise.all([n(""),n("&kind=eq.x"),n("&kind=eq.radar"),n("&captured_at=gte."+new Date(Date.now()-7*864e5).toISOString())]);
   $("#ar-kpis").innerHTML=[["Items preserved",all],["X posts",x],["News articles",news],["Added in the last 7 days",wk]].map(([l,v])=>`<div class="kpi"><span class="kicker">${l}</span><b>${v.toLocaleString()}</b></div>`).join("");}catch(e){}}
-function itemTitle(x){const m=x.meta||{};return m.title||(m.author?"@"+m.author:"")||x.ref;}
+function itemTitle(x){const m=x.meta||{};if(x.kind==="x"&&XW){const p=XW.posts.find(q=>q.id===x.ref);if(p)return p.summary+(p.handle?" (@"+p.handle+")":"");}return m.title||(m.author?"@"+m.author:"")||x.ref;}
 function renderArchive(){
   $("#ar-table").innerHTML=AR.rows.length?`<thead><tr><th>No.</th><th>Item</th><th class="hide-s">Captured (UTC)</th><th class="hide-s">Fingerprint</th><th></th></tr></thead><tbody>${AR.rows.map(x=>`<tr>
     <td><b>${x.seq}</b><br><span class="muted" style="font-size:11px">${esc(KIND[x.kind]||x.kind)}</span></td>

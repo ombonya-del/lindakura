@@ -171,7 +171,7 @@ def capture_x(post_id, url):
     oe = rec["oembed"].get("body") or {}
     meta = {"oembed_status": st1, "syndication_status": st2,
             "author": (syn.get("user") or {}).get("screen_name") or (oe.get("author_url") or "").rsplit("/", 1)[-1] or None,
-            "posted_at": syn.get("created_at"), "favorites": syn.get("favorite_count"),
+            "posted_at": syn.get("created_at"), "favorites": syn.get("favorite_count"), "text": (syn.get("text") or "")[:600] or None,
             "media": [m.get("media_url_https") for m in syn.get("mediaDetails", []) if m.get("media_url_https")]}
     data = json.dumps(rec, ensure_ascii=False, sort_keys=True, indent=1).encode()
     return (data, "application/json", "x-oembed+syndication"), meta
