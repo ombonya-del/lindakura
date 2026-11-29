@@ -16,14 +16,14 @@
 <script>try{var t=localStorage.getItem("tl_theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#0F2A1E; --ink-2:#143626; --ink-3:#1D4733;
   --green:#00663C; --green-2:#1E8A57; --mist:#F3EEE3; --line:#E3DCCB; --steel:#F6F1E6;
   --red:#C8102E; --red-soft:#FBE8EA; --amber:#9A6A00; --amber-bright:#E8A317; --teal:#1F6F8B;
   --grey:#6A675C; --sage:#B7C8B5; --white:#fff;
-  --display:"DM Serif Display",Georgia,serif; --body:"DM Sans",system-ui,sans-serif; --mono:var(--body);
+  --display:"Outfit",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif; --mono:var(--body);
   --r:10px;
   --fg:#1C1B17; --fg2:#3B3A33; --surface:#fff; --bg:#FAF7F0; --sel-bg:#00663C; --sel-fg:#fff;
   --flag:linear-gradient(90deg,#111 0 33.3%,#fff 33.3% 34.3%,#C8102E 34.3% 65.7%,#fff 65.7% 66.7%,#00663C 66.7%);
@@ -31,6 +31,9 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 html{font-synthesis-weight:none}
+h1,h2,h3,.foot-brand,.sheet-head b,.res b,.kit b{font-weight:500!important;letter-spacing:-.01em}
+.brand{font-weight:400!important;letter-spacing:-.01em}
+.kpi b,.pipe .big,.idx .sc,.bl-v,.bl-sc b,.sum b,.ati-clock b,.rung b,.count b,.n{font-weight:400!important}
 body{font-family:var(--body);color:var(--fg);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
