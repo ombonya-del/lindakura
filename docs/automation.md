@@ -88,3 +88,22 @@ captured into a private, append-only, hash-chained archive in Supabase and saved
 Machine, so it can be produced later even if the original is deleted. Workflow
 `.github/workflows/evidence-archive.yml`, script `scripts/archive_evidence.py`. Full guide,
 including how to produce an item with an Evidence Act s.106B certificate: `docs/evidence.md`.
+
+## The clock (Supabase pg_cron)
+
+GitHub's own schedules skip most runs on this repository, so Supabase starts the workflows
+instead (`supabase/migrations/20261130180000_workflow_clock.sql`): radar every 15 minutes,
+evidence archive at :11 and :41, the evidence anchor daily at 06:53 and the gazette watch daily
+at 07:17 Nairobi time. GitHub's schedules stay as a backup.
+
+It needs a GitHub token kept in Supabase Vault (never in this repo):
+1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens →
+   Generate new token. Repository access: only `ombonya-del/lindakura`. Permissions:
+   Actions → Read and write. Expiry: after the 2027 election, e.g. 31 Dec 2027.
+2. Supabase → SQL Editor:
+   `select vault.create_secret('<the token>', 'github_actions_token');`
+3. Check: Supabase → Integrations → Cron shows four `theluthi-` jobs; GitHub → Actions shows
+   new runs started by "workflow_dispatch".
+
+To replace the token later: `select vault.update_secret((select id from vault.secrets where name = 'github_actions_token'), '<new token>');`
+To pause everything: `select cron.unschedule(jobid) from cron.job where jobname like 'theluthi-%';`

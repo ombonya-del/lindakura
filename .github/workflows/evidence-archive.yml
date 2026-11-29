@@ -1,6 +1,7 @@
 name: Evidence archive
 
-# Every 30 minutes: captures newly flagged X posts, disinformation/violence/gender news items and
+# Every 30 minutes (started by Supabase pg_cron, see supabase/migrations/20261130180000_workflow_clock.sql,
+# with GitHub's schedule as a backup): captures newly flagged X posts, disinformation/violence/gender news items and
 # IEBC notices into the private, append-only Supabase evidence archive, and saves each URL to the
 # Wayback Machine. Once a day it also publishes the archive's chain head (a count and a hash, no
 # content) to data/evidence_head.json, so the archive's state on that date can be proven later.
@@ -18,6 +19,10 @@ on:
       label:
         description: "Short label for that URL"
         required: false
+      anchor:
+        description: "Also publish the daily chain head (true/false)"
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -43,14 +48,14 @@ jobs:
           ARCHIVE_ORG_SECRET: ${{ secrets.ARCHIVE_ORG_SECRET }}
           IN_URL: ${{ github.event.inputs.url }}
           IN_LABEL: ${{ github.event.inputs.label }}
-          ANCHOR: ${{ github.event.schedule == '53 3 * * *' && 'data/evidence_head.json' || '' }}
+          ANCHOR: ${{ (github.event.schedule == '53 3 * * *' || github.event.inputs.anchor == 'true') && 'data/evidence_head.json' || '' }}
         run: |
           args=()
           if [ -n "$IN_URL" ]; then args+=(--url "$IN_URL" --label "$IN_LABEL"); fi
           if [ -n "$ANCHOR" ]; then args+=(--anchor "$ANCHOR"); fi
           python3 -u scripts/archive_evidence.py "${args[@]}"
       - name: Publish the daily chain head
-        if: github.event.schedule == '53 3 * * *'
+        if: github.event.schedule == '53 3 * * *' || github.event.inputs.anchor == 'true'
         run: |
           git add data/evidence_head.json
           if git diff --cached --quiet; then echo "Head unchanged."; exit 0; fi

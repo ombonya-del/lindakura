@@ -61,7 +61,7 @@ def http(url, method="GET", headers=None, data=None, timeout=60, limit=MAX_BYTES
     req = urllib.request.Request(url, method=method, headers=h, data=data)
     t0 = time.monotonic()
     try:
-        with urllib.request.urlopen(req, timeout=min(timeout, 30)) as r:
+        with urllib.request.urlopen(req, timeout=min(timeout, 60)) as r:
             chunks, size = [], 0
             while size <= limit:
                 if time.monotonic() - t0 > timeout:
@@ -221,7 +221,7 @@ def wayback_existing(url, since=None):
     """The most recent Wayback snapshot of url, if it was taken at or after `since` (datetime).
     With since=None, any snapshot, however old."""
     st, _, _, b = http("https://archive.org/wayback/available?" + urllib.parse.urlencode(
-        {"url": url, "timestamp": now_utc().strftime("%Y%m%d%H%M%S")}), timeout=20, limit=65536)
+        {"url": url, "timestamp": now_utc().strftime("%Y%m%d%H%M%S")}), timeout=40, limit=65536)
     try:
         snap = json.loads(b)["archived_snapshots"]["closest"]
     except (ValueError, KeyError, TypeError):
@@ -242,7 +242,7 @@ def wayback_submit(url):
         st, _, _, b = http("https://web.archive.org/save", "POST",
                            {"Authorization": f"LOW {acc}:{sec}", "Accept": "application/json",
                             "Content-Type": "application/x-www-form-urlencoded"},
-                           urllib.parse.urlencode({"url": url, "skip_first_archive": "1"}).encode(), timeout=30, limit=65536)
+                           urllib.parse.urlencode({"url": url, "skip_first_archive": "1"}).encode(), timeout=60, limit=65536)
         try:
             ok = st == 200 and "job_id" in json.loads(b)
         except ValueError:
@@ -271,7 +271,7 @@ def via_wayback(url, meta):
         meta["wayback"] = "save requested; retried next run"
         return None, meta
     raw = re.sub(r"/web/(\d{14})[a-z_]*/", r"/web/\1id_/", link, count=1)  # id_ = the page as archived, no Wayback toolbar
-    st, final, hdr, body = http(raw, timeout=60)
+    st, final, hdr, body = http(raw, timeout=90)
     if st != 200 or not body:
         meta["wayback"] = f"snapshot unreadable ({st} {body[:80]!r}): {link}"
         return None, meta
