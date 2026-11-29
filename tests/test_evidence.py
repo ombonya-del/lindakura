@@ -37,3 +37,11 @@ def test_capture_x_deleted_post_reports_failure(monkeypatch):
     monkeypatch.setattr(E, "http", lambda url, *a, **k: (404, url, {}, b""))
     cap, meta = E.capture_x("1", "https://x.com/i/status/1")
     assert cap is None and meta == {"oembed": 404, "syndication": 404}
+
+
+def test_collect_sources_finds_baseline_and_library(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data/baseline.json").write_text('{"areas":[{"then":[{"k":"Deaths 2022","u":"https://a.example/r"}]}]}')
+    (tmp_path / "index.html").write_text('<script>\nconst LIB=[\n {t:"Toolkit",org:"X",k:"protect",u:"https://b.example/t.pdf",d:"d"},\n];\n</script>')
+    got = {x["url"]: (x["origin"], x["title"]) for x in E.collect_sources(str(tmp_path))}
+    assert got == {"https://a.example/r": ("baseline", "Deaths 2022"), "https://b.example/t.pdf": ("library", "Toolkit")}

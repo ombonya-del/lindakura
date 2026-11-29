@@ -10,8 +10,9 @@ election petition.
 | Kind | What | When | How |
 | --- | --- | --- | --- |
 | `x` | Every post in `x_watch_items` (the ElectionWatch folder) | Within 30 minutes of being added | X's public oEmbed record (text, author, date) and syndication record (counts, media links), stored as received |
-| `radar` | Radar news items tagged disinformation, violence or gender, last 7 days | Every 30 minutes | The article page itself (Google News links are followed to the publisher) |
+| `radar` | Every radar news item, all categories, last 30 days | Every 30 minutes | The article page itself (Google News links are followed to the publisher) |
 | `gazette` | Notices found by the gazette watch | Every 30 minutes | The PDF |
+| `source` | Reports and articles behind the baseline indices (`data/baseline.json`) and the resource library | First run, then re-checked monthly | The page or PDF; a changed page is stored as a new version, so edits and takedowns show |
 | `manual` | Any link someone reports (TikTok, Facebook, WhatsApp channel, a website) | On demand | The page as served |
 
 Every URL is also submitted to the Internet Archive's Wayback Machine, so an independent copy

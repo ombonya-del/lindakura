@@ -83,7 +83,7 @@ the folder and ask Claude to pull them again.
 
 ## Evidence archive (every 30 minutes)
 
-Everything the watch flags (X posts, disinformation, violence and gender news, IEBC notices) is
+Everything the watch flags (X posts, all radar news, IEBC notices) and the sources behind the indices and the library are
 captured into a private, append-only, hash-chained archive in Supabase and saved to the Wayback
 Machine, so it can be produced later even if the original is deleted. Workflow
 `.github/workflows/evidence-archive.yml`, script `scripts/archive_evidence.py`. Full guide,

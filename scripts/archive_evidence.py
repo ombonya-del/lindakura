@@ -5,7 +5,9 @@ Captures what the watch has flagged, before it can be deleted, into the private 
 archive (tables evidence_items / evidence_mirrors, bucket "evidence"):
 
   x        flagged X posts (x_watch_items): X's public oEmbed and syndication records
-  radar    news items in the disinformation, violence and gender categories: the page itself
+  radar    every news item on the radar (all categories): the page itself
+  source   the reports and articles behind the baseline indices (data/baseline.json) and the
+           resource library: re-checked monthly, and stored again if they change
   gazette  IEBC and gazette notices found by the gazette watch: the PDF
   manual   any URL given with --url (e.g. a TikTok or Facebook link someone reports)
 
@@ -29,8 +31,9 @@ import functools
 print = functools.partial(print, flush=True)  # noqa: A001  (show progress live in the Actions log)
 
 UA = "Mozilla/5.0 (compatible; theluthi-evidence/1.0; +https://theluthi.org)"
-RADAR_CATS = ("disinfo", "violence", "gender")
-MAX_X, MAX_RADAR, MAX_GAZETTE, MAX_WAYBACK = 60, 40, 10, 20
+MAX_X, MAX_RADAR, MAX_GAZETTE, MAX_SOURCES, MAX_WAYBACK = 60, 80, 10, 25, 20
+RADAR_DAYS = 30          # radar keeps 30 days of headlines
+SOURCE_RECHECK_DAYS = 30  # re-capture baseline and library sources monthly; a changed page is stored as a new version
 MAX_BYTES = 30 * 1024 * 1024
 BUDGET_S = int(os.environ.get("ARCHIVE_BUDGET_S", "1080"))  # stop starting new work after 18 min
 START = time.monotonic()
@@ -203,6 +206,8 @@ def store(sb, kind, ref, url, cap, meta, dry):
     if dry:
         print(f"  would store {path} ({len(data)} bytes)")
         return None
+    if sb.get(f"evidence_items?select=seq&kind=eq.{kind}&ref=eq.{urllib.parse.quote(ref)}&content_sha256=eq.{digest}"):
+        return None  # same bytes already archived
     sb.upload(path, data, ctype)
     row = sb.post("evidence_items?on_conflict=kind,ref,content_sha256",
                   {"kind": kind, "ref": ref, "url": url, "method": method, "content_sha256": digest,
@@ -255,6 +260,49 @@ def already(sb, kind, refs):
     return have
 
 
+def latest(sb, kind, refs):
+    """ref -> time of its most recent capture."""
+    out = {}
+    refs = list(refs)
+    for i in range(0, len(refs), 80):
+        chunk = ",".join('"%s"' % r.replace('"', "") for r in refs[i:i + 80])
+        for r in sb.get(f"evidence_items?select=ref,captured_at&kind=eq.{kind}&ref=in.({urllib.parse.quote(chunk)})"):
+            t = datetime.fromisoformat(r["captured_at"].replace("Z", "+00:00"))
+            if r["ref"] not in out or t > out[r["ref"]]:
+                out[r["ref"]] = t
+    return out
+
+
+def collect_sources(root=ROOT):
+    """Source links behind the baseline indices and the resource library: [{url, origin, title}]."""
+    found = {}
+
+    def walk(o, title=None):
+        if isinstance(o, dict):
+            t = o.get("k") or o.get("t") or o.get("title") or title
+            for v in o.values():
+                walk(v, t)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, title)
+        elif isinstance(o, str) and re.match(r"https?://", o):
+            found.setdefault(o, {"url": o, "origin": "baseline", "title": title})
+
+    try:
+        walk(json.load(open(os.path.join(root, "data/baseline.json"), encoding="utf-8")))
+    except (OSError, ValueError):
+        pass
+    try:
+        html = open(os.path.join(root, "index.html"), encoding="utf-8").read()
+        lib = html[html.index("const LIB=["):]
+        lib = lib[:lib.index("\n];")]
+        for m in re.finditer(r'\{t:"([^"]+)".*?\bu:"(https?://[^"]+)"', lib):
+            found.setdefault(m.group(2), {"url": m.group(2), "origin": "library", "title": m.group(1)})
+    except (OSError, ValueError):
+        pass
+    return list(found.values())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
@@ -301,10 +349,9 @@ def main():
             time.sleep(1)
 
         # radar items
-        since = (now_utc() - timedelta(days=7)).isoformat()
-        cats = ",".join(RADAR_CATS)
-        rs = sb.get(f"radar_items?select=id,url,title,source,category&category=in.({cats})"
-                    f"&published_at=gte.{urllib.parse.quote(since)}&order=published_at.desc&limit=300")
+        since = (now_utc() - timedelta(days=RADAR_DAYS)).isoformat()
+        rs = sb.get(f"radar_items?select=id,url,title,source,category"
+                    f"&published_at=gte.{urllib.parse.quote(since)}&order=published_at.desc&limit=1000")
         done = already(sb, "radar", [r["id"] for r in rs])
         todo = [r for r in rs if r["id"] not in done][:MAX_RADAR]
         print(f"Radar: {len(todo)} to capture ({len(done)} already archived)")
@@ -341,6 +388,25 @@ def main():
                 continue
             meta.update({"title": n.get("title"), "source": n.get("source"), "watch_sha256": n.get("sha256")})
             row = store(sb, "gazette", k, n["url"], cap, meta, a.dry_run)
+            if row:
+                new_rows.append(row)
+
+        # sources behind the baseline indices and the resource library
+        srcs = {hashlib.sha1(x["url"].encode()).hexdigest()[:20]: x for x in collect_sources()}
+        last = latest(sb, "source", srcs.keys())
+        due = now_utc() - timedelta(days=SOURCE_RECHECK_DAYS)
+        todo = [(k, x) for k, x in srcs.items() if k not in last or last[k] < due][:MAX_SOURCES]
+        print(f"Sources: {len(todo)} to capture or re-check ({len(srcs)} linked from the baseline and library)")
+        for k, x in todo:
+            if time_left() < 150:
+                print("  time budget reached; the rest wait for the next run")
+                break
+            cap, meta = capture_page(x["url"])
+            if not cap:
+                failed.append(("source", x["url"], meta))
+                continue
+            meta.update({"origin": x["origin"], "title": x["title"]})
+            row = store(sb, "source", k, x["url"], cap, meta, a.dry_run)
             if row:
                 new_rows.append(row)
 
