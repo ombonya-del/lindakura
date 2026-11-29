@@ -1,0 +1,61 @@
+name: Evidence archive
+
+# Every 30 minutes: captures newly flagged X posts, disinformation/violence/gender news items and
+# IEBC notices into the private, append-only Supabase evidence archive, and saves each URL to the
+# Wayback Machine. Once a day it also publishes the archive's chain head (a count and a hash, no
+# content) to data/evidence_head.json, so the archive's state on that date can be proven later.
+# Run it by hand with a URL to capture a single item (e.g. a TikTok clip someone reported).
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+    - cron: "53 3 * * *"        # daily anchor, 06:53 Nairobi
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Capture one URL by hand (leave empty for a normal run)"
+        required: false
+      label:
+        description: "Short label for that URL"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: evidence-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Capture
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ARCHIVE_ORG_ACCESS: ${{ secrets.ARCHIVE_ORG_ACCESS }}
+          ARCHIVE_ORG_SECRET: ${{ secrets.ARCHIVE_ORG_SECRET }}
+          IN_URL: ${{ github.event.inputs.url }}
+          IN_LABEL: ${{ github.event.inputs.label }}
+          ANCHOR: ${{ github.event.schedule == '53 3 * * *' && 'data/evidence_head.json' || '' }}
+        run: |
+          args=()
+          if [ -n "$IN_URL" ]; then args+=(--url "$IN_URL" --label "$IN_LABEL"); fi
+          if [ -n "$ANCHOR" ]; then args+=(--anchor "$ANCHOR"); fi
+          python3 scripts/archive_evidence.py "${args[@]}"
+      - name: Publish the daily chain head
+        if: github.event.schedule == '53 3 * * *'
+        run: |
+          git add data/evidence_head.json
+          if git diff --cached --quiet; then echo "Head unchanged."; exit 0; fi
+          git config user.name "theluthi evidence archive"
+          git config user.email "evidence-archive@users.noreply.github.com"
+          git commit -m "Evidence archive: daily chain head" -m "$(cat data/evidence_head.json)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 10; done
+          exit 1

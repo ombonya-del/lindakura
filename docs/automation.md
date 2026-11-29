@@ -80,3 +80,11 @@ handles of small accounts (under 1,000 views) are withheld. The posts appear as 
 panels in Incidents, Disinformation, Polling stations, Results, Register red flags and
 Nominations, and the index tiles show how many are flagged. To refresh, bookmark new posts into
 the folder and ask Claude to pull them again.
+
+## Evidence archive (every 30 minutes)
+
+Everything the watch flags (X posts, disinformation, violence and gender news, IEBC notices) is
+captured into a private, append-only, hash-chained archive in Supabase and saved to the Wayback
+Machine, so it can be produced later even if the original is deleted. Workflow
+`.github/workflows/evidence-archive.yml`, script `scripts/archive_evidence.py`. Full guide,
+including how to produce an item with an Evidence Act s.106B certificate: `docs/evidence.md`.

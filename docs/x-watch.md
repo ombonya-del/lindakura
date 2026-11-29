@@ -53,3 +53,8 @@ case it is last year.
 
 Every row from the scheduled run is stored with `source = 'auto'` and `reviewed = false`. To
 correct one, edit it in Supabase → Table Editor and set `reviewed` to true.
+
+## Evidence copies
+Within 30 minutes of a post landing in `x_watch_items`, the evidence archive stores X's own
+record of it (text, author, date, counts) and a Wayback Machine copy, privately and unchangeably.
+The public dashboards keep showing only our summary. See `docs/evidence.md`.

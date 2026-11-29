@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""Evidence archive for Electoral Watch content.
+
+Captures what the watch has flagged, before it can be deleted, into the private Supabase
+archive (tables evidence_items / evidence_mirrors, bucket "evidence"):
+
+  x        flagged X posts (x_watch_items): X's public oEmbed and syndication records
+  radar    news items in the disinformation, violence and gender categories: the page itself
+  gazette  IEBC and gazette notices found by the gazette watch: the PDF
+  manual   any URL given with --url (e.g. a TikTok or Facebook link someone reports)
+
+Each capture is stored byte for byte, fingerprinted with SHA-256, and chained in the database
+(see supabase/migrations/20261130000000_evidence_archive.sql). Each URL is also sent to the
+Internet Archive's Wayback Machine, so an independent copy exists.
+
+    SUPABASE_URL=... SUPABASE_SERVICE_KEY=... python3 scripts/archive_evidence.py
+    ... python3 scripts/archive_evidence.py --url https://www.tiktok.com/@x/video/1 --label "TikTok clip"
+    ... python3 scripts/archive_evidence.py --anchor data/evidence_head.json   # also write the chain head
+    python3 scripts/archive_evidence.py --dry-run                               # list what it would capture
+
+Optional: ARCHIVE_ORG_ACCESS / ARCHIVE_ORG_SECRET (free archive.org S3 keys) use the
+authenticated Save Page Now API, which has higher limits than anonymous saves.
+"""
+import argparse, gzip, hashlib, json, math, os, re, sys, time
+import urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+
+UA = "Mozilla/5.0 (compatible; theluthi-evidence/1.0; +https://theluthi.org)"
+RADAR_CATS = ("disinfo", "violence", "gender")
+MAX_X, MAX_RADAR, MAX_GAZETTE, MAX_WAYBACK = 60, 40, 10, 20
+MAX_BYTES = 30 * 1024 * 1024
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def now_utc():
+    return datetime.now(timezone.utc)
+
+
+def sha256(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+# ---------- HTTP ----------
+def http(url, method="GET", headers=None, data=None, timeout=60, limit=MAX_BYTES):
+    """Returns (status, final_url, headers, body). Never raises for HTTP errors."""
+    h = {"User-Agent": UA}
+    h.update(headers or {})
+    req = urllib.request.Request(url, method=method, headers=h, data=data)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            body = r.read(limit + 1)
+            if r.headers.get("Content-Encoding") == "gzip":
+                body = gzip.decompress(body)
+            return r.status, r.geturl(), dict(r.headers), body[:limit]
+    except urllib.error.HTTPError as e:
+        return e.code, url, dict(e.headers or {}), e.read(65536) if e.fp else b""
+    except Exception as e:  # noqa: BLE001
+        return 0, url, {}, str(e).encode()
+
+
+class Supa:
+    def __init__(self, base, key):
+        self.base, self.key = base.rstrip("/"), key
+
+    def _h(self, extra=None):
+        h = {"apikey": self.key, "Authorization": f"Bearer {self.key}", "Content-Type": "application/json"}
+        h.update(extra or {})
+        return h
+
+    def get(self, path):
+        st, _, _, body = http(f"{self.base}/rest/v1/{path}", headers=self._h())
+        if st != 200:
+            raise RuntimeError(f"GET {path[:60]}: {st} {body[:200]!r}")
+        return json.loads(body)
+
+    def post(self, path, obj, prefer="return=representation"):
+        st, _, _, body = http(f"{self.base}/rest/v1/{path}", "POST", self._h({"Prefer": prefer}), json.dumps(obj).encode())
+        if st not in (200, 201, 204):
+            raise RuntimeError(f"POST {path[:60]}: {st} {body[:300]!r}")
+        return json.loads(body) if body else None
+
+    def upload(self, path, data, ctype):
+        st, _, _, body = http(f"{self.base}/storage/v1/object/evidence/{urllib.parse.quote(path)}", "POST",
+                              {"apikey": self.key, "Authorization": f"Bearer {self.key}", "Content-Type": ctype,
+                               "x-upsert": "false"}, data)
+        if st not in (200, 201):
+            raise RuntimeError(f"upload {path}: {st} {body[:200]!r}")
+
+
+# ---------- captures ----------
+def js_radix36(value):
+    """Number.prototype.toString(36) as V8 computes it (shortest digits that round-trip)."""
+    chars = "0123456789abcdefghijklmnopqrstuvwxyz"
+    integer, fraction = math.floor(value), value - math.floor(value)
+    delta = max(0.5 * (math.nextafter(value, math.inf) - value), math.nextafter(0.0, 1.0))
+    frac = []
+    if fraction >= delta:
+        while True:
+            fraction *= 36
+            delta *= 36
+            digit = int(fraction)
+            frac.append(digit)
+            fraction -= digit
+            if fraction > 0.5 or (fraction == 0.5 and (digit & 1)):
+                if fraction + delta > 1:
+                    while True:  # round up, carrying into the integer part if needed
+                        if not frac:
+                            integer += 1
+                            break
+                        frac[-1] += 1
+                        if frac[-1] < 36:
+                            break
+                        frac.pop()
+                    break
+            if fraction < delta:
+                break
+    ip, out = int(integer), ""
+    while True:
+        ip, r = divmod(ip, 36)
+        out = chars[r] + out
+        if not ip:
+            break
+    return out + ("." + "".join(chars[d] for d in frac) if frac else "")
+
+
+def x_token(post_id):
+    """Token the X embed widget sends to the syndication endpoint: ((id / 1e15) * pi) in base 36."""
+    return re.sub(r"(0+|\.)", "", js_radix36((int(post_id) / 1e15) * math.pi))
+
+
+def capture_x(post_id, url):
+    canon = f"https://twitter.com/i/status/{post_id}"
+    st1, _, _, b1 = http("https://publish.twitter.com/oembed?" + urllib.parse.urlencode(
+        {"url": canon, "omit_script": "true", "dnt": "true"}), timeout=30)
+    st2, _, _, b2 = http("https://cdn.syndication.twimg.com/tweet-result?" + urllib.parse.urlencode(
+        {"id": post_id, "lang": "en", "token": x_token(post_id)}), timeout=30)
+    rec = {"post_id": post_id, "url": url, "retrieved_utc": now_utc().isoformat(),
+           "oembed": {"status": st1}, "syndication": {"status": st2}}
+    for k, st, b in (("oembed", st1, b1), ("syndication", st2, b2)):
+        if st == 200:
+            try:
+                rec[k]["body"] = json.loads(b)
+            except ValueError:
+                rec[k]["raw"] = b.decode("utf-8", "replace")[:20000]
+    if "body" not in rec["oembed"] and "body" not in rec["syndication"]:
+        return None, {"oembed": st1, "syndication": st2}
+    syn = rec["syndication"].get("body") or {}
+    oe = rec["oembed"].get("body") or {}
+    meta = {"oembed_status": st1, "syndication_status": st2,
+            "author": (syn.get("user") or {}).get("screen_name") or (oe.get("author_url") or "").rsplit("/", 1)[-1] or None,
+            "posted_at": syn.get("created_at"), "favorites": syn.get("favorite_count"),
+            "media": [m.get("media_url_https") for m in syn.get("mediaDetails", []) if m.get("media_url_https")]}
+    data = json.dumps(rec, ensure_ascii=False, sort_keys=True, indent=1).encode()
+    return (data, "application/json", "x-oembed+syndication"), meta
+
+
+GN_ORIG = re.compile(r'data-n-au="(https?://[^"]+)"')
+
+
+def capture_page(url):
+    st, final, hdr, body = http(url, timeout=45)
+    if st != 200 or not body:
+        return None, {"status": st}
+    meta = {"status": st, "final_url": final, "content_type": hdr.get("Content-Type", "")}
+    if "news.google." in urllib.parse.urlparse(final).netloc:
+        m = GN_ORIG.search(body.decode("utf-8", "replace"))
+        if m:
+            st2, final2, hdr2, body2 = http(m.group(1), timeout=45)
+            if st2 == 200 and body2:
+                st, final, hdr, body = st2, final2, hdr2, body2
+                meta.update({"status": st, "final_url": final, "content_type": hdr.get("Content-Type", ""), "via": "google-news"})
+    ctype = (hdr.get("Content-Type") or "application/octet-stream").split(";")[0].strip()
+    return (body, ctype, "http-fetch"), meta
+
+
+EXT = {"application/json": "json", "text/html": "html", "application/pdf": "pdf", "text/plain": "txt"}
+
+
+def store(sb, kind, ref, url, cap, meta, dry):
+    data, ctype, method = cap
+    digest = sha256(data)
+    path = f"{kind}/{now_utc():%Y/%m/%d}/{re.sub(r'[^A-Za-z0-9_.-]', '_', ref)[:80]}-{digest[:12]}.{EXT.get(ctype, 'bin')}"
+    if dry:
+        print(f"  would store {path} ({len(data)} bytes)")
+        return None
+    sb.upload(path, data, ctype)
+    row = sb.post("evidence_items?on_conflict=kind,ref,content_sha256",
+                  {"kind": kind, "ref": ref, "url": url, "method": method, "content_sha256": digest,
+                   "bytes": len(data), "storage_path": path, "meta": meta},
+                  "resolution=ignore-duplicates,return=representation")
+    return row[0] if row else None
+
+
+# ---------- Wayback ----------
+def wayback(url):
+    acc, sec = os.environ.get("ARCHIVE_ORG_ACCESS"), os.environ.get("ARCHIVE_ORG_SECRET")
+    if acc and sec:
+        auth = {"Authorization": f"LOW {acc}:{sec}", "Accept": "application/json",
+                "Content-Type": "application/x-www-form-urlencoded"}
+        st, _, _, b = http("https://web.archive.org/save", "POST", auth,
+                           urllib.parse.urlencode({"url": url, "skip_first_archive": "1"}).encode(), timeout=60)
+        try:
+            job = json.loads(b).get("job_id")
+        except ValueError:
+            job = None
+        for _ in range(12):
+            if not job:
+                break
+            time.sleep(10)
+            st, _, _, b = http(f"https://web.archive.org/save/status/{job}", headers=auth, timeout=30)
+            try:
+                j = json.loads(b)
+            except ValueError:
+                continue
+            if j.get("status") == "success":
+                return f"https://web.archive.org/web/{j['timestamp']}/{j.get('original_url', url)}"
+            if j.get("status") == "error":
+                return None
+        return None
+    st, final, hdr, _ = http("https://web.archive.org/save/" + url, timeout=120, limit=1024)
+    loc = hdr.get("Content-Location") or ""
+    if loc.startswith("/web/"):
+        return "https://web.archive.org" + loc
+    if "/web/" in final and re.search(r"/web/\d{14}", final):
+        return final
+    return None
+
+
+# ---------- main ----------
+def already(sb, kind, refs):
+    have = set()
+    refs = list(refs)
+    for i in range(0, len(refs), 80):
+        chunk = ",".join('"%s"' % r.replace('"', "") for r in refs[i:i + 80])
+        for r in sb.get(f"evidence_items?select=ref&kind=eq.{kind}&ref=in.({urllib.parse.quote(chunk)})"):
+            have.add(r["ref"])
+    return have
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--url", help="capture one URL by hand (kind manual)")
+    ap.add_argument("--label", help="short label for --url")
+    ap.add_argument("--anchor", help="write the chain head (counts and hash only) to this JSON file")
+    ap.add_argument("--no-wayback", action="store_true")
+    a = ap.parse_args()
+
+    base, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_KEY")
+    if not base or not key:
+        print("SUPABASE_URL and SUPABASE_SERVICE_KEY are needed", file=sys.stderr)
+        return 2
+    sb = Supa(base, key)
+    new_rows, failed = [], []
+
+    if a.url:
+        ref = (a.label or "").strip()[:80] or hashlib.sha1(a.url.encode()).hexdigest()[:16]
+        cap, meta = capture_page(a.url)
+        if cap:
+            meta["label"] = a.label
+            row = store(sb, "manual", ref, a.url, cap, meta, a.dry_run)
+            if row:
+                new_rows.append(row)
+        else:
+            failed.append(("manual", a.url, meta))
+    else:
+        # X posts
+        xs = sb.get("x_watch_items?select=id,url&order=added_at.desc&limit=400")
+        done = already(sb, "x", [x["id"] for x in xs])
+        todo = [x for x in xs if x["id"] not in done][:MAX_X]
+        print(f"X: {len(todo)} to capture ({len(done)} already archived)")
+        for x in todo:
+            cap, meta = capture_x(x["id"], x["url"])
+            if not cap:
+                failed.append(("x", x["url"], meta))
+                continue
+            row = store(sb, "x", x["id"], x["url"], cap, meta, a.dry_run)
+            if row:
+                new_rows.append(row)
+            time.sleep(1)
+
+        # radar items
+        since = (now_utc() - timedelta(days=7)).isoformat()
+        cats = ",".join(RADAR_CATS)
+        rs = sb.get(f"radar_items?select=id,url,title,source,category&category=in.({cats})"
+                    f"&published_at=gte.{urllib.parse.quote(since)}&order=published_at.desc&limit=300")
+        done = already(sb, "radar", [r["id"] for r in rs])
+        todo = [r for r in rs if r["id"] not in done][:MAX_RADAR]
+        print(f"Radar: {len(todo)} to capture ({len(done)} already archived)")
+        for r in todo:
+            cap, meta = capture_page(r["url"])
+            if not cap:
+                failed.append(("radar", r["url"], meta))
+                continue
+            meta.update({"title": r["title"], "outlet": r["source"], "category": r["category"]})
+            row = store(sb, "radar", r["id"], r["url"], cap, meta, a.dry_run)
+            if row:
+                new_rows.append(row)
+            time.sleep(1)
+
+        # gazette notices
+        try:
+            notices = json.load(open(os.path.join(ROOT, "data/watch/notices.json")))
+        except (OSError, ValueError):
+            notices = []
+        refs = {hashlib.sha1(n["url"].encode()).hexdigest()[:20]: n for n in notices if n.get("url")}
+        done = already(sb, "gazette", refs.keys())
+        todo = [(k, n) for k, n in refs.items() if k not in done][:MAX_GAZETTE]
+        print(f"Gazette: {len(todo)} to capture ({len(done)} already archived)")
+        for k, n in todo:
+            cap, meta = capture_page(n["url"])
+            if not cap:
+                failed.append(("gazette", n["url"], meta))
+                continue
+            meta.update({"title": n.get("title"), "source": n.get("source"), "watch_sha256": n.get("sha256")})
+            row = store(sb, "gazette", k, n["url"], cap, meta, a.dry_run)
+            if row:
+                new_rows.append(row)
+
+    print(f"Stored {len(new_rows)} new captures; {len(failed)} could not be fetched")
+    for kind, url, meta in failed[:20]:
+        print(f"  ! {kind} {url} {meta}")
+
+    # Wayback copies for new captures, then for older ones still without one
+    if not a.dry_run and not a.no_wayback:
+        mirrored = {m["evidence_seq"] for m in sb.get("evidence_mirrors?select=evidence_seq&service=eq.wayback&limit=5000")}
+        recent = sb.get("evidence_items?select=seq,url&order=seq.desc&limit=200")
+        queue = [r for r in recent if r["seq"] not in mirrored][:MAX_WAYBACK]
+        ok = 0
+        for r in queue:
+            link = wayback(r["url"])
+            if link:
+                sb.post("evidence_mirrors?on_conflict=evidence_seq,service,mirror_url",
+                        {"evidence_seq": r["seq"], "service": "wayback", "mirror_url": link},
+                        "resolution=ignore-duplicates,return=minimal")
+                ok += 1
+            time.sleep(8)
+        print(f"Wayback: {ok} of {len(queue)} saved")
+
+    if a.anchor and not a.dry_run:
+        head = sb.get("evidence_head?select=*")[0]
+        bad = [v for v in sb.post("rpc/evidence_verify", {}) if not v["ok"]]
+        out = {"items": head["items"], "last_seq": head["last_seq"], "last_row_hash": head["last_row_hash"],
+               "chain_ok": not bad, "broken_at": [v["seq"] for v in bad][:20],
+               "checked_utc": now_utc().replace(microsecond=0).isoformat()}
+        with open(a.anchor, "w") as f:
+            json.dump(out, f, indent=1)
+            f.write("\n")
+        print(f"Anchor: {out['items']} items, head {str(out['last_row_hash'])[:12]}, chain ok: {out['chain_ok']}")
+        if bad:
+            return 3
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
