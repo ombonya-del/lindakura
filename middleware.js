@@ -11,7 +11,7 @@ const SB_ANON = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6Ik
 const PASS_HOSTS = new Set(['lindakura.org', 'www.lindakura.org', 'lindakura.theluthi.org', 'www.theluthi.org']);
 
 export const config = {
-  matcher: ['/((?!login\\.html|config\\.json|favicon\\.ico|robots\\.txt).*)'],
+  matcher: ['/((?!login\\.html|config\\.json|favicon\\.ico|robots\\.txt|manifest\\.webmanifest|sw\\.js|icons/).*)'],
 };
 
 function cookie(request, name) {
