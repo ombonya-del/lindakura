@@ -474,6 +474,15 @@ a.tk-item:hover .tk-t{text-decoration:underline}
 .foot-fine{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;flex-direction:row;flex-wrap:wrap;gap:4px 24px}
 @media (max-width:640px){.foot{grid-template-columns:1fr}.data-note{padding:12px 14px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.dict{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin-bottom:16px}
+.dict-hw{font-family:"DM Serif Display",Georgia,serif;font-size:42px;line-height:1.05;color:var(--fg)}
+.dict-pr{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin:6px 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line);color:var(--fg2);font-size:15px}
+.dict-pr .ipa{color:var(--green-2);font-weight:600}
+.dict-sn{margin:0;padding-left:22px;font-size:15px;line-height:1.55;color:var(--fg)}
+.dict-sn li{margin:0 0 8px}.dict-sn li::marker{color:var(--green-2);font-weight:800}
+.dict-sn i{color:var(--green-2)}
+.dict-or{font-size:12.5px;color:var(--fg2)}.dict-or b{letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-right:6px}
+@media (max-width:640px){.dict{padding:16px}.dict-hw{font-size:34px}.dict-sn{font-size:14px}}
 </style>
 </head>
 <body>
@@ -482,7 +491,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
 <header class="shell-top">
   <div class="brand">
     <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="0.5" y="0.5" width="25" height="25" rx="3" fill="none" stroke="#355A46"/><rect x="5" y="6" width="3.5" height="14" fill="#C8102E"/><rect x="11.25" y="6" width="3.5" height="14" fill="#D5DBE0"/><rect x="17.5" y="6" width="3.5" height="14" fill="#D5DBE0"/></svg>
-    <div>theluthi<small>Who gets to compete · Kenya 2027</small></div>
+    <div>the·lu·thi<small>Who gets to compete · Kenya 2027</small></div>
   </div>
   <nav class="switch" aria-label="Products">
     <a href="#theluthi" data-view="theluthi">theluthi</a>
@@ -526,9 +535,9 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     <h1>Report, check, learn, before the lie spreads</h1>
     <p>KuraMaisha is the public app, because a vote shapes lives. It works offline, installs from a link, and keeps reporters anonymous by default.</p>
     <ol>
-      <li>Submit a report: vote buying, intimidation, a polling-station problem or a rumour.</li>
-      <li>Switch to Electoral Watch and see it arrive at the verification desk.</li>
-      <li>Verify it there, and it goes live on the incidents map.</li>
+      <li>Check a rumour against claims already fact-checked, or find a polling station in IEBC's 2022 list.</li>
+      <li>Take a two-minute lesson on spotting fakes, in English or Kiswahili.</li>
+      <li>Try the report form: reports land on the Electoral Watch desk. The public reporting service opens with the 2027 cycle.</li>
     </ol>
     <a class="cta" href="#watch/verify">Open Electoral Watch →</a>
   </aside>
@@ -542,8 +551,8 @@ a.tk-item:hover .tk-t{text-decoration:underline}
       <h1 id="prod-h">Who gets to compete in 2027</h1>
     </div>
     <div style="text-align:right">
-      <span class="live"><span class="dot"></span>LIVE (simulated)</span>
-      <div class="muted" style="font-size:13px"><span id="days-left"></span> days to 10 August 2027 · <button class="ghost" id="pause" style="padding:3px 9px;font-size:12px">Pause feed</button></div>
+      <span class="live"><span class="dot"></span>LIVE</span>
+      <div class="muted" style="font-size:13px"><span id="days-left"></span> days to 10 August 2027</div>
     </div>
   </div>
   <section class="indices" aria-label="Election integrity indices">
@@ -571,11 +580,20 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     <button role="tab" data-d="baseline" data-p="watch" aria-selected="false">Baseline 2022→today</button>
     <span class="tab-sep" data-p="watch" aria-hidden="true">Desk</span>
     <button role="tab" data-d="verify" data-p="watch" data-g="desk" aria-selected="false">Verification desk <span id="q-badge"></span></button>
-    <button role="tab" data-d="register" data-p="watch" data-g="desk" aria-selected="false">Register red flags</button>
+    <button role="tab" data-d="register" data-p="watch" data-g="desk" aria-selected="false">Register gaps</button>
   </div>
 
   <div class="dash-body">
   <section id="d-pipeline" role="tabpanel">
+    <div class="dict" role="note" aria-label="What theluthi means">
+      <div class="dict-hw" lang="sw">the·lu·thi</div>
+      <div class="dict-pr"><span class="ipa">/θɛˈlu.θi/</span><i>theh-LOO-thee</i><span>noun · Kiswahili</span></div>
+      <ol class="dict-sn">
+        <li>One third; a third part of a whole. <i lang="sw">theluthi mbili</i>, two-thirds.</li>
+        <li>(Kenya) The constitutional floor that no more than two-thirds of any elected or appointed body be of the same gender (Articles 27(8) and 81(b)); a floor Parliament has yet to meet. <i lang="sw">Bunge bado halijafikia theluthi</i>: Parliament has still not reached the third.</li>
+      </ol>
+      <div class="dict-or"><b>Origin</b> From Arabic <span lang="ar">ثُلُث</span> (thuluth), a third.</div>
+    </div>
     <button type="button" class="res-strip" data-golib="protect"><span class="kicker">Digital resilience</span><span><b>Under attack online?</b> Toolkits from #ShePersisted, NDI and PEN America, plus 24/7 helplines.</span><span class="go">Open resources →</span></button>
     <div class="panel" style="margin-bottom:16px">
       <div class="panel-head">
@@ -659,16 +677,16 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     <div class="grid-ov">
       <div class="panel">
         <div class="panel-head">
-          <div><h2>Verified incidents by county</h2><span class="muted" style="font-size:13px">Shaded by number of verified incidents. Choose a county from the list or the map.</span></div>
+          <div><h2>Election incidents reported in the news, by county</h2><span class="muted" style="font-size:13px">Shaded by the number of news reports naming each county. Choose a period, a type, or a county from the list or the map.</span></div>
         </div>
-        <div class="filters" id="filters"></div>
+        <div class="filters" id="periods"></div><div class="filters" id="filters"></div>
         <label class="cty-pick"><span class="kicker">County</span><select id="cp-inc" aria-label="Choose a county"></select></label>
         <div class="mapwrap"><div id="map" role="group" aria-label="Map of Kenya's 47 counties"></div><div class="maptip" id="maptip"></div></div>
         <div class="legend" id="legend"></div>
-        <div class="county-panel" id="county-panel">Select a county to see its verified incidents.</div>
+        <div class="county-panel" id="county-panel">Select a county to see its reports.</div>
       </div>
       <div class="panel">
-        <div class="panel-head"><div><h2>Incoming reports</h2><span class="muted" style="font-size:13px">From the app, WhatsApp, USSD and field monitors</span></div></div>
+        <div class="panel-head"><div><h2>Latest reports</h2><span class="muted" style="font-size:13px">Newest election incidents in the news. Each opens the original article.</span></div></div>
         <ul class="feed" id="feed"></ul>
       </div>
     </div>
@@ -678,13 +696,13 @@ a.tk-item:hover .tk-t{text-decoration:underline}
   <section id="d-verify" role="tabpanel" hidden>
     <div class="ladder" id="ladder"></div>
     <div class="panel">
-      <div class="panel-head"><div><h2>Queue</h2><span class="muted" style="font-size:13px">Nothing appears on the public map until it reaches Verified. Escalated items go to observers, platforms or partner counsel.</span></div></div>
+      <div class="panel-head"><div><h2>Queue</h2><span class="muted" style="font-size:13px">Flagged X posts waiting for an editor to confirm the label, and any reports sent from KuraMaisha on this device. Editors confirm labels in Supabase; nothing is escalated without a referral partner.</span></div></div>
       <div id="queue"></div>
     </div>
   </section>
 
   <section id="d-disinfo" role="tabpanel" hidden>
-    <div class="panel-head"><div><h2 style="font-size:22px">Narratives we're tracking</h2><span class="muted" style="font-size:13px">Each narrative is named, debunked and linked to the accounts amplifying it. Flags target behaviour, not opinion. Fictional examples.</span></div></div>
+    <div class="panel-head"><div><h2 style="font-size:22px">Narratives we're tracking</h2><span class="muted" style="font-size:13px">False claims about Kenya's elections since 2022, each checked by an independent fact-checker. Open one for the evidence and the full fact-check.</span></div></div>
     <div id="narratives"></div>
     <div class="panel" style="margin-top:16px">
       <div class="panel-head"><div><span class="kicker">Evidence base</span><h2>Research behind this layer</h2></div><button class="ghost" type="button" data-golib="research">All research →</button></div>
@@ -696,13 +714,13 @@ a.tk-item:hover .tk-t{text-decoration:underline}
   <section id="d-register" role="tabpanel" hidden>
     <div class="two">
       <div class="panel">
-        <h2>Register red flags</h2>
-        <p class="muted" style="font-size:13px;margin-top:2px">Anomalies from public register data and citizen "check my station" reports.</p>
+        <h2>Where women are most under-registered</h2>
+        <p class="muted" style="font-size:13px;margin-top:2px">Counties with the lowest share of women on the 2022 register (LindaKura estimate from IEBC and 2019 census data), and how many women are missing compared with men's registration rate.</p>
         <div class="tbl-wrap"><table id="reg-table"></table></div>
       </div>
       <div class="panel">
-        <h2>Voters in the wrong polling station</h2>
-        <p class="muted" style="font-size:13px;margin-top:2px">Citizen reports of unexpected station assignments, last 7 days.</p>
+        <h2>Register and ID cards in the news</h2>
+        <p class="muted" style="font-size:13px;margin-top:2px">News reports about the register and ID cards since January 2022, by the county they name.</p>
         <div id="moved"></div>
       </div>
     </div>
@@ -803,7 +821,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     </div>
     <div class="two">
       <div class="panel">
-        <div class="panel-head"><div><h2>Flagged stations</h2><span class="muted" style="font-size:13px">Each flag needs a person to check the form image before anything is said publicly.</span></div>
+        <div class="panel-head"><div><h2>Flagged stations</h2><span class="muted" style="font-size:13px">Opens when IEBC's 2027 results stream starts. Each flag needs a person to check the form image before anything is said publicly.</span></div>
         <select id="r-filter" class="ghost" aria-label="Filter flags"><option value="all">All flags</option><option value="over_registered">More votes than voters</option><option value="source_mismatch">Sources disagree</option><option value="sum_mismatch">Totals don't add up</option><option value="missing_image">No form image</option></select></div>
         <div class="tbl-wrap"><table id="r-flags" class="con-tbl"></table></div>
         <div id="r-more"></div>
@@ -852,11 +870,11 @@ a.tk-item:hover .tk-t{text-decoration:underline}
   <b>How to read the data.</b> Every figure carries its source:
   <span class="src src-official">Official</span> published by IEBC or another public body,
   <span class="src src-observed">Observed</span> collected by our monitors,
-  <span class="src src-estimated">Estimated</span> modelled by us. Live feeds marked <i>simulated</i> are demonstrations until the election cycle opens.
+  <span class="src src-estimated">Estimated</span> modelled by us. Incident counts are news reports since January 2022, not incidents we have verified; citizen reports open with the 2027 cycle.
 </aside>
 <footer class="foot">
   <div class="foot-main">
-    <b class="foot-brand">theluthi</b>
+    <b class="foot-brand">the·lu·thi</b>
     <span>theluthi · LindaKura Electoral Watch · KuraMaisha</span>
     <span>An initiative of <b>Community Media Trust (CoMeT)</b>, Nairobi, Kenya.</span>
   </div>
@@ -937,20 +955,18 @@ function buildMap(){ if(MAPEL) return; MAPEL={};
     const t=document.createElementNS(NS,"text");t.setAttribute("x",cx+dx+(dx<0?-4:4));t.setAttribute("y",cy+dy+(dy<0?-3:12));t.setAttribute("text-anchor",dx<0?"end":"start");t.setAttribute("class","callout");t.textContent=n;svg.appendChild(t);});
   $("#map").appendChild(svg);
 }
-const HOT=["Nairobi","Nakuru","Kisumu","Mombasa","Kiambu","Kakamega","Machakos","Uasin Gishu","Meru","Kisii"];
-for(let i=0;i<260;i++){
-  const c=rnd()<.55?pick(HOT):pick(COUNTIES);
-  const r=rnd();
-  incidents.push(makeIncident({county:c,status:r<.12?"received":r<.25?"corroborated":r<.88?"verified":"escalated",ts:Date.now()-Math.floor(rnd()*72*3600e3)}));
-}
-incidents.sort((a,b)=>b.ts-a.ts);
+const HOT=[];
 
 const NARRATIVES=[
-  {id:"N-031",verdict:"FALSE",claim:"If you registered at a Huduma Centre, your vote has been cancelled.",debunk:"Huduma Centres are official IEBC registration points. Anyone can confirm their status through the IEBC verification service.",first:"6 h ago",reach:184000,accounts:[["@kura_updates_ke","Coordinated · 3 days old",92],["@newsflash254x","Copy-paste text",71],["@mtaa_insider","Located outside Kenya",64]],action:"Reported to platform · prebunk sent to 4 counties",trend:[2,5,9,14,22,31,40]},
-  {id:"N-028",verdict:"MISLEADING",claim:"Video shows ballot stuffing at a tallying centre this week.",debunk:"The footage is recycled from an older, unrelated event in another country. Reverse image search finds earlier uploads.",first:"1 day ago",reach:412000,accounts:[["@truth_teller_ea","Repeat amplifier",88],["@citizen_watch_2027","Verified account, rented",77]],action:"Debunk published with partner fact-checkers",trend:[30,48,55,51,44,36,29]},
-  {id:"N-027",verdict:"FALSE",claim:"You can vote using a photo of your ID on your phone.",debunk:"Voters must present the original ID card or passport used to register.",first:"2 days ago",reach:96000,accounts:[["@vibes_kenya","Influencer, undisclosed paid post",59]],action:"Prebunk lesson added to the app",trend:[4,8,13,15,14,12,9]},
-  {id:"N-024",verdict:"UNVERIFIED",claim:"A rival camp is secretly planning violence on polling day.",debunk:"No evidence found. Near-identical posts are pushing the claim against more than one camp, a pattern consistent with paid amplification.",first:"3 days ago",reach:251000,accounts:[["@peace_voice_ke","Coordinated · posts in bursts",81],["@daily_alerts_ea","Cross-border network",73],["@wananchi_now","Coordinated · posts in bursts",68]],action:"Escalated to observer partners and platform",trend:[10,18,26,33,38,41,43]},
-  {id:"N-019",verdict:"FALSE",claim:"Indelible ink washes off with lemon juice, so people are voting twice.",debunk:"Election ink is designed to last for days. Polling clerks check fingers and the register before issuing ballots.",first:"5 days ago",reach:58000,accounts:[["@funny_ke_clips","Satire account shared as fact",34]],action:"Debunk published",trend:[12,10,8,7,5,4,3]}
+  {id:"N-2026-07",verdict:"FALSE",date:"Jul 2026",claim:"The Standard praised IEBC's handling of the Ol Kalou by-election as a 'masterclass' that restores trust for 2027.",debunk:"The Standard never published the article. Identical screenshots posted at the same time by the same cluster of accounts point to a coordinated campaign using fake media branding.",by:"Africa Check",url:"https://africacheck.org/fact-checks/meta-programme-fact-checks/no-article-praising-kenyas-electoral-commission-over-ol",where:"Facebook and X screenshots"},
+  {id:"N-2026-04",verdict:"FALSE",date:"Apr 2026",claim:"IEBC chair Erastus Ethekon hinted that President William Ruto will win the 2027 election.",debunk:"The quote is made up. It came from Facebook pages known for posting fabricated quotes.",by:"Africa Check",url:"https://allafrica.com/stories/202604090349.html",where:"Facebook graphics"},
+  {id:"N-2026-01",verdict:"FALSE",date:"2026",claim:"IEBC chair Erastus Ethekon has resigned.",debunk:"IEBC labelled the posts fake; Ethekon remains chair.",by:"Africa Check",url:"https://africacheck.org/fact-checks/meta-programme-fact-checks/ignore-claims-kenyas-electoral-commission-chair-has-resigned",where:"Social media posts with his photo"},
+  {id:"N-2025-12",verdict:"FALSE",date:"Dec 2025",claim:"Former President Uhuru Kenyatta told Kenyans that electing William Ruto in 2022 was a mistake.",debunk:"The video joins real footage of Kenyatta with audio made by artificial intelligence. He never made the remark.",by:"Africa Check",url:"https://allafrica.com/stories/202512040301.html",where:"Video on social media"},
+  {id:"N-2025-07",verdict:"FALSE",date:"Jul 2025",claim:"IEBC will delete 2 million ghost voters from the register before 2027.",debunk:"The graphic is fake. IEBC made no such announcement.",by:"Africa Check",url:"https://allafrica.com/stories/202507310197.html",where:"Graphic shared on social media"},
+  {id:"N-2022-08c",verdict:"FALSE",date:"Aug 2022",claim:"ICT Cabinet Secretary Joe Mucheru congratulated William Ruto on winning before IEBC declared the result.",debunk:"The screenshot was fabricated from photos on Ruto's own Facebook page; Mucheru called it fake. IEBC declared the result on 15 August 2022.",by:"Business Today with PesaCheck",url:"https://businesstoday.co.ke/?p=108802",where:"Facebook screenshot"},
+  {id:"N-2022-08b",verdict:"FALSE",date:"Aug 2022",claim:"Standard Group and Royal Media Services issued a joint statement declaring Raila Odinga the winner.",debunk:"Both media houses disowned the statement. Their portals showed provisional tallies while IEBC was still verifying results at Bomas.",by:"Business Today with PesaCheck",url:"https://businesstoday.co.ke/fake-standard-group-royal-media-did-not-issue-statement-declaring-presidential-results",where:"Statement shared online"},
+  {id:"N-2022-08a",verdict:"FALSE",date:"Aug 2022",claim:"An account calling itself IEBC's tallying centre is publishing the official presidential results.",debunk:"The account (@IEBC2022RESULTS) was an impostor and its tallies were false. IEBC confirmed it was fake; official results came only from IEBC's verified channels and the declared forms.",by:"AFP Fact Check",url:"https://www.amnestykenya.org/yahoo-news-fake-election-results-flood-social-media-in-kenya/",where:"Twitter, then WhatsApp screenshots"},
+  {id:"N-2022-04",verdict:"FALSE",date:"Apr 2022",claim:"Photos of a crash prove UDA printed extra ballot papers to rig its party nominations.",debunk:"The photos were taken in the United States and have nothing to do with UDA's 14 April 2022 nominations.",by:"Africa Check",url:"https://africacheck.org/fact-checks/meta-programme-fact-checks/proof-vote-rigging-kenyas-uda-party-nominations-no-photos",where:"Facebook posts"}
 ];
 /* ---------- bilingual public-app content ---------- */
 const LESSONS=[
@@ -964,22 +980,26 @@ const LESSONS=[
    sw:{t:"Kura yako haiuzwi",m:"dak 2",body:"<p>Kutoa au kupokea pesa, bidhaa au fadhila kwa ajili ya kura yako ni kosa chini ya Sheria ya Makosa ya Uchaguzi. Ukisalimisha kitambulisho chako kwa pesa, unaweza kukosa kupiga kura kabisa.</p><p><b>Fanya hivi:</b> ripoti kwa usalama na bila kujitambulisha kupitia programu hii.</p>",q:"Mtu anakupa pesa ili umkabidhi kitambulisho chako hadi baada ya siku ya uchaguzi. Hili ni:",a:["Makubaliano yasiyo na madhara","Kosa la uchaguzi linaloweza kukuzuia kupiga kura","Sawa ikiwa kila mtu anafanya hivyo"]},r:1}
 ];
 const ALERTS=[
-  {v:"FALSE",en:{t:"No, Huduma Centre registrations are not cancelled",d:"A viral message is spreading in several counties. Check your status with IEBC instead."},sw:{t:"Hapana, usajili uliofanywa Huduma Centre haujafutwa",d:"Ujumbe unaosambaa unaenea katika kaunti kadhaa. Badala yake, hakiki hali yako na IEBC."}},
-  {v:"PREBUNK",en:{t:"Watch for old videos with new captions",d:"Expect recycled footage claiming to show rigging. Look for a date and place before you share."},sw:{t:"Jihadhari na video za zamani zenye maelezo mapya",d:"Tarajia video za zamani zinazodaiwa kuonyesha wizi wa kura. Tafuta tarehe na mahali kabla ya kusambaza."}},
-  {v:"MISLEADING",en:{t:"That ballot-stuffing video is not from Kenya",d:"The clip is from an older, unrelated event."},sw:{t:"Video hiyo ya kujaza masanduku ya kura si ya Kenya",d:"Kipande hicho ni cha tukio la zamani lisilohusiana."}}
+  {v:"FALSE",en:{t:"No, the Standard did not praise IEBC over Ol Kalou",d:"Screenshots of the 'article' are fake and were pushed by a cluster of accounts at the same time."},sw:{t:"Hapana, gazeti la Standard halikusifu IEBC kuhusu Ol Kalou",d:"Picha za 'makala' hiyo ni bandia na zilisambazwa na kundi moja la akaunti kwa wakati mmoja."}},
+  {v:"FALSE",en:{t:"No, IEBC's chair did not predict who will win in 2027",d:"The quote was invented by Facebook pages that post fabricated quotes."},sw:{t:"Hapana, mwenyekiti wa IEBC hakutabiri mshindi wa 2027",d:"Nukuu hiyo ilibuniwa na kurasa za Facebook zinazochapisha nukuu za uongo."}},
+  {v:"PREBUNK",en:{t:"Watch for AI-edited videos of leaders",d:"A video of Uhuru Kenyatta was given fake AI audio in 2025. Before sharing a shocking clip, look for the original."},sw:{t:"Jihadhari na video za viongozi zilizohaririwa kwa AI",d:"Video ya Uhuru Kenyatta iliwekewa sauti bandia ya AI mwaka 2025. Kabla ya kusambaza kipande cha kushtua, tafuta asili yake."}}
 ];
 const NARR_SW={
-  "N-031":{claim:"Ikiwa ulijisajili katika Huduma Centre, kura yako imefutwa.",debunk:"Huduma Centre ni vituo rasmi vya usajili vya IEBC. Mtu yeyote anaweza kuthibitisha hali yake kupitia huduma ya uhakiki ya IEBC."},
-  "N-028":{claim:"Video inaonyesha masanduku ya kura yakijazwa katika kituo cha kujumlisha kura wiki hii.",debunk:"Video hiyo ni ya zamani, kutoka tukio lisilohusiana katika nchi nyingine. Utafutaji wa picha unaonyesha ilipakiwa awali."},
-  "N-027":{claim:"Unaweza kupiga kura kwa kutumia picha ya kitambulisho chako kwenye simu.",debunk:"Wapiga kura lazima waonyeshe kitambulisho halisi au pasipoti waliyotumia kujisajili."},
-  "N-024":{claim:"Kambi pinzani inapanga vurugu kwa siri siku ya kupiga kura.",debunk:"Hakuna ushahidi uliopatikana. Machapisho yanayofanana karibu kabisa yanasukuma dai hili dhidi ya kambi zaidi ya moja, mtindo unaoashiria usambazaji wa kulipwa."},
-  "N-019":{claim:"Wino wa uchaguzi unaoshwa kwa maji ya ndimu, kwa hivyo watu wanapiga kura mara mbili.",debunk:"Wino wa uchaguzi umetengenezwa kudumu kwa siku kadhaa. Makarani hukagua vidole na daftari kabla ya kutoa karatasi za kura."}
+  "N-2026-07":{claim:"Gazeti la Standard lilisifu jinsi IEBC ilivyoendesha uchaguzi mdogo wa Ol Kalou kuwa 'darasa la ustadi' linalorejesha imani kwa 2027.",debunk:"Standard haikuchapisha makala hiyo. Picha zinazofanana zilizochapishwa wakati mmoja na kundi moja la akaunti zinaonyesha kampeni iliyoratibiwa inayotumia nembo bandia za vyombo vya habari."},
+  "N-2026-04":{claim:"Mwenyekiti wa IEBC Erastus Ethekon alidokeza kuwa Rais William Ruto atashinda uchaguzi wa 2027.",debunk:"Nukuu hiyo ni ya kubuni. Ilitoka kwa kurasa za Facebook zinazojulikana kwa kuchapisha nukuu za uongo."},
+  "N-2026-01":{claim:"Mwenyekiti wa IEBC Erastus Ethekon amejiuzulu.",debunk:"IEBC ilisema machapisho hayo ni bandia; Ethekon bado ni mwenyekiti."},
+  "N-2025-12":{claim:"Rais mstaafu Uhuru Kenyatta aliwaambia Wakenya kuwa kumchagua William Ruto mwaka 2022 lilikuwa kosa.",debunk:"Video hiyo inaunganisha picha halisi za Kenyatta na sauti iliyotengenezwa kwa akili bandia (AI). Hakusema maneno hayo."},
+  "N-2025-07":{claim:"IEBC itafuta wapiga kura hewa milioni 2 kwenye daftari kabla ya 2027.",debunk:"Picha hiyo ni bandia. IEBC haikutoa tangazo kama hilo."},
+  "N-2022-08c":{claim:"Waziri wa TEHAMA Joe Mucheru alimpongeza William Ruto kwa ushindi kabla IEBC haijatangaza matokeo.",debunk:"Picha hiyo ilitengenezwa kutokana na picha za ukurasa wa Facebook wa Ruto mwenyewe; Mucheru alisema ni bandia. IEBC ilitangaza matokeo tarehe 15 Agosti 2022."},
+  "N-2022-08b":{claim:"Standard Group na Royal Media Services zilitoa taarifa ya pamoja ikimtangaza Raila Odinga mshindi.",debunk:"Vyombo vyote viwili vilikana taarifa hiyo. Tovuti zao zilionyesha matokeo ya muda huku IEBC ikiendelea kuhakiki matokeo Bomas."},
+  "N-2022-08a":{claim:"Akaunti inayojiita kituo cha kujumlisha kura cha IEBC inachapisha matokeo rasmi ya urais.",debunk:"Akaunti hiyo (@IEBC2022RESULTS) ilikuwa ya kujifanya na matokeo yake yalikuwa ya uongo. IEBC ilithibitisha ni bandia; matokeo rasmi yalitoka tu kupitia njia rasmi za IEBC na fomu zilizotangazwa."},
+  "N-2022-04":{claim:"Picha za ajali zinathibitisha kuwa UDA ilichapisha karatasi za ziada za kura ili kuiba kura za mchujo wa chama.",debunk:"Picha hizo zilipigwa Marekani na hazihusiani na mchujo wa UDA wa tarehe 14 Aprili 2022."}
 };
 const TYPE_SW={disinfo:"Habari potofu",bribery:"Kununua kura",intimidation:"Vitisho",registration:"Usajili",station:"Kituo cha kupigia kura",results:"Matokeo"};
 const VERDICT={en:{FALSE:"FALSE",MISLEADING:"MISLEADING",UNVERIFIED:"UNVERIFIED",PREBUNK:"PREBUNK"},sw:{FALSE:"SI KWELI",MISLEADING:"INAPOTOSHA",UNVERIFIED:"HAIJATHIBITISHWA",PREBUNK:"TAHADHARI"}};
 
 const STR={
- en:{nav_home:"Home",nav_report:"Report",nav_check:"Check",nav_learn:"Learn",nav_alerts:"Alerts",
+ en:{nav_home:"Home",nav_report:"Report",nav_check:"Check",nav_learn:"Learn",nav_alerts:"Alerts",s_label:"Centre or polling station name",s_ph:"e.g. Kariobangi North",s_go:"Search",s_short:"Type at least 3 letters.",s_none:"No match in the 2022 list. Check the spelling, or try part of the name.",s_head:"2022 polling stations",s_streams:"{n} streams · {v} registered voters in 2022",s_note:"This is IEBC's 2022 list. 2027 stations are gazetted by IEBC before the election; confirm yours through IEBC's official voter verification.",s_report:"Report a problem with a station",
   hello:"Habari! What would you like to do?",days:"days to polling day",
   b_report:"Report an incident",b_report_s:"Anonymous by default",b_station:"Check my polling station",b_station_s:"Spot a forced transfer early",b_true:"Is this true?",b_true_s:"Search rumours we've checked",b_learn:"Today's 2-minute lesson",b_learn_s:"Learn to spot manipulation",latest:"Latest alert",
   r_title:"Report an incident",r_what:"What happened?",next:"Next",back:"Back",r_county:"County",r_choose:"Choose county",r_place:"Place or polling station (optional)",r_place_ph:"e.g. Kariobangi North Primary",r_when:"When?",r_when_o:["Just now","Earlier today","Yesterday","This week"],
@@ -991,7 +1011,7 @@ const STR={
   c_flag:"Flag sent ({id}).",c_flag_s:"We've logged it, and here's how to correct it with IEBC before the register is finalised.",t_flag:"Flag {id} sent",
   l_title:"Learn in two minutes",l_sub:"Short lessons on how manipulation works, so you can spot it before it spreads.",t_right:"Correct, nice one.",t_wrong:"Not quite. The right answer is highlighted.",
   a_title:"Alerts",a_sub:"Debunks and prebunks for your area, drawn from what partners are seeing."},
- sw:{nav_home:"Nyumbani",nav_report:"Ripoti",nav_check:"Hakiki",nav_learn:"Jifunze",nav_alerts:"Arifa",
+ sw:{nav_home:"Nyumbani",nav_report:"Ripoti",nav_check:"Hakiki",nav_learn:"Jifunze",nav_alerts:"Arifa",s_label:"Jina la kituo au kituo cha kupigia kura",s_ph:"mf. Kariobangi North",s_go:"Tafuta",s_short:"Andika angalau herufi 3.",s_none:"Hakuna kinacholingana kwenye orodha ya 2022. Hakiki tahajia, au jaribu sehemu ya jina.",s_head:"Vituo vya kupigia kura vya 2022",s_streams:"Mikondo {n} · wapiga kura {v} waliosajiliwa mwaka 2022",s_note:"Hii ni orodha ya IEBC ya 2022. Vituo vya 2027 hutangazwa na IEBC kabla ya uchaguzi; thibitisha kituo chako kupitia huduma rasmi ya IEBC ya kuhakiki wapiga kura.",s_report:"Ripoti tatizo la kituo",
   hello:"Habari! Ungependa kufanya nini?",days:"siku hadi siku ya kupiga kura",
   b_report:"Ripoti tukio",b_report_s:"Bila kujitambulisha",b_station:"Hakiki kituo changu cha kupigia kura",b_station_s:"Gundua uhamisho usio halali mapema",b_true:"Je, hii ni kweli?",b_true_s:"Tafuta uvumi tuliokwisha hakiki",b_learn:"Somo la leo la dakika 2",b_learn_s:"Jifunze kutambua upotoshaji",latest:"Arifa ya hivi karibuni",
   r_title:"Ripoti tukio",r_what:"Nini kilitokea?",next:"Endelea",back:"Rudi",r_county:"Kaunti",r_choose:"Chagua kaunti",r_place:"Mahali au kituo cha kupigia kura (si lazima)",r_place_ph:"mf. Shule ya Msingi ya Kariobangi North",r_when:"Lini?",r_when_o:["Sasa hivi","Mapema leo","Jana","Wiki hii"],
@@ -1062,8 +1082,9 @@ function check(){
   <div class="field" style="margin-top:10px"><label for="c-q" class="sr">${esc(t("c_true"))}</label><input id="c-q" placeholder="${esc(t("c_search"))}"></div>
   <div id="c-res"></div>
   <h2 style="font-size:21px;margin-top:22px" id="station-h">${esc(t("c_station"))}</h2>
-  <div class="field" style="margin-top:10px"><label for="c-id">${esc(t("c_id"))}</label><input id="c-id" inputmode="numeric" placeholder="${esc(t("c_id_ph"))}"></div>
-  <button class="primary" id="c-go">${esc(t("c_go"))}</button><div id="c-out" style="margin-top:12px"></div>`;
+  <div class="field" style="margin-top:10px"><label for="c-id">${esc(t("s_label"))}</label><input id="c-id" autocomplete="off" placeholder="${esc(t("s_ph"))}"></div>
+  <button class="primary" id="c-go">${esc(t("s_go"))}</button><div id="c-out" style="margin-top:12px"></div>
+  <p class="muted" style="font-size:12px;margin-top:8px">${esc(t("s_note"))}</p>`;
 }
 function learn(){
   return `<h2 style="font-size:21px;margin-top:6px">${esc(t("l_title"))}</h2><p class="muted" style="font-size:13px;margin:4px 0 12px">${esc(t("l_sub"))}</p>`+
@@ -1095,15 +1116,15 @@ function bindApp(){
       res.innerHTML=!v?"":hits.length?hits.map(n=>`<div class="card">${vpill(n.verdict)}<div style="font-weight:800;margin-top:6px">"${esc(nClaim(n))}"</div><div style="font-size:13px;margin-top:4px">${esc(nDebunk(n))}</div></div>`).join(""):`<div class="card"><b>${esc(t("c_none"))}</b><div class="muted" style="font-size:13px">${esc(t("c_none_s"))}</div><button class="ghost" style="margin-top:8px" data-go="report">${esc(t("c_send"))}</button></div>`;
       $$("[data-go]",res).forEach(b=>b.onclick=()=>{draft={type:"disinfo",step:2,desc:q.value};appTab="report";renderApp();});};
     q.oninput=run;
-    $("#c-go").onclick=()=>{const id=$("#c-id").value.replace(/\D/g,"");const out=$("#c-out");
-      if(id.length<6){out.innerHTML=`<div class="note">${esc(t("c_short"))}</div>`;return;}
-      const n=+id.slice(-3);const moved=n%3===0;const c=COUNTIES[n%47];
-      out.innerHTML=`<div class="card"><span class="kicker">${esc(t("c_demo"))}</span><div style="font-weight:800;margin-top:4px">${esc(t("c_place",{c,n:String(n).padStart(3,"0")}))}</div><div class="muted" style="font-size:13px">${esc(moved?t("c_moved"):t("c_ok_txt"))}</div>
-      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="ghost" id="c-ok">${esc(t("c_yes"))}</button><button class="ghost" id="c-bad" style="border-color:var(--red);color:var(--red)">${esc(t("c_bad"))}</button></div></div>`;
-      $("#c-ok").onclick=()=>toast(t("t_ready"));
-      $("#c-bad").onclick=()=>{const inc=makeIncident({type:"station",county:c,source:"App",title:"Voter reports unexpected polling station assignment",mine:true});incidents.unshift(inc);renderDash(true);
-        out.innerHTML=`<div class="card"><b>${esc(t("c_flag",{id:inc.id}))}</b><div class="muted" style="font-size:13px">${esc(t("c_flag_s"))}</div></div>`;toast(t("t_flag",{id:inc.id}));};
-    };
+    const go=async()=>{const q=$("#c-id").value.trim().toLowerCase();const out=$("#c-out");
+      if(q.length<3){out.innerHTML=`<div class="note">${esc(t("s_short"))}</div>`;return;}
+      const S=await loadStations();await loadWards();if(!Object.keys(wardName).length)Object.values(WARDS).flat().forEach(w=>wardName[w.code]=w.n+" ward");
+      if(!Object.keys(CNAME).length)Object.entries(CCODE).forEach(([n,c])=>CNAME[c]=n);
+      const hits=S.filter(x=>x.n.toLowerCase().includes(q)).slice(0,8);
+      out.innerHTML=hits.length?`<span class="kicker">${esc(t("s_head"))}</span>`+hits.map(x=>`<div class="card" style="margin-top:8px"><div style="font-weight:800">${esc(x.n)}</div><div class="muted" style="font-size:13px">${esc(wardName[x.ward]||"")}${wardName[x.ward]?" · ":""}${esc(CNAME[x.code.slice(0,3)]||"")} · ${esc(t("s_streams",{n:String(x.s),v:x.v.toLocaleString()}))}</div></div>`).join("")+`<button class="ghost" id="c-bad" style="margin-top:10px">${esc(t("s_report"))}</button>`
+        :`<div class="card"><b>${esc(t("s_none"))}</b></div>`;
+      const b=$("#c-bad");if(b)b.onclick=()=>{draft={type:"station",step:1};appTab="report";renderApp();};};
+    $("#c-go").onclick=go;$("#c-id").onkeydown=e=>{if(e.key==="Enter")go();};
   }
   if(appTab==="learn"){
     $$(".quiz",body).forEach(qz=>{const L=LESSONS[+qz.dataset.q];$$("button",qz).forEach(b=>b.onclick=()=>{
@@ -1118,77 +1139,79 @@ $$(".lang button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.lang===la
 let dTab="pipeline", filter="all", selCounty=null, paused=false;
 const RAMP=["#F3E6E7","#E9B8BE","#DC8590","#C8102E","#9E1810"];
 const pub=i=>i.status==="verified"||i.status==="escalated";
-function counts(){const m={};COUNTIES.forEach(c=>m[c]=0);incidents.filter(i=>pub(i)&&(filter==="all"||i.type===filter)).forEach(i=>m[i.county]++);return m;}
+function counts(){const m={};COUNTIES.forEach(c=>m[c]=0);incidents.filter(i=>i.county&&!i.mine&&inPeriod(i)&&(filter==="all"||i.type===filter)).forEach(i=>{if(i.county in m)m[i.county]++;});return m;}
+let period="all";
+const PERIODS=[["all","Since 2022"],["e22","2022 election (Jan–Sep 2022)"],["y1","Last 12 months"],["m1","Last 30 days"]];
+const inPeriod=i=>{const t=i.ts;if(period==="e22")return t>=Date.parse("2022-01-01")&&t<Date.parse("2022-10-01");if(period==="y1")return t>=Date.now()-365*864e5;if(period==="m1")return t>=Date.now()-30*864e5;return true;};
 function renderDash(newItem){
   $("#days-left").textContent=daysLeft;
-  const q=incidents.filter(i=>i.status==="received"||i.status==="corroborated").length;
-  $("#q-badge").textContent=q?`(${q})`:"";
-  const ver=incidents.filter(pub).length;
-  const mis=RDATA?(RDATA.flag_counts.source_mismatch||0):"—";
-  $("#kpis").innerHTML=[["Reports received",incidents.length,""],["Verified and public",ver,""],["In verification",q,""],["Narratives tracked",NARRATIVES.length,""],["Results: sources disagree",mis,"hot"]].map(([l,n,c])=>`<div class="kpi ${c}"><span class="kicker">${l}</span><b>${n.toLocaleString()}</b></div>`).join("");
-  // filters
-  $("#filters").innerHTML=[["all","All"],...Object.entries(TYPES).map(([k,v])=>[k,v.label])].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${esc(l)}</button>`).join("");
+  const mine=incidents.filter(i=>i.mine);const xq=XW?XW.posts.filter(p=>!p.reviewed).length:0;
+  $("#q-badge").textContent=(mine.length+xq)?`(${mine.length+xq})`:"";
+  const news=incidents.filter(i=>!i.mine);const m30=news.filter(i=>i.ts>=Date.now()-30*864e5).length;
+  $("#kpis").innerHTML=[["News reports since 2022",news.length,""],["Naming a county",news.filter(i=>i.county).length,""],["Last 30 days",m30,""],["False narratives fact-checked",NARRATIVES.length,""],["Flagged X posts",XW?XW.posts.length:0,"hot"]].map(([l,n,c])=>`<div class="kpi ${c}"><span class="kicker">${l}</span><b>${n.toLocaleString()}</b></div>`).join("");
+  $("#periods").innerHTML=PERIODS.map(([k,l])=>`<button class="chip" data-per="${k}" aria-pressed="${period===k}">${esc(l)}</button>`).join("");
+  $$("[data-per]").forEach(b=>b.onclick=()=>{period=b.dataset.per;renderDash();});
+  $("#filters").innerHTML=[["all","All types"],...Object.entries(TYPES).map(([k,v])=>[k,v.label])].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${esc(l)}</button>`).join("");
   $$("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f;renderDash();});
-  // map (choropleth)
   const m=counts();const max=Math.max(1,...Object.values(m));
   buildMap();
-  COUNTIES.forEach(c=>{const el=MAPEL[c];const n=m[c];const k=n===0?0:Math.min(4,Math.ceil(n/max*4));
-    el.style.fill=RAMP[k];el.classList.toggle("sel",selCounty===c);el.setAttribute("aria-label",c+", "+n+" verified incidents");el.dataset.n=n;});
-  $("#legend").innerHTML="Fewer "+RAMP.map(c=>`<i style="background:${c}"></i>`).join("")+" More &nbsp;·&nbsp; Sample data";
-  if(selCounty){const list=incidents.filter(i=>i.county===selCounty&&pub(i)&&(filter==="all"||i.type===filter));
+  COUNTIES.forEach(c=>{const el=MAPEL[c];if(!el)return;const n=m[c]||0;const k=n===0?0:Math.min(4,Math.ceil(n/max*4));
+    el.style.fill=RAMP[k];el.classList.toggle("sel",selCounty===c);el.setAttribute("aria-label",c+", "+n+" news reports");el.dataset.n=n;});
+  $("#legend").innerHTML="Fewer "+RAMP.map(c=>`<i style="background:${c}"></i>`).join("")+" More &nbsp;·&nbsp; "+(INC_META?`News reports, ${esc(INC_META.from.slice(0,4))} to ${new Date(INC_META.updated).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}. Reports, not verified incidents.`:"News history loading…");
+  if(selCounty){const list=incidents.filter(i=>i.county===selCounty&&!i.mine&&inPeriod(i)&&(filter==="all"||i.type===filter));
     const by={};list.forEach(i=>by[i.type]=(by[i.type]||0)+1);
-    $("#county-panel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--fg)">${esc(selCounty)}</b> · ${list.length} verified<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">${Object.entries(by).map(([k,n])=>`<span class="st" style="background:var(--surface);color:${TYPES[k].color}">${esc(TYPES[k].label)} ${n}</span>`).join("")||'<span class="muted">Nothing verified for this filter yet.</span>'}</div>${list.slice(0,3).map(i=>`<div style="font-size:13px;padding:3px 0">• ${esc(i.title)} <span class="muted">(${ago(i.ts)})</span></div>`).join("")}`;}
-  // feed
-  $("#feed").innerHTML=incidents.slice(0,40).map((i,ix)=>`<li class="${newItem&&ix===0?"new":""}"><span class="ic" style="background:${TYPES[i.type].color}">${ICON(i.type)}</span><div><div class="t wrap-any">${esc(i.title)}${i.mine?' <span class="st" style="background:#FFF1CC;color:#7a5200">You</span>':""}</div><div class="s">${esc(TYPES[i.type].label)} · ${esc(i.county)} · ${esc(i.source)} · ${ago(i.ts)} · ${esc(i.id)}</div></div><span class="st st-${i.status}">${i.status}</span></li>`).join("");
+    $("#county-panel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--fg)">${esc(selCounty)}</b> · ${list.length} report${list.length===1?"":"s"}<div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0">${Object.entries(by).map(([k,n])=>`<span class="st" style="background:var(--surface);color:${TYPES[k].color}">${esc(TYPES[k].label)} ${n}</span>`).join("")}</div>`+
+      (list.length?`<ul class="feed" style="max-height:260px;overflow:auto">${list.slice(0,30).map(feedRow).join("")}</ul>`:'<p class="muted" style="font-size:13px">No reports for this county in this period.</p>');}
+  const fl=incidents.filter(i=>inPeriod(i)&&(filter==="all"||i.type===filter)).slice(0,40);
+  $("#feed").innerHTML=fl.length?fl.map(feedRow).join(""):`<li class="muted" style="font-size:13px">${INC_META?"No reports in this period.":"Loading the news history…"}</li>`;
   renderVerify();
 }
+const feedRow=i=>{const inner=`<span class="ic" style="background:${TYPES[i.type].color}">${ICON(i.type)}</span><div><div class="t wrap-any">${esc(i.title)}${i.mine?' <span class="st" style="background:#FFF1CC;color:#7a5200">Sent from this device</span>':""}</div><div class="s">${esc(TYPES[i.type].label)}${i.county?" · "+esc(i.county):""} · ${esc(i.source)} · ${new Date(i.ts).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</div></div>`;
+  return `<li>${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener" style="display:contents;color:inherit;text-decoration:none">${inner}</a>`:inner}</li>`;};
 function renderVerify(){
-  const cols={received:"#6A675C",corroborated:"#2B6C8F",verified:"#1E8A57",escalated:"#1C1B17"};
-  const desc={received:"Logged, not public",corroborated:"Two independent sources",verified:"Published on the map",escalated:"Sent to observers, platforms or counsel"};
-  $("#ladder").innerHTML=STATUS.map(s=>`<div class="rung" style="background:${cols[s]}"><span class="kicker" style="color:#fff;opacity:.85">${s}</span><b>${incidents.filter(i=>i.status===s).length}</b><span style="font-size:12px;opacity:.9">${desc[s]}</span></div>`).join("");
-  const q=incidents.filter(i=>i.status==="received"||i.status==="corroborated").slice(0,12);
-  $("#queue").innerHTML=q.length?q.map(i=>`<div class="queue-item"><div><div style="font-weight:700" class="wrap-any">${esc(i.title)}${i.mine?' <span class="st" style="background:#FFF1CC;color:#7a5200">From your test</span>':""}</div><div class="muted" style="font-size:12px">${esc(TYPES[i.type].label)} · ${esc(i.county)} · ${esc(i.source)} · ${ago(i.ts)} · <span class="st st-${i.status}">${i.status}</span></div></div>
-    <div class="queue-actions">${i.status==="received"?`<button class="ghost" data-act="corroborated" data-id="${i.id}">Corroborate</button>`:""}<button class="ghost" data-act="verified" data-id="${i.id}" style="border-color:var(--green-2);color:var(--green-2)">Verify</button><button class="ghost" data-act="escalated" data-id="${i.id}">Escalate</button><button class="ghost" data-act="reject" data-id="${i.id}" style="color:var(--red)">Reject</button></div></div>`).join(""):'<p class="muted">Queue is clear.</p>';
-  $$("[data-act]").forEach(b=>b.onclick=()=>{const i=incidents.find(x=>x.id===b.dataset.id);if(!i)return;
-    if(b.dataset.act==="reject"){incidents=incidents.filter(x=>x!==i);toast(i.id+" rejected and logged");}
-    else{i.status=b.dataset.act;toast(i.id+" marked "+i.status+(pub(i)?". Now on the public map.":""));}
-    renderDash();});
+  const mine=incidents.filter(i=>i.mine),xq=XW?XW.posts.filter(p=>!p.reviewed):[],xr=XW?XW.posts.filter(p=>p.reviewed).length:0;
+  const rungs=[["Citizen reports","#6A675C",mine.length,"Sent from KuraMaisha on this device (the public service opens with the 2027 cycle)"],["Flagged, awaiting review","#2B6C8F",xq.length,"Posts from the ElectionWatch folder, labelled automatically"],["Reviewed","#1E8A57",xr,"Label confirmed by an editor"],["Escalated","#1C1B17",0,"Starts once a referral partner is signed"]];
+  $("#ladder").innerHTML=rungs.map(([l,c,n,d])=>`<div class="rung" style="background:${c}"><span class="kicker" style="color:#fff;opacity:.85">${l}</span><b>${n}</b><span style="font-size:12px;opacity:.9">${d}</span></div>`).join("");
+  const q=[...mine.map(i=>({t:i.title,s:TYPES[i.type].label+" · "+(i.county||"")+" · sent from this device"})),...xq.slice(0,15).map(p=>({t:p.summary,s:p.label+" · "+(p.handle?"@"+p.handle:"small account")+" · "+p.date,u:p.url}))];
+  $("#queue").innerHTML=q.length?q.map(x=>`<div class="queue-item"><div><div style="font-weight:700" class="wrap-any">${esc(x.t)}</div><div class="muted" style="font-size:12px">${esc(x.s)}</div></div><div class="queue-actions">${x.u?`<a class="ghost" href="${esc(x.u)}" target="_blank" rel="noopener nofollow">Open on X ↗</a>`:""}</div></div>`).join(""):'<p class="muted">Nothing waiting for review.</p>';
 }
 function renderNarratives(){
-  $("#narratives").innerHTML=NARRATIVES.map((n,ix)=>{const mx=Math.max(...n.trend);
-    const spark=`<svg viewBox="0 0 140 36" width="140" height="36" aria-label="Reach trend, last 7 days"><polyline fill="none" stroke="#C8102E" stroke-width="2.5" points="${n.trend.map((v,i)=>`${i*23},${34-v/mx*30}`).join(" ")}"/></svg>`;
-    return `<details class="narr" ${ix===0?"open":""}><summary>${vpill(n.verdict)}<span class="q">"${esc(n.claim)}"</span><span class="meta">${esc(n.id)} · first seen ${esc(n.first)}<br>~${(n.reach/1000).toFixed(0)}k reach</span></summary>
-    <div class="narr-body"><div><span class="kicker">Debunk</span><p style="margin:4px 0 12px">${esc(n.debunk)}</p><span class="kicker">Action taken</span><p style="margin:4px 0 12px">${esc(n.action)}</p><span class="kicker">Reach, last 7 days</span><div>${spark}</div></div>
-    <div><span class="kicker">Amplifying accounts (fictional handles)</span>${n.accounts.map(a=>`<div class="acc"><span class="wrap-any"><b>${esc(a[0])}</b><br><span class="muted" style="font-size:12px">${esc(a[1])}</span></span><span style="min-width:90px;text-align:right;font-size:12px">Coordination ${a[2]}<div class="bar"><i style="width:${a[2]}%"></i></div></span></div>`).join("")}
-    <p class="muted" style="font-size:12px;margin-top:8px">Accounts are flagged on evidence of a verified falsehood or coordinated inauthentic behaviour, with legal review before naming.</p></div></div></details>`;}).join("");
+  $("#narratives").innerHTML=NARRATIVES.map((n,ix)=>`<details class="narr" ${ix===0?"open":""}><summary>${vpill(n.verdict)}<span class="q">"${esc(n.claim)}"</span><span class="meta">${esc(n.date)}<br>${esc(n.by)}</span></summary>
+    <div class="narr-body"><div><span class="kicker">What the evidence shows</span><p style="margin:4px 0 12px">${esc(n.debunk)}</p><span class="kicker">Where it spread</span><p style="margin:4px 0 12px">${esc(n.where)}</p></div>
+    <div><span class="kicker">Fact-check</span><p style="margin:4px 0 12px"><a href="${esc(n.url)}" target="_blank" rel="noopener">Read ${esc(n.by)}'s fact-check ↗</a></p><p class="muted" style="font-size:12px">The claim is summarised in our own words. We link to the fact-check, not to the posts that spread the claim.</p></div></div></details>`).join("");
 }
 function renderRegister(){
-  const rows=[["Kiambu","Transfers into one ward 6× the county average","1,840 transfers","High"],["Nairobi","Citizens reporting unexpected stations","312 reports","High"],["Turkana","Registration far below eligible estimate","41% of estimate","Medium"],["Kisii","Deceased persons reported as listed","57 reports","Medium"],["Mombasa","Centres closed during posted hours","9 centres","Medium"],["Uasin Gishu","Duplicate-looking records flagged by citizens","23 reports","Low"]];
-  const lvl={High:"var(--red)",Medium:"var(--amber)",Low:"var(--grey)"};
-  $("#reg-table").innerHTML=`<thead><tr><th>County</th><th>Red flag</th><th>Signal</th><th>Level</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td style="color:${lvl[r[3]]};font-weight:800">${r[3]}</td></tr>`).join("")}</tbody>`;
-  const moved=[["Nairobi",312],["Kiambu",188],["Nakuru",141],["Machakos",97],["Kisumu",76],["Kajiado",54]];const mx=moved[0][1];
-  $("#moved").innerHTML=moved.map(([c,n])=>`<div style="display:grid;grid-template-columns:90px 1fr 40px;gap:10px;align-items:center;margin:10px 0;font-size:14px"><b>${c}</b><div class="bar" style="height:14px"><i style="width:${n/mx*100}%;background:var(--teal)"></i></div><span style="text-align:right">${n}</span></div>`).join("")+`<p class="muted" style="font-size:12px">Each report includes a guided path to correct the record with IEBC before the register is finalised.</p>`;
+  const rows=Object.entries(W).map(([c,v])=>({c,est:v.all.est,lo:v.all.lo,hi:v.all.hi,miss:v.missing})).sort((a,b)=>a.est-b.est).slice(0,10);
+  $("#reg-table").innerHTML=`<thead><tr><th>County</th><th>Women on the register</th><th>Range</th><th>Women missing</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.c)}</b></td><td>${r.est.toFixed(1)}%</td><td class="muted">${r.lo.toFixed(1)}–${r.hi.toFixed(1)}%</td><td>${r.miss.toLocaleString()}</td></tr>`).join("")}</tbody>`;
+  const m={};incidents.filter(i=>i.type==="registration"&&i.county&&!i.mine).forEach(i=>m[i.county]=(m[i.county]||0)+1);
+  const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);const mx=top.length?top[0][1]:1;
+  $("#moved").innerHTML=top.length?top.map(([c,n])=>`<div style="display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:10px 0;font-size:14px"><b>${esc(c)}</b><div class="bar" style="height:14px"><i style="width:${n/mx*100}%;background:var(--teal)"></i></div><span style="text-align:right">${n}</span></div>`).join("")+`<p class="muted" style="font-size:12px">${incidents.filter(i=>i.type==="registration"&&!i.mine).length.toLocaleString()} register and ID reports since 2022; the rest don't name a county.</p>`
+    :'<p class="muted" style="font-size:13px">Loading the news history…</p>';
 }
-const RESULTS=[];(function(){const names=["Kariobangi North Pri.","Moi Avenue Pri.","Kondele Social Hall","Majengo Pri.","Langas Pri.","Kibuye Market Hall","Mlolongo Pri.","Kakamega Muslim Pri.","Bondeni Pri.","Ruiru Stadium","Nyali Pri.","Kisii Sch. Hall"];
-  names.forEach((n,i)=>{const v=180+Math.floor(rnd()*340);let st="ok",iebc=v,pi=v,ph=rnd()<.7?v:null;
-    if(i===2||i===7||i===10){st="mis";iebc=v+12+Math.floor(rnd()*40);}
-    if(i===5||i===9){st="wait";iebc=null;}
-    RESULTS.push({code:String(1100+i*17).padStart(5,"0"),name:n,county:["Nairobi","Nairobi","Kisumu","Mombasa","Uasin Gishu","Kisumu","Machakos","Kakamega","Nakuru","Kiambu","Mombasa","Kisii"][i],iebc,pi,ph,st});});})();
+
 /* ---------- RESULTS WATCH ---------- */
 // Reads, in order: Supabase results_summary (if config.json has supabaseUrl + supabaseAnonKey),
-// data/results_live.json (if it holds results), else the simulated demo.
+// data/results_live.json (if it holds results), else the official 2022 result as a reference.
 let RDATA=null,RMODE="",RSHOW=15;const CNAME={};
 async function loadResults(){if(RDATA)return RDATA;
   try{const c=await fetch("config.json");if(c.ok){const cfg=await c.json();if(cfg.supabaseUrl&&cfg.supabaseAnonKey){
     const r=await fetch(`${cfg.supabaseUrl}/rest/v1/results_summary?election=eq.${encodeURIComponent(cfg.election||"2027-presidential")}&select=summary`,{headers:{apikey:cfg.supabaseAnonKey,Authorization:"Bearer "+cfg.supabaseAnonKey}});
     if(r.ok){const j=await r.json();if(j[0]&&j[0].summary.stations_any_source>0){RDATA=j[0].summary;RMODE="Live";return RDATA;}}}}}catch(e){}
-  for(const [f,m] of [["data/results_live.json","Live file"],["data/results_demo.json","Simulated demo"]]){
+  for(const [f,m] of [["data/results_live.json","Live file"]]){
     try{const r=await fetch(f);if(r.ok){const j=await r.json();if(j.stations_any_source>0){RDATA=j;RMODE=j.simulated?"Simulated demo":m;return RDATA;}}}catch(e){}}
   return null;}
 const RREASON={over_registered:"More votes than voters",source_mismatch:"Sources disagree",sum_mismatch:"Totals don't add up",missing_image:"No form image",unknown_station:"Unknown station code"};
 const RSRC={iebc_stream:"IEBC livestream",iebc_portal:"IEBC portal",peoples_iebc:"People's IEBC",citizen_photo:"Citizen photo",observer:"Observer"};
+const R22={reg:22120458,cast:14326641,cands:[["William Ruto",7176141],["Raila Odinga",6942930],["George Wajackoyah",61969],["David Mwaure",31987]],src:"https://www.iebc.or.ke/uploads/resources/QLTlLJx0Vr.pdf"};
 async function renderResults(){const d=await loadResults();
-  if(!d){$("#r-kpis").innerHTML='<p class="muted">No results yet. They appear here once a feed is switched on.</p>';return;}
+  if(!d){const valid=R22.cands.reduce((a,c)=>a+c[1],0);
+    $("#r-mode").textContent="2022 official";$("#r-mode").className="src src-official";
+    $("#r-kpis").innerHTML=[["Registered voters, 2022",R22.reg.toLocaleString(),""],["Votes cast",R22.cast.toLocaleString(),""],["Turnout",(R22.cast/R22.reg*100).toFixed(2)+"%",""],["Rejected ballots",(R22.cast-valid).toLocaleString(),""]].map(([l,n,c])=>`<div class="kpi ${c}"><span class="kicker">${l}</span><b>${n}</b></div>`).join("");
+    $("#r-cands").innerHTML=R22.cands.map(([k,v])=>`<div class="cand-row"><b>${esc(k)}</b><div class="bar" style="height:14px"><i style="width:${v/valid*100}%;background:var(--green-2)"></i></div><span style="text-align:right">${v.toLocaleString()} · ${(v/valid*100).toFixed(2)}%</span></div>`).join("");
+    $("#r-note").innerHTML=`2022 presidential result as declared by IEBC on 15 August 2022 and upheld by the Supreme Court (<a href="${R22.src}" target="_blank" rel="noopener">IEBC results by county</a>). The 2027 checks below start when IEBC's results stream opens.`;
+    $("#r-flags").innerHTML='<tbody><tr><td class="muted">No 2027 results yet.</td></tr></tbody>';$("#r-more").innerHTML="";
+    $("#r-counties").innerHTML='<p class="muted" style="font-size:13px">Starts on election night, 10 August 2027.</p>';
+    $("#r-sources").innerHTML=["IEBC livestream","IEBC portal","People's IEBC","Citizen photos","Observers"].map(x=>`<div class="tally-row"><span><b>${x}</b></span><span class="muted">Waiting for 2027</span></div>`).join("");return;}
   if(!Object.keys(CNAME).length)Object.entries(CCODE).forEach(([n,c])=>CNAME[c]=n);
   const S=await loadStations();const centre={};S.forEach(x=>centre[x.code]=x);
   $("#r-mode").textContent=RMODE;$("#r-mode").className="src "+(RMODE==="Live"?"src-official":"src-estimated");
@@ -1480,20 +1503,13 @@ $("#ati-demo").onclick=()=>{ATI.demo=!ATI.demo;ATI.delivered=ATI.demo?new Date(D
   $("#ati-demo").setAttribute("aria-pressed",ATI.demo);$("#ati-demo").textContent=ATI.demo?"Back to current status":"Preview: delivered 30 days ago";renderAti();};
 $("#r-filter").onchange=()=>{RSHOW=15;renderResults();};
 $$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);if(dTab==="women")renderWomen();if(dTab==="pipeline")renderPipeline();if(dTab==="nominations")renderNominations();if(dTab==="overview")renderDash();if(dTab==="stations")renderStations();if(dTab==="results")renderResults();});
-$("#pause").onclick=()=>{paused=!paused;$("#pause").textContent=paused?"Resume feed":"Pause feed";};
 
-// simulated live activity
-setInterval(()=>{if(paused)return;
-  const c=rnd()<.55?pick(HOT):pick(COUNTIES);incidents.unshift(makeIncident({county:c}));
-  const rec=incidents.filter(i=>!i.mine&&(i.status==="received"||i.status==="corroborated"));
-  if(rec.length>6){const i=pick(rec);i.status=i.status==="received"?"corroborated":"verified";}
-  if(!$("#view-dash").hidden)renderDash(true);
-},7000);
+
 
 
 
 /* ---------- county pickers (alongside the maps) ---------- */
-const CPICK=[["cp-inc",()=>selCounty,v=>{selCounty=v;renderDash();},"county-panel","Select a county to see its verified incidents."],["cp-w",()=>wSel,v=>{wSel=v;renderWomen();},"wpanel","Select a county to see its estimate, range and source."],["cp-p",()=>pSel,v=>{pSel=v;renderStations();},"ppanel","Select a county to see its constituencies."]];
+const CPICK=[["cp-inc",()=>selCounty,v=>{selCounty=v;renderDash();},"county-panel","Select a county to see its reports."],["cp-w",()=>wSel,v=>{wSel=v;renderWomen();},"wpanel","Select a county to see its estimate, range and source."],["cp-p",()=>pSel,v=>{pSel=v;renderStations();},"ppanel","Select a county to see its constituencies."]];
 const CTY_OPTS='<option value="">All counties</option>'+Object.keys(KENYA.paths).sort().map(c=>`<option>${esc(c)}</option>`).join("");
 CPICK.forEach(([id,get,set,panel,msg])=>{const el=$("#"+id);el.innerHTML=CTY_OPTS;el.onchange=async()=>{const v=el.value||null;await set(v);if(!v)$("#"+panel).textContent=msg;};});
 function syncPick(){CPICK.forEach(([id,get])=>{const el=$("#"+id);if(el&&el.value!==(get()||""))el.value=get()||"";});}
@@ -1511,11 +1527,11 @@ async function loadXW(){
   try{const r=await fetch("data/x_watch.json",{cache:"no-store"});if(r.ok)XW=await r.json();}catch(e){}
   try{const c=await fetch("config.json",{cache:"no-store"}).then(r=>r.ok?r.json():null);
     if(c&&c.supabaseUrl){const m=document.cookie.match(/(?:^|; )tl_at=([^;]+)/);const tok=m?decodeURIComponent(m[1]):c.supabaseAnonKey;
-      const r=await fetch(`${c.supabaseUrl}/rest/v1/x_watch_items?select=id,url,handle,posted_on,views,section,label,summary,added_at&order=posted_on.desc&limit=500`,{headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+tok}});
+      const r=await fetch(`${c.supabaseUrl}/rest/v1/x_watch_items?select=id,url,handle,posted_on,views,section,label,summary,added_at,reviewed&order=posted_on.desc&limit=500`,{headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+tok}});
       if(r.ok){const rows=await r.json();if(rows.length){XW=XW||{note:"",pulled:""};
-        XW.posts=rows.map(x=>({id:x.id,url:x.url,handle:x.handle,date:x.posted_on,views:x.views||0,section:x.section,label:x.label,summary:x.summary}));
+        XW.posts=rows.map(x=>({id:x.id,url:x.url,handle:x.handle,date:x.posted_on,views:x.views||0,section:x.section,label:x.label,summary:x.summary,reviewed:!!x.reviewed}));
         XW.pulled=rows.reduce((m,x)=>x.added_at>m?x.added_at:m,"");}}}}catch(e){}
-  renderXW();renderIndices();}
+  renderXW();renderIndices();if(!$("#view-dash").hidden&&(dTab==="overview"||dTab==="verify"))renderDash();}
 setInterval(()=>{if(!$("#view-dash").hidden)loadXW();},5*60e3);
 const XWHEAD={violence:"Threats, incitement and ethnic mobilisation",disinfo:"Claims undermining the vote",stations:"Claims about polling stations",results:"Results transparency",registration:"Register and ID cards",nominations:"Candidates and nominations"};
 const xwCount=keys=>XW?XW.posts.filter(p=>keys.includes(p.section)).length:0;
@@ -1535,7 +1551,15 @@ function renderBaseline(){if(!BASE)return;$("#bl-note").textContent=BASE.note+" 
       ${ix?`<p class="bl-basis">${esc(ix.basis)}</p>`:""}
       <h4>2022 election</h4><ul class="bl-list">${a.then.map(row).join("")}</ul>
       <h4>Since 2022</h4><ul class="bl-list">${a.since.map(row).join("")}</ul></article>`;}).join("");}
-async function loadHist(){try{const r=await fetch("data/history.json",{cache:"no-store"});if(r.ok)HIST=await r.json();}catch(e){}renderIndices();}
+let INC_META=null;
+const HCAT={intimidation:"violence",disinfo:"disinfo",registration:"id",station:"stations",results:"results",bribery:"bribery"};
+async function loadIncidents(){try{const r=await fetch("data/incidents_history.json",{cache:"no-store"});if(!r.ok)return;const j=await r.json();
+  INC_META={updated:j.updated,from:j.from,note:j.note};
+  const mine=incidents.filter(i=>i.mine);
+  incidents=[...mine,...j.items.filter(x=>TYPES[x.type]).map(x=>({id:"M-"+x.id,type:x.type,county:x.county,title:x.title,source:x.src||"News",url:x.url,ts:Date.parse(x.d+"T12:00:00+03:00"),status:"reported"}))].sort((a,b)=>b.ts-a.ts);
+  if(!HIST||!HIST.days){const days={},sources={};j.items.forEach(x=>{const c=HCAT[x.type];if(!c)return;(days[c]=days[c]||{})[x.d]=(days[c][x.d]||0)+1;const sc=(sources[c]=sources[c]||{});sc[x.src||"other"]=(sc[x.src||"other"]||0)+1;});HIST={days,sources,derived:true};}
+  renderIndices();renderRegister();if(!$("#view-dash").hidden)renderDash();}catch(e){}}
+async function loadHist(){try{const r=await fetch("data/history.json",{cache:"no-store"});if(r.ok)HIST=await r.json();}catch(e){}renderIndices();loadIncidents();}
 async function loadRadar(){
   try{const c=await fetch("config.json",{cache:"no-store"}).then(r=>r.ok?r.json():null);
     if(c&&c.supabaseUrl){const r=await fetch(`${c.supabaseUrl}/rest/v1/radar_items?select=id,url,title,source,category,published_at&order=published_at.desc&limit=60`,{headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+c.supabaseAnonKey}});
@@ -1544,12 +1568,12 @@ async function loadRadar(){
     NOTICES=n.slice(-8).map(x=>({id:"n"+(x.sha256||x.url).slice(0,12),cat:"iebc",title:"New IEBC document: "+((x.title||x.label||"notice").trim()),src:x.source||"IEBC",url:x.url,t:Date.parse(x.found)}));}catch(e){}}
   renderTicker();renderIndices();}
 function tkItems(){
-  const sim=incidents.filter(i=>i.status==="verified"||i.status==="corroborated").slice(0,12).map(i=>({id:"s"+i.id,cat:TYPE2CAT[i.type]||"iebc",title:i.title,src:(i.status==="verified"?"Verified":"Corroborated")+" report · "+i.county,t:i.ts,sim:true}));
-  return [...RADAR,...NOTICES,...sim].filter(x=>x.t&&now()-x.t<7*24*H).sort((a,b)=>b.t-a.t).slice(0,30);}
+
+  return [...RADAR,...NOTICES].filter(x=>x.t&&now()-x.t<7*24*H).sort((a,b)=>b.t-a.t).slice(0,30);}
 function renderTicker(){
   const items=tkItems();const key=items.map(x=>x.id).join("|");if(key===tkKey)return;tkKey=key;
   const one=items.map(x=>{const [lab,col]=RCAT[x.cat]||RCAT.iebc;const fresh=tkSeen.size&&!tkSeen.has(x.id);
-    const inner=`${fresh?'<span class="tk-new">New</span>':""}<span class="tk-cat" style="--c:${col}">${esc(lab)}</span><span class="tk-t">${esc(x.title)}</span><span class="tk-meta">${esc(x.src)} · ${esc(ago(x.t))}</span>${x.sim?'<span class="tk-sim">Simulated</span>':""}`;
+    const inner=`${fresh?'<span class="tk-new">New</span>':""}<span class="tk-cat" style="--c:${col}">${esc(lab)}</span><span class="tk-t">${esc(x.title)}</span><span class="tk-meta">${esc(x.src)} · ${esc(ago(x.t))}</span>`;
     return x.url?`<a class="tk-item" href="${esc(x.url)}" target="_blank" rel="noopener">${inner}</a>`:`<span class="tk-item">${inner}</span>`;}).join("");
   items.forEach(x=>tkSeen.add(x.id));
   const tr=$("#tk-track");tr.innerHTML=one+one.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ').replace(/<span class="tk-item">/g,'<span class="tk-item" aria-hidden="true">');

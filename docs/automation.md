@@ -107,3 +107,14 @@ It needs a GitHub token kept in Supabase Vault (never in this repo):
 
 To replace the token later: `select vault.update_secret((select id from vault.secrets where name = 'github_actions_token'), '<new token>');`
 To pause everything: `select cron.unschedule(jobid) from cron.job where jobname like 'theluthi-%';`
+
+## News history (daily)
+
+`scripts/news_history.py` searches Google News month by month since January 2022 for each
+incident type (intimidation and violence, vote buying, disinformation, registration and ID,
+polling stations, results), keeps headlines about Kenya's elections, tags the type and any county
+named, and writes `data/incidents_history.json`. The incidents map, latest reports, KPIs, register
+tab and the indices' 2022 comparison all read it. Workflow `.github/workflows/news-history.yml`:
+daily refresh of the last two months (Supabase job `theluthi-news`, 08:07 Nairobi); run it by
+hand with `full = true` to rebuild from 2022 (about 25 minutes). These are news reports, not
+verified incidents, and the site says so.
