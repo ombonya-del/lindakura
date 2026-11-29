@@ -1,6 +1,6 @@
 # Access: invite-only gate and email
 
-Theluthi is invite-only while it is in development. How it works:
+the·lu·thi is invite-only while it is in development. How it works:
 
 1. `middleware.js` runs on Vercel before every page and data file. Without a valid
    sign-in it sends the visitor to `/login.html`. The only open files are
@@ -31,7 +31,7 @@ send *as* admin@theluthi.org through Resend.
 ### 2. Supabase: email through Resend, invite-only
 Project `ctwekfmjkxatixpfbour`:
 1. **Authentication → Emails → SMTP Settings → Enable custom SMTP**:
-   sender email `admin@theluthi.org`, sender name `Theluthi`, host
+   sender email `admin@theluthi.org`, sender name `the·lu·thi`, host
    `smtp.resend.com`, port `465`, username `resend`, password = the
    `supabase-smtp` key.
 2. **Authentication → URL Configuration**: Site URL `https://theluthi.org`.
@@ -39,12 +39,12 @@ Project `ctwekfmjkxatixpfbour`:
 3. **Authentication → Sign In / Providers**: keep Email on and turn **off**
    "Allow new users to sign up". Invitations still work.
 4. **Authentication → Emails → Templates** (optional wording):
-   - *Invite user*. Subject: `You're invited to Theluthi`. Body: "You've been
-     invited to the Theluthi preview, electoral intelligence on who gets to compete
+   - *Invite user*. Subject: `You're invited to the·lu·thi`. Body: "You've been
+     invited to the the·lu·thi preview, electoral intelligence on who gets to compete
      in Kenya's 2027 election. <a href="{{ .ConfirmationURL }}">Accept the
      invitation</a>. The link works once."
-   - *Magic link*. Subject: `Your Theluthi sign-in link`. Body: "<a
-     href="{{ .ConfirmationURL }}">Sign in to Theluthi</a>. The link works once
+   - *Magic link*. Subject: `Your the·lu·thi sign-in link`. Body: "<a
+     href="{{ .ConfirmationURL }}">Sign in to the·lu·thi</a>. The link works once
      and expires within the hour. If you didn't ask for it, ignore this email."
 
 ### 3. ImprovMX: receive mail for admin@theluthi.org
@@ -60,7 +60,7 @@ Namecheap's free forwarding can't run alongside Resend (Resend needs Mail Settin
 
 ### 4. Gmail: reply as admin@theluthi.org
 **Gmail → Settings → Accounts and Import → Send mail as → Add another email address.**
-Name `Theluthi`, address `admin@theluthi.org`, untick "Treat as an alias".
+Name `the·lu·thi`, address `admin@theluthi.org`, untick "Treat as an alias".
 SMTP server `smtp.resend.com`, port `465` (SSL), username `resend`, password =
 the `gmail-send-as` key. Gmail sends a confirmation code to admin@, which
 forwarding delivers back to the same inbox.

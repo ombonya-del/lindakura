@@ -493,6 +493,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
 .ar-sha{font-family:var(--mono,ui-monospace,monospace);font-size:11.5px;color:var(--fg2)}
 #ar-table td{vertical-align:top}#ar-table .ar-acts a{text-decoration:none;color:var(--fg)}#ar-table .ar-acts{display:flex;gap:6px;flex-wrap:wrap}
 @media (max-width:760px){.ar-filters{grid-template-columns:1fr 1fr}.ar-filters .field:first-child{grid-column:1/-1}}
+.wm-l{text-transform:none!important;letter-spacing:.01em;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.25em}
 </style>
 </head>
 <body>
@@ -557,7 +558,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
 <main id="view-dash" hidden>
   <div class="dash-head">
     <div>
-      <span class="kicker" id="prod-k">the·lu·thi · the gendered electoral pipeline</span>
+      <span class="kicker" id="prod-k"><span class="wm-l">the·lu·thi</span> · the gendered electoral pipeline</span>
       <h1 id="prod-h">Who gets to compete in 2027</h1>
     </div>
     <div style="text-align:right">
@@ -575,7 +576,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
   </section>
   <div class="dash-grid">
   <div class="dtabs" role="tablist" aria-label="Sections">
-    <span class="tab-sep first" data-p="theluthi" aria-hidden="true">the·lu·thi</span>
+    <span class="tab-sep first" data-p="theluthi" aria-hidden="true"><span class="wm-l">the·lu·thi</span></span>
     <button role="tab" data-d="pipeline" data-p="theluthi" aria-selected="true">The pipeline</button>
     <button role="tab" data-d="women" data-p="theluthi" aria-selected="false">Women on the register</button>
     <button role="tab" data-d="nominations" data-p="theluthi" aria-selected="false">Nominations</button>
@@ -1788,13 +1789,13 @@ renderLibrary();
 /* ---------- products + mobile nav ---------- */
 const MICON={pipeline:'<path d="M3 6h18M6 12h12M10 18h4"/>',women:'<circle cx="12" cy="8" r="4"/><path d="M12 12v9M9 18h6"/>',nominations:'<path d="M5 4h14v16H5z"/><path d="M9 9l2 2 4-4M9 15h6"/>',aspirants:'<path d="M12 3l8 3v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z"/>',library:'<path d="M4 4h5v16H4zM11 4h4v16h-4zM17 5l3 .8-3.6 14.6-3-.8z"/>',
   overview:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',disinfo:'<path d="M4 5h16v11H9l-5 4z"/><path d="M9 9l6 4M15 9l-6 4"/>',stations:'<path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',results:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',desk:'<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M8 21h8M12 17v4"/>'};
-const PROD={theluthi:{k:"the·lu·thi · the gendered electoral pipeline",h:"Who gets to compete in 2027",def:"pipeline",m:[["pipeline","Pipeline"],["women","Register"],["nominations","Nominations"],["aspirants","Aspirants"],["library","Library"]]},
+const PROD={theluthi:{k:'<span class="wm-l">the·lu·thi</span> · the gendered electoral pipeline',h:"Who gets to compete in 2027",def:"pipeline",m:[["pipeline","Pipeline"],["women","Register"],["nominations","Nominations"],["aspirants","Aspirants"],["library","Library"]]},
   watch:{k:"LindaKura Electoral Watch",h:"Watching Kenya's 2027 election",def:"overview",m:[["overview","Incidents"],["disinfo","Disinfo"],["stations","Stations"],["results","Results"],["desk","Desk"]]}};
 const TABP={};$$(".dtabs button").forEach(b=>TABP[b.dataset.d]=b.dataset.p);
 let prod="theluthi";
 function setProduct(p){prod=p;document.body.dataset.prod=p;
   $$(".dtabs [data-p]").forEach(e=>e.hidden=e.dataset.p!==p);
-  $("#prod-k").textContent=PROD[p].k;$("#prod-h").textContent=PROD[p].h;
+  $("#prod-k").innerHTML=PROD[p].k;$("#prod-h").textContent=PROD[p].h;
   $("#mnav").innerHTML=PROD[p].m.map(([k,l])=>`<button type="button" data-m="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${MICON[k]}</svg><span>${esc(l)}</span></button>`).join("");
   $$("#mnav button").forEach(m=>m.onclick=()=>{const k=m.dataset.m;if(k==="desk")openSheet("desk");else goLayer(k);});}
 function syncMnav(){const b=$(`.dtabs button[data-d="${dTab}"]`);const key=b&&b.dataset.g==="desk"?"desk":dTab;

@@ -2,7 +2,7 @@
   "name": "theluthi",
   "private": true,
   "type": "module",
-  "description": "Theluthi static site with an invite-only gate (middleware.js).",
+  "description": "the·lu·thi static site with an invite-only gate (middleware.js).",
   "dependencies": {
     "@vercel/functions": "^3.12.0"
   }

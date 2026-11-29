@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Invite people to Theluthi by email (invite-only gate).
+"""Invite people to the·lu·thi by email (invite-only gate).
 
 Supabase sends each person an invitation from admin@theluthi.org (once SMTP
 is set up, see docs/access.md). The link signs them in at /login.html.
