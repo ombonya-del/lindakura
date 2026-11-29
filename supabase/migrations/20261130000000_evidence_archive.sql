@@ -7,7 +7,9 @@
 -- * Private: only emails in x_watch_editors can read or add. Nothing here is public.
 -- * Captured files live in the private storage bucket "evidence" (no update/delete either).
 
-create extension if not exists pgcrypto;
+-- Supabase keeps pgcrypto in the "extensions" schema, so digest() is called by its full name.
+create schema if not exists extensions;
+create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists evidence_items (
   seq             bigserial primary key,
@@ -39,9 +41,9 @@ create table if not exists evidence_mirrors (
 
 create or replace function evidence_row_hash(e evidence_items) returns text
 language sql immutable as $$
-  select encode(digest(concat_ws('|', coalesce(e.prev_hash, 'genesis'), e.seq::text, e.kind, e.ref, e.url,
+  select encode(extensions.digest(concat_ws('|', coalesce(e.prev_hash, 'genesis'), e.seq::text, e.kind, e.ref, e.url,
     e.method, e.content_sha256, coalesce(e.storage_path, ''),
-    to_char(e.captured_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'), e.captured_by), 'sha256'), 'hex')
+    to_char(e.captured_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'), e.captured_by), 'sha256'::text), 'hex')
 $$;
 
 create or replace function evidence_before_insert() returns trigger
