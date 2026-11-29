@@ -1,0 +1,91 @@
+{
+ "updated": "2026-11-29T13:34:35+00:00",
+ "counties": {
+  "001": {
+   "stations": 1,
+   "centres": 1,
+   "voters": 0
+  },
+  "003": {
+   "stations": 1,
+   "centres": 1,
+   "voters": 0
+  },
+  "006": {
+   "stations": 1,
+   "centres": 1,
+   "voters": 0
+  },
+  "007": {
+   "stations": 2,
+   "centres": 2,
+   "voters": 0
+  },
+  "015": {
+   "stations": 1,
+   "centres": 1,
+   "voters": 0
+  },
+  "016": {
+   "stations": 1,
+   "centres": 1,
+   "voters": 0
+  },
+  "018": {
+   "stations": 2,
+   "centres": 2,
+   "voters": 0
+  },
+  "019": {
+   "stations": 2,
+   "centres": 2,
+   "voters": 0
+  },
+  "021": {
+   "stations": 5,
+   "centres": 5,
+   "voters": 15
+  },
+  "022": {
+   "stations": 4,
+   "centres": 4,
+   "voters": 0
+  },
+  "026": {
+   "stations": 1,
+   "centres": 1,
+   "voters": 0
+  },
+  "031": {
+   "stations": 1,
+   "centres": 1,
+   "voters": 0
+  },
+  "037": {
+   "stations": 1,
+   "centres": 1,
+   "voters": 0
+  },
+  "041": {
+   "stations": 3,
+   "centres": 3,
+   "voters": 0
+  },
+  "042": {
+   "stations": 2,
+   "centres": 2,
+   "voters": 0
+  },
+  "043": {
+   "stations": 2,
+   "centres": 2,
+   "voters": 0
+  },
+  "047": {
+   "stations": 1,
+   "centres": 1,
+   "voters": 0
+  }
+ },
+ "total_stations": 31
+}
