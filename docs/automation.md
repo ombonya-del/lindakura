@@ -70,3 +70,13 @@ minute, together with new IEBC documents from the gazette watch and verified rep
 
 The integrity indices above the dashboards combine these headlines with verified reports and the
 register model. "How they're calculated" on the dashboard explains each one.
+
+## Flagged X posts (ElectionWatch folder)
+
+`data/x_watch.json` holds posts from the ElectionWatch bookmark folder on X, each with a
+provisional label (threat, ethnic incitement, unverified claim, disputed, news and so on), a
+summary written by us, the date, views and a link to the original. Post text is not copied, and
+handles of small accounts (under 1,000 views) are withheld. The posts appear as "Flagged on X"
+panels in Incidents, Disinformation, Polling stations, Results, Register red flags and
+Nominations, and the index tiles show how many are flagged. To refresh, bookmark new posts into
+the folder and ask Claude to pull them again.

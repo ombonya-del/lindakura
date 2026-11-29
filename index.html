@@ -412,6 +412,19 @@ a.tk-item:hover .tk-t{text-decoration:underline}
 .bl-k{font-weight:700;font-size:13.5px}
 .bl-d{font-size:12.5px;color:var(--grey)}
 @media (max-width:640px){.bl-grid{grid-template-columns:1fr}.bl-list a{grid-template-columns:92px 1fr}.idx-btns{gap:10px}}
+.xw{margin-top:16px}.xw:empty{display:none}
+.xw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;margin-top:6px}
+.xw-card{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--r);padding:11px 13px;text-decoration:none;color:inherit;background:var(--surface)}
+.xw-card:hover{border-color:var(--grey)}
+.xw-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--grey)}
+.xw-lab{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--mist);color:var(--fg2)}
+.xw-threat,.xw-ethnic{background:var(--red-soft);color:var(--red)}
+.xw-unverified,.xw-disputed,.xw-reported,.xw-alarmist,.xw-abusive{background:#FFF3D6;color:#7A5200}
+.xw-sum{font-size:14px;line-height:1.45}
+.xw-meta{font-size:12px;color:var(--grey);margin-top:auto}
+.xw-note{font-size:12px;color:var(--grey);margin:10px 0 0}
+[data-theme="dark"] .xw-unverified,[data-theme="dark"] .xw-disputed,[data-theme="dark"] .xw-reported,[data-theme="dark"] .xw-alarmist,[data-theme="dark"] .xw-abusive{background:#3A2E10;color:#F2C46B}
+@media (max-width:640px){.xw-grid{grid-template-columns:1fr}}
 /* ---------- theme: dark ---------- */
 .theme-btn{display:grid;place-items:center;border:1px solid #2C5240;background:none;color:#E4EADF;border-radius:4px;width:34px;height:32px;padding:0}
 .theme-btn:hover{border-color:var(--steel);color:#fff}
@@ -630,6 +643,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
         <p class="muted" style="font-size:12px;margin:10px 0 0"><b>How sex is estimated:</b> IEBC candidate lists don't record sex. Woman representative candidates are all women, so their names show which given names are female; a candidate counts as a woman if any of her names is. Used for totals only, never to label a person. 2013 is left out because the method overcounts that year.</p>
       </div>
     </div>
+    <div class="xw" data-xw="nominations"></div>
   </section>
 
   <section id="d-overview" role="tabpanel" hidden>
@@ -650,6 +664,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
         <ul class="feed" id="feed"></ul>
       </div>
     </div>
+    <div class="xw" data-xw="violence"></div>
   </section>
 
   <section id="d-verify" role="tabpanel" hidden>
@@ -667,6 +682,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
       <div class="panel-head"><div><span class="kicker">Evidence base</span><h2>Research behind this layer</h2></div><button class="ghost" type="button" data-golib="research">All research →</button></div>
       <div class="lib-grid compact" id="lib-dis"></div>
     </div>
+    <div class="xw" data-xw="disinfo"></div>
   </section>
 
   <section id="d-register" role="tabpanel" hidden>
@@ -682,6 +698,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
         <div id="moved"></div>
       </div>
     </div>
+    <div class="xw" data-xw="registration,id"></div>
   </section>
 
   <section id="d-women" role="tabpanel" hidden>
@@ -763,6 +780,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
         <div class="tbl-wrap"><table id="p-top" class="con-tbl"></table></div>
       </div>
     </div>
+    <div class="xw" data-xw="stations"></div>
   </section>
 
   <section id="d-results" role="tabpanel" hidden>
@@ -790,6 +808,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
         <div id="r-sources"></div>
       </div>
     </div>
+    <div class="xw" data-xw="results"></div>
   </section>
   <section id="d-baseline" role="tabpanel" hidden>
     <div class="panel" style="margin-bottom:16px">
@@ -1478,8 +1497,19 @@ function syncPick(){CPICK.forEach(([id,get])=>{const el=$("#"+id);if(el&&el.valu
 /* ---------- live radar ticker + integrity indices ---------- */
 const RCAT={registration:["Registration","#2B6C8F"],id:["ID cards","#4E8FB0"],stations:["Polling stations","#E8A317"],disinfo:["Disinformation","#C8102E"],violence:["Violence","#FF6B5E"],gender:["Women in politics","#D0559B"],nominations:["Nominations","#9B7BD4"],iebc:["IEBC","#E4EADF"],results:["Results","#1E8A57"],bribery:["Vote buying","#E8A317"]};
 const TYPE2CAT={disinfo:"disinfo",intimidation:"violence",bribery:"bribery",registration:"registration",station:"stations",results:"results"};
-let RADAR=[],NOTICES=[],HIST=null,BASE=null,tkKey="",tkSeen=new Set();
+let RADAR=[],NOTICES=[],HIST=null,BASE=null,XW=null,tkKey="",tkSeen=new Set();
 const H=3600e3,now=()=>Date.now();
+async function loadXW(){try{const r=await fetch("data/x_watch.json",{cache:"no-store"});if(r.ok)XW=await r.json();}catch(e){}renderXW();renderIndices();}
+const XWHEAD={violence:"Threats, incitement and ethnic mobilisation",disinfo:"Claims undermining the vote",stations:"Claims about polling stations",results:"Results transparency",registration:"Register and ID cards",nominations:"Candidates and nominations"};
+const xwCount=keys=>XW?XW.posts.filter(p=>keys.includes(p.section)).length:0;
+function renderXW(){if(!XW)return;$$(".xw").forEach(el=>{const keys=el.dataset.xw.split(",");const ps=XW.posts.filter(p=>keys.includes(p.section)).sort((a,b)=>b.date.localeCompare(a.date));
+  if(!ps.length){el.innerHTML="";return;}
+  el.innerHTML=`<div class="panel xw-panel"><div class="panel-head"><div><span class="kicker">Flagged on X · ElectionWatch</span><h2>${esc(XWHEAD[keys[0]])}</h2></div><span class="muted" style="font-size:12.5px">${ps.length} post${ps.length>1?"s":""} · pulled ${new Date(XW.pulled).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</span></div>
+   <div class="xw-grid">${ps.map(p=>`<a class="xw-card" href="${esc(p.url)}" target="_blank" rel="noopener nofollow">
+     <span class="xw-top"><span class="xw-lab xw-${p.label.split(" ")[0].toLowerCase()}">${esc(p.label)}</span><span>${new Date(p.date).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</span></span>
+     <span class="xw-sum">${esc(p.summary)}</span>
+     <span class="xw-meta">${p.handle?"@"+esc(p.handle):"Small account, handle withheld"} · ${p.views.toLocaleString()} views · Open on X ↗</span></a>`).join("")}</div>
+   <p class="xw-note">${esc(XW.note)}</p></div>`;});}
 async function loadBase(){try{const r=await fetch("data/baseline.json",{cache:"no-store"});if(r.ok)BASE=await r.json();}catch(e){}renderIndices();renderBaseline();}
 function renderBaseline(){if(!BASE)return;$("#bl-note").textContent=BASE.note+" Last updated "+new Date(BASE.updated).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})+".";
   const row=x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener"><span class="bl-v">${esc(x.v)}</span><span class="bl-k">${esc(x.k)}</span><span class="bl-d">${esc(x.d)}</span></a></li>`;
@@ -1539,22 +1569,23 @@ function renderIndices(){
   const radD=cat=>RADAR.filter(x=>x.cat===cat&&now()-x.t<24*H).length-RADAR.filter(x=>x.cat===cat&&now()-x.t>=24*H&&now()-x.t<48*H).length;
   const fromBase=(id,extra)=>{const b=B(id);if(!b||!b.index)return {v:null,nt:"Baseline loading…",src:["Baseline","src-estimated"]};
     const cls=/Official/.test(b.index.src)?"src-official":/Estimated/.test(b.index.src)?"src-estimated":"src-observed";
-    return {v:b.index.value,nt:(b.index.short||b.index.basis)+(extra?" · "+extra:""),src:[b.index.src,cls]};};
+    extra=(extra||"").replace(/^ · /,"");return {v:b.index.value,nt:(b.index.short||b.index.basis)+(extra?" · "+extra:""),src:[b.index.src,cls]};};
   const dr=rad("disinfo");
+  const xwn=(...k)=>{const n=xwCount(k);return n?` · ${n} flagged X post${n>1?"s":""}`:"";};
   const T=[
     Object.assign(dr?{k:"Disinformation",v:sat(4*dr),d:radD("disinfo"),nt:`${dr} disinformation headlines on the radar in 72 hours · 2022 baseline: 812 NCIC-validated hate-speech cases`,src:["Live radar","src-observed"],go:"disinfo"}
-      :{k:"Disinformation",v:null,nt:"Waiting for the live radar · 2022: 812 NCIC-validated hate-speech cases",src:["Awaiting radar","src-estimated"],go:"disinfo"},H22("disinfo","events")||{}),
-    Object.assign({k:"Violence",go:"overview",f:"intimidation"},fromBase("violence",rad("violence")?`${rad("violence")} radar headlines in 72 h`:""),H22("violence","incidents")||{}),
-    Object.assign({k:"Registration",go:"women"},fromBase("registration","")),
-    Object.assign({k:"ID cards",go:"baseline"},fromBase("id",rad("id")?`${rad("id")} radar headlines in 72 h`:""),H22("id","events")||{}),
-    Object.assign({k:"Station transfers",go:"stations"},fromBase("stations",rad("stations")?`${rad("stations")} radar headlines in 72 h`:""),H22("stations","reports")||{}),
+      :{k:"Disinformation",v:null,nt:"Waiting for the live radar · 2022: 812 NCIC-validated hate-speech cases"+xwn("disinfo","results","stations"),src:["Awaiting radar","src-estimated"],go:"disinfo"},H22("disinfo","events")||{}),
+    Object.assign({k:"Violence",go:"overview",f:"intimidation"},fromBase("violence",(rad("violence")?`${rad("violence")} radar headlines in 72 h`:"")+xwn("violence")),H22("violence","incidents")||{}),
+    Object.assign({k:"Registration",go:"women"},fromBase("registration",xwn("registration").replace(/^ · /,""))),
+    Object.assign({k:"ID cards",go:"baseline"},fromBase("id",(rad("id")?`${rad("id")} radar headlines in 72 h`:"")+xwn("id")),H22("id","events")||{}),
+    Object.assign({k:"Station transfers",go:"stations"},fromBase("stations",(rad("stations")?`${rad("stations")} radar headlines in 72 h`:"")+xwn("stations")),H22("stations","reports")||{}),
     {k:"Women's nominations",v:Math.max(0,Math.round((1-nomW/33.3)*100)),nt:`${nomW.toFixed(1)}% of 2022 MP and MCA candidates were women; the floor is 33.3%`,src:["2022, estimated","src-estimated"],go:"nominations"}];
   $("#idx-row").innerHTML=T.map((x,i)=>{const [lv,col]=band(x.v);const tr=x.d==null?"":x.d>0?`<span class="tr up" title="Up on the previous 24 hours">▲ ${x.d}</span>`:x.d<0?`<span class="tr dn" title="Down on the previous 24 hours">▼ ${-x.d}</span>`:'<span class="tr eq" title="No change on the previous 24 hours">■</span>';
     return `<button type="button" class="idx" data-i="${i}" style="--lv:${col}" aria-label="${esc(x.k)} index: ${x.v==null?"awaiting data":x.v+", "+lv}"><span class="nm">${esc(x.k)}</span><span class="row"><span class="sc">${x.v==null?"—":x.v}</span><span class="lv">${esc(lv)}</span>${tr}</span><span class="nt">${esc(x.nt)}</span><span class="src ${x.src[1]}">${esc(x.src[0])}</span></button>`;}).join("");
   $$("#idx-row .idx").forEach(b=>b.onclick=()=>{const x=T[+b.dataset.i];if(x.f)filter=x.f;goLayer(x.go);});}
 $("#idx-blbtn").onclick=()=>goLayer("baseline");
 $("#idx-howbtn").onclick=()=>{const h=$("#idx-how");h.hidden=!h.hidden;$("#idx-howbtn").setAttribute("aria-expanded",!h.hidden);};
-loadBase();loadHist();loadRadar();setInterval(loadRadar,60e3);setInterval(()=>{if(!$("#view-dash").hidden){renderTicker();renderIndices();}},15e3);
+loadBase();loadHist();loadRadar();loadXW();setInterval(loadRadar,60e3);setInterval(()=>{if(!$("#view-dash").hidden){renderTicker();renderIndices();}},15e3);
 /* ---------- resource library ---------- */
 const LIB=[
  {t:"Digital Resilience Toolkit (2nd edition)",org:"#ShePersisted",k:"protect",sc:"Global",partner:1,u:"https://she-persisted.org/wp-content/uploads/2026/05/ShePersisted_Digital_Resilience_Toolkit.pdf",d:"Step-by-step protection for women leaders facing gendered disinformation and online abuse: preparing, responding and recovering."},
