@@ -94,7 +94,7 @@ def spark(vals, color, w=150, h=36):
 
 CSS = """*{box-sizing:border-box}body{font:15px/1.5 "DM Sans",system-ui,sans-serif;color:#0F2A1E;background:#FAF7F0;margin:0}
 .wrap{max-width:980px;margin:0 auto;padding:28px 20px 50px}.top{background:#0F2A1E;color:#fff;border-radius:16px;padding:26px 28px;position:relative;overflow:hidden}
-.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#0F2A1E 0 33%,#C8102E 33% 66%,#00663C 66%)}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#000 0 33.3%,#fff 33.3% 34.3%,#C8102E 34.3% 65.7%,#fff 65.7% 66.7%,#00663C 66.7%)}
 .wm{font-family:"DM Serif Display",Georgia,serif;font-size:22px}.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.75}
 h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:40px;line-height:1.08;margin:8px 0 4px}h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:26px;margin:30px 0 10px}
 .big{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.big div{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 14px}.big b{display:block;font-size:34px;line-height:1.1}
@@ -158,8 +158,8 @@ def card_png(path, wid, a, this, last, concerns, posts):
         except Exception:  # noqa: BLE001
             pass
         return f
-    for i, c in enumerate(["#0F2A1E", "#C8102E", "#00663C"]):
-        d.rectangle([i * W // 3, H - 18, (i + 1) * W // 3, H], fill=c if i else "#FFFFFF")
+    for x0, x1, c in [(0, .333, "#000000"), (.333, .343, "#FFFFFF"), (.343, .657, "#C8102E"), (.657, .667, "#FFFFFF"), (.667, 1, "#00663C")]:
+        d.rectangle([int(x0 * W), H - 18, int(x1 * W), H], fill=c)
     d.text((70, 70), "the·lu·thi", font=serif(52), fill="#FFFFFF")
     d.text((70, 140), f"WEEKLY STATUS · {wid}", font=sans(26, 700), fill="#E8B23A")
     d.text((70, 185), f"Week of {a:%d %B %Y}", font=serif(64), fill="#FFFFFF")

@@ -33,7 +33,7 @@
   --display:"Outfit",system-ui,sans-serif; --body:"DM Sans",system-ui,sans-serif; --mono:var(--body);
   --r:10px;
   --fg:#1C1B17; --fg2:#3B3A33; --surface:#fff; --bg:#FAF7F0; --sel-bg:#00663C; --sel-fg:#fff;
-  --flag:linear-gradient(90deg,#111 0 33.3%,#fff 33.3% 34.3%,#C8102E 34.3% 65.7%,#fff 65.7% 66.7%,#00663C 66.7%);
+  --flag:linear-gradient(90deg,#000 0 33.3%,#fff 33.3% 34.3%,#C8102E 34.3% 65.7%,#fff 65.7% 66.7%,#00663C 66.7%);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -362,9 +362,9 @@ body{font-size:14.5px;background:var(--bg)}
 
 /* ---------- top bar: live radar ticker ---------- */
 .topbar{position:sticky;top:0;z-index:30}
-.topbar::after{content:"";display:block;height:3px;background:var(--flag)}
+.topbar::after{content:"";display:block;height:4px;margin-top:-1px;position:relative;background:var(--flag)}
 .shell-top{position:static}
-.ticker{display:flex;align-items:stretch;background:#0B2318;color:#D5DBE0;border-bottom:1px solid #1A3A2A;font-size:13px;height:34px;overflow:hidden}
+.ticker{display:flex;align-items:stretch;background:#0B2318;color:#D5DBE0;font-size:13px;height:34px;overflow:hidden}
 body:not(.dash-on) .ticker{display:none}
 .tk-live{display:flex;align-items:center;gap:7px;padding:0 12px 0 16px;background:var(--red);color:#fff;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .tk-live .dot{background:#fff;width:7px;height:7px;animation:pulse-w 1.8s infinite}
