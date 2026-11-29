@@ -483,6 +483,16 @@ a.tk-item:hover .tk-t{text-decoration:underline}
 .dict-sn i{color:var(--green-2)}
 .dict-or{font-size:12.5px;color:var(--fg2)}.dict-or b{letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-right:6px}
 @media (max-width:640px){.dict{padding:16px}.dict-hw{font-size:34px}.dict-sn{font-size:14px}}
+.rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.rep-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.rep-card h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:21px;margin:0}
+.rep-card .tot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px;color:var(--fg2)}.rep-card .tot b{display:block;font-size:18px;color:var(--fg)}
+.rep-card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.rep-card .acts a{text-decoration:none;text-align:center}
+.ar-filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end;margin-bottom:12px}
+.ar-filters .field{margin:0}.ar-filters input,.ar-filters select{width:100%}
+.ar-sha{font-family:var(--mono,ui-monospace,monospace);font-size:11.5px;color:var(--fg2)}
+#ar-table td{vertical-align:top}#ar-table .ar-acts a{text-decoration:none;color:var(--fg)}#ar-table .ar-acts{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:760px){.ar-filters{grid-template-columns:1fr 1fr}.ar-filters .field:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -581,6 +591,8 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     <span class="tab-sep" data-p="watch" aria-hidden="true">Desk</span>
     <button role="tab" data-d="verify" data-p="watch" data-g="desk" aria-selected="false">Verification desk <span id="q-badge"></span></button>
     <button role="tab" data-d="register" data-p="watch" data-g="desk" aria-selected="false">Register gaps</button>
+    <button role="tab" data-d="reports" data-p="watch" data-g="desk" aria-selected="false">Reports</button>
+    <button role="tab" data-d="archive" data-p="watch" data-g="desk" aria-selected="false" id="tab-archive" hidden>Evidence archive</button>
   </div>
 
   <div class="dash-body">
@@ -835,6 +847,34 @@ a.tk-item:hover .tk-t{text-decoration:underline}
       </div>
     </div>
     <div class="xw" data-xw="results"></div>
+  </section>
+  <section id="d-reports" role="tabpanel" hidden>
+    <div class="panel" style="margin-bottom:16px">
+      <span class="kicker">Reports</span>
+      <h2>Weekly bulletins, monthly and quarterly briefs</h2>
+      <p class="muted" style="max-width:820px;margin:6px 0 0">Built automatically: the weekly bulletin every Monday morning (with a card to share on WhatsApp and social media), and the monthly and quarterly briefs on the 1st, from the news history, fact-checks, flagged posts, the pipeline indices and the evidence archive. The public brief is for everyone; the referral annex and evidence dossier are for editors and the institutions they are sent to.</p>
+    </div>
+    <div class="rep-grid" id="rep-list"><p class="muted">Loading reports…</p></div>
+  </section>
+  <section id="d-archive" role="tabpanel" hidden>
+    <div class="panel" style="margin-bottom:16px">
+      <div class="panel-head"><div><span class="kicker">Editors only</span><h2>Evidence archive</h2>
+        <span class="muted" style="font-size:13px">Everything the watch has flagged, captured as published, fingerprinted (SHA-256), chained and mirrored to the Wayback Machine. Nothing here can be edited or deleted. Only editors can see this page.</span></div>
+        <button class="ghost" id="ar-verify" type="button">Check the chain</button></div>
+      <div class="kpis" id="ar-kpis" style="grid-template-columns:repeat(4,1fr)"></div>
+      <p id="ar-chain" class="muted" style="font-size:13px;margin:8px 0 0"></p>
+    </div>
+    <div class="panel">
+      <form class="ar-filters" id="ar-form">
+        <label class="field"><span class="kicker">Search</span><input id="ar-q" placeholder="Words in the title, link, account or post number"></label>
+        <label class="field"><span class="kicker">Type</span><select id="ar-kind"><option value="">All</option><option value="x">X posts</option><option value="radar">News</option><option value="gazette">IEBC notices</option><option value="source">Baseline and library sources</option><option value="manual">Reported links</option></select></label>
+        <label class="field"><span class="kicker">From</span><input type="date" id="ar-from"></label>
+        <label class="field"><span class="kicker">To</span><input type="date" id="ar-to"></label>
+        <button class="primary" type="submit">Search</button>
+      </form>
+      <div class="tbl-wrap"><table class="con-tbl" id="ar-table"></table></div>
+      <div id="ar-more" style="margin-top:10px"></div>
+    </div>
   </section>
   <section id="d-baseline" role="tabpanel" hidden>
     <div class="panel" style="margin-bottom:16px">
@@ -1508,6 +1548,75 @@ $$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button
 
 
 
+/* ---------- reports + evidence archive (editors) ---------- */
+let SBC=null,EDITOR=false;
+const sbConf=async()=>SBC||(SBC=await fetch("config.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null));
+const userTok=()=>{const m=document.cookie.match(/(?:^|; )tl_at=([^;]+)/);return m?decodeURIComponent(m[1]):null;};
+async function sbUser(path,opt={}){const c=await sbConf(),t=userTok();if(!c||!t)throw new Error("not signed in");
+  const r=await fetch(c.supabaseUrl+path,Object.assign({},opt,{headers:Object.assign({apikey:c.supabaseAnonKey,Authorization:"Bearer "+t,"Content-Type":"application/json"},opt.headers||{})}));
+  if(!r.ok)throw new Error(r.status+" "+(await r.text()).slice(0,120));return r;}
+async function checkEditor(){try{const r=await sbUser("/rest/v1/rpc/is_editor",{method:"POST",body:"{}"});EDITOR=(await r.json())===true;}catch(e){EDITOR=false;}
+  $("#tab-archive").hidden=!EDITOR;if(dTab==="reports")renderReports();if(dTab==="archive"&&EDITOR){archiveKpis();loadArchive(false);}}
+async function signed(path){const c=await sbConf();const r=await sbUser("/storage/v1/object/sign/evidence/"+path.split("/").map(encodeURIComponent).join("/"),{method:"POST",body:JSON.stringify({expiresIn:900})});
+  const j=await r.json();return c.supabaseUrl+"/storage/v1"+(j.signedURL||j.signedUrl);}
+async function openSigned(path){const w=window.open("about:blank","_blank");try{const u=await signed(path);if(w){w.opener=null;w.location=u;}else location.href=u;}catch(e){if(w)w.close();toast("Couldn't open it: "+e.message);}}
+let REPS=null;
+async function renderReports(){
+  if(!REPS)REPS=await fetch("data/reports/index.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]).catch(()=>[]);
+  $("#rep-list").innerHTML=REPS.length?REPS.map(r=>r.kind==="weekly"?`<article class="rep-card"><span class="kicker">Weekly bulletin${r.partial?" · to date":""}</span><h3>${esc(r.label)}</h3>
+    ${r.image?`<a href="${esc(r.url)}" target="_blank" rel="noopener"><img src="${esc(r.image)}" alt="Social card for the bulletin, ${esc(r.label)}" loading="lazy" style="width:100%;border-radius:10px;border:1px solid var(--line)"></a>`:""}
+    <div class="acts"><a class="primary" href="${esc(r.url)}" target="_blank" rel="noopener">Open the bulletin ↗</a>${r.image?`<a class="ghost" href="${esc(r.image)}" download>Download the card</a>`:""}</div></article>`:`<article class="rep-card"><span class="kicker">${r.kind==="quarterly"?"Quarterly brief":"Monthly brief"}${r.partial?" · to date":""}</span><h3>${esc(r.label.replace(" (to date)",""))}</h3>
+    <div class="tot"><span><b>${r.totals.news}</b>news reports</span><span><b>${r.totals.flagged_posts}</b>flagged posts</span><span><b>${r.totals.fact_checks}</b>fact-checks</span><span><b>${r.totals.preserved}</b>preserved</span></div>
+    <div class="acts"><a class="primary" href="${esc(r.url)}" target="_blank" rel="noopener">Open the brief ↗</a>${EDITOR?`<button class="ghost" type="button" data-sig="reports/${esc(r.id)}/referrals.html">Referral annex</button><button class="ghost" type="button" data-sig="reports/${esc(r.id)}/dossier.html">Evidence dossier</button>`:""}</div></article>`).join("")
+    :'<p class="muted">No reports yet. The first is built on the 1st of next month.</p>';
+  $$("#rep-list [data-sig]").forEach(b=>b.onclick=()=>openSigned(b.dataset.sig));}
+const AR={offset:0,rows:[],total:0,mirrors:{}};const KIND={x:"X post",radar:"News",gazette:"IEBC notice",source:"Source",manual:"Reported link"};
+function arQuery(){const q=$("#ar-q").value.replace(/[^\p{L}\p{N} @._-]/gu," ").trim(),k=$("#ar-kind").value,f=$("#ar-from").value,t=$("#ar-to").value;
+  let p="select=seq,kind,ref,url,method,content_sha256,bytes,storage_path,meta,captured_at,row_hash&order=seq.desc";
+  if(k)p+="&kind=eq."+k;if(f)p+="&captured_at=gte."+f;if(t)p+="&captured_at=lt."+new Date(Date.parse(t)+864e5).toISOString().slice(0,10);
+  if(q){const w=encodeURIComponent("*"+q+"*");p+=`&or=(url.ilike.${w},ref.ilike.${w},meta->>title.ilike.${w},meta->>author.ilike.${w},meta->>outlet.ilike.${w})`;}
+  return p;}
+async function loadArchive(more){if(!EDITOR)return;if(!more){AR.offset=0;AR.rows=[];}
+  try{const r=await sbUser(`/rest/v1/evidence_items?${arQuery()}&limit=50&offset=${AR.offset}`,{headers:{Prefer:"count=exact"}});
+    const rows=await r.json();AR.total=+((r.headers.get("content-range")||"/0").split("/")[1])||rows.length;AR.rows.push(...rows);AR.offset+=rows.length;
+    if(rows.length){const ms=await (await sbUser(`/rest/v1/evidence_mirrors?select=evidence_seq,mirror_url&evidence_seq=in.(${rows.map(x=>x.seq).join(",")})`)).json();ms.forEach(m=>AR.mirrors[m.evidence_seq]=m.mirror_url);}
+    renderArchive();}catch(e){$("#ar-table").innerHTML=`<tbody><tr><td class="muted">Couldn't load the archive (${esc(e.message)}).</td></tr></tbody>`;}}
+async function archiveKpis(){try{const n=async q=>{const r=await sbUser(`/rest/v1/evidence_items?select=seq${q}&limit=1`,{headers:{Prefer:"count=exact"}});return +((r.headers.get("content-range")||"/0").split("/")[1])||0;};
+  const [all,x,news,wk]=await Promise.all([n(""),n("&kind=eq.x"),n("&kind=eq.radar"),n("&captured_at=gte."+new Date(Date.now()-7*864e5).toISOString())]);
+  $("#ar-kpis").innerHTML=[["Items preserved",all],["X posts",x],["News articles",news],["Added in the last 7 days",wk]].map(([l,v])=>`<div class="kpi"><span class="kicker">${l}</span><b>${v.toLocaleString()}</b></div>`).join("");}catch(e){}}
+function itemTitle(x){const m=x.meta||{};return m.title||(m.author?"@"+m.author:"")||x.ref;}
+function renderArchive(){
+  $("#ar-table").innerHTML=AR.rows.length?`<thead><tr><th>No.</th><th>Item</th><th class="hide-s">Captured (UTC)</th><th class="hide-s">Fingerprint</th><th></th></tr></thead><tbody>${AR.rows.map(x=>`<tr>
+    <td><b>${x.seq}</b><br><span class="muted" style="font-size:11px">${esc(KIND[x.kind]||x.kind)}</span></td>
+    <td class="wrap-any"><b>${esc(itemTitle(x))}</b><br><a href="${esc(x.url)}" target="_blank" rel="noopener nofollow" style="font-size:12px">${esc(x.url.length>80?x.url.slice(0,80)+"…":x.url)}</a>${x.method==="wayback-copy"?'<br><span class="st" style="background:#FFF1CC;color:#7a5200">Taken from the Wayback copy</span>':""}</td>
+    <td class="hide-s" style="font-size:12.5px">${esc(x.captured_at.slice(0,19).replace("T"," "))}</td>
+    <td class="hide-s ar-sha" title="${esc(x.content_sha256)}">${esc(x.content_sha256.slice(0,16))}…</td>
+    <td><div class="ar-acts">${x.storage_path?`<button class="ghost" type="button" data-open="${esc(x.storage_path)}">File</button>`:""}${AR.mirrors[x.seq]?`<a class="ghost" href="${esc(AR.mirrors[x.seq])}" target="_blank" rel="noopener">Wayback</a>`:""}<button class="ghost" type="button" data-cert="${x.seq}">Certificate</button></div></td></tr>`).join("")}</tbody>`
+    :'<tbody><tr><td class="muted">Nothing matches.</td></tr></tbody>';
+  $("#ar-more").innerHTML=AR.rows.length<AR.total?`<button class="ghost" type="button">Show 50 more (${(AR.total-AR.rows.length).toLocaleString()} left)</button>`:`<span class="muted" style="font-size:12px">${AR.total.toLocaleString()} item${AR.total===1?"":"s"}</span>`;
+  const mb=$("#ar-more button");if(mb)mb.onclick=()=>loadArchive(true);
+  $$("#ar-table [data-open]").forEach(b=>b.onclick=()=>openSigned(b.dataset.open));
+  $$("#ar-table [data-cert]").forEach(b=>b.onclick=()=>certificate(AR.rows.find(x=>x.seq===+b.dataset.cert)));}
+function certificate(x){const w=AR.mirrors[x.seq],m=x.meta||{};const desc=x.kind==="x"?`the publicly available record of X post ${x.ref}, retrieved from X's oEmbed and syndication services`:x.method==="wayback-copy"?`the Internet Archive's snapshot of ${x.url}`:`the page or document published at ${x.url}`;
+  const h=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>Certificate · evidence item ${x.seq}</title><style>body{font:15px/1.6 Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;color:#111}h1{font-size:20px}ol li{margin:8px 0}.m{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}.f{border:1px dashed #999;padding:2px 6px}@media print{button{display:none}}</style></head><body>
+  <button onclick="print()">Print or save as PDF</button>
+  <h1>Certificate under section 106B(4) of the Evidence Act (Cap. 80)</h1>
+  <p>I, <span class="f">[full name]</span>, <span class="f">[position]</span> of Community Media Trust, <span class="f">[address]</span>, certify as follows.</p><ol>
+  <li>I am responsible for the operation of the theluthi evidence archive, the system that produced the electronic record described below.</li>
+  <li>The record is ${desc.replace(/&/g,"&amp;").replace(/</g,"&lt;")}${m.title?` ("${String(m.title).replace(/</g,"&lt;")}")`:""}. It was captured automatically on <b>${x.captured_at.slice(0,19).replace("T"," ")} UTC</b> and stored as file <span class="m">${x.storage_path||"—"}</span>, whose SHA-256 fingerprint is <span class="m">${x.content_sha256}</span>. It is entry <b>${x.seq}</b> in the archive, with chain hash <span class="m">${x.row_hash}</span>.</li>
+  <li>The record was produced by an automated process run on GitHub Actions servers, which retrieved the content over the internet and stored it unaltered in a Supabase database and storage bucket (hosted by Supabase Inc.). The database rejects any change or deletion of archived entries, and links each entry to the one before it by a cryptographic hash.</li>
+  <li>Throughout the material period the system was operating properly. On <span class="f">[date]</span> I re-ran the archive's integrity check, which confirmed the entry and the chain were unaltered, and re-computed the file's SHA-256 fingerprint, which matched.</li>
+  ${w?`<li>An independent copy is held by the Internet Archive at <span class="m">${w}</span>.</li>`:""}
+  <li>The attached printout or file is a true reproduction of the record.</li></ol>
+  <p>To the best of my knowledge and belief, the above is true.</p><p>Signed: ____________________ &nbsp; Date: ______________</p>
+  <p style="font-size:12px;color:#555">Prepared from the theluthi evidence archive. Have an advocate review it for the specific case before relying on it.</p></body></html>`;
+  const u=URL.createObjectURL(new Blob([h],{type:"text/html"}));window.open(u,"_blank");setTimeout(()=>URL.revokeObjectURL(u),60e3);}
+$("#ar-form").onsubmit=e=>{e.preventDefault();loadArchive(false);};
+$("#ar-verify").onclick=async()=>{$("#ar-chain").textContent="Checking every item…";try{const v=await (await sbUser("/rest/v1/rpc/evidence_verify_editor",{method:"POST",body:"{}"})).json();
+  const bad=v.filter(r=>!r.ok);$("#ar-chain").innerHTML=bad.length?`<b style="color:var(--red)">Chain broken at item${bad.length>1?"s":""} ${bad.slice(0,10).map(r=>r.seq).join(", ")}.</b> Tell the archive owner at once.`:`<b style="color:var(--green-2)">All ${v.length.toLocaleString()} items verified</b> at ${new Date().toLocaleString("en-GB")}: nothing has been changed or removed.`;}catch(e){$("#ar-chain").textContent="Check failed: "+e.message;}};
+$$('.dtabs button[data-d="reports"],.dtabs button[data-d="archive"]').forEach(b=>b.addEventListener("click",()=>{if(b.dataset.d==="reports")renderReports();else{archiveKpis();if(!AR.rows.length)loadArchive(false);}}));
+checkEditor();
+
 /* ---------- county pickers (alongside the maps) ---------- */
 const CPICK=[["cp-inc",()=>selCounty,v=>{selCounty=v;renderDash();},"county-panel","Select a county to see its reports."],["cp-w",()=>wSel,v=>{wSel=v;renderWomen();},"wpanel","Select a county to see its estimate, range and source."],["cp-p",()=>pSel,v=>{pSel=v;renderStations();},"ppanel","Select a county to see its constituencies."]];
 const CTY_OPTS='<option value="">All counties</option>'+Object.keys(KENYA.paths).sort().map(c=>`<option>${esc(c)}</option>`).join("");
@@ -1685,7 +1794,7 @@ function syncMnav(){const b=$(`.dtabs button[data-d="${dTab}"]`);const key=b&&b.
   $$("#mnav button").forEach(m=>m.setAttribute("aria-current",m.dataset.m===key?"page":"false"));
   const h="#"+prod+"/"+dTab;if(!$("#view-dash").hidden&&location.hash!==h)history.replaceState(null,"",h);}
 function openSheet(g){$("#sheet-t").textContent="Desk";
-  $("#sheet-list").innerHTML=$$(`.dtabs button[data-g="${g}"]`).map(b=>`<button type="button" role="tab" data-to="${b.dataset.d}" aria-selected="${b.dataset.d===dTab}">${esc(b.textContent.trim())}</button>`).join("");
+  $("#sheet-list").innerHTML=$$(`.dtabs button[data-g="${g}"]:not([hidden])`).map(b=>`<button type="button" role="tab" data-to="${b.dataset.d}" aria-selected="${b.dataset.d===dTab}">${esc(b.textContent.trim())}</button>`).join("");
   $$("#sheet-list [data-to]").forEach(x=>x.onclick=()=>{closeSheet();goLayer(x.dataset.to);});
   $("#sheet").hidden=false;$("#sheet-list button").focus();}
 function closeSheet(){$("#sheet").hidden=true;}

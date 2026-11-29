@@ -1,0 +1,131 @@
+{
+ "note": "False election claims checked by independent fact-checkers. Keep in step with NARRATIVES and NARR_SW in index.html (tests/test_reports.py checks).",
+ "items": [
+  {
+   "id": "N-2026-07",
+   "verdict": "FALSE",
+   "date": "Jul 2026",
+   "claim": "The Standard praised IEBC's handling of the Ol Kalou by-election as a 'masterclass' that restores trust for 2027.",
+   "debunk": "The Standard never published the article. Identical screenshots posted at the same time by the same cluster of accounts point to a coordinated campaign using fake media branding.",
+   "by": "Africa Check",
+   "url": "https://africacheck.org/fact-checks/meta-programme-fact-checks/no-article-praising-kenyas-electoral-commission-over-ol",
+   "where": "Facebook and X screenshots",
+   "sw": {
+    "claim": "Gazeti la Standard lilisifu jinsi IEBC ilivyoendesha uchaguzi mdogo wa Ol Kalou kuwa 'darasa la ustadi' linalorejesha imani kwa 2027.",
+    "debunk": "Standard haikuchapisha makala hiyo. Picha zinazofanana zilizochapishwa wakati mmoja na kundi moja la akaunti zinaonyesha kampeni iliyoratibiwa inayotumia nembo bandia za vyombo vya habari."
+   }
+  },
+  {
+   "id": "N-2026-04",
+   "verdict": "FALSE",
+   "date": "Apr 2026",
+   "claim": "IEBC chair Erastus Ethekon hinted that President William Ruto will win the 2027 election.",
+   "debunk": "The quote is made up. It came from Facebook pages known for posting fabricated quotes.",
+   "by": "Africa Check",
+   "url": "https://allafrica.com/stories/202604090349.html",
+   "where": "Facebook graphics",
+   "sw": {
+    "claim": "Mwenyekiti wa IEBC Erastus Ethekon alidokeza kuwa Rais William Ruto atashinda uchaguzi wa 2027.",
+    "debunk": "Nukuu hiyo ni ya kubuni. Ilitoka kwa kurasa za Facebook zinazojulikana kwa kuchapisha nukuu za uongo."
+   }
+  },
+  {
+   "id": "N-2026-01",
+   "verdict": "FALSE",
+   "date": "2026",
+   "claim": "IEBC chair Erastus Ethekon has resigned.",
+   "debunk": "IEBC labelled the posts fake; Ethekon remains chair.",
+   "by": "Africa Check",
+   "url": "https://africacheck.org/fact-checks/meta-programme-fact-checks/ignore-claims-kenyas-electoral-commission-chair-has-resigned",
+   "where": "Social media posts with his photo",
+   "sw": {
+    "claim": "Mwenyekiti wa IEBC Erastus Ethekon amejiuzulu.",
+    "debunk": "IEBC ilisema machapisho hayo ni bandia; Ethekon bado ni mwenyekiti."
+   }
+  },
+  {
+   "id": "N-2025-12",
+   "verdict": "FALSE",
+   "date": "Dec 2025",
+   "claim": "Former President Uhuru Kenyatta told Kenyans that electing William Ruto in 2022 was a mistake.",
+   "debunk": "The video joins real footage of Kenyatta with audio made by artificial intelligence. He never made the remark.",
+   "by": "Africa Check",
+   "url": "https://allafrica.com/stories/202512040301.html",
+   "where": "Video on social media",
+   "sw": {
+    "claim": "Rais mstaafu Uhuru Kenyatta aliwaambia Wakenya kuwa kumchagua William Ruto mwaka 2022 lilikuwa kosa.",
+    "debunk": "Video hiyo inaunganisha picha halisi za Kenyatta na sauti iliyotengenezwa kwa akili bandia (AI). Hakusema maneno hayo."
+   }
+  },
+  {
+   "id": "N-2025-07",
+   "verdict": "FALSE",
+   "date": "Jul 2025",
+   "claim": "IEBC will delete 2 million ghost voters from the register before 2027.",
+   "debunk": "The graphic is fake. IEBC made no such announcement.",
+   "by": "Africa Check",
+   "url": "https://allafrica.com/stories/202507310197.html",
+   "where": "Graphic shared on social media",
+   "sw": {
+    "claim": "IEBC itafuta wapiga kura hewa milioni 2 kwenye daftari kabla ya 2027.",
+    "debunk": "Picha hiyo ni bandia. IEBC haikutoa tangazo kama hilo."
+   }
+  },
+  {
+   "id": "N-2022-08c",
+   "verdict": "FALSE",
+   "date": "Aug 2022",
+   "claim": "ICT Cabinet Secretary Joe Mucheru congratulated William Ruto on winning before IEBC declared the result.",
+   "debunk": "The screenshot was fabricated from photos on Ruto's own Facebook page; Mucheru called it fake. IEBC declared the result on 15 August 2022.",
+   "by": "Business Today with PesaCheck",
+   "url": "https://businesstoday.co.ke/?p=108802",
+   "where": "Facebook screenshot",
+   "sw": {
+    "claim": "Waziri wa TEHAMA Joe Mucheru alimpongeza William Ruto kwa ushindi kabla IEBC haijatangaza matokeo.",
+    "debunk": "Picha hiyo ilitengenezwa kutokana na picha za ukurasa wa Facebook wa Ruto mwenyewe; Mucheru alisema ni bandia. IEBC ilitangaza matokeo tarehe 15 Agosti 2022."
+   }
+  },
+  {
+   "id": "N-2022-08b",
+   "verdict": "FALSE",
+   "date": "Aug 2022",
+   "claim": "Standard Group and Royal Media Services issued a joint statement declaring Raila Odinga the winner.",
+   "debunk": "Both media houses disowned the statement. Their portals showed provisional tallies while IEBC was still verifying results at Bomas.",
+   "by": "Business Today with PesaCheck",
+   "url": "https://businesstoday.co.ke/fake-standard-group-royal-media-did-not-issue-statement-declaring-presidential-results",
+   "where": "Statement shared online",
+   "sw": {
+    "claim": "Standard Group na Royal Media Services zilitoa taarifa ya pamoja ikimtangaza Raila Odinga mshindi.",
+    "debunk": "Vyombo vyote viwili vilikana taarifa hiyo. Tovuti zao zilionyesha matokeo ya muda huku IEBC ikiendelea kuhakiki matokeo Bomas."
+   }
+  },
+  {
+   "id": "N-2022-08a",
+   "verdict": "FALSE",
+   "date": "Aug 2022",
+   "claim": "An account calling itself IEBC's tallying centre is publishing the official presidential results.",
+   "debunk": "The account (@IEBC2022RESULTS) was an impostor and its tallies were false. IEBC confirmed it was fake; official results came only from IEBC's verified channels and the declared forms.",
+   "by": "AFP Fact Check",
+   "url": "https://www.amnestykenya.org/yahoo-news-fake-election-results-flood-social-media-in-kenya/",
+   "where": "Twitter, then WhatsApp screenshots",
+   "sw": {
+    "claim": "Akaunti inayojiita kituo cha kujumlisha kura cha IEBC inachapisha matokeo rasmi ya urais.",
+    "debunk": "Akaunti hiyo (@IEBC2022RESULTS) ilikuwa ya kujifanya na matokeo yake yalikuwa ya uongo. IEBC ilithibitisha ni bandia; matokeo rasmi yalitoka tu kupitia njia rasmi za IEBC na fomu zilizotangazwa."
+   }
+  },
+  {
+   "id": "N-2022-04",
+   "verdict": "FALSE",
+   "date": "Apr 2022",
+   "claim": "Photos of a crash prove UDA printed extra ballot papers to rig its party nominations.",
+   "debunk": "The photos were taken in the United States and have nothing to do with UDA's 14 April 2022 nominations.",
+   "by": "Africa Check",
+   "url": "https://africacheck.org/fact-checks/meta-programme-fact-checks/proof-vote-rigging-kenyas-uda-party-nominations-no-photos",
+   "where": "Facebook posts",
+   "sw": {
+    "claim": "Picha za ajali zinathibitisha kuwa UDA ilichapisha karatasi za ziada za kura ili kuiba kura za mchujo wa chama.",
+    "debunk": "Picha hizo zilipigwa Marekani na hazihusiani na mchujo wa UDA wa tarehe 14 Aprili 2022."
+   }
+  }
+ ]
+}
