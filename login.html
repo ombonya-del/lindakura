@@ -9,8 +9,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="theluthi">
-<title>Sign in · theluthi</title>
+<meta name="apple-mobile-web-app-title" content="the·lu·thi">
+<title>Sign in · the·lu·thi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
@@ -48,7 +48,7 @@ button:disabled{opacity:.5;cursor:wait}
   <div class="box">
     <span class="k">Invite-only preview</span>
     <h1 id="h">Sign in</h1>
-    <p id="lead">theluthi is open to invited partners while it is in development. Enter the email address your invitation was sent to and we'll email you a sign-in link.</p>
+    <p id="lead">the·lu·thi is open to invited partners while it is in development. Enter the email address your invitation was sent to and we'll email you a sign-in link.</p>
     <form id="f" novalidate>
       <label for="email">Email address</label>
       <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
@@ -80,7 +80,7 @@ async function start(){
   if(h.get("access_token")){
     setSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:h.get("expires_in")});
     history.replaceState(null,"",location.pathname);
-    $("#h").textContent=h.get("type")==="invite"?"Welcome to theluthi":"Signed in";$("#f").hidden=true;$("#lead").textContent="Opening the platform…";go();return;
+    $("#h").textContent=h.get("type")==="invite"?"Welcome to the·lu·thi":"Signed in";$("#f").hidden=true;$("#lead").textContent="Opening the platform…";go();return;
   }
   const rt=localStorage.getItem("tl_rt");
   if(rt){try{const c=await cfg();const r=await fetch(c.supabaseUrl+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:c.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:rt})});
