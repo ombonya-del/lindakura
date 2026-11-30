@@ -1079,5 +1079,553 @@
   "sha256": "36301d82c12abacb7b9634b79052ad51749e0493ba65a8a9881cd1551d9d0318",
   "type": "other",
   "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/D2qQlC7cXp.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:17:24+00:00",
+  "sha256": "cdcb28effdf8663f6eb9475d881312128a835059822afa202952c7ac289627a9",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/bs3rjFVi5D.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:17:32+00:00",
+  "sha256": "339cc1b37474abba4df6853ab3b27e36adceffa237cca74b47318c3179a2dee7",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/dUYiVMH7yX.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:17:37+00:00",
+  "sha256": "9e9841458886826692ea8bd4f1fee786bf8f328b36b7445a24773235180a2474",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/s8Cy7VYbY3.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:17:40+00:00",
+  "sha256": "0d3519e0e7f7b219e79a3efe3011185f90b635d0ddf02ee79ba0a68f5ebe4c39",
+  "type": "tallying_centres",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/7kmCuv5KvY.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:17:47+00:00",
+  "sha256": "f902d7d9738155840a433f6c323883e9d8832baa71456a0a7c9267d1faa73d89",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/kYL2KX9kkC.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:17:51+00:00",
+  "sha256": "754542117d386ab7f1de54685ca113f132759feb599cc664a0623d4a223693c4",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Cdw8PsZXVr.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:17:56+00:00",
+  "sha256": "4840f6357e0f6f79a611b1655f4109f51fd3005e03a5181480bb02efa7433152",
+  "type": "other",
+  "title": "SECTION IV - TENDERING FORMS"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/odOeXtuncc.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:18:07+00:00",
+  "sha256": "9bc61064ca87fea85647cff74efd91a5668881c75a3f17e5d3b168514f276b1d",
+  "type": "registration_centres",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/0iF4vEvxpW.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:18:11+00:00",
+  "sha256": "e995bf9d72ecc87b4bc086c4d78223d3bae91a2748dc541b8ef12740d5c900a5",
+  "type": "registration_centres",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/IXVgseFeDg.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:18:16+00:00",
+  "sha256": "30aae9652929c22dc065b9fb327f2f0141ccf6cdc27f496728cd019ea6548d94",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/FkLpdkYC4W.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:18:20+00:00",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='www.iebc.or.ke', port=443): Read timed out. (read timeout=30)",
+  "attempt": 1
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/msRDIatKDV.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:18:53+00:00",
+  "sha256": "50130efdb79daba14fd505feed8f4a7565ad05b37a3b2b3e2585d94c517a2962",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Y3u7Lexold.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:18:59+00:00",
+  "sha256": "cf73dea36d1b664b12775c9e01ac5434ae4dd19a122aa6f54e00eadb5cf61958",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/jVMaWjAMiX.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:05+00:00",
+  "sha256": "2effeedac02ac8aafecec584d5ac135343a1a084d494b0363ef866abaa8ce8db",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/O7eG5l5L3H.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:11+00:00",
+  "sha256": "69df962b3f52149533ea97f3df0191a130af7996485634b373d67ea0638c146d",
+  "type": "register",
+  "title": "VOTER REGISTRATION INFORMATION IN DIASPORA"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/J3UBXCblQ6.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:25+00:00",
+  "sha256": "38ff89d84b1eef7f94a0b19f9b4e1a4d6b372ef0158fbe629b928df3a508fa3e",
+  "type": "other",
+  "title": "PRESS STATEMENT BY IEBC ON 2022 GENERAL ELECTIONS, ON 7TH JANUARY"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Fdbsp4sPBO.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:31+00:00",
+  "sha256": "31287063957dbdab21aaab79139f913653ec6afcace34f270e3ad93d70109572",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/NaBP0i3311.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:34+00:00",
+  "sha256": "d9344d82fa5d1e42be636a405f15c816903d1e74b0d91287c4e6134c94d48d79",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/CkUlb5sNwg.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:40+00:00",
+  "sha256": "f537b45be1629eaa3b2eeec97db55aba0664bf5199e530e84930a61530d0b6f5",
+  "type": "other",
+  "title": "PUBLIC AUCTION"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/tQSTcHdl5m.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:42+00:00",
+  "sha256": "85092cf7ac426cfd733f48d5008eef45272604e6e7435711ea52d91fc308519f",
+  "type": "other",
+  "title": "PUBLIC AUCTION"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/XUIXUpNg6L.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:45+00:00",
+  "sha256": "822a8c86094adbf7d46e255e5d26fc0a0f6e954c4e39b7980172445c91ebd08a",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Mah1h7U9df.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:50+00:00",
+  "sha256": "11960a6570c490475a9bf6fc816151480d2f9ec0d360bde30065359c51d390de",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/E73scSYPvJ.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:54+00:00",
+  "sha256": "e75b694e3700df36d841aea4abab010de2bc2e52423941634c4f5065ea476b73",
+  "type": "other",
+  "title": "PRESSRELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/MvJC7lp4iW.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:56+00:00",
+  "sha256": "d82cc42d38f96ba49312214218a4b122c273b22dfd7c1fd0c1bf089a9fce68e2",
+  "type": "other",
+  "title": "PRESSRELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/b2U0EkwWj7.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:19:59+00:00",
+  "sha256": "42fadf08baa5fd6fd722135eecd8ee3871c8e4310626ee81adbfa96adb5b0f64",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/3qjp0PLiSU.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:20:02+00:00",
+  "sha256": "33af8cbb8013b0964a19326d57bf3f61d34d23f7a21b7f43c32d781345e0fcf7",
+  "type": "registration_centres",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/B6vjHXQKXi.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:20:04+00:00",
+  "sha256": "e836dc484494867ef5148ce279895c82ab6af568cd6a1d57ec8baa2b543865ca",
+  "type": "other",
+  "title": "ECVR data as at th November, 2021"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/sADSPdMbG2.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:20:08+00:00",
+  "sha256": "f44629dacb7fc27e6a5cff2858715214575d280ee5e954587eee2354d76bc4b3",
+  "type": "other",
+  "title": "ECVR data as at th November, 2021"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/mW1pZ9foQD.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:20:13+00:00",
+  "sha256": "81fecfd321f831c48c1b611b4f2c891730ead4aed56ce607e86540b3b4550a80",
+  "type": "polling_stations",
+  "title": "ECVR data as at th November, 2021",
+  "rows": 14,
+  "added": 14,
+  "changed": 0
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/tAdIBafzA8.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:20:32+00:00",
+  "sha256": "cc1761e7b25a3bc7b428a1f13ccb614399852b19f223585816cfc0ceea738b7a",
+  "type": "registration_centres",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/WUyjWJYk7o.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:20:35+00:00",
+  "sha256": "65fe2b11239ad92a46fbb9a41200e6838ab671743df1afaeed85caa48b4ca176",
+  "type": "other",
+  "title": "ECVR data as at nd November, 2021"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/V9jQcq6Dty.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:20:42+00:00",
+  "sha256": "6bd6ec968c36197d2be40b4987cfc75bd428a7a9dccac76bdf32a4b7b5d23f02",
+  "type": "other",
+  "title": "ECVR data as at nd November, 2021"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/BWW1XIpRup.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:20:49+00:00",
+  "sha256": "a8168c26ddb1cdd1da1db5db00d70e2d6a041bccde5d07ef9a821c6ffec0af85",
+  "type": "polling_stations",
+  "title": "ECVR data as at nd November,2021",
+  "rows": 6,
+  "added": 6,
+  "changed": 0
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Xkx2liTzgT.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:21:03+00:00",
+  "sha256": "cb12ede07dd2d3235e416fb17fdcdfddb1fa83150bf73a9709e1b6d07e2419d6",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/IjKw7iXG2S.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:21:06+00:00",
+  "sha256": "45e88f8fb018fc7bd16e4a7e55253b4f1a48963a8b42cfa10f82309c44795e93",
+  "type": "other",
+  "title": "ECVR data as at 24th October, 2021"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/km8jY7vc6u.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:21:10+00:00",
+  "sha256": "8721de0dfe26729da099d2b6e82a0fcd6d55911f5747cc1e775cea85ac981f3e",
+  "type": "other",
+  "title": "ECVR data as at 24th October, 2021"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/ZXvTRl9c8n.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:21:17+00:00",
+  "sha256": "2d26c967909acb0510620616ab3be1a7f60fea395d51206019594c680b76ffce",
+  "type": "polling_stations",
+  "title": "ECVR data as at 24th October, 2021",
+  "rows": 10,
+  "added": 10,
+  "changed": 0
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/rjiPSGeI9G.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:21:33+00:00",
+  "sha256": "f82ff17127e2181a106b8bff24b1bc20ea150afcc283e59b9e6c34e2076adc9e",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/GbhKdxbNs2.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:21:39+00:00",
+  "sha256": "45397c44169bf6b22c58074a4f104e7fdc094637558e2d47e9b62b6f7843eb38",
+  "type": "other",
+  "title": "INDEPENDENT ELECTORAL ANO BOUNDARIES COMMISSION"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/OO1QMzsIXN.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:21:45+00:00",
+  "sha256": "20f20f1e36906fd052a789b73422c686d65e7ebabd05dd3b6e438f1e5b671f0e",
+  "type": "registration_centres",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/fwIry2RTI4.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:21:49+00:00",
+  "sha256": "d2447e520fc101a2578e04004cd2123bf28634ca92cea722e62ec00fc73e583c",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/FgbWiiBs7V.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:21:54+00:00",
+  "sha256": "5348fdc98da5c1cd30fe54d2ffbb92c1a71f3cf33c801ab4cf86bbb465b41884",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/VGvfDzZ1l0.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:00+00:00",
+  "sha256": "c5871d19ecbc1b1d14ae4903bc7abfb8f56c0c3d9295d74a8b8eb7fc07dc9a4e",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/715NXJBBDK.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:05+00:00",
+  "sha256": "9546d082900a162f1653d42f873878af289501ed0b57be5d31865ea9992a7ef7",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/sUv8JmCFDv.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:12+00:00",
+  "sha256": "c21e7e096ab687299a3eb73379afb5dd3d924237656497a55975319e9a4342f1",
+  "type": "register",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/q3IATKtFZP.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:18+00:00",
+  "sha256": "0fed07cba6848d89c0c54b63677c7630893fae605063c62321c3214ee939b3db",
+  "type": "other",
+  "title": "PRESSRELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/kIocpyFqz8.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:24+00:00",
+  "sha256": "f053ddcf098c43bdf415d8862ff4639c8f72d02a264d0eb7e9413b95e0068b5a",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/OQP6Usxcce.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:27+00:00",
+  "sha256": "12b39177723727820c4c2844f1598303eb5cd2185e0924bcbdb79f2e39c4d85f",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/xKYMEm9ihw.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:30+00:00",
+  "sha256": "2e4bfaec8fa41d39bf3f2f06797bb1f87ef44688cd0b63eb54ef74e5e07b6997",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/HRpzDF13FM.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:36+00:00",
+  "sha256": "74c11c079822c2c8ff35324a568d41b1cf2c4a92a9b690fee8d1fb8db4af53c7",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1Br93jYmsa.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:41+00:00",
+  "sha256": "898c6a8fe29a824d8d18518b0bfe7b41f0c074ac1b31156d5ec0368a49b2d15b",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/vFrPqAwgY7.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:48+00:00",
+  "sha256": "f6485c6a3fc6006bdabcb64cd8ef4d67e3eeccf5cd5a3c4a1c89cf59f5235cf9",
+  "type": "other",
+  "title": "REPUBUC OF KENYA"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Bgx7K3GZnJ.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:22:57+00:00",
+  "sha256": "3929e3f414b4f21e626f97f672b24c5e25bb894f077a1106cbb6ae20a6bc1bd6",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/OdDPDWoBde.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:23:00+00:00",
+  "sha256": "f5af20ce440134d1c88688e28c0917e2de5948de2c009e88b7d872e9cceaf4c1",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/JkcR5xZbit.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:23:05+00:00",
+  "sha256": "8663c729f1f7eebae22415ff29cdd1c5ec063a9963a8b5a19032eefcf1e5369b",
+  "type": "register",
+  "title": "INTERIM VERIFIED LIST OF BBI SUPPORTERS"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/VmQvfwuXnU.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:23:11+00:00",
+  "sha256": "b4310590f8b6b6d291c14101e4ea46683dc89907469a60aae8669c70d5ec9031",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Vz71Ff4ELh.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:23:15+00:00",
+  "sha256": "4ba488bca5f632dfb8201fd98ca24ee49dcf11044d7e81a69592077fd37bf339",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/VeCktAzmYy.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:23:19+00:00",
+  "sha256": "323b445b8bdb6351cd33af2e1d4c45b9c600f1745f25da7664346f8b77498b82",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/D85rvHFbXJ.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:23:22+00:00",
+  "sha256": "45a74d341a909ab57c1af84e9b9ce414bb7842b5a7a4c40caa3ccbea063a932a",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/QHhevPC35T.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-11-30T04:23:28+00:00",
+  "sha256": "577219bc8e889c2a36dd0d9af4d03839369c060b382f23446c621946ea9153e5",
+  "type": "other",
+  "title": "PRESS RELEASE"
  }
 ]
