@@ -15,5 +15,21 @@
   },
   "url": "reports/bulletin-2026-W48.html",
   "image": "reports/bulletin-2026-W48.png"
+ },
+ {
+  "id": "2026-11",
+  "label": "November 2026",
+  "kind": "monthly",
+  "from": "2026-11-01",
+  "to": "2026-12-01",
+  "partial": false,
+  "built": "2026-12-01T05:23:13+00:00",
+  "totals": {
+   "news": 95,
+   "flagged_posts": 21,
+   "fact_checks": 0,
+   "preserved": 517
+  },
+  "url": "reports/2026-11.html"
  }
 ]

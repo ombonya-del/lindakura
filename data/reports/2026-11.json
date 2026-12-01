@@ -1,0 +1,30 @@
+{
+ "id": "2026-11",
+ "label": "November 2026",
+ "kind": "monthly",
+ "from": "2026-11-01",
+ "to": "2026-12-01",
+ "partial": false,
+ "built": "2026-12-01T05:23:13+00:00",
+ "findings": [
+  "95 election news reports on our six issues, up from 72 in the previous period. The most reported was violence and intimidation (46).",
+  "Violence and intimidation rose the most: 46 reports, 26 more than the previous period.",
+  "Kisumu was named most often (4 reports); 9 counties were named at least once.",
+  "21 posts were flagged from the ElectionWatch folder, 2 of them for threats, incitement or ethnic mobilisation.",
+  "517 items were preserved in the evidence archive, 77 with an independent Wayback copy; the integrity check passed for all 540 archived items."
+ ],
+ "totals": {
+  "news": 95,
+  "flagged_posts": 21,
+  "fact_checks": 0,
+  "preserved": 517
+ },
+ "by_type": {
+  "intimidation": 46,
+  "results": 28,
+  "disinfo": 3,
+  "registration": 11,
+  "station": 7
+ },
+ "url": "reports/2026-11.html"
+}
