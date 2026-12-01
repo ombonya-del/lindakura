@@ -2163,5 +2163,505 @@
   "sha256": "3d6fde9ae65add9c267d4c1589c17d57215fc16c1076e264f674f0a4a171df4c",
   "type": "results",
   "title": "CHAIRMAN\u2019S ADDRESS ON THE STATE OF PREPAREDNESS IN RESPECT OF THE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1524233813",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:17:26+00:00",
+  "error": "HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524233813",
+  "attempt": 2
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1524221168",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:17:28+00:00",
+  "error": "ReadTimeout: HTTPSConnectionPool(host='www.iebc.or.ke', port=443): Read timed out. (read timeout=30)",
+  "attempt": 2
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1524221090",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:17:59+00:00",
+  "error": "HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524221090",
+  "attempt": 2
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1509384820",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:18:02+00:00",
+  "error": "HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1509384820",
+  "attempt": 2
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/9ApEQgehDL.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:18:03+00:00",
+  "sha256": "b329c083a6f06f4e096f1773c960eb2d968959b5bc5baf34f5ae9e89e29db664",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/gpcVM62mtB.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:18:12+00:00",
+  "sha256": "86661f01f7ad5a7e8e4cd67958dc0c88377c6a0088bffd06e7b32778c837aee6",
+  "type": "tallying_centres",
+  "title": "LEGAL COMPLIANCE TO THE SUPREME COURT JUDGMENT IN PREPARATION FOR"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/qWgsGfYCKO.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:18:15+00:00",
+  "sha256": "b13dece854e476921546ae56eb7eda7b733252fe1c4c24d0a32c18937f8f9380",
+  "type": "register",
+  "title": "NASA IRREDUCIBLE MINIMUMS ON ELECTORAL REFORMS BEFORE THE FRESH PRESIDENTIAL ELECTIONS ARE HELD"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/ntChjsgbm7.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:18:19+00:00",
+  "sha256": "3cf2cfeebcc5c7a122ea60636aa6a764f71927030b3339ebb8942ee56337ce5e",
+  "type": "other",
+  "title": "View / Download"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/IukcNTAE3I.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:20:39+00:00",
+  "sha256": "8ea369fd00488c898767cd7e64f0d5a0ad9d7e31269076a95861c661c3124915",
+  "type": "tallying_centres",
+  "title": "SPEECH BY INDEPENDENT ELECTORAL & BOUNDARIES COMMISSION CHAIRPERSON,"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/sU4KJRE9pE.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:20:43+00:00",
+  "sha256": "6899936154945617fd2aa57d6113936486d5c7c875bbd386447ca3744d39e5a0",
+  "type": "tallying_centres",
+  "title": "Hon. James Orengo, SEN."
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/LRdzb1hAsH.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:20:46+00:00",
+  "sha256": "9d583cb46038aee86bac73d15e38e4966c7ea85d16d1a722b340d072ec37ab8f",
+  "type": "results",
+  "title": "PRESS UPDATE 2:"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/A07Qy3BbE5.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:20:49+00:00",
+  "sha256": "fa9900a8f9f55b8c76971752b39c505b2d52137017ccb1f93eb95af1ead43dc6",
+  "type": "other",
+  "title": "FIRST PRESS UPDATE ON KENYA ELECTIONS AT THE NATIONAL TALLYING CENTER ON"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/FZR8U9JXWP.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:20:52+00:00",
+  "sha256": "695b6208b7adf014aacb455839424b0f6e2f19dbf9b5185fb34eada7c2e12da2",
+  "type": "results",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/E9aCwKB0rO.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:20:55+00:00",
+  "sha256": "0c495e4162a42b613923695d69704fe57ab9f5b32eaf65ad5e11419a94cff446",
+  "type": "register",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/HFjpqZdSWx.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:20:59+00:00",
+  "sha256": "f6bcfa86d196507e9fbac231d2dd4888cb59a915cfc1060994607b87a466920a",
+  "type": "other",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/10bDVn6k9m.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:02+00:00",
+  "sha256": "b5f4cfca0a53a3a4d1e99254b55236cb23b41d01626ffdc7f06284dc76930adb",
+  "type": "other",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/nj5y4LWlIP.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:06+00:00",
+  "sha256": "81be5ba23aab976d1912a76225120c6da02f11e7ed93df4fec54f4e6815a4b54",
+  "type": "other",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Ijl6sTKSve.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:11+00:00",
+  "sha256": "656770ab3b9756198cb125452886ca602b903a93d011a8f5a386700bcfbe7260",
+  "type": "register",
+  "title": "UPDATE ON ELECTIONS PREPAREDNESS"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/GhisyOlgNl.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:15+00:00",
+  "sha256": "dd5738baf8f7b559e4b0765c5a4fcf59446722a5af4313837644643e215ea4e2",
+  "type": "register",
+  "title": "PRESS RELEASE ON THE REGISTER OF VOTERS"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/XaOdS3fXgF.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:18+00:00",
+  "sha256": "ce60c8b09a1e2371b2931942680b78b363d36d483d5962c721dcecb77dac1ad5",
+  "type": "register",
+  "title": "PRESS STATEMENT ON THE CERTIFICATION OF THE REGISTER OF VOTERS"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/nc2PcMvKd3.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:20+00:00",
+  "sha256": "ac8d23324e43b37853fdec1707b3e3e135cb07f1d727234976727967a0d5c2c5",
+  "type": "register",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Kps2HfImE3.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:23+00:00",
+  "sha256": "9bb856dd4c02d9395b90522de5f12bb6e7989ca4b23c0eb2bae56b9a61dc354c",
+  "type": "register",
+  "title": "Media Release"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/3DWsJliNOk.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:28+00:00",
+  "sha256": "4f013c6f6ef99acc967bcbf6f0a922cbbacec701b15266f78a4c3f3e88b480d3",
+  "type": "other",
+  "title": "RECONSTITUTION OF PROCUREMENT DEPARTMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/IuV8lFvTpj.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:30+00:00",
+  "sha256": "1042bd5d2081df1671e59932bf72d121cd8a7a3f632351ab7868d046d6fedb98",
+  "type": "other",
+  "title": "UPDATE ON NOMINATION OF CANDIDATES"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/7fCYi3L8lF.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:35+00:00",
+  "sha256": "54e414c77082c5e4c4e18c076d6ef136e8ace0855e5ae829b2d2dcfb69002cec",
+  "type": "register",
+  "title": "UPDATE ON NOMINATION OF CANDIDATES"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/ncaogZbbdX.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:37+00:00",
+  "sha256": "2db009c91e171b0d5ee015fb7833648dadfca67dfc654e84bd7c59ee309c6535",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/UcW3FYSDsq.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:40+00:00",
+  "sha256": "29cc6fb1973ba9bec4c21a720595458ba835f31b51691017c4296cc03b70a52c",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/f71XGy8DwJ.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:43+00:00",
+  "sha256": "060b6c36d81d01ef3e47cae7c5b74b212ea7ef0953d39789b1bddf83991d01b3",
+  "type": "register",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/JwZb2HlxkF.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:46+00:00",
+  "sha256": "34f521de1a1097e651e28727f2f86fdc12f34430414b899dcabda1ec21028118",
+  "type": "register",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/jSXkHueLeg.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:52+00:00",
+  "sha256": "de8024b68985255553eb17d13b387407d02039a5525f436672a1e7cc11a45e77",
+  "type": "other",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/uIUN7o7KGt.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:55+00:00",
+  "sha256": "f1caacf2314e8c7a4c982b540ca5beef4e687b0d6e4f80d60f34a167bb66170a",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/t2T4yLluqb.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:21:57+00:00",
+  "sha256": "03c3371f94314e1caab1bdfbb414d798432be602c93d8312b1dded7b51c87f91",
+  "type": "register",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/WX5ISEdm01.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:01+00:00",
+  "sha256": "9e87d6613582c55032da6141159494ec5dfe61a57986fe075b4e116323f407b5",
+  "type": "other",
+  "title": "STATEMENT ON RESOLUTIONS FOLLOWING THE MEETING BETWEEN IEBC AND NASA"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/TFZcIBNWQu.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:06+00:00",
+  "sha256": "f0de9722e448669253e2218065d0e98c46714ea6bae471c0fd3307f1f1bba354",
+  "type": "register",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/2ZWul2uCGg.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:09+00:00",
+  "sha256": "3516c0faa0204bf9ced3356772986445fd813a38041657cc54051e9e3d535eff",
+  "type": "results",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/TMsp91dr8N.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:12+00:00",
+  "sha256": "e339a850e1082bb0eed3b2d8cddb38dd422aee9e5e17b67a6332706774a40064",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/hwSoLCx7JH.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:14+00:00",
+  "sha256": "8dc34635f1881cd8ea566a9e3192dec53fd37c4998c2bb2940c0897a35dd102e",
+  "type": "register",
+  "title": "PUBLIC NOTICE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/8mNwEoIe9u.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:18+00:00",
+  "sha256": "a9e91bd8e96201ff12a2ae5a8628f7f167ebd12d59623205316a2ffbd95a4d82",
+  "type": "other",
+  "title": "RESOLUTIONS ON COMPLIMENTARY FRAMEWORK OF COLLABORATION BY"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/3mlu0DmP3t.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:21+00:00",
+  "sha256": "1e9a7053d5291bf3802ce39a3cfe9708c3c05a414b0f84bfa7f044bb13fab31b",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/D2CtRkduPk.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:24+00:00",
+  "sha256": "aac9e7d9bfbaf4b6676ff1d014b3d4db795337a5b90c72104d30ddd001be71de",
+  "type": "register",
+  "title": "QUALIFICATIONS AND REQUIREMENTS FOR NOMINATION OF"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/b8rHMF3qZb.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:29+00:00",
+  "sha256": "cef258182fc7ae83e3d537ba40287eacf7c6187e934bf81c106542a03c33993d",
+  "type": "other",
+  "title": "REMARKS ON RETURN OF THE BIOMETRIC REGISTRATION KITS BY THE MINISTRY OF PUBLIC"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/rF55Lmu436.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:31+00:00",
+  "sha256": "6ab54aab4fc21a97df7e1ea9229b98606f9c078ee87fc43c83222731b6e6bb8e",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/HjUPyVGqHB.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:34+00:00",
+  "sha256": "f3fdc78c121f626949eca143badeb7f4e76195f0d45cd4f95d27ee47999301ef",
+  "type": "other",
+  "title": "NOTIFICATION OF RESULTS FOR VARIOUS TENDERS FOR THE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/HaG0IkuoAS.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:42+00:00",
+  "sha256": "0bef2e3e769ab2fb995821c11ba2aa9210b199783b5b6aa25f77d267c7a772e7",
+  "type": "register",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Cy41xEzeri.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:51+00:00",
+  "sha256": "c0524eb1414f02c19ea1f688bdbdac25b541b7f8236ffb278c5a33dfe2bbbba2",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/MdBS50R6ob.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:56+00:00",
+  "sha256": "514d51659327f755c93709f66217e0ddd7c3f2c7cde50eafe5e3a5bf22dcedd8",
+  "type": "other",
+  "title": "PUBLIC NOTICE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/0m8iRXlVgx.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:22:59+00:00",
+  "sha256": "7eae5ae892224805b243e5e5c642639f83beaef5d12fe018f87440abb32b228f",
+  "type": "registration_centres",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/DQIcp4g4JC.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:23:04+00:00",
+  "sha256": "f526452b4a6ae9f305bad61ecd400e92738caeb98bf98df6e805b01dc776e51e",
+  "type": "register",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/UftD5kZkHO.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:23:06+00:00",
+  "sha256": "4b801b8690b85e04ead40030320c1424d808b0ce381dc276da35afc108213af3",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/lZ51zed3aU.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:23:11+00:00",
+  "sha256": "7816f3c9d27a3fb557cf1d5c910b2215597bfd627847a94a572069c51fb74d4a",
+  "type": "register",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/7SW0XTRrVX.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:23:13+00:00",
+  "sha256": "9de8b6181d1284ee39fe6de1af32f40def4d83f9811a8a27b667d5594bfa7056",
+  "type": "other",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/VuaCNTBovo.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:23:15+00:00",
+  "sha256": "74661f9861cf3af16a1053d4a6c54a7ceed9fc0d040f1ae84b154dfde7645d5b",
+  "type": "registration_centres",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/Go2Q3ZPTv7.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:23:19+00:00",
+  "sha256": "aebd99497f382e4907e70543c5dff536102b4328a2e7586dc83ef451c0855e54",
+  "type": "registration_centres",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/m1s9Ql0pFC.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:23:22+00:00",
+  "sha256": "5dc7ab72d5f3a66480f9ea8db2c034bd94408a3d1faf052d1709c5c97f757da6",
+  "type": "registration_centres",
+  "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/bHOtKVoeKT.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:23:27+00:00",
+  "sha256": "824815165756657a10983073b041aebf14ad3a6db5969395538ac7f5010dce6f",
+  "type": "register",
+  "title": "PRESS RELEASE"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/PdLfEiwzxF.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T04:23:30+00:00",
+  "sha256": "678579ad538dedfa95e1bf0240a04ad4216f80a6ff710da7c6012388bb145df3",
+  "type": "register",
+  "title": "PRESS STATEMENT"
  }
 ]
