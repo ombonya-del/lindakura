@@ -38,6 +38,12 @@ def test_off_topic_headlines_are_dropped():
               "UGM Party & Green Belt Movement oppose proposed allocation of Malava Forest land",
               "Dancing crowds, thugs now define Nigeria's politics",
               "Governors seek 557 billion shillings in 2027/28 budget cycle",
+              "Miss & Mrs. India Inc. Opens Miss Category with Miss Grand India 2027",
+              "The UNESCO-Equatorial Guinea Fellowship Programme 2027 for Young Women Scientists in Africa.",
+              "JAMB 2027 UTME: Key timetable dates and 6 vital steps before registration starts",
               "Activate Campaign takes Gender-Based Violence Fight Beyond Nairobi"]:
         assert not R.relevant(t), t
+    assert R.relevant("ODM reveals number of MPs, governors it wants to win in 2027")
+    assert R.relevant("Kenya: Editors Raise Concerns Ahead of 2027 Elections")
+    assert R.classify("Musician Bahati Joins DCP as he eyes Mathare Parliamentary seat") == "nominations"
     assert R.relevant("Musician Bahati announces party to contest Mathare MP seat")

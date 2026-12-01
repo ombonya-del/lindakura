@@ -47,14 +47,14 @@ RULES = [
     ("results", r"\b(tallying|tally|forms? 34[abc]|livestream\w*|results transmission|transmi(t|ssion) of results)\b"),
     ("registration", r"\b(voter registration|register of voters|voters'? register|registered voters|registration of voters|usajili)\b"),
     ("gender", r"\b((women|woman|female) (leaders?|candidates?|aspirants?|politicians?|mps|mcas|representatives?|reps?|in politics|in leadership)|two-thirds|gender (rule|principle|parity|bill|quota))\b"),
-    ("nominations", r"\b(primar(y|ies)|nominations?|aspirants?|by-elections?|orpp|party tickets?|running mate|vie|vying|contest|running for|(joins?|quits?|launch\w*|forms?|new) [\w' ]{0,25}party|defect\w*|(drops?|abandons?|quits?) [\w' ]{0,25}(bid|race|quest))"),
+    ("nominations", r"\b(primar(y|ies)|nominations?|aspirants?|by-elections?|orpp|party tickets?|running mate|vie|vying|contest|running for|eyes? [\w' ]{0,25}seat|(joins?|quits?|launch\w*|forms?|new) [\w' ]{0,25}party|defect\w*|(drops?|abandons?|quits?) [\w' ]{0,25}(bid|race|quest))"),
     ("iebc", r"\b(iebc|kiems|smartmatic)\b"),
 ]
 # A headline is kept only if it is about Kenya's elections ...
-RELEVANT = re.compile(r"\b(iebc|elections?|electoral|re-?election|by-elections?|vote|voters?|voting|polls?|ballot|aspirants?|candidates?|candidacy|presidential|running mate|primaries|nominations?|2027(?![/-]\d)|uchaguzi|kura|maisha namba|id cards?|ncic|tallying|kiems|orpp"
-                      r"|bid|seats?|contest|running for|vie|vying|defect\w*|(joins?|quits?|launch\w*|unveils?|forms?|new) [\w' ]{0,25}party|party (officials|tickets?|leaders?|line-up))\b", re.I)
+RELEVANT = re.compile(r"\b(iebc|elections?|electoral|re-?election|by-elections?|vote|voters?|voting|polls?|ballot|aspirants?|candidates?|candidacy|presidential|running mate|primaries|nominations?|(ahead of|before|in|for|by) (the )?2027(?![/-]\d)|2027 (polls?|elections?|general election|race|politics|vote|bid|ticket|state house|succession)|uchaguzi|kura|maisha namba|id cards?|ncic|tallying|kiems|orpp"
+                      r"|women in (politics|leadership)|two-thirds gender|bid|seats?|contest|running for|vie|vying|defect\w*|(joins?|quits?|launch\w*|unveils?|forms?|new) [\w' ]{0,25}party|party (officials|tickets?|leaders?|line-up))\b", re.I)
 # ... and not about another country's vote or an election to some other body.
-EXCLUDE = re.compile(r"\b(icc|international criminal court|judge-elect|njoki|nigeria\w*|uganda\w*|tanzania\w*|south sudan\w*|ethiopia\w*|somalia|trump|u\.?s\. (election|midterms)|gender-based violence|gbv|grade 10|fkf|lsk elections?|student (union|elections?))\b", re.I)
+EXCLUDE = re.compile(r"\b(icc|international criminal court|judge-elect|njoki|nigeria\w*|uganda\w*|tanzania\w*|south sudan\w*|ethiopia\w*|somalia|trump|u\.?s\. (election|midterms)|gender-based violence|gbv|grade 10|jamb|utme|unesco|miss \w+|fkf|lsk elections?|student (union|elections?))\b", re.I)
 
 
 def classify(title):
