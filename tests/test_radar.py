@@ -47,3 +47,36 @@ def test_off_topic_headlines_are_dropped():
     assert R.relevant("Kenya: Editors Raise Concerns Ahead of 2027 Elections")
     assert R.classify("Musician Bahati Joins DCP as he eyes Mathare Parliamentary seat") == "nominations"
     assert R.relevant("Musician Bahati announces party to contest Mathare MP seat")
+
+
+def _rows(*pairs):
+    return [{"id": str(i), "published_at": t + ":00+00:00", "title": x} for i, (t, x) in enumerate(pairs)]
+
+def test_dedupe_keeps_earliest_report_of_each_story():
+    rows = _rows(
+        ("2026-11-30T15:04", "Religious leaders call for transparency during engagement with IEBC"),
+        ("2026-11-30T15:05", "Church leaders call for transparency during engagement with IEBC"),
+        ("2026-11-29T15:20", "Maraga Pushes E-Voting for Diaspora Ahead of 2027"),
+        ("2026-11-29T16:43", "Maraga pushes for electronic voting by diaspora Kenyans in 2027"),
+        ("2026-11-30T14:39", "Gachagua alleges threats, intimidation over IEBC election kit procurement | Chagua | Know | Choose | Vote"),
+        ("2026-11-30T18:09", "Gachagua alleges threats, intimidation over IEBC election kit procurement"),
+        # different stories about the same people stay apart
+        ("2026-11-30T18:18", "Gachagua accuses IEBC chief of rigging Kenya's 2027 vote"),
+        ("2026-11-29T08:26", "Gachagua, IEBC chief clash over 2027 presidential poll eligibility"),
+        ("2026-12-01T09:43", "Gachagua Accuses IEBC Bosses of Coercing Staff to Award KSh 14 Billion Election Kit Tender"),
+        ("2026-12-01T16:39", "Court petition challenges Ethekon's IEBC staff transfers before 2027 polls"),
+        ("2026-11-28T10:00", "Kalonzo urges opposition unity in Machakos"),
+        ("2026-11-28T11:00", "Wetang'ula warns Western Kenya against gambling with the 2027 election"),
+    )
+    kept, dups = R.dedupe(rows)
+    assert sorted(d["id"] for d in dups) == ["1", "3", "5"]
+    assert len(kept) == 9
+
+def test_dedupe_only_within_window():
+    rows = _rows(("2026-11-20T10:00", "Church leaders call for transparency during engagement with IEBC"),
+                 ("2026-11-28T10:00", "Church leaders call for transparency during engagement with IEBC"))
+    assert len(R.dedupe(rows)[0]) == 2
+
+def test_clean_title_drops_site_tagline():
+    assert R.clean_title("Murkomen to Gachagua: I will not be scared | Chagua | Know | Choose | Vote") == "Murkomen to Gachagua: I will not be scared"
+    assert R.clean_title("Dr Hesbon Owilla | Kenya's Politics Needs More Than a Change of Guard").startswith("Dr Hesbon")

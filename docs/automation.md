@@ -72,6 +72,10 @@ minute, together with new IEBC documents from the gazette watch and verified rep
   news that fits no response area is tagged "2027 race": it shows on the ticker but counts towards
   no index. Each run re-checks stored headlines against the current rules, so a rule change also
   cleans what is already in the table.
+- Near-duplicates are dropped: when several outlets carry the same story within 48 hours, only the
+  earliest headline is kept. Headlines are compared by their words, with names and places counting
+  more than words every story shares (IEBC, Ruto, 2027), so follow-ups and different stories about
+  the same people stay separate. Site taglines such as "| Chagua | Know | Choose | Vote" are trimmed.
 
 The integrity indices above the dashboards combine these headlines with verified reports and the
 register model. "How they're calculated" on the dashboard explains each one.
