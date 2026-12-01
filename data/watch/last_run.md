@@ -1,63 +1,12 @@
-# Gazette watch: 2026-12-01 04:17 UTC
+# Gazette watch: 2026-12-01 22:43 UTC
 
-New documents checked: 56. Election-related: 29. Polling-station rows parsed: 0.
+New documents checked: 5. Election-related: 0. Polling-station rows parsed: 0.
 
-- **error**: [View / Download](https://www.iebc.or.ke/uploads/resources/1524233813) — ERROR: HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524233813 (attempt 2 of 3; will retry)
-- **error**: [View / Download](https://www.iebc.or.ke/uploads/resources/1524221168) — ERROR: ReadTimeout: HTTPSConnectionPool(host='www.iebc.or.ke', port=443): Read timed out. (read timeout=30) (attempt 2 of 3; will retry)
-- **error**: [View / Download](https://www.iebc.or.ke/uploads/resources/1524221090) — ERROR: HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524221090 (attempt 2 of 3; will retry)
-- **error**: [View / Download](https://www.iebc.or.ke/uploads/resources/1509384820) — ERROR: HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1509384820 (attempt 2 of 3; will retry)
-- **other**: [View / Download](https://www.iebc.or.ke/uploads/resources/9ApEQgehDL.pdf)
-- **tallying_centres**: [LEGAL COMPLIANCE TO THE SUPREME COURT JUDGMENT IN PREPARATION FOR](https://www.iebc.or.ke/uploads/resources/gpcVM62mtB.pdf)
-- **register**: [NASA IRREDUCIBLE MINIMUMS ON ELECTORAL REFORMS BEFORE THE FRESH PRESIDENTIAL ELECTIONS ARE HELD](https://www.iebc.or.ke/uploads/resources/qWgsGfYCKO.pdf)
-- **other**: [View / Download](https://www.iebc.or.ke/uploads/resources/ntChjsgbm7.pdf)
-- **tallying_centres**: [SPEECH BY INDEPENDENT ELECTORAL & BOUNDARIES COMMISSION CHAIRPERSON,](https://www.iebc.or.ke/uploads/resources/IukcNTAE3I.pdf)
-- **tallying_centres**: [Hon. James Orengo, SEN.](https://www.iebc.or.ke/uploads/resources/sU4KJRE9pE.pdf)
-- **results**: [PRESS UPDATE 2:](https://www.iebc.or.ke/uploads/resources/LRdzb1hAsH.pdf)
-- **other**: [FIRST PRESS UPDATE ON KENYA ELECTIONS AT THE NATIONAL TALLYING CENTER ON](https://www.iebc.or.ke/uploads/resources/A07Qy3BbE5.pdf)
-- **results**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/FZR8U9JXWP.pdf)
-- **register**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/E9aCwKB0rO.pdf)
-- **other**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/HFjpqZdSWx.pdf)
-- **other**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/10bDVn6k9m.pdf)
-- **other**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/nj5y4LWlIP.pdf)
-- **register**: [UPDATE ON ELECTIONS PREPAREDNESS](https://www.iebc.or.ke/uploads/resources/Ijl6sTKSve.pdf)
-- **register**: [PRESS RELEASE ON THE REGISTER OF VOTERS](https://www.iebc.or.ke/uploads/resources/GhisyOlgNl.pdf)
-- **register**: [PRESS STATEMENT ON THE CERTIFICATION OF THE REGISTER OF VOTERS](https://www.iebc.or.ke/uploads/resources/XaOdS3fXgF.pdf)
-- **register**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/nc2PcMvKd3.pdf)
-- **register**: [Media Release](https://www.iebc.or.ke/uploads/resources/Kps2HfImE3.pdf)
-- **other**: [RECONSTITUTION OF PROCUREMENT DEPARTMENT](https://www.iebc.or.ke/uploads/resources/3DWsJliNOk.pdf)
-- **other**: [UPDATE ON NOMINATION OF CANDIDATES](https://www.iebc.or.ke/uploads/resources/IuV8lFvTpj.pdf)
-- **register**: [UPDATE ON NOMINATION OF CANDIDATES](https://www.iebc.or.ke/uploads/resources/7fCYi3L8lF.pdf)
-- **other**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/ncaogZbbdX.pdf)
-- **other**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/UcW3FYSDsq.pdf)
-- **register**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/f71XGy8DwJ.pdf)
-- **register**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/JwZb2HlxkF.pdf)
-- **other**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/jSXkHueLeg.pdf)
-- **other**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/uIUN7o7KGt.pdf)
-- **register**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/t2T4yLluqb.pdf)
-- **other**: [STATEMENT ON RESOLUTIONS FOLLOWING THE MEETING BETWEEN IEBC AND NASA](https://www.iebc.or.ke/uploads/resources/WX5ISEdm01.pdf)
-- **register**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/TFZcIBNWQu.pdf)
-- **results**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/2ZWul2uCGg.pdf)
-- **other**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/TMsp91dr8N.pdf)
-- **register**: [PUBLIC NOTICE](https://www.iebc.or.ke/uploads/resources/hwSoLCx7JH.pdf)
-- **other**: [RESOLUTIONS ON COMPLIMENTARY FRAMEWORK OF COLLABORATION BY](https://www.iebc.or.ke/uploads/resources/8mNwEoIe9u.pdf)
-- **other**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/3mlu0DmP3t.pdf)
-- **register**: [QUALIFICATIONS AND REQUIREMENTS FOR NOMINATION OF](https://www.iebc.or.ke/uploads/resources/D2CtRkduPk.pdf)
-- **other**: [REMARKS ON RETURN OF THE BIOMETRIC REGISTRATION KITS BY THE MINISTRY OF PUBLIC](https://www.iebc.or.ke/uploads/resources/b8rHMF3qZb.pdf)
-- **other**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/rF55Lmu436.pdf)
-- **other**: [NOTIFICATION OF RESULTS FOR VARIOUS TENDERS FOR THE](https://www.iebc.or.ke/uploads/resources/HjUPyVGqHB.pdf)
-- **register**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/HaG0IkuoAS.pdf)
-- **other**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/Cy41xEzeri.pdf)
-- **other**: [PUBLIC NOTICE](https://www.iebc.or.ke/uploads/resources/MdBS50R6ob.pdf)
-- **registration_centres**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/0m8iRXlVgx.pdf)
-- **register**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/DQIcp4g4JC.pdf)
-- **other**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/UftD5kZkHO.pdf)
-- **register**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/lZ51zed3aU.pdf)
-- **other**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/7SW0XTRrVX.pdf)
-- **registration_centres**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/VuaCNTBovo.pdf)
-- **registration_centres**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/Go2Q3ZPTv7.pdf)
-- **registration_centres**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/m1s9Ql0pFC.pdf)
-- **register**: [PRESS RELEASE](https://www.iebc.or.ke/uploads/resources/bHOtKVoeKT.pdf)
-- **register**: [PRESS STATEMENT](https://www.iebc.or.ke/uploads/resources/PdLfEiwzxF.pdf)
+- **other**: [Independent Electoral and Boundaries Commission](https://www.iebc.or.ke/uploads/resources/028ef79ba1bcd513.pdf)
+- **error**: [View / Download](https://www.iebc.or.ke/uploads/resources/1524233813) — ERROR: HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524233813
+- **error**: [View / Download](https://www.iebc.or.ke/uploads/resources/1524221168) — ERROR: HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524221168
+- **error**: [View / Download](https://www.iebc.or.ke/uploads/resources/1524221090) — ERROR: HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524221090
+- **error**: [View / Download](https://www.iebc.or.ke/uploads/resources/1509384820) — ERROR: HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1509384820
 
 Gazetted 2027 stations on file: **61** across 20 counties.
 

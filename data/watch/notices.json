@@ -2663,5 +2663,46 @@
   "sha256": "678579ad538dedfa95e1bf0240a04ad4216f80a6ff710da7c6012388bb145df3",
   "type": "register",
   "title": "PRESS STATEMENT"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/028ef79ba1bcd513.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T22:43:56+00:00",
+  "sha256": "80fe5e8c3587b9ef41218ebeec65c27cc0c8b2b973fd425a47f0c9380ad6ebc5",
+  "type": "other",
+  "title": "Independent Electoral and Boundaries Commission"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1524233813",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T22:44:01+00:00",
+  "error": "HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524233813",
+  "attempt": 3
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1524221168",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T22:44:03+00:00",
+  "error": "HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524221168",
+  "attempt": 3
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1524221090",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T22:44:04+00:00",
+  "error": "HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1524221090",
+  "attempt": 3
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1509384820",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-01T22:44:06+00:00",
+  "error": "HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1509384820",
+  "attempt": 3
  }
 ]
