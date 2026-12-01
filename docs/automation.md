@@ -67,6 +67,11 @@ minute, together with new IEBC documents from the gazette watch and verified rep
 - Test locally: `python3 scripts/radar_scan.py --dry-run`.
 - Only headlines, outlet names, times and links are stored; the ticker links out to the publisher.
 - Items older than 30 days are deleted on each run.
+- Tags come from each headline's own words, never from the search that found it. Headlines about
+  another country's vote or an election to another body (an ICC judge, say) are dropped. Election
+  news that fits no response area is tagged "2027 race": it shows on the ticker but counts towards
+  no index. Each run re-checks stored headlines against the current rules, so a rule change also
+  cleans what is already in the table.
 
 The integrity indices above the dashboards combine these headlines with verified reports and the
 register model. "How they're calculated" on the dashboard explains each one.

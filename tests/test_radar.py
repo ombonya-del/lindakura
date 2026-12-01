@@ -16,13 +16,28 @@ RSS = b"""<?xml version="1.0"?><rss><channel>
 </channel></rss>"""
 
 def test_parse_filters_and_classifies():
-    items = R.parse(RSS, "registration", now=NOW)
+    items = R.parse(RSS, now=NOW)
     titles = [x["title"] for x in items]
     assert titles == ["IEBC flags doctored notice on voter registration", "Teargas as rival aspirants clash in Kisumu"]
     assert items[0]["category"] == "disinfo" and items[0]["source"] == "Nation"
     assert items[1]["category"] == "violence"
     assert len({x["id"] for x in items}) == 2
 
-def test_classify_falls_back_to_query_category():
-    assert R.classify("IEBC names new chief executive", "iebc") == "iebc"
-    assert R.classify("Maisha Namba rollout slows in Mandera", "registration") == "id"
+def test_classify_uses_headline_not_query():
+    assert R.classify("IEBC names new chief executive") == "iebc"
+    assert R.classify("Maisha Namba rollout slows in Mandera") == "id"
+    # No specific area: general race news, not counted in any index
+    assert R.classify("Francis Atwoli drums up support for Ruto's re-election bid") == "politics"
+    assert R.classify("Babu Owino unveils Mwananchi Party officials as 2027 politics take shape") == "politics"
+    assert R.classify('UDA MP dares Gachagua to prove IEBC rigging claims') == "disinfo"
+    assert R.classify("Kioni quits Jubilee after 11 years to launch new party") == "nominations"
+    assert R.classify("Gladys Wanga among women aspirants eyeing governor seats") == "gender"
+
+def test_off_topic_headlines_are_dropped():
+    for t in ["Ruto leads Kenyans in celebrating Njoki Ndung'u's election to ICC",
+              "UGM Party & Green Belt Movement oppose proposed allocation of Malava Forest land",
+              "Dancing crowds, thugs now define Nigeria's politics",
+              "Governors seek 557 billion shillings in 2027/28 budget cycle",
+              "Activate Campaign takes Gender-Based Violence Fight Beyond Nairobi"]:
+        assert not R.relevant(t), t
+    assert R.relevant("Musician Bahati announces party to contest Mathare MP seat")

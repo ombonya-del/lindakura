@@ -1636,7 +1636,7 @@ function syncPick(){CPICK.forEach(([id,get])=>{const el=$("#"+id);if(el&&el.valu
  renderStations=function(...x){const r=_c.apply(this,x);syncPick();return r;};}
 
 /* ---------- live radar ticker + integrity indices ---------- */
-const RCAT={registration:["Registration","#2B6C8F"],id:["ID cards","#4E8FB0"],stations:["Polling stations","#E8A317"],disinfo:["Disinformation","#C8102E"],violence:["Violence","#FF6B5E"],gender:["Women in politics","#D0559B"],nominations:["Nominations","#9B7BD4"],iebc:["IEBC","#E4EADF"],results:["Results","#1E8A57"],bribery:["Vote buying","#E8A317"]};
+const RCAT={registration:["Registration","#2B6C8F"],id:["ID cards","#4E8FB0"],stations:["Polling stations","#E8A317"],disinfo:["Disinformation","#C8102E"],violence:["Violence","#FF6B5E"],gender:["Women in politics","#D0559B"],nominations:["Nominations","#9B7BD4"],iebc:["IEBC","#E4EADF"],results:["Results","#1E8A57"],bribery:["Vote buying","#E8A317"],politics:["2027 race","#9AA6B0"]};
 const TYPE2CAT={disinfo:"disinfo",intimidation:"violence",bribery:"bribery",registration:"registration",station:"stations",results:"results"};
 let RADAR=[],NOTICES=[],HIST=null,BASE=null,XW=null,tkKey="",tkSeen=new Set();
 const H=3600e3,now=()=>Date.now();

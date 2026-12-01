@@ -34,17 +34,39 @@ QUERIES = {
 }
 SW_QUERIES = {"iebc": ["IEBC uchaguzi"], "registration": ["IEBC usajili wapiga kura"]}
 
-# Keyword rules refine the query's category (first match wins).
+# Every headline is tagged from its own words, never from the query that found it:
+# Google News search is loose, so a query for "women candidates" also returns ICC
+# judges and opinion polls. Rules run in order and the first match wins. A relevant
+# headline that matches none of them is "politics" (general 2027 race news): it
+# shows on the ticker but does not count towards any integrity index.
 RULES = [
-    ("disinfo", r"\b(fake|disinformation|misinformation|propaganda|deepfake|doctored|false claim|hoax|uongo)\b"),
-    ("violence", r"\b(violence|violent|attack(ed)?|clash(es)?|teargas|goons|injured|killed|hate speech|incitement|ncic|threat(s|ened)?)\b"),
+    ("disinfo", r"\b(fake|disinformation|misinformation|propaganda|deepfake|doctored|false claims?|hoax|uongo|rig|rigged|rigging|stolen (vote|election)s?)\b"),
+    ("violence", r"\b(violence|violent|teargas|tear gas|goons|gangs?|militias?|injured|killed|shot dead|stoned|chaos|disrupted|hate speech|incitement|ncic|intimidat\w*|(supporters|youths|rivals?|aspirants) clash\w*|clash(es|ed)? (at|in|during) )"),
     ("id", r"\b(maisha namba|id cards?|identity cards?|nrb|registration of persons)\b"),
-    ("stations", r"\b(polling (station|centre|center)s?|tallying centre)\b"),
-    ("registration", r"\b(voter registration|register of voters|registered voters|enlist|usajili)\b"),
-    ("gender", r"\b(women|woman|gender|two-thirds|female)\b"),
-    ("nominations", r"\b(primar(y|ies)|nominations?|aspirants?|by-election|orpp|party tickets?)\b"),
+    ("stations", r"\b(polling (station|centre|center)s?|ballot (papers?|boxes?))\b"),
+    ("results", r"\b(tallying|tally|forms? 34[abc]|livestream\w*|results transmission|transmi(t|ssion) of results)\b"),
+    ("registration", r"\b(voter registration|register of voters|voters'? register|registered voters|registration of voters|usajili)\b"),
+    ("gender", r"\b((women|woman|female) (leaders?|candidates?|aspirants?|politicians?|mps|mcas|representatives?|reps?|in politics|in leadership)|two-thirds|gender (rule|principle|parity|bill|quota))\b"),
+    ("nominations", r"\b(primar(y|ies)|nominations?|aspirants?|by-elections?|orpp|party tickets?|running mate|vie|vying|contest|running for|(joins?|quits?|launch\w*|forms?|new) [\w' ]{0,25}party|defect\w*|(drops?|abandons?|quits?) [\w' ]{0,25}(bid|race|quest))"),
+    ("iebc", r"\b(iebc|kiems|smartmatic)\b"),
 ]
-RELEVANT = re.compile(r"\b(iebc|election|elections|electoral|vote|voters?|voting|poll(s|ing)?|ballot|campaigns?|aspirants?|candidates?|mps?|mcas?|governors?|senators?|party|parties|politic\w*|id cards?|maisha namba|ncic|uchaguzi|kura)\b", re.I)
+# A headline is kept only if it is about Kenya's elections ...
+RELEVANT = re.compile(r"\b(iebc|elections?|electoral|re-?election|by-elections?|vote|voters?|voting|polls?|ballot|aspirants?|candidates?|candidacy|presidential|running mate|primaries|nominations?|2027(?![/-]\d)|uchaguzi|kura|maisha namba|id cards?|ncic|tallying|kiems|orpp"
+                      r"|bid|seats?|contest|running for|vie|vying|defect\w*|(joins?|quits?|launch\w*|unveils?|forms?|new) [\w' ]{0,25}party|party (officials|tickets?|leaders?|line-up))\b", re.I)
+# ... and not about another country's vote or an election to some other body.
+EXCLUDE = re.compile(r"\b(icc|international criminal court|judge-elect|njoki|nigeria\w*|uganda\w*|tanzania\w*|south sudan\w*|ethiopia\w*|somalia|trump|u\.?s\. (election|midterms)|gender-based violence|gbv|grade 10|fkf|lsk elections?|student (union|elections?))\b", re.I)
+
+
+def classify(title):
+    t = title.lower()
+    for cat, rx in RULES:
+        if re.search(rx, t):
+            return cat
+    return "politics"
+
+
+def relevant(title):
+    return bool(RELEVANT.search(title)) and not EXCLUDE.search(title)
 
 
 def feed_url(q, lang="en"):
@@ -65,15 +87,7 @@ def fetch(url, tries=3):
             time.sleep(2 * (i + 1))
 
 
-def classify(title, default):
-    t = title.lower()
-    for cat, rx in RULES:
-        if re.search(rx, t):
-            return cat
-    return default
-
-
-def parse(xml_bytes, default_cat, lang="en", now=None):
+def parse(xml_bytes, lang="en", now=None):
     now = now or datetime.now(timezone.utc)
     out = []
     try:
@@ -96,13 +110,13 @@ def parse(xml_bytes, default_cat, lang="en", now=None):
             continue
         if not title or not link or now - pub > timedelta(hours=MAX_AGE_H) or pub - now > timedelta(hours=1):
             continue
-        if not RELEVANT.search(title):
+        if not relevant(title):
             continue
         key = re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
         out.append({
             "id": hashlib.sha1(key.encode()).hexdigest()[:20],
             "url": link, "title": title[:300], "source": source[:120],
-            "category": classify(title, default_cat),
+            "category": classify(title),
             "published_at": pub.astimezone(timezone.utc).isoformat(), "lang": lang,
         })
     return out
@@ -111,10 +125,10 @@ def parse(xml_bytes, default_cat, lang="en", now=None):
 def scan():
     items = {}
     jobs = [(c, q, "en") for c, qs in QUERIES.items() for q in qs] + [(c, q, "sw") for c, qs in SW_QUERIES.items() for q in qs]
-    for cat, q, lang in jobs:
+    for _cat, q, lang in jobs:
         data = fetch(feed_url(q, lang))
         if data:
-            for x in parse(data, cat, lang):
+            for x in parse(data, lang):
                 if x["id"] not in items or x["published_at"] < items[x["id"]]["published_at"]:
                     items[x["id"]] = x
         time.sleep(1)
@@ -128,7 +142,27 @@ def supabase(method, path, key, base, body=None, prefer=None):
     req = urllib.request.Request(base.rstrip("/") + "/rest/v1/" + path, method=method, headers=headers,
                                  data=json.dumps(body).encode() if body is not None else None)
     with urllib.request.urlopen(req, timeout=60) as r:
-        return r.status
+        return json.loads(r.read() or b"null") if method == "GET" else r.status
+
+
+def retag(key, base):
+    """Re-check stored headlines against the current rules: fix their tags and drop
+    the ones that are no longer relevant, so a rule change also cleans the ticker."""
+    rows = supabase("GET", "radar_items?select=id,title,category&limit=5000", key, base) or []
+    drop, moves = [], {}
+    for r in rows:
+        if not relevant(r["title"]):
+            drop.append(r["id"])
+        else:
+            c = classify(r["title"])
+            if c != r["category"]:
+                moves.setdefault(c, []).append(r["id"])
+    for i in range(0, len(drop), 100):
+        supabase("DELETE", "radar_items?id=in.(" + ",".join(drop[i:i + 100]) + ")", key, base)
+    for c, ids in moves.items():
+        for i in range(0, len(ids), 100):
+            supabase("PATCH", "radar_items?id=in.(" + ",".join(ids[i:i + 100]) + ")", key, base, {"category": c}, "return=minimal")
+    print(f"retagged {sum(map(len, moves.values()))}, removed {len(drop)} of {len(rows)} stored")
 
 
 def main():
@@ -145,6 +179,7 @@ def main():
     if not base or not key:
         print("SUPABASE_URL and SUPABASE_SERVICE_KEY are needed (or use --dry-run)", file=sys.stderr)
         return 2
+    retag(key, base)
     if items:
         supabase("POST", "radar_items?on_conflict=id", key, base, items, "resolution=ignore-duplicates,return=minimal")
     cutoff = (datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)).isoformat()

@@ -4,7 +4,7 @@ create table if not exists radar_items (
   url           text not null,
   title         text not null,
   source        text,
-  category      text not null,             -- registration, id, stations, disinfo, violence, gender, nominations, iebc
+  category      text not null,             -- registration, id, stations, results, disinfo, violence, gender, nominations, iebc, politics
   lang          text not null default 'en',
   published_at  timestamptz not null,
   scanned_at    timestamptz not null default now()
