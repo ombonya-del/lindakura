@@ -1,4 +1,4 @@
-# Gazette watch: 2026-12-02 04:17 UTC
+# Gazette watch: 2026-12-03 03:53 UTC
 
 New documents checked: 0. Election-related: 0. Polling-station rows parsed: 0.
 
