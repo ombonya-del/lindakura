@@ -1,8 +1,8 @@
 {
- "items": 788,
- "last_seq": 788,
- "last_row_hash": "cbafc18f2f8620f44ce1a8145665f6d3d4dc73c02a08a1351e17bf29a4526de0",
+ "items": 825,
+ "last_seq": 825,
+ "last_row_hash": "65e26ad28c7ec3291ef4bd415e9a6b8cbfb3f5fa69ebcd894a688bb78eba5cec",
  "chain_ok": true,
  "broken_at": [],
- "checked_utc": "2026-12-04T04:58:10+00:00"
+ "checked_utc": "2026-12-05T04:01:03+00:00"
 }
