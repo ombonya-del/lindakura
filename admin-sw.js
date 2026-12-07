@@ -1,5 +1,5 @@
 // Admin app service worker: opens offline, always prefers the network, never caches Supabase data.
-const V = "theluthi-admin-v4";
+const V = "theluthi-admin-v5";
 const SHELL = ["/", "/admin/app.css", "/admin/app.js", "/admin/app.webmanifest", "/admin/icon-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys()

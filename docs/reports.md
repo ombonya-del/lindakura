@@ -28,7 +28,7 @@ with 1,000+ views, our summaries); the pipeline indices; evidence preserved; met
 number, capture time, fingerprint and Wayback copy. Send each section only to the named institution.
 
 **Evidence dossier**: every item preserved in the period with its chain hash and the integrity-check
-result, ready for an Evidence Act s.106B certificate (the admin app's Evidence tab fills one in).
+result, ready for an Evidence Act s.106B certificate (the admin app's Archive tab fills one in).
 
 ## Rules
 - Public reports never show handles of small accounts (under 1,000 views) or raw post text.

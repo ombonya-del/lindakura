@@ -62,8 +62,8 @@ function toast(text, undo) { const t = $("#toast"); t.innerHTML = `<span>${esc(t
 const busy = async (b, fn) => { b.disabled = true; try { return await fn(); } catch (e) { toast(e.message); } finally { b.disabled = false; } };
 const setBadge = n => { try { n ? navigator.setAppBadge?.(n)?.catch(() => {}) : navigator.clearAppBadge?.()?.catch(() => {}); } catch {} };
 const count = (id, n) => { const e = $(id); e.textContent = n; e.hidden = !n; };
-const TABS = ["review", "evidence", "reports", "health", "people"];
-const tab = () => TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "review";
+const TABS = ["review", "archive", "reports", "health", "people"];
+const tab = () => { const t = location.hash.slice(1).replace("evidence", "archive"); return TABS.includes(t) ? t : "review"; };
 
 /* ---------- review ---------- */
 let posts = [], show = "todo", editing = null;
@@ -119,11 +119,11 @@ async function findEvidence(more) {
   if (rows.length) (await api(`/rest/v1/evidence_mirrors?select=evidence_seq,mirror_url&evidence_seq=in.(${rows.map(x => x.seq).join(",")})`)).forEach(m => { ev.mirrors[m.evidence_seq] = m.mirror_url; });
 }
 async function loadEvidence() { if (!posts.length) await loadPosts(); await findEvidence(); }
-const web = u => /^https?:\/\//.test(u) ? esc(u) : "#evidence";
+const web = u => /^https?:\/\//.test(u) ? esc(u) : "#archive";
 function drawEvidence() {
-  main.innerHTML = `<h1>${ev.total.toLocaleString()} item${ev.total === 1 ? "" : "s"} ${ev.q || ev.kind || ev.from || ev.to ? "found" : "preserved"}</h1><p class="muted">Copies of flagged posts, news and IEBC notices. Nothing here can be changed or deleted.</p>
+  main.innerHTML = `<h1>${ev.total.toLocaleString()} item${ev.total === 1 ? "" : "s"} ${ev.q || ev.kind || ev.from || ev.to ? "found" : "in the archive"}</h1><p class="muted">Copies of flagged posts, news and IEBC notices. Nothing here can be changed or deleted.</p>
     <form id="ef"><label for="e-q">Search</label><div class="invite"><input id="e-q" type="search" value="${esc(ev.q)}"><button class="go">Search</button></div>
-    <details${ev.kind || ev.from || ev.to ? " open" : ""}><summary>Type and date</summary><div class="cols"><div><label for="e-k">Type</label><select id="e-k"><option value="">All types</option>${Object.entries(KIND).map(([k, l]) => `<option value="${k}"${k === ev.kind ? " selected" : ""}>${l}</option>`).join("")}</select></div><div><label for="e-f">From</label><input id="e-f" type="date" value="${ev.from}"></div><div><label for="e-t">To</label><input id="e-t" type="date" value="${ev.to}"></div></div></details></form>
+    <div class="cols"><div><label for="e-k">Type</label><select id="e-k"><option value="">All types</option>${Object.entries(KIND).map(([k, l]) => `<option value="${k}"${k === ev.kind ? " selected" : ""}>${l}</option>`).join("")}</select></div><div><label for="e-f">From</label><input id="e-f" type="date" value="${ev.from}"></div><div><label for="e-t">To</label><input id="e-t" type="date" value="${ev.to}"></div></div></form>
     <div class="seg"><button type="button" data-do="chain">Check nothing was altered</button></div>${ev.chain}
     ${ev.rows.map(x => `<article class="card"><div class="meta"><b>No. ${x.seq}</b><span>${esc(KIND[x.kind] || x.kind)}</span><span>${day(x.captured_at)}</span><span>${size(x.bytes)}</span>${x.method === "wayback-copy" ? `<span class="wait">From the Wayback copy</span>` : ""}</div>
       <p class="sum">${esc(titleOf(x))}</p><div class="links"><a class="x" href="${web(x.url)}" target="_blank" rel="noopener noreferrer">Original</a>${ev.mirrors[x.seq] ? `<a class="x" href="${web(ev.mirrors[x.seq])}" target="_blank" rel="noopener noreferrer">Wayback copy</a>` : ""}</div>
@@ -143,7 +143,7 @@ function save(blob, name) { const a = document.createElement("a"); a.href = URL.
 function page(w, html) { const u = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" })); if (w) w.location = u; else save(new Blob([html], { type: "text/html" }), "document.html"); setTimeout(() => URL.revokeObjectURL(u), 6e5); }
 function certificate(x) {
   const w = ev.mirrors[x.seq], m = x.meta || {}, desc = x.kind==="x"?`the publicly available record of X post ${x.ref}, retrieved from X's oEmbed and syndication services`:x.method==="wayback-copy"?`the Internet Archive's snapshot of ${x.url}`:`the page or document published at ${x.url}`;
-  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Certificate, evidence item ${x.seq}</title><style>body{font:15px/1.6 Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;color:#111}h1{font-size:20px}ol li{margin:8px 0}.m{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}.f{border:1px dashed #999;padding:2px 6px}</style></head><body>
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Certificate, archive item ${x.seq}</title><style>body{font:15px/1.6 Georgia,serif;max-width:720px;margin:40px auto;padding:0 20px;color:#111}h1{font-size:20px}ol li{margin:8px 0}.m{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}.f{border:1px dashed #999;padding:2px 6px}</style></head><body>
   <h1>Certificate under section 106B(4) of the Evidence Act (Cap. 80)</h1>
   <p>I, <span class="f">[full name]</span>, <span class="f">[position]</span> of Community Media Trust, <span class="f">[address]</span>, certify as follows.</p><ol>
   <li>I am responsible for the operation of the theluthi evidence archive, the system that produced the electronic record described below.</li>
@@ -164,7 +164,7 @@ function drawReports() {
   main.innerHTML = `<h1>Reports</h1><p class="muted">Bulletins are built on Mondays, monthly briefs on the 1st, and quarterly briefs in January, April, July and October.</p>
     <div class="seg"><button type="button" data-run="reports">Rebuild last week's bulletin</button></div>
     ${reports.map(r => `<article class="card"><div class="meta"><b>${K[r.kind] || "Report"}</b><span>Built ${day(r.built)}</span><span>${r.totals.news} news reports</span><span>${r.totals.flagged_posts} flagged posts</span></div><p class="sum">${esc(r.label)}</p>
-      <div class="acts"><a class="btn" href="${at(r.url)}" target="_blank" rel="noopener">Open</a>${r.image ? `<a class="btn" href="${at(r.image)}" target="_blank" rel="noopener">Social card</a>` : ""}${r.kind === "weekly" ? "" : `<button type="button" data-doc="reports/${esc(r.id)}/referrals.html">Referral annex</button><button type="button" data-doc="reports/${esc(r.id)}/dossier.html">Evidence dossier</button>`}</div>
+      <div class="acts"><a class="btn" href="${at(r.url)}" target="_blank" rel="noopener">Open</a>${r.image ? `<a class="btn" href="${at(r.image)}" target="_blank" rel="noopener">Social card</a>` : ""}${r.kind === "weekly" ? "" : `<button type="button" data-doc="reports/${esc(r.id)}/referrals.html">Referral annex</button><button type="button" data-doc="reports/${esc(r.id)}/dossier.html">Archive dossier</button>`}</div>
       ${r.kind === "weekly" ? "" : `<p class="muted note">The annex and dossier are private. Send each annex section only to the institution it names.</p>`}</article>`).join("") || `<p class="muted">No reports yet.</p>`}`;
 }
 
@@ -172,7 +172,8 @@ function drawReports() {
 let jobs = [], alerts = [], hs = null;
 const state = j => j.last_status === "failed" && j.alert_on_fail ? "bad" : Date.now() - new Date(j.last_ok_at) > secs(j.max_age) * 1000 ? "bad" : j.last_status === "waiting" ? "wait" : "ok";
 const secs = s => { const d = +(/(\d+) days?/.exec(s) || [])[1] || 0, t = /(\d+):(\d+):(\d+)/.exec(s) || [0, 0, 0, 0]; return d * 86400 + t[1] * 3600 + t[2] * 60 + +t[3]; };
-async function loadHealth() { [jobs, alerts, hs] = await Promise.all([api("/rest/v1/job_health?select=*&order=sort"), api("/rest/v1/health_alerts?select=*&order=opened_at.desc&limit=10"), rpc("admin_health")]); counts(); }
+const NAMES = { evidence: "Archive", chain: "Archive integrity" };
+async function loadHealth() { [jobs, alerts, hs] = await Promise.all([api("/rest/v1/job_health?select=*&order=sort"), api("/rest/v1/health_alerts?select=*&order=opened_at.desc&limit=10"), rpc("admin_health")]); jobs.forEach(j => { j.label = NAMES[j.job] || j.label; }); counts(); }
 const stale = () => hs && (!hs.scanned_at || Date.now() - new Date(hs.scanned_at) > 45 * 6e4);
 const mailBad = () => hs && (!hs.mail_ready || hs.mail_ok === false);
 const problems = () => jobs.filter(j => state(j) === "bad").length + (stale() ? 1 : 0) + (mailBad() ? 1 : 0);
@@ -211,7 +212,7 @@ async function sendInvite(email) {
 
 /* ---------- routing and events ---------- */
 const counts = () => { const n = pick("todo").length, h = problems(); count("#n-review", n); count("#n-health", h); setBadge(n + h); };
-const LOAD = { review: loadPosts, evidence: loadEvidence, reports: loadReports, health: loadHealth, people: loadPeople }, DRAW = { review: drawReview, evidence: drawEvidence, reports: drawReports, health: drawHealth, people: () => drawPeople() };
+const LOAD = { review: loadPosts, archive: loadEvidence, reports: loadReports, health: loadHealth, people: loadPeople }, DRAW = { review: drawReview, archive: drawEvidence, reports: drawReports, health: drawHealth, people: () => drawPeople() };
 async function route(focus) {
   const t = tab(); editing = removing = null;
   document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + t ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -229,10 +230,10 @@ main.addEventListener("click", e => {
   else if (d.do === "cancel") { editing = null; drawReview(); }
   else if (d.do === "reload") route();
   else if (d.do === "more") busy(b, async () => { await findEvidence(true); const y = scrollY; drawEvidence(); scrollTo(0, y); });
-  else if (d.do === "chain") busy(b, async () => { const v = await rpc("evidence_verify_editor"), bad = v.filter(r => !r.ok); ev.chain = bad.length ? `<p class="err">Items ${bad.slice(0, 10).map(r => r.seq).join(", ")} don't match. Don't change anything, and ask Claude to look.</p>` : `<p class="st ok">All ${v.length.toLocaleString()} records checked: none changed or removed.</p>`; if (tab() === "evidence") drawEvidence(); });
-  else if (d.file) busy(b, async () => { const x = ev.rows.find(r => r.seq === +d.file); save((await evidenceFile(x)).blob, `evidence-${x.seq}.${x.storage_path.split(".").pop()}`); });
+  else if (d.do === "chain") busy(b, async () => { const v = await rpc("evidence_verify_editor"), bad = v.filter(r => !r.ok); ev.chain = bad.length ? `<p class="err">Items ${bad.slice(0, 10).map(r => r.seq).join(", ")} don't match. Don't change anything, and ask Claude to look.</p>` : `<p class="st ok">All ${v.length.toLocaleString()} records checked: none changed or removed.</p>`; if (tab() === "archive") drawEvidence(); });
+  else if (d.file) busy(b, async () => { const x = ev.rows.find(r => r.seq === +d.file); save((await evidenceFile(x)).blob, `archive-${x.seq}.${x.storage_path.split(".").pop()}`); });
   else if (d.hash) busy(b, async () => { const x = ev.rows.find(r => r.seq === +d.hash), f = await evidenceFile(x), h = await crypto.subtle.digest("SHA-256", await f.blob.arrayBuffer());
-    const ok = [...new Uint8Array(h)].map(n => n.toString(16).padStart(2, "0")).join("") === x.content_sha256; ev.checked[x.seq] = ok ? `<p class="st ok">The ${f.from} copy matches its fingerprint.</p>` : `<p class="err">The ${f.from} copy does not match its fingerprint. Don't use it, and ask Claude to look.</p>`; if (tab() === "evidence") { const y = scrollY; drawEvidence(); scrollTo(0, y); } });
+    const ok = [...new Uint8Array(h)].map(n => n.toString(16).padStart(2, "0")).join("") === x.content_sha256; ev.checked[x.seq] = ok ? `<p class="st ok">The ${f.from} copy matches its fingerprint.</p>` : `<p class="err">The ${f.from} copy does not match its fingerprint. Don't use it, and ask Claude to look.</p>`; if (tab() === "archive") { const y = scrollY; drawEvidence(); scrollTo(0, y); } });
   else if (d.cert) page(window.open("about:blank", "_blank"), certificate(ev.rows.find(r => r.seq === +d.cert)));
   else if (d.doc) { const w = window.open("about:blank", "_blank"); busy(b, async () => { try { page(w, await (await fileOf(d.doc)).text()); } catch (x) { if (w) w.close(); throw x; } }); }
   else if (d.do === "scan") busy(b, async () => { await rpc("admin_scan_now"); await loadHealth(); drawHealth(); toast("Checked"); });
@@ -243,6 +244,7 @@ main.addEventListener("click", e => {
   else if (d.remove) busy(b, async () => { await rpc("admin_remove_person", { p_id: d.remove }); removing = null; await loadPeople(); drawPeople(); toast("Access removed"); });
   else if (d.again) busy(b, () => sendInvite(d.again));
 });
+main.addEventListener("change", e => { if (["e-k", "e-f", "e-t"].includes(e.target.id)) $("#ef").requestSubmit(); });
 main.addEventListener("submit", e => {
   if (e.target.id === "lf") return; e.preventDefault(); const b = e.target.querySelector("button.go");
   if (e.target.id === "ef") { ev.q = $("#e-q").value.trim(); ev.kind = $("#e-k").value; ev.from = $("#e-f").value; ev.to = $("#e-t").value; busy(b, async () => { await findEvidence(); drawEvidence(); }); return; }
@@ -259,7 +261,7 @@ $("#signout").onclick = async () => { try { await fetch(cfg.supabaseUrl + "/auth
   const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search), err = h.get("error_description") || q.get("error_description");
   let tried = null; try { tried = sessionStorage.getItem("ta_try"); } catch {}
   if (h.get("access_token") || err) history.replaceState(null, "", "/" + (store.get("ta_tab") || ""));
-  else if (/^#(review|evidence|reports|health|people)$/.test(location.hash)) store.set("ta_tab", location.hash);
+  else if (/^#(review|archive|reports|health|people)$/.test(location.hash)) store.set("ta_tab", location.hash);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/admin-sw.js").catch(() => {});
   try { const r = await fetch("/config.json", { cache: "no-store" }); if (!r.ok) throw 0; cfg = await r.json(); } catch { main.innerHTML = `<p class="err">No connection. Check your internet, then reopen the app.</p>`; return; }
   if (err) { store.set("ta_google", null); return showLogin(tried ? "Google sign-in didn't work. Choose your admin Google account." : "That link has expired or was already used."); }

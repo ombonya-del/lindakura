@@ -1,7 +1,7 @@
 # Admin app: admin.theluthi.org
 
 An installable app for editors (emails in `x_watch_editors`): **Review** flagged posts, search
-the **Evidence** archive, open **Reports** (with the private annexes and dossiers), see the project's
+the **Archive**, open **Reports** (with the private annexes and dossiers), see the project's
 **Health**, and manage **People** (with a log of recent activity). The app is static files in `admin/` with no data in
 them; Supabase refuses anyone who is not an editor.
 
@@ -20,7 +20,7 @@ them; Supabase refuses anyone who is not an editor.
 - **Review:** approving sets `reviewed`; hiding sets `hidden`, which removes the post from the
   dashboards and future reports but keeps it in the database and the evidence archive. Every change is
   recorded in `admin_log`.
-- **Evidence:** captured web pages are only ever downloaded, never opened inside the app. **Check file**
+- **Archive:** captured web pages are only ever downloaded, never opened inside the app. **Check file**
   downloads the stored copy and compares its SHA-256 fingerprint. **Certificate** fills in the s.106B form.
 - **Health:** each workflow reports its result (`scripts/heartbeat.py`), and so does the X collector.
   Supabase checks every 15 minutes (`run_health_scan`, cron job `theluthi-health`), and also tests that
