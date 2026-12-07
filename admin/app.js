@@ -131,6 +131,12 @@ function drawEvidence() {
     ${ev.rows.length < ev.total ? `<button type="button" data-do="more">Show 25 more</button>` : ""}`;
 }
 const fileOf = path => api("/storage/v1/object/authenticated/evidence/" + path.split("/").map(encodeURIComponent).join("/"), { blob: true });
+// Evidence files come from the locked Backblaze copy, or from Supabase until that is set up.
+async function evidenceFile(x) {
+  let u = null; try { u = await rpc("admin_evidence_url", { p_seq: x.seq }); } catch {}
+  if (u) { const r = await fetch(u, { referrerPolicy: "no-referrer" }).catch(() => null); if (r && r.ok) return { blob: await r.blob(), from: "Backblaze" }; }
+  return { blob: await fileOf(x.storage_path), from: "Supabase" };
+}
 function save(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 6e4); }
 // Our own documents open as pages. They inherit this app's security policy, so no script in them can run.
 // Captured web pages are never opened here, only downloaded.
@@ -224,9 +230,9 @@ main.addEventListener("click", e => {
   else if (d.do === "reload") route();
   else if (d.do === "more") busy(b, async () => { await findEvidence(true); const y = scrollY; drawEvidence(); scrollTo(0, y); });
   else if (d.do === "chain") busy(b, async () => { const v = await rpc("evidence_verify_editor"), bad = v.filter(r => !r.ok); ev.chain = bad.length ? `<p class="err">Items ${bad.slice(0, 10).map(r => r.seq).join(", ")} don't match. Don't change anything, and ask Claude to look.</p>` : `<p class="st ok">All ${v.length.toLocaleString()} records checked: none changed or removed.</p>`; if (tab() === "evidence") drawEvidence(); });
-  else if (d.file) busy(b, async () => { const x = ev.rows.find(r => r.seq === +d.file); save(await fileOf(x.storage_path), `evidence-${x.seq}.${x.storage_path.split(".").pop()}`); });
-  else if (d.hash) busy(b, async () => { const x = ev.rows.find(r => r.seq === +d.hash), h = await crypto.subtle.digest("SHA-256", await (await fileOf(x.storage_path)).arrayBuffer());
-    const ok = [...new Uint8Array(h)].map(n => n.toString(16).padStart(2, "0")).join("") === x.content_sha256; ev.checked[x.seq] = ok ? `<p class="st ok">File matches its fingerprint.</p>` : `<p class="err">This file does not match its fingerprint. Don't use it, and ask Claude to look.</p>`; if (tab() === "evidence") { const y = scrollY; drawEvidence(); scrollTo(0, y); } });
+  else if (d.file) busy(b, async () => { const x = ev.rows.find(r => r.seq === +d.file); save((await evidenceFile(x)).blob, `evidence-${x.seq}.${x.storage_path.split(".").pop()}`); });
+  else if (d.hash) busy(b, async () => { const x = ev.rows.find(r => r.seq === +d.hash), f = await evidenceFile(x), h = await crypto.subtle.digest("SHA-256", await f.blob.arrayBuffer());
+    const ok = [...new Uint8Array(h)].map(n => n.toString(16).padStart(2, "0")).join("") === x.content_sha256; ev.checked[x.seq] = ok ? `<p class="st ok">The ${f.from} copy matches its fingerprint.</p>` : `<p class="err">The ${f.from} copy does not match its fingerprint. Don't use it, and ask Claude to look.</p>`; if (tab() === "evidence") { const y = scrollY; drawEvidence(); scrollTo(0, y); } });
   else if (d.cert) page(window.open("about:blank", "_blank"), certificate(ev.rows.find(r => r.seq === +d.cert)));
   else if (d.doc) { const w = window.open("about:blank", "_blank"); busy(b, async () => { try { page(w, await (await fileOf(d.doc)).text()); } catch (x) { if (w) w.close(); throw x; } }); }
   else if (d.do === "scan") busy(b, async () => { await rpc("admin_scan_now"); await loadHealth(); drawHealth(); toast("Checked"); });

@@ -107,6 +107,18 @@ def main():
             print(f"{label}: {call()}")
         except ClientError as e:
             print(f"{label}: not readable with this key ({e.response['Error']['Code']})")
+    # Let the admin app read files through its 10-minute links.
+    cors = {"AllowedOrigins": ["https://admin.theluthi.org"], "AllowedMethods": ["GET"], "AllowedHeaders": ["*"], "MaxAgeSeconds": 3600}
+    try:
+        try:
+            have = [o for r in s3.get_bucket_cors(Bucket=bucket)["CORSRules"] for o in r["AllowedOrigins"]]
+        except ClientError:
+            have = []
+        if "https://admin.theluthi.org" not in have:
+            s3.put_bucket_cors(Bucket=bucket, CORSConfiguration={"CORSRules": [cors]})
+            print("Admin app allowed to read the bucket through signed links")
+    except ClientError as e:
+        print("Could not set the admin app's read rule:", e.response["Error"]["Code"])
     rows = items()
     todo = [r for r in rows if done.get(str(r["seq"]), {}).get("sha256") != r["content_sha256"]]
     print(f"{len(rows)} files in the archive, {len(todo)} to copy", flush=True)

@@ -43,6 +43,11 @@ Remaining risk: someone with the Supabase database owner password could switch o
 triggers. The daily anchor and the Wayback copies would still expose that. Keep the owner
 password with two people at most, and turn on Supabase's daily backups.
 
+- **Locked second copy.** After each run, new files are copied to a private Backblaze B2 bucket,
+  downloaded back and checked against their fingerprint, then locked (Object Lock, governance mode)
+  until 31 December 2028 (`scripts/offsite_copy.py`). The bucket's `_manifest/verified.json` lists every
+  proven copy.
+
 ## Privacy and access
 
 The archive holds full post text and handles, including small accounts that the public
