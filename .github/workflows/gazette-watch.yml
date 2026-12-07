@@ -45,3 +45,10 @@ jobs:
           done
           echo "Could not push after 3 attempts" >&2
           exit 1
+      - name: Tell the admin app how it went
+        if: success() || failure()
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/heartbeat.py gazette ${{ job.status }}

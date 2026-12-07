@@ -121,7 +121,7 @@ def gather(a, b, sb):
     narr = [n for n in load_json("data/narratives.json", {}).get("items", []) if narr_month(n) and m0 <= narr_month(n) <= m1]
     posts = []
     if sb:
-        rows = sb.get("x_watch_items?select=id,url,handle,posted_on,views,section,label,summary,reviewed&order=posted_on.desc&limit=2000")
+        rows = sb.get("x_watch_items?select=id,url,handle,posted_on,views,section,label,summary,reviewed&hidden=is.false&order=posted_on.desc&limit=2000")
         posts = [dict(r, date=r["posted_on"]) for r in rows]
     else:
         posts = load_json("data/x_watch.json", {}).get("posts", [])

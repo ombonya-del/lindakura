@@ -6,6 +6,7 @@
 | www.theluthi.org | Redirects to theluthi.org (`vercel.json`) |
 | lindakura.org, www.lindakura.org | Redirect to LindaKura Electoral Watch, theluthi.org/#watch (`vercel.json`) |
 | lindakura.theluthi.org | Redirects to the dashboard for now; becomes the partner portal once logins are needed |
+| admin.theluthi.org | Admin app (`admin/`, see `docs/admin.md`) |
 | lindakura.vercel.app | Keeps working as the prototype address |
 
 ## Connecting a domain

@@ -1,7 +1,7 @@
 // Invite-only gate for theluthi.org (Vercel Routing Middleware).
 // Every request except the login page and its config must carry a valid
 // Supabase session in the tl_at cookie, which login.html sets after a magic link.
-import { next } from '@vercel/functions';
+import { next, rewrite } from '@vercel/functions';
 
 // The anon key is public by design (it is also in config.json). Vercel env vars override.
 const SB_URL = process.env.SUPABASE_URL || 'https://ctwekfmjkxatixpfbour.supabase.co';
@@ -9,6 +9,10 @@ const SB_ANON = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6Ik
 
 // Hosts that vercel.json redirects to the apex: let them through so the redirect runs.
 const PASS_HOSTS = new Set(['lindakura.org', 'www.lindakura.org', 'lindakura.theluthi.org', 'www.theluthi.org']);
+
+// The admin app is a static shell with no data in it: Supabase only answers signed-in editors.
+const ADMIN_HOST = 'admin.theluthi.org';
+const isAdminFile = p => p === '/admin-sw.js' || p.startsWith('/admin/');
 
 export const config = {
   matcher: ['/((?!login\\.html|config\\.json|favicon\\.ico|robots\\.txt|manifest\\.webmanifest|sw\\.js|icons/).*)'],
@@ -39,6 +43,10 @@ export async function hasSession(request, fetchImpl = fetch) {
 export default async function middleware(request) {
   const url = new URL(request.url);
   if (PASS_HOSTS.has(url.hostname)) return next();
+  if (isAdminFile(url.pathname)) return next();
+  if (url.hostname === ADMIN_HOST) {
+    return url.pathname === '/' ? rewrite(new URL('/admin/index.html', url)) : Response.redirect(new URL('/', url), 302);
+  }
   if (await hasSession(request)) return next();
   const back = url.pathname + url.search;
   const to = new URL('/login.html', url);
