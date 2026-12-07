@@ -1,0 +1,29 @@
+{
+ "id": "bulletin-2026-W49",
+ "label": "Week of 30 November 2026",
+ "kind": "weekly",
+ "from": "2026-11-30",
+ "to": "2026-12-07",
+ "partial": false,
+ "built": "2026-12-07T04:23:14+00:00",
+ "totals": {
+  "news": 34,
+  "flagged_posts": 7,
+  "fact_checks": 0,
+  "preserved": 550
+ },
+ "concerns": [
+  {
+   "type": "intimidation",
+   "why": "Violence and intimidation push women and young aspirants out of the race before nominations, and keep voters at home.",
+   "detail": "18 reports this week, against an average of 7.9 over the previous eight weeks."
+  },
+  {
+   "type": "disinfo",
+   "why": "False claims about IEBC, the register or results erode trust in the vote and are used to justify rejecting outcomes.",
+   "detail": "7 reports this week, against an average of 1.4 over the previous eight weeks."
+  }
+ ],
+ "url": "reports/bulletin-2026-W49.html",
+ "image": "reports/bulletin-2026-W49.png"
+}
