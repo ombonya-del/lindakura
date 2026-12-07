@@ -8,7 +8,7 @@ or overwritten in Supabase. Each copy is locked (Object Lock, governance mode) u
 
 Env: SUPABASE_URL, SUPABASE_SERVICE_KEY, B2_KEY_ID, B2_APP_KEY, B2_BUCKET, B2_ENDPOINT
 """
-import base64, hashlib, json, os, sys, time, urllib.parse, urllib.request
+import base64, hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
@@ -50,9 +50,13 @@ def b2():
 def capabilities():
     """What the B2 key may do (names only)."""
     tok = base64.b64encode(f"{os.environ['B2_KEY_ID'].strip()}:{os.environ['B2_APP_KEY'].strip()}".encode()).decode()
-    req = urllib.request.Request("https://api.backblazeb2.com/b2api/v3/b2_authorize_account", headers={"Authorization": "Basic " + tok})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return set(json.load(r)["apiInfo"]["storageApi"]["capabilities"])
+    req = urllib.request.Request("https://api.backblazeb2.com/b2api/v4/b2_authorize_account", headers={"Authorization": "Basic " + tok})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            api = json.load(r)["apiInfo"]["storageApi"]
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Backblaze refused the key: {e.code} {json.loads(e.read() or b'{}').get('code')}")
+    return set((api.get("allowed") or api)["capabilities"])
 
 
 def lock_one(s3, bucket, path):
