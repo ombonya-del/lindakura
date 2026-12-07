@@ -32,6 +32,8 @@ input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:6px
 input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
 button{width:100%;margin-top:12px;font:inherit;font-weight:700;font-size:15px;padding:13px;border:0;border-radius:6px;background:var(--steel);color:var(--ink);cursor:pointer}
 button:disabled{opacity:.5;cursor:wait}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0 16px;color:var(--grey);font-size:13px}.or:before,.or:after{content:"";flex:1;height:1px;background:#2C5240}
+#google{margin-top:0}
 .msg{margin-top:16px;font-size:14px;padding:12px 14px;border-radius:6px;background:var(--ink-2);border-left:3px solid var(--sage);color:#E4EADF}
 .msg.err{border-left-color:var(--red)}
 .fine{margin-top:28px;font-size:12.5px;color:var(--grey)}
@@ -49,6 +51,7 @@ button:disabled{opacity:.5;cursor:wait}
     <span class="k">Invite-only preview</span>
     <h1 id="h">Sign in</h1>
     <p id="lead">the·lu·thi is open to invited partners while it is in development. Enter the email address your invitation was sent to and we'll email you a sign-in link.</p>
+    <div id="gbox" hidden><button id="google" type="button">Continue with Google</button><div class="or">or</div></div>
     <form id="f" novalidate>
       <label for="email">Email address</label>
       <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
@@ -74,17 +77,42 @@ function setSession(s){
 }
 function go(){const n=safeNext(localStorage.getItem("tl_next"));const h=localStorage.getItem("tl_hash")||"";localStorage.removeItem("tl_next");localStorage.removeItem("tl_hash");location.replace(n+(/^#[\w/-]+$/.test(h)?h:""));}
 async function cfg(){const r=await fetch("/config.json",{cache:"no-store"});if(!r.ok)throw new Error("config");return r.json();}
+// Google sign-in. Shown only when the Google provider is on in Supabase. After one Google sign-in this
+// browser remembers the address (tl_google), and a lapsed session goes back through Google by itself.
+// Sign out forgets it. tl_gtry stops a failed attempt from looping.
+async function google(hint){
+  const c=await cfg();sessionStorage.setItem("tl_gtry","1");
+  location.assign(c.supabaseUrl+"/auth/v1/authorize?provider=google&redirect_to="+encodeURIComponent(location.origin+"/login.html")+(hint?"&login_hint="+encodeURIComponent(hint):""));
+}
+function rememberGoogle(at){
+  if(!sessionStorage.getItem("tl_gtry"))return;sessionStorage.removeItem("tl_gtry");
+  try{const e=JSON.parse(atob(at.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).email;if(e)localStorage.setItem("tl_google",e);}catch(e){}
+}
+async function offerGoogle(auto){
+  try{const c=await cfg();const r=await fetch(c.supabaseUrl+"/auth/v1/settings",{headers:{apikey:c.supabaseAnonKey}});
+    if(!r.ok||!((await r.json()).external||{}).google)return;
+    const hint=localStorage.getItem("tl_google");
+    if(auto&&hint&&!sessionStorage.getItem("tl_gtry")){await google(hint);return;}
+    $("#gbox").hidden=false;
+  }catch(e){}
+}
+$("#google").onclick=()=>google(localStorage.getItem("tl_google")).catch(()=>msg("Couldn't reach the sign-in service. Check your connection and try again.",true));
 async function start(){
   const h=new URLSearchParams(location.hash.slice(1));
-  if(h.get("error_description")){history.replaceState(null,"",location.pathname);msg("That link has expired or was already used. Request a new one below.",true);return;}
+  const err=h.get("error_description")||q.get("error_description");
+  if(err){const g=sessionStorage.getItem("tl_gtry");history.replaceState(null,"",location.pathname);
+    msg(g?"Google sign-in didn't work. Use the Google account your invitation was sent to, or ask for an email link below.":"That link has expired or was already used. Request a new one below.",true);
+    localStorage.removeItem("tl_google");offerGoogle(false);return;}
   if(h.get("access_token")){
     setSession({access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:h.get("expires_in")});
+    rememberGoogle(h.get("access_token"));
     history.replaceState(null,"",location.pathname);
     $("#h").textContent=h.get("type")==="invite"?"Welcome to the·lu·thi":"Signed in";$("#f").hidden=true;$("#lead").textContent="Opening the platform…";go();return;
   }
   const rt=localStorage.getItem("tl_rt");
   if(rt){try{const c=await cfg();const r=await fetch(c.supabaseUrl+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:c.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:rt})});
     if(r.ok){setSession(await r.json());go();return;}localStorage.removeItem("tl_rt");}catch(e){}}
+  offerGoogle(true);
 }
 $("#f").onsubmit=async e=>{e.preventDefault();const email=$("#email").value.trim();
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg("Enter a valid email address.",true);return;}

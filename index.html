@@ -1833,8 +1833,8 @@ $("#install").onclick=async()=>{if(!deferredInstall)return;deferredInstall.promp
   document.addEventListener("visibilitychange",()=>{if(!document.hidden&&(+localStorage.getItem("tl_exp")||0)-Date.now()<5*60e3)refresh();});
   plan();
   $("#signout").onclick=async()=>{const m=document.cookie.match(/(?:^|; )tl_at=([^;]+)/);const c=await cfg();
-    if(m&&c&&c.supabaseUrl){try{await fetch(c.supabaseUrl+"/auth/v1/logout",{method:"POST",headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+decodeURIComponent(m[1])}});}catch(e){}}
-    document.cookie="tl_at=; Path=/; Max-Age=0";["tl_rt","tl_exp","tl_next"].forEach(k=>localStorage.removeItem(k));location.href="/login.html";};
+    if(m&&c&&c.supabaseUrl){try{await fetch(c.supabaseUrl+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+decodeURIComponent(m[1])}});}catch(e){}}
+    document.cookie="tl_at=; Path=/; Max-Age=0";["tl_rt","tl_exp","tl_next","tl_google"].forEach(k=>localStorage.removeItem(k));location.href="/login.html";};
 })();
 /* ---------- routing ---------- */
 function route(){const [a,b]=location.hash.replace("#","").split("/");

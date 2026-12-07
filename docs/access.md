@@ -70,6 +70,19 @@ Nothing to set: the middleware has the project URL and public anon key built in.
 To point it at another project, set `SUPABASE_URL` and `SUPABASE_ANON_KEY` under
 **Settings → Environment Variables**.
 
+### 6. Sign in with Google (optional)
+The login page shows **Continue with Google** once the provider is on. It only lets in people who
+were already invited, because sign-ups stay off. After one Google sign-in, that browser goes back
+through Google by itself when the session lapses, until the person selects **Sign out**.
+1. Google Cloud Console → APIs & Services → OAuth consent screen: External, app name `the·lu·thi`,
+   support email, then publish it (only the basic email and profile scopes are used).
+2. Credentials → Create credentials → OAuth client ID → Web application. Authorised redirect URI:
+   `https://ctwekfmjkxatixpfbour.supabase.co/auth/v1/callback`.
+3. Supabase → Authentication → Sign In / Providers → Google: turn it on and paste the client ID and
+   secret. Never put the secret in the repo or chat. Keep "Allow new users to sign up" off.
+
+**Sign out** ends the session in that browser only, not on the person's other devices.
+
 ## Inviting people
 - **One at a time:** Supabase → Authentication → Users → **Add user → Send invitation**.
 - **In bulk** (service key stays on your machine):
