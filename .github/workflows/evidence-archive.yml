@@ -54,6 +54,16 @@ jobs:
           if [ -n "$IN_URL" ]; then args+=(--url "$IN_URL" --label "$IN_LABEL"); fi
           if [ -n "$ANCHOR" ]; then args+=(--anchor "$ANCHOR"); fi
           python3 -u scripts/archive_evidence.py "${args[@]}"
+      - name: Copy new files to Backblaze and lock them
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
+          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
+          B2_BUCKET: ${{ secrets.B2_BUCKET }}
+          B2_ENDPOINT: ${{ secrets.B2_ENDPOINT }}
+        run: pip install -q "boto3>=1.36,<2" && python3 -u scripts/offsite_copy.py
       - name: Publish the daily chain head
         if: github.event.schedule == '53 3 * * *' || github.event.inputs.anchor == 'true'
         run: |
