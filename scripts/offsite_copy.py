@@ -68,7 +68,7 @@ def lock_one(s3, bucket, path):
 def test_key(s3, bucket):
     """Prove the key can add and lock files but cannot delete them or override a lock."""
     can = capabilities()
-    print("Key can lock:", "writeFileRetentions" in can, "| override a lock:", "bypassGovernance" in can, "| delete:", "deleteFiles" in can)
+    print("Key can lock:", "writeFileRetentions" in can, "| override a lock:", "bypassGovernance" in can, "| delete:", "deleteFiles" in can, "| master-level (can create keys):", "writeKeys" in can)
     v = s3.put_object(Bucket=bucket, Key="_manifest/key-test.txt", Body=b"key test")["VersionId"]
     s3.put_object_retention(Bucket=bucket, Key="_manifest/key-test.txt", VersionId=v,
                             Retention={"Mode": "GOVERNANCE", "RetainUntilDate": datetime.fromtimestamp(time.time() + 86400, timezone.utc)})
