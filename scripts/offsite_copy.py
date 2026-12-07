@@ -65,6 +65,25 @@ def lock_one(s3, bucket, path):
         return f"lock refused ({e.response['Error']['Code'] if isinstance(e, ClientError) else type(e).__name__})"
 
 
+def test_key(s3, bucket):
+    """Prove the key can add and lock files but cannot delete them or override a lock."""
+    can = capabilities()
+    print("Key can lock:", "writeFileRetentions" in can, "| override a lock:", "bypassGovernance" in can, "| delete:", "deleteFiles" in can)
+    v = s3.put_object(Bucket=bucket, Key="_manifest/key-test.txt", Body=b"key test")["VersionId"]
+    s3.put_object_retention(Bucket=bucket, Key="_manifest/key-test.txt", VersionId=v,
+                            Retention={"Mode": "GOVERNANCE", "RetainUntilDate": datetime.fromtimestamp(time.time() + 86400, timezone.utc)})
+    print("Upload and lock: worked")
+    safe = True
+    for label, extra in (("Delete", {}), ("Delete with override", {"BypassGovernanceRetention": True})):
+        try:
+            s3.delete_object(Bucket=bucket, Key="_manifest/key-test.txt", VersionId=v, **extra)
+            safe = False
+            print(f"{label}: WORKED (this key is not safe)")
+        except ClientError as e:
+            print(f"{label}: refused ({e.response['Error']['Code']})")
+    return 0 if safe and "bypassGovernance" not in can and "deleteFiles" not in can else 1
+
+
 def items():
     rows, page = [], 1000
     while True:
@@ -94,6 +113,8 @@ def copy_one(s3, bucket, row):
 
 def main():
     s3, bucket = b2(), os.environ["B2_BUCKET"].strip()
+    if "--test-key" in sys.argv:
+        return test_key(s3, bucket)
     try:
         done = json.loads(s3.get_object(Bucket=bucket, Key=MANIFEST)["Body"].read())
     except ClientError as e:

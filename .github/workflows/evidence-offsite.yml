@@ -34,4 +34,4 @@ jobs:
           B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
           B2_BUCKET: ${{ secrets.B2_BUCKET }}
           B2_ENDPOINT: ${{ secrets.B2_ENDPOINT }}
-        run: python3 -u scripts/offsite_copy.py
+        run: python3 -u scripts/offsite_copy.py --test-key && python3 -u scripts/offsite_copy.py
