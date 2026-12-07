@@ -5,8 +5,8 @@
 | Weekly bulletin + social card | Mondays 07:23 | Partners, public, media | `reports/bulletin-<week>.html` and `.png`; hub → Electoral Watch → Reports | `scripts/build_bulletin.py` |
 | Monthly brief | 1st of the month, 08:23 | Partners, funders, media | `reports/<yyyy-mm>.html`; hub → Reports | `scripts/build_reports.py` |
 | Quarterly brief | 1 Jan/Apr/Jul/Oct, 08:53 | Funders, institutions, public | `reports/<yyyy-Qn>.html`; hub → Reports | `scripts/build_reports.py` |
-| Referral annex (restricted) | With each brief | NCIC, IEBC, police, ORPP, platforms | Supabase `evidence/reports/<id>/referrals.html`; hub → Reports, editors only | `scripts/build_reports.py` |
-| Evidence dossier (restricted) | With each brief | Counsel, petitions | Supabase `evidence/reports/<id>/dossier.html`; editors only | `scripts/build_reports.py` |
+| Referral annex (restricted) | With each brief | NCIC, IEBC, police, ORPP, platforms | Supabase `evidence/reports/<id>/referrals.html`; admin app → Reports | `scripts/build_reports.py` |
+| Evidence dossier (restricted) | With each brief | Counsel, petitions | Supabase `evidence/reports/<id>/dossier.html`; admin app → Reports | `scripts/build_reports.py` |
 
 Times are Nairobi. Supabase pg_cron starts `.github/workflows/reports.yml`; run it by hand from
 GitHub → Actions → Reports with a period (`2026-W48`, `2026-11` or `2026-Q4`) to build any period.
@@ -28,7 +28,7 @@ with 1,000+ views, our summaries); the pipeline indices; evidence preserved; met
 number, capture time, fingerprint and Wayback copy. Send each section only to the named institution.
 
 **Evidence dossier**: every item preserved in the period with its chain hash and the integrity-check
-result, ready for an Evidence Act s.106B certificate (the hub's Evidence archive page fills one in).
+result, ready for an Evidence Act s.106B certificate (the admin app's Evidence tab fills one in).
 
 ## Rules
 - Public reports never show handles of small accounts (under 1,000 views) or raw post text.

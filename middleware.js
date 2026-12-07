@@ -45,6 +45,7 @@ export default async function middleware(request) {
   if (PASS_HOSTS.has(url.hostname)) return next();
   if (isAdminFile(url.pathname)) return next();
   if (url.hostname === ADMIN_HOST) {
+    if (url.pathname === '/data/reports/index.json') return next();  // titles and totals only; the repository is public
     return url.pathname === '/' ? rewrite(new URL('/admin/index.html', url)) : Response.redirect(new URL('/', url), 302);
   }
   if (await hasSession(request)) return next();
