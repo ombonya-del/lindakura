@@ -1,7 +1,7 @@
 name: Evidence offsite copy
 
 # Copies the evidence files to a private Backblaze B2 bucket and proves each copy is exact
-# (scripts/offsite_copy.py). Never deletes anything. Run it by hand, or push to evidence-offsite.
+# (scripts/offsite_copy.py), then locks it. Never deletes anything. Run it by hand, or push to evidence-offsite.
 
 on:
   workflow_dispatch: {}

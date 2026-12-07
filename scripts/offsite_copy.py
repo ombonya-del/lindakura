@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Copy the evidence archive's files to Backblaze B2 and prove every copy is exact.
+"""Copy the evidence archive's files to Backblaze B2, prove every copy is exact, and lock it.
 
 For each item: download from Supabase and check its SHA-256 against the archive record, upload to
 B2 under the same path, download it back and check the fingerprint again. Results are kept in the
 bucket as _manifest/verified.json, so a later run only handles what is new. Nothing is ever deleted
-or overwritten in Supabase. The workflow log is public: only counts and item numbers are printed.
+or overwritten in Supabase. Each copy is locked (Object Lock, governance mode) until LOCK_UNTIL. The workflow log is public: only counts and item numbers are printed.
 
 Env: SUPABASE_URL, SUPABASE_SERVICE_KEY, B2_KEY_ID, B2_APP_KEY, B2_BUCKET, B2_ENDPOINT
 """
-import hashlib, json, os, sys, time, urllib.parse, urllib.request
+import base64, hashlib, json, os, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
@@ -17,6 +17,7 @@ from botocore.config import Config
 from botocore.exceptions import ClientError
 
 MANIFEST = "_manifest/verified.json"
+LOCK_UNTIL = datetime(2028, 12, 31, 20, 59, 59, tzinfo=timezone.utc)  # end of 31 Dec 2028 in Nairobi; may be extended
 
 
 def sha256(b):
@@ -44,6 +45,24 @@ def b2():
                         aws_access_key_id=os.environ["B2_KEY_ID"].strip(), aws_secret_access_key=os.environ["B2_APP_KEY"].strip(),
                         config=Config(signature_version="s3v4", retries={"max_attempts": 6, "mode": "standard"}, max_pool_connections=16,
                                       request_checksum_calculation="when_required", response_checksum_validation="when_required"))
+
+
+def capabilities():
+    """What the B2 key may do (names only)."""
+    tok = base64.b64encode(f"{os.environ['B2_KEY_ID'].strip()}:{os.environ['B2_APP_KEY'].strip()}".encode()).decode()
+    req = urllib.request.Request("https://api.backblazeb2.com/b2api/v3/b2_authorize_account", headers={"Authorization": "Basic " + tok})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return set(json.load(r)["apiInfo"]["storageApi"]["capabilities"])
+
+
+def lock_one(s3, bucket, path):
+    """Lock the current version and read the lock back. Returns None when it is in place."""
+    try:
+        s3.put_object_retention(Bucket=bucket, Key=path, Retention={"Mode": "GOVERNANCE", "RetainUntilDate": LOCK_UNTIL})
+        got = s3.get_object_retention(Bucket=bucket, Key=path)["Retention"]
+        return None if got["Mode"] == "GOVERNANCE" and got["RetainUntilDate"] >= LOCK_UNTIL else "the lock did not take"
+    except Exception as e:  # noqa: BLE001
+        return f"lock refused ({e.response['Error']['Code'] if isinstance(e, ClientError) else type(e).__name__})"
 
 
 def items():
@@ -112,6 +131,28 @@ def main():
                 break
     if todo:
         save()
+    # Lock every proven copy that is not locked to the current date.
+    until = LOCK_UNTIL.isoformat()
+    unlocked = [d for d in done.values() if d.get("locked_until") != until]
+    if unlocked:
+        can = capabilities()
+        print("Key can lock:", "writeFileRetentions" in can, "| can override a lock:", "bypassGovernance" in can, "| can delete:", "deleteFiles" in can, "| can set CORS:", "writeBuckets" in can, flush=True)
+        errs = {}
+        why = lock_one(s3, bucket, unlocked[0]["path"])  # try one before the rest
+        if why:
+            print(f"Locking stopped at the first file: {why}")
+            return 1
+        unlocked[0]["locked_until"] = until
+        with ThreadPoolExecutor(6) as ex:
+            for d, why in zip(unlocked[1:], ex.map(lambda d: lock_one(s3, bucket, d["path"]), unlocked[1:])):
+                if why:
+                    errs[why] = errs.get(why, 0) + 1
+                else:
+                    d["locked_until"] = until
+        save()
+        print(f"Locked until {LOCK_UNTIL:%d %b %Y}: {sum(d.get('locked_until') == until for d in done.values())} of {len(done)} files", errs or "")
+        if errs:
+            return 1
     good = sum(1 for r in rows if done.get(str(r["seq"]), {}).get("sha256") == r["content_sha256"])
     print(f"Copied and proven this run: {len(todo) - len(failed) if len(failed) <= 25 else 'stopped early'} ({size / 1048576:.0f} MB)")
     print(f"In total: {good} of {len(rows)} files have an exact copy on Backblaze")
