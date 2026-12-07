@@ -1187,7 +1187,7 @@ const PERIODS=[["all","Since 2022"],["e22","2022 election (Jan–Sep 2022)"],["y
 const inPeriod=i=>{const t=i.ts;if(period==="e22")return t>=Date.parse("2022-01-01")&&t<Date.parse("2022-10-01");if(period==="y1")return t>=Date.now()-365*864e5;if(period==="m1")return t>=Date.now()-30*864e5;return true;};
 function renderDash(newItem){
   $("#days-left").textContent=daysLeft;
-  const mine=incidents.filter(i=>i.mine);const xq=XW?XW.posts.filter(p=>!p.reviewed).length:0;
+  const mine=incidents.filter(i=>i.mine);const xq=XW?XW.posts.filter(p=>p.due).length:0;
   $("#q-badge").textContent=(mine.length+xq)?`(${mine.length+xq})`:"";
   const news=incidents.filter(i=>!i.mine);const m30=news.filter(i=>i.ts>=Date.now()-30*864e5).length;
   $("#kpis").innerHTML=[["News reports since 2022",news.length,""],["Naming a county",news.filter(i=>i.county).length,""],["Last 30 days",m30,""],["False narratives fact-checked",NARRATIVES.length,""],["Flagged X posts",XW?XW.posts.length:0,"hot"]].map(([l,n,c])=>`<div class="kpi ${c}"><span class="kicker">${l}</span><b>${n.toLocaleString()}</b></div>`).join("");
@@ -1211,8 +1211,8 @@ function renderDash(newItem){
 const feedRow=i=>{const inner=`<span class="ic" style="background:${TYPES[i.type].color}">${ICON(i.type)}</span><div><div class="t wrap-any">${esc(i.title)}${i.mine?' <span class="st" style="background:#FFF1CC;color:#7a5200">Sent from this device</span>':""}</div><div class="s">${esc(TYPES[i.type].label)}${i.county?" · "+esc(i.county):""} · ${esc(i.source)} · ${new Date(i.ts).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</div></div>`;
   return `<li>${i.url?`<a href="${esc(i.url)}" target="_blank" rel="noopener" style="display:contents;color:inherit;text-decoration:none">${inner}</a>`:inner}</li>`;};
 function renderVerify(){
-  const mine=incidents.filter(i=>i.mine),xq=XW?XW.posts.filter(p=>!p.reviewed):[],xr=XW?XW.posts.filter(p=>p.reviewed).length:0;
-  const rungs=[["Citizen reports","#6A675C",mine.length,"Sent from KuraMaisha on this device (the public service opens with the 2027 cycle)"],["Flagged, awaiting review","#2B6C8F",xq.length,"Posts from the ElectionWatch folder, labelled automatically"],["Reviewed","#1E8A57",xr,"Label confirmed by an editor"],["Escalated","#1C1B17",0,"Starts once a referral partner is signed"]];
+  const mine=incidents.filter(i=>i.mine),xq=XW?XW.posts.filter(p=>p.due):[],xr=XW?XW.posts.filter(p=>p.reviewed).length:0;
+  const rungs=[["Citizen reports","#6A675C",mine.length,"Sent from KuraMaisha on this device (the public service opens with the 2027 cycle)"],["Flagged, awaiting review","#2B6C8F",xq.length,"Live posts with a threat, incitement or allegation that an editor should check"],["Reviewed","#1E8A57",xr,"Label confirmed by an editor"],["Escalated","#1C1B17",0,"Starts once a referral partner is signed"]];
   $("#ladder").innerHTML=rungs.map(([l,c,n,d])=>`<div class="rung" style="background:${c}"><span class="kicker" style="color:#fff;opacity:.85">${l}</span><b>${n}</b><span style="font-size:12px;opacity:.9">${d}</span></div>`).join("");
   const q=[...mine.map(i=>({t:i.title,s:TYPES[i.type].label+" · "+(i.county||"")+" · sent from this device"})),...xq.slice(0,15).map(p=>({t:p.summary,s:p.label+" · "+(p.handle?"@"+p.handle:"small account")+" · "+p.date,u:p.url}))];
   $("#queue").innerHTML=q.length?q.map(x=>`<div class="queue-item"><div><div style="font-weight:700" class="wrap-any">${esc(x.t)}</div><div class="muted" style="font-size:12px">${esc(x.s)}</div></div><div class="queue-actions">${x.u?`<a class="ghost" href="${esc(x.u)}" target="_blank" rel="noopener nofollow">Open on X ↗</a>`:""}</div></div>`).join(""):'<p class="muted">Nothing waiting for review.</p>';
@@ -1644,9 +1644,9 @@ async function loadXW(){
   try{const r=await fetch("data/x_watch.json",{cache:"no-store"});if(r.ok)XW=await r.json();}catch(e){}
   try{const c=await fetch("config.json",{cache:"no-store"}).then(r=>r.ok?r.json():null);
     if(c&&c.supabaseUrl){const m=document.cookie.match(/(?:^|; )tl_at=([^;]+)/);const tok=m?decodeURIComponent(m[1]):c.supabaseAnonKey;
-      const r=await fetch(`${c.supabaseUrl}/rest/v1/x_watch_items?select=id,url,handle,posted_on,views,section,label,summary,added_at,reviewed&order=posted_on.desc&limit=500`,{headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+tok}});
+      const r=await fetch(`${c.supabaseUrl}/rest/v1/x_watch_items?select=*&hidden=is.false&order=posted_on.desc&limit=500`,{headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+tok}});
       if(r.ok){const rows=await r.json();if(rows.length){XW=XW||{note:"",pulled:""};
-        XW.posts=rows.map(x=>({id:x.id,url:x.url,handle:x.handle,date:x.posted_on,views:x.views||0,section:x.section,label:x.label,summary:x.summary,reviewed:!!x.reviewed}));
+        XW.posts=rows.map(x=>({id:x.id,url:x.url,handle:x.handle,date:x.posted_on,views:x.views||0,section:x.section,label:x.label,summary:x.summary,reviewed:!!x.reviewed,due:!!x.needs_review&&!x.reviewed}));
         XW.pulled=rows.reduce((m,x)=>x.added_at>m?x.added_at:m,"");}}}}catch(e){}
   renderXW();renderIndices();if(!$("#view-dash").hidden&&(dTab==="overview"||dTab==="verify"))renderDash();}
 setInterval(()=>{if(!$("#view-dash").hidden)loadXW();},5*60e3);

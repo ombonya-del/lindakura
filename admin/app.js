@@ -7,7 +7,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
 const SECTIONS = { violence: "Violence", disinfo: "Disinformation", stations: "Polling stations", results: "Results", registration: "Voters' register", id: "ID cards", nominations: "Nominations" };
 const LABELS = ["Threat", "Ethnic incitement", "Ethnic mobilisation", "Abusive language", "Unverified allegation", "Unverified claim", "Disputed", "Reported claim", "Alarmist rhetoric", "Check the bill", "Analysis", "News", "Public figure", "Commentary"];
-const HOT = ["Threat", "Ethnic incitement", "Unverified allegation"];   // reviewed first
+const HOT = ["Threat", "Ethnic incitement", "Unverified allegation"];   // the labels that can need review
 const day = d => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Nairobi" });
 const when = d => { if (!d) return "never"; const m = Math.round((Date.now() - new Date(d)) / 6e4);
   return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : m < 2880 ? "yesterday" : m < 14400 ? `${Math.round(m / 1440)} days ago` : day(d); };
@@ -65,26 +65,26 @@ const tab = () => ["review", "health", "people"].includes(location.hash.slice(1)
 
 /* ---------- review ---------- */
 let posts = [], show = "todo", editing = null;
-const rank = p => HOT.includes(p.label) ? 0 : 1;
-const LISTS = { todo: ["To review", p => !p.reviewed && !p.hidden], done: ["Approved", p => p.reviewed && !p.hidden], hidden: ["Hidden", p => p.hidden] };
-const pick = k => posts.filter(LISTS[k][1]).sort((a, b) => (k === "todo" ? rank(a) - rank(b) : 0) || b.posted_on.localeCompare(a.posted_on));
-async function loadPosts() { posts = await api("/rest/v1/x_watch_items?select=id,url,handle,posted_on,views,section,label,summary,reviewed,hidden&order=posted_on.desc&limit=1000"); counts(); }
+const due = p => p.needs_review && !p.reviewed && !p.hidden;
+const LISTS = { todo: ["To review", due], live: ["On dashboards", p => !p.hidden], hidden: ["Hidden", p => p.hidden] };
+const pick = k => posts.filter(LISTS[k][1]).sort((a, b) => (k === "todo" ? (a.review_since || "").localeCompare(b.review_since || "") || b.views - a.views : 0) || b.posted_on.localeCompare(a.posted_on));
+async function loadPosts() { posts = await api("/rest/v1/x_watch_items?select=*&order=posted_on.desc&limit=1000"); counts(); }
 function postCard(p) {
-  const meta = `<div class="meta"><b class="${HOT.includes(p.label) ? "hot" : ""}">${esc(p.label)}</b><span>${esc(SECTIONS[p.section])}</span><span>${p.handle ? "@" + esc(p.handle) : "Small account"}</span><span>${day(p.posted_on)}</span><span>${(p.views || 0).toLocaleString()} views</span></div>`;
+  const meta = `<div class="meta"><b class="${HOT.includes(p.label) ? "hot" : ""}">${esc(p.label)}</b><span>${esc(SECTIONS[p.section])}</span><span>${p.handle ? "@" + esc(p.handle) : "Small account"}</span><span>${day(p.posted_on)}</span><span>${(p.views || 0).toLocaleString()} views</span>${due(p) ? `<span>Queued ${when(p.review_since)}</span>` : p.reviewed ? `<span class="ok">Approved</span>` : ""}</div>`;
   const open = /^https:\/\/x\.com\//.test(p.url) ? `<a class="x" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open on X</a>` : "";
   if (editing === p.id) return `<form class="card" data-id="${esc(p.id)}">${meta}${open}
     <label for="e-sum">Summary</label><textarea id="e-sum" rows="4" maxlength="300" required>${esc(p.summary)}</textarea>
     <label for="e-lab">Label</label><select id="e-lab">${[...new Set([p.label, ...LABELS])].map(l => `<option${l === p.label ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
     <label for="e-sec">Section</label><select id="e-sec">${Object.entries(SECTIONS).map(([k, l]) => `<option value="${k}"${k === p.section ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>
     <div class="acts edit"><button class="go">Save and approve</button><button type="button" data-do="cancel">Cancel</button></div></form>`;
-  const acts = p.hidden ? `<button data-do="restore">Put back</button>` : `${p.reviewed ? "" : `<button class="go" data-do="approve">Approve</button>`}<button data-do="edit">Edit</button><button class="danger" data-do="hide">Hide</button>`;
+  const acts = p.hidden ? `<button data-do="restore">Put back</button>` : `${!due(p) ? "" : `<button class="go" data-do="approve">Approve</button>`}<button data-do="edit">Edit</button><button class="danger" data-do="hide">Hide</button>`;
   return `<article class="card" data-id="${esc(p.id)}">${meta}<p class="sum">${esc(p.summary)}</p>${open}<div class="acts">${acts}</div></article>`;
 }
 function drawReview() {
   const n = pick("todo").length, list = pick(show);
-  main.innerHTML = `<h1>${n ? `${n} post${n > 1 ? "s" : ""} to review` : "All posts reviewed"}</h1><p class="muted">Every post here is already on the dashboards unless you hide it. Threats, incitement and allegations come first.</p>
+  main.innerHTML = `<h1>${n ? `${n} post${n > 1 ? "s" : ""} to review` : "Nothing to review"}</h1><p class="muted">Posts go straight to the dashboards. Only threats, incitement and allegations with 1,000 views or more come here, never more than 9.</p>
     <div class="seg" role="group" aria-label="Show">${Object.entries(LISTS).map(([k, [l]]) => `<button type="button" data-show="${k}" aria-pressed="${k === show}">${l} ${pick(k).length}</button>`).join("")}</div>
-    ${list.length ? list.map(postCard).join("") : `<p class="muted">${{ todo: "Nothing is waiting. New posts appear here after each X run.", done: "No approved posts yet.", hidden: "No hidden posts." }[show]}</p>`}`;
+    ${list.length ? list.map(postCard).join("") : `<p class="muted">${{ todo: "You'll get an email when a post has waited 30 minutes.", live: "No posts yet.", hidden: "No hidden posts." }[show]}</p>`}`;
 }
 async function change(p, patch, said) {
   const was = Object.fromEntries(Object.keys(patch).map(k => [k, p[k]]));
@@ -107,7 +107,7 @@ function drawHealth() {
     ${stale() ? `<p class="err">The automatic check has stopped. Select Check now; if this message stays, ask Claude to look at the Supabase clock.</p>` : ""}
     <div class="seg"><button type="button" data-do="scan">Check now</button></div>
     <ul class="rows">${[...jobs].sort((a, b) => (state(b) === "bad") - (state(a) === "bad")).map(j => { const s = state(j); return `<li><div class="t"><b>${esc(j.label)}</b><span>${esc(j.what)}</span><span>${j.last_status === "waiting" ? "Waiting for its first report" : `Last worked ${when(j.last_ok_at)}`}${j.detail ? ` · ${esc(j.detail)}` : ""}</span>${s === "bad" ? `<span class="fix">${esc(j.fix)}</span>` : ""}</div><span class="st ${s}">${{ ok: "Working", bad: "Needs attention", wait: "Waiting" }[s]}</span>${j.workflow ? `<button type="button" data-run="${esc(j.job)}">Run now</button>` : ""}</li>`; }).join("")}
-      <li><div class="t"><b>Email alerts</b><span>Emails you when something breaks, once a day until it's fixed, and when it recovers</span>${hs.mail_at ? `<span>Last email ${when(hs.mail_at)}</span>` : ""}${mailBad() ? `<span class="fix">${hs.mail_ready ? "The last email was refused: " + esc(hs.mail_detail) : "Add the Resend key in Supabase to switch these on."}</span>` : ""}</div><span class="st ${mailBad() ? "bad" : hs.mail_ok ? "ok" : "wait"}">${!hs.mail_ready ? "Off" : hs.mail_ok === false ? "Needs attention" : hs.mail_ok ? "Working" : hs.mail_at ? "Sending" : "Not tested"}</span><button type="button" data-do="mail"${hs.mail_ready ? "" : " hidden"}>Send a test</button></li></ul>
+      <li><div class="t"><b>Email alerts</b><span>Emails you when something breaks and when a post has waited 30 minutes for review</span>${hs.mail_at ? `<span>Last email ${when(hs.mail_at)}</span>` : ""}${mailBad() ? `<span class="fix">${hs.mail_ready ? "The last email was refused: " + esc(hs.mail_detail) : "Add the Resend key in Supabase to switch these on."}</span>` : ""}</div><span class="st ${mailBad() ? "bad" : hs.mail_ok ? "ok" : "wait"}">${!hs.mail_ready ? "Off" : hs.mail_ok === false ? "Needs attention" : hs.mail_ok ? "Working" : hs.mail_at ? "Sending" : "Not tested"}</span><button type="button" data-do="mail"${hs.mail_ready ? "" : " hidden"}>Send a test</button></li></ul>
     <h2>Recent problems</h2>${alerts.length ? `<ul class="rows">${alerts.map(a => `<li><div class="t"><b>${esc(name[a.job])}</b><span>${esc(a.message)}</span></div><span class="muted">${a.closed_at ? `Fixed ${when(a.closed_at)}` : `Since ${when(a.opened_at)}`}</span></li>`).join("")}</ul>` : `<p class="muted">None recorded.</p>`}`;
 }
 

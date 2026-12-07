@@ -51,8 +51,10 @@ outlets; otherwise store `null` (shown as "Small account, handle withheld").
 time; a date without a year is the current year unless that would be in the future, in which
 case it is last year.
 
-Every row from the scheduled run is stored with `source = 'auto'` and `reviewed = false`. To
-correct one, edit it in Supabase → Table Editor and set `reviewed` to true.
+Every row from the scheduled run is stored with `source = 'auto'` and `reviewed = false`, and goes
+straight to the dashboards. A post is also queued for review in the admin app when its label is
+`Threat`, `Ethnic incitement` or `Unverified allegation` and it has 1,000 views or more. The queue
+holds at most 9; editors get one email when a post has waited 30 minutes.
 
 ## Evidence copies
 Within 30 minutes of a post landing in `x_watch_items`, the evidence archive stores X's own

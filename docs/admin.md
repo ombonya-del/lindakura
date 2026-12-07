@@ -14,6 +14,8 @@ them; Supabase refuses anyone who is not an editor.
    `select vault.create_secret('<the key>', 'resend_api_key');` Never put the key in chat or the repo.
 
 ## How it works
+- **What needs review:** see `docs/x-watch.md`. The bar is `x_needs_review()` in
+  `supabase/migrations/20261207193000_review_bar.sql` (run it in the SQL Editor after the first one).
 - **Review:** approving sets `reviewed`; hiding sets `hidden`, which removes the post from the
   dashboards and future reports but keeps it in the database and the evidence archive. Every change is
   recorded in `admin_log`.
