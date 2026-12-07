@@ -1,0 +1,37 @@
+name: Evidence offsite copy
+
+# Copies the evidence files to a private Backblaze B2 bucket and proves each copy is exact
+# (scripts/offsite_copy.py). Never deletes anything. Run it by hand, or push to evidence-offsite.
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [evidence-offsite]
+    paths: [scripts/offsite_copy.py, .github/workflows/evidence-offsite.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-offsite
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q "boto3>=1.36,<2"
+      - name: Copy and check
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
+          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
+          B2_BUCKET: ${{ secrets.B2_BUCKET }}
+          B2_ENDPOINT: ${{ secrets.B2_ENDPOINT }}
+        run: python3 -u scripts/offsite_copy.py
