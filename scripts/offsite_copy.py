@@ -104,6 +104,14 @@ def items():
 def copy_one(s3, bucket, row):
     """Returns None when the copy is proven, else a short reason."""
     path, want = row["storage_path"], row["content_sha256"]
+    try:  # new captures are saved to B2 first, so the copy may already be there
+        if sha256(s3.get_object(Bucket=bucket, Key=path)["Body"].read()) == want:
+            return None
+    except ClientError as e:
+        if e.response["Error"]["Code"] not in ("NoSuchKey", "404"):
+            return f"Backblaze error ({e.response['Error']['Code']})"
+    except Exception as e:  # noqa: BLE001
+        return f"Backblaze error ({type(e).__name__})"
     try:
         data = supabase("/storage/v1/object/evidence/" + urllib.parse.quote(path))
     except Exception as e:  # noqa: BLE001

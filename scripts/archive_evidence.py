@@ -199,6 +199,26 @@ def capture_page(url):
 EXT = {"application/json": "json", "text/html": "html", "application/pdf": "pdf", "text/plain": "txt"}
 
 
+def save_to_b2(path, data, digest, ctype):
+    """Save to Backblaze B2, read it back, check the fingerprint and lock it. True only when all of that worked."""
+    if not os.environ.get("B2_KEY_ID"):
+        return False
+    try:
+        import offsite_copy as off
+        s3, bucket = off.b2(), os.environ["B2_BUCKET"].strip()
+        s3.put_object(Bucket=bucket, Key=path, Body=data, ContentType=ctype, Metadata={"sha256": digest})
+        if sha256(s3.get_object(Bucket=bucket, Key=path)["Body"].read()) != digest:
+            print("  ! Backblaze copy did not match; keeping the file in Supabase")
+            return False
+        why = off.lock_one(s3, bucket, path)
+        if why:
+            print(f"  ! Backblaze: {why}; keeping the file in Supabase")
+        return not why
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! Backblaze unavailable ({type(e).__name__}); keeping the file in Supabase")
+        return False
+
+
 def store(sb, kind, ref, url, cap, meta, dry):
     data, ctype, method = cap
     digest = sha256(data)
@@ -208,7 +228,10 @@ def store(sb, kind, ref, url, cap, meta, dry):
         return None
     if sb.get(f"evidence_items?select=seq&kind=eq.{kind}&ref=eq.{urllib.parse.quote(ref)}&content_sha256=eq.{digest}"):
         return None  # same bytes already archived
-    sb.upload(path, data, ctype)
+    if save_to_b2(path, data, digest, ctype):
+        meta = {**meta, "stored": "backblaze"}
+    else:  # never lose a capture: the next offsite run copies it across
+        sb.upload(path, data, ctype)
     row = sb.post("evidence_items?on_conflict=kind,ref,content_sha256",
                   {"kind": kind, "ref": ref, "url": url, "method": method, "content_sha256": digest,
                    "bytes": len(data), "storage_path": path, "meta": meta},

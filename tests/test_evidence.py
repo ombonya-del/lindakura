@@ -68,3 +68,19 @@ def test_no_snapshot_yet_requests_one(monkeypatch):
     monkeypatch.setattr(E, "wayback_submit", lambda url: asked.append(url))
     cap, meta = E.via_wayback("https://news.example/b", {"status": 403})
     assert cap is None and asked == ["https://news.example/b"] and meta["wayback"].startswith("save requested")
+
+
+class FakeSB:
+    def __init__(self): self.uploads, self.rows = [], []
+    def get(self, path): return []
+    def upload(self, path, data, ctype): self.uploads.append(path)
+    def post(self, path, obj, prefer=None): self.rows.append(obj); return [{**obj, "seq": 1}]
+
+
+def test_new_files_go_to_backblaze_and_fall_back_to_supabase(monkeypatch):
+    for works in (True, False):
+        sb = FakeSB()
+        monkeypatch.setattr(E, "save_to_b2", lambda *a: works)
+        E.store(sb, "x", "1", "https://x.com/a/status/1", (b"data", "application/json", "x-oembed"), {"a": 1}, False)
+        assert bool(sb.uploads) is not works
+        assert (sb.rows[0]["meta"].get("stored") == "backblaze") is works
