@@ -2704,5 +2704,14 @@
   "found": "2026-12-01T22:44:06+00:00",
   "error": "HTTPError: 404 Client Error: Not Found for url: https://www.iebc.or.ke/uploads/resources/1509384820",
   "attempt": 3
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/dc8ff7a81fe73096.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-08T15:33:55+00:00",
+  "sha256": "499e0e7c1c37e34ceb567d1b21859c1d4e742c083f464c2331beae56b4b7aed7",
+  "type": "other",
+  "title": "Independent Electoral and Boundaries Commission"
  }
 ]
