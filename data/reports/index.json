@@ -1,5 +1,22 @@
 [
  {
+  "id": "bulletin-2026-W50",
+  "label": "Week of 07 December 2026",
+  "kind": "weekly",
+  "from": "2026-12-07",
+  "to": "2026-12-14",
+  "partial": false,
+  "built": "2026-12-14T04:23:11+00:00",
+  "totals": {
+   "news": 13,
+   "flagged_posts": 16,
+   "fact_checks": 0,
+   "preserved": 289
+  },
+  "url": "reports/bulletin-2026-W50.html",
+  "image": "reports/bulletin-2026-W50.png"
+ },
+ {
   "id": "bulletin-2026-W49",
   "label": "Week of 30 November 2026",
   "kind": "weekly",
