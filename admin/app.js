@@ -97,7 +97,7 @@ async function change(p, patch, said) {
 /* ---------- evidence ---------- */
 const KIND = { x: "X post", radar: "News", gazette: "IEBC notice", source: "Source", manual: "Reported link" };
 const STOP = new Set("the and for with that this from are was were has have had its his her their they them who what when where which how not but all any can will would said says say about into over after before than then also just more most some such only even".split(" "));
-const ev = { q: "", kind: "", from: "", to: "", rows: [], total: 0, mirrors: {}, chain: "", checked: {} };
+const ev = { q: "", kind: "", from: "", to: "", rows: [], total: 0, mirrors: {}, chain: "", checked: {}, certs: {}, exports: {}, cs: null, exporting: null, profileEdit: false };
 const words = () => [...new Set(ev.q.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/'s\b/g, "").split(/[^\p{L}\p{N}@_]+/u).map(w => w.replace(/^@/, "")).filter(w => w.length >= 3 && !STOP.has(w)))].slice(0, 8);
 const postOf = x => x.kind === "x" ? posts.find(p => p.id === x.ref) : null;
 const titleOf = x => { const p = postOf(x), m = x.meta || {}; return p ? p.summary : m.title || (m.author ? "@" + m.author : "") || x.ref; };
@@ -116,20 +116,76 @@ async function findEvidence(more) {
   const hits = x => { const t = textOf(x); return ws.filter(w => t.includes(w)).length; };
   if (ws.length) rows.sort((a, b) => hits(b) - hits(a) || b.seq - a.seq);
   ev.total = +(r.range || "").split("/")[1] || rows.length; ev.rows.push(...rows);
-  if (rows.length) (await api(`/rest/v1/evidence_mirrors?select=evidence_seq,mirror_url&evidence_seq=in.(${rows.map(x => x.seq).join(",")})`)).forEach(m => { ev.mirrors[m.evidence_seq] = m.mirror_url; });
+  if (rows.length) await forRows(rows);
 }
-async function loadEvidence() { if (!posts.length) await loadPosts(); await findEvidence(); }
+async function forRows(rows) {
+  const seqs = rows.map(x => x.seq).join(",");
+  const none = () => [];   // until the certificates migration is applied
+  const [ms, cs, xs] = await Promise.all([api(`/rest/v1/evidence_mirrors?select=evidence_seq,mirror_url&evidence_seq=in.(${seqs})`),
+    api(`/rest/v1/evidence_certificates?select=id,evidence_seq,pdf_path,pdf_sha256,signed_at,signer_name,test&evidence_seq=in.(${seqs})&order=signed_at.asc`).catch(none),
+    api(`/rest/v1/evidence_exports?select=evidence_seq,at,recipient,purpose,sent_by&evidence_seq=in.(${seqs})&order=at.asc`).catch(none)]);
+  ms.forEach(m => { ev.mirrors[m.evidence_seq] = m.mirror_url; });
+  cs.forEach(c => { const o = ev.certs[c.evidence_seq]; if (!o || o.test || !c.test) ev.certs[c.evidence_seq] = c; });   // newest, a real one over a test one
+  rows.forEach(x => { ev.exports[x.seq] = xs.filter(e => e.evidence_seq === x.seq); });
+}
+async function loadEvidence() { if (!posts.length) await loadPosts(); [ev.cs] = await Promise.all([rpc("cert_status").catch(() => null), findEvidence()]); if (BUSY.includes(ev.cs?.batch?.status)) setTimeout(watchBatch); }
 const web = u => /^https?:\/\//.test(u) ? esc(u) : "#archive";
 function drawEvidence() {
   main.innerHTML = `<h1>${ev.total.toLocaleString()} item${ev.total === 1 ? "" : "s"} ${ev.q || ev.kind || ev.from || ev.to ? "found" : "in the archive"}</h1><p class="muted">Copies of flagged posts, news and IEBC notices. Nothing here can be changed or deleted.</p>
     <form id="ef"><label for="e-q">Search</label><div class="invite"><input id="e-q" type="search" value="${esc(ev.q)}"><button class="go">Search</button></div>
     <div class="cols"><div><label for="e-k">Type</label><select id="e-k"><option value="">All types</option>${Object.entries(KIND).map(([k, l]) => `<option value="${k}"${k === ev.kind ? " selected" : ""}>${l}</option>`).join("")}</select></div><div><label for="e-f">From</label><input id="e-f" type="date" value="${ev.from}"></div><div><label for="e-t">To</label><input id="e-t" type="date" value="${ev.to}"></div></div></form>
-    <div class="seg"><button type="button" data-do="chain">Check nothing was altered</button></div>${ev.chain}
+    <div class="seg"><button type="button" data-do="chain">Check nothing was altered</button></div>${ev.chain}${certPanel()}
     ${ev.rows.map(x => `<article class="card"><div class="meta"><b>No. ${x.seq}</b><span>${esc(KIND[x.kind] || x.kind)}</span><span>${day(x.captured_at)}</span><span>${size(x.bytes)}</span>${x.method === "wayback-copy" ? `<span class="wait">From the Wayback copy</span>` : ""}</div>
       <p class="sum">${esc(titleOf(x))}</p><div class="links"><a class="x" href="${web(x.url)}" target="_blank" rel="noopener noreferrer">Original</a>${ev.mirrors[x.seq] ? `<a class="x" href="${web(ev.mirrors[x.seq])}" target="_blank" rel="noopener noreferrer">Wayback copy</a>` : ""}</div>
-      ${ev.checked[x.seq] || ""}<div class="acts">${x.storage_path ? `<button type="button" data-file="${x.seq}">Download</button><button type="button" data-hash="${x.seq}">Check file</button>` : ""}<button type="button" data-cert="${x.seq}">Certificate</button></div></article>`).join("") || `<p class="muted">Nothing matches. Try fewer or different words.</p>`}
+      ${ev.checked[x.seq] || ""}${sentList(x)}<div class="acts">${x.storage_path ? `<button type="button" data-file="${x.seq}">Download</button><button type="button" data-hash="${x.seq}">Check file</button>` : ""}${ev.certs[x.seq] ? `<button type="button" data-signed="${x.seq}">${ev.certs[x.seq].test ? "Test certificate" : "Signed certificate"}</button>` : `<button type="button" data-cert="${x.seq}">Draft certificate</button>`}${ev.cs ? `<button type="button" data-export="${x.seq}">Log a copy sent</button>` : ""}</div>${ev.exporting === x.seq ? exportForm(x) : ""}</article>`).join("") || `<p class="muted">Nothing matches. Try fewer or different words.</p>`}
     ${ev.rows.length < ev.total ? `<button type="button" data-do="more">Show 25 more</button>` : ""}`;
 }
+/* ---------- signed certificates ---------- */
+const BUSY = ["requested", "checking", "approved", "signing"];
+function certPanel() {
+  const s = ev.cs; if (!s) return "";
+  const b = s.batch, r = (b && b.report) || {}, bad = (r.items || []).filter(i => !i.ok), pr = s.profile || {};
+  const complete = pr.full_name && pr.position && pr.address, n = v => (+v || 0).toLocaleString();
+  let h = `<h2>Signed certificates</h2><p class="muted">${n(s.signed)} item${s.signed === 1 ? " has" : "s have"} a signed certificate. ${n(s.unsigned)} ${s.unsigned === 1 ? "has" : "have"} none yet${s.test_only ? `, and ${n(s.test_only)} only a test one` : ""}. Certificates are dated the day they are signed.</p>`;
+  if (s.can_sign && (!complete || ev.profileEdit)) h += `<form id="sp" class="card"><p class="sum">Your details, as they appear on every certificate</p>
+    <label for="sp-n">Full name</label><input id="sp-n" autocomplete="name" value="${esc(pr.full_name || "")}" required>
+    <label for="sp-p">Position at Community Media Trust</label><input id="sp-p" value="${esc(pr.position || "")}" required>
+    <label for="sp-a">Address</label><input id="sp-a" autocomplete="street-address" value="${esc(pr.address || "")}" required>
+    <div class="acts edit"><button class="go">Save</button>${complete ? `<button type="button" data-do="profilecancel">Cancel</button>` : ""}</div></form>`;
+  else if (s.can_sign) h += `<p class="muted">You sign as ${esc(pr.full_name)}, ${esc(pr.position)}. <button type="button" class="plain" data-do="profile">Change</button></p>`;
+  const again = s.unsigned || s.test_only ? `<div class="seg"><button type="button" data-do="certcheck">Check the next items</button></div>` : "";
+  if (!b) return h + again;
+  const label = `Batch ${b.id}${b.test ? " (test)" : ""}`;
+  if (BUSY.includes(b.status)) return h + `<p class="st wait">${label}: ${b.status === "approved" || b.status === "signing" ? "signing. This takes about a minute for every 30 certificates." : "checking every item and its file. This takes a few minutes."}</p><div class="seg"><button type="button" data-do="certreload">Refresh</button></div>`;
+  if (b.status === "signed") h += `<p class="st ok">${label}: ${n(b.signed_count)} certificate${b.signed_count === 1 ? "" : "s"} signed ${when(b.signed_at)}.${b.detail ? " " + esc(b.detail) : ""}</p>`;
+  if (b.status === "failed") h += `<p class="err">${label} wasn't signed: ${esc(b.detail || "the run failed")}</p>`;
+  if (b.status !== "ready") return h + again;
+  h += `<div class="card"><p class="sum">${label}: ${n(r.ok)} item${r.ok === 1 ? "" : "s"} passed the check${r.bad ? `, ${n(r.bad)} didn't` : ""}.</p><p class="muted">Checked ${when(b.checked_at)}: the whole chain of ${n(r.chain_items)} records, and each item's file against its fingerprint.</p>`;
+  if (!r.chain_ok) h += `<p class="err">The chain check found an altered or missing record. Don't sign. Ask Claude to look.</p>`;
+  if (bad.length) h += `<ul class="rows">${bad.slice(0, 12).map(i => `<li><div class="t"><b>No. ${i.seq}</b><span>${esc(i.reason || "failed")}</span></div><span class="st bad">Not signed</span></li>`).join("")}</ul>${bad.length > 12 ? `<p class="muted">and ${bad.length - 12} more.</p>` : ""}`;
+  if (b.test) h += `<p class="st wait">This batch will be signed with the test certificate. Test certificates are marked TEST and are not for use as evidence.</p>`;
+  if (s.can_sign && complete && r.chain_ok && r.ok) h += `<label class="tick"><input type="checkbox" id="c-ok"> I have reviewed these results, and the archive was working properly throughout the period these items were captured.</label>
+    <div class="acts"><button type="button" class="go" data-do="certsign">Sign ${n(r.ok)} certificate${r.ok === 1 ? "" : "s"}</button><button type="button" data-do="certcancel">Cancel batch</button></div>`;
+  else if (!s.can_sign) h += `<p class="muted">Waiting for the signer to review and sign.</p>`;
+  else h += `<div class="acts"><button type="button" data-do="certcancel">Cancel batch</button></div>`;
+  return h + `</div>`;
+}
+async function reloadCerts() { ev.cs = await rpc("cert_status"); if (ev.rows.length) await forRows(ev.rows); if (tab() === "archive" && !ev.exporting && !ev.profileEdit) redrawEv(); }
+let watching = false;
+async function watchBatch() {   // refresh while a batch is being checked or signed
+  if (watching) return; watching = true;
+  try { for (let i = 0; i < 60 && tab() === "archive"; i++) { await new Promise(r => setTimeout(r, 10000)); await reloadCerts(); if (!BUSY.includes(ev.cs?.batch?.status)) break; } }
+  catch {} finally { watching = false; }
+}
+const redrawEv = () => { const y = scrollY; drawEvidence(); scrollTo(0, y); };
+function sentList(x) { const l = ev.exports[x.seq] || []; return l.length ? `<p class="muted note">${l.map(e => `Sent to ${esc(e.recipient)} (${esc(e.purpose)}) by ${esc(e.sent_by)}, ${day(e.at)}`).join("<br>")}</p>` : ""; }
+function exportForm(x) {
+  return `<form id="xf" data-seq="${x.seq}"><label for="x-r">Sent to</label><input id="x-r" placeholder="For example: NCIC, or the advocate's name" required>
+    <label for="x-p">Purpose</label><input id="x-p" placeholder="For example: complaint about this post" required>
+    <p class="muted note">${ev.certs[x.seq] && !ev.certs[x.seq].test ? "The signed certificate is logged with it." : "This item has no signed certificate yet."} The log can't be changed afterwards.</p>
+    <div class="acts edit"><button class="go">Log it</button><button type="button" data-do="exportcancel">Cancel</button></div></form>`;
+}
+const hex = async blob => [...new Uint8Array(await crypto.subtle.digest("SHA-256", await blob.arrayBuffer()))].map(n => n.toString(16).padStart(2, "0")).join("");
 const fileOf = path => api("/storage/v1/object/authenticated/evidence/" + path.split("/").map(encodeURIComponent).join("/"), { blob: true });
 // Evidence files come from the locked Backblaze copy, or from Supabase until that is set up.
 async function evidenceFile(x) {
@@ -191,7 +247,7 @@ function drawHealth() {
 /* ---------- people ---------- */
 let people = [], invites = [], log = [], removing = null;
 async function loadPeople() { [people, invites, log] = await Promise.all([rpc("admin_people"), api("/rest/v1/admin_invites?select=*&order=created_at.desc&limit=30"), api("/rest/v1/admin_log?select=at,who,action,target,detail&order=at.desc&limit=15")]); }
-const did = l => { if (l.action !== "post changed") return `${{ invited: "Invited", removed: "Removed", "job started": "Started" }[l.action] || l.action} ${l.target || ""}`; const b = l.detail.before, a = l.detail.after;
+const did = l => { if (l.action !== "post changed") return `${{ invited: "Invited", removed: "Removed", "job started": "Started", "certificates approved": "Signed certificates in", "certificates cancelled": "Cancelled certificate", "signer details saved": "Updated signer details:" }[l.action] || l.action} ${l.target || ""}`; const b = l.detail.before, a = l.detail.after;
   return (a.hidden !== b.hidden ? (a.hidden ? "Hid a post" : "Put a post back") : a.summary !== b.summary || a.label !== b.label || a.section !== b.section ? "Edited a post" : a.reviewed ? "Approved a post" : "Undid an approval") + ": " + a.summary; };
 function drawPeople(msg = "", val = "") {
   const known = new Set(people.map(p => p.email.toLowerCase())), seen = new Set(), guests = people.filter(p => !p.admin).length;
@@ -234,6 +290,18 @@ main.addEventListener("click", e => {
   else if (d.file) busy(b, async () => { const x = ev.rows.find(r => r.seq === +d.file); save((await evidenceFile(x)).blob, `archive-${x.seq}.${x.storage_path.split(".").pop()}`); });
   else if (d.hash) busy(b, async () => { const x = ev.rows.find(r => r.seq === +d.hash), f = await evidenceFile(x), h = await crypto.subtle.digest("SHA-256", await f.blob.arrayBuffer());
     const ok = [...new Uint8Array(h)].map(n => n.toString(16).padStart(2, "0")).join("") === x.content_sha256; ev.checked[x.seq] = ok ? `<p class="st ok">The ${f.from} copy matches its fingerprint.</p>` : `<p class="err">The ${f.from} copy does not match its fingerprint. Don't use it, and ask Claude to look.</p>`; if (tab() === "archive") { const y = scrollY; drawEvidence(); scrollTo(0, y); } });
+  else if (d.signed) busy(b, async () => { const c = ev.certs[+d.signed], f = await fileOf(c.pdf_path);
+    if (await hex(f) !== c.pdf_sha256) throw new Error("This certificate file doesn't match its record. Don't use it, and ask Claude to look.");
+    save(f, `certificate-${d.signed}${c.test ? "-TEST" : ""}.pdf`); });
+  else if (d.export) { ev.exporting = +d.export; redrawEv(); $("#x-r").focus(); }
+  else if (d.do === "exportcancel") { ev.exporting = null; redrawEv(); }
+  else if (d.do === "profile") { ev.profileEdit = true; redrawEv(); $("#sp-n").focus(); }
+  else if (d.do === "profilecancel") { ev.profileEdit = false; redrawEv(); }
+  else if (d.do === "certreload") busy(b, reloadCerts);
+  else if (d.do === "certcheck") busy(b, async () => { await rpc("cert_request_batch"); toast("Checking. This takes a few minutes."); await reloadCerts(); watchBatch(); });
+  else if (d.do === "certcancel") busy(b, async () => { await rpc("cert_cancel_batch", { p_id: ev.cs.batch.id }); await reloadCerts(); toast("Batch cancelled"); });
+  else if (d.do === "certsign") { if (!$("#c-ok").checked) { toast("Tick the box to confirm you have reviewed the results."); $("#c-ok").focus(); return; }
+    busy(b, async () => { await rpc("cert_approve_batch", { p_id: ev.cs.batch.id }); toast("Signing has started."); await reloadCerts(); watchBatch(); }); }
   else if (d.cert) page(window.open("about:blank", "_blank"), certificate(ev.rows.find(r => r.seq === +d.cert)));
   else if (d.doc) { const w = window.open("about:blank", "_blank"); busy(b, async () => { try { page(w, await (await fileOf(d.doc)).text()); } catch (x) { if (w) w.close(); throw x; } }); }
   else if (d.do === "scan") busy(b, async () => { await rpc("admin_scan_now"); await loadHealth(); drawHealth(); toast("Checked"); });
@@ -248,6 +316,11 @@ main.addEventListener("change", e => { if (["e-k", "e-f", "e-t"].includes(e.targ
 main.addEventListener("submit", e => {
   if (e.target.id === "lf") return; e.preventDefault(); const b = e.target.querySelector("button.go");
   if (e.target.id === "ef") { ev.q = $("#e-q").value.trim(); ev.kind = $("#e-k").value; ev.from = $("#e-f").value; ev.to = $("#e-t").value; busy(b, async () => { await findEvidence(); drawEvidence(); }); return; }
+  if (e.target.id === "sp") { busy(b, async () => { await rpc("cert_save_profile", { p_name: $("#sp-n").value, p_position: $("#sp-p").value, p_address: $("#sp-a").value }); ev.profileEdit = false; await reloadCerts(); redrawEv(); toast("Saved"); }); return; }
+  if (e.target.id === "xf") { const seq = +e.target.dataset.seq, recipient = $("#x-r").value.trim(), purpose = $("#x-p").value.trim(), c = ev.certs[seq];
+    if (recipient.length < 2 || purpose.length < 3) { toast("Say who it went to and why."); return; }
+    busy(b, async () => { await api("/rest/v1/evidence_exports", { method: "POST", body: { evidence_seq: seq, certificate_id: c && !c.test ? c.id : null, recipient, purpose }, prefer: "return=minimal" });
+      ev.exporting = null; await forRows(ev.rows.filter(x => x.seq === seq)); redrawEv(); toast("Logged"); }); return; }
   if (e.target.id === "inv") { const v = $("#i-em").value.trim(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return drawPeople("Enter a valid email address.", v);
     b.disabled = true; sendInvite(v).catch(x => tab() === "people" && drawPeople(x.message, v)); return; }
   const p = posts.find(x => x.id === e.target.dataset.id), summary = $("#e-sum").value.trim(); if (!summary) { toast("The summary can't be empty."); return; }

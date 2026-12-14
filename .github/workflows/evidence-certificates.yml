@@ -1,0 +1,48 @@
+name: Evidence certificates
+
+# Evidence Act s.106B certificates for the evidence archive, signed electronically
+# (scripts/sign_certificates.py, docs/evidence.md "Signed certificates").
+# Started by Supabase: every morning (pg_cron 'theluthi-certificates'), when an editor selects
+# Check now, and straight after the signer approves a batch in the admin app.
+# The log is public, so the script prints only counts and item numbers.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-certificates
+  cancel-in-progress: false
+
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q "pyhanko==0.38.2" "reportlab==5.0.1" "boto3>=1.36,<2"
+      - name: Check and sign
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          SIGNING_P12_B64: ${{ secrets.SIGNING_P12_B64 }}
+          SIGNING_P12_PASSWORD: ${{ secrets.SIGNING_P12_PASSWORD }}
+          SIGNER_EMAIL: ${{ secrets.SIGNER_EMAIL }}
+          TSA_URL: ${{ vars.TSA_URL }}
+          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
+          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
+          B2_BUCKET: ${{ secrets.B2_BUCKET }}
+          B2_ENDPOINT: ${{ secrets.B2_ENDPOINT }}
+        run: python3 -u scripts/sign_certificates.py
+      - name: Tell the admin app how it went
+        if: success() || failure()
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/heartbeat.py certificates ${{ job.status }}
