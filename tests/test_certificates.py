@@ -152,3 +152,14 @@ def test_certificate_text_is_dated_by_the_check_and_never_backdated(tmp_path, ca
     assert "Backblaze" in text and '("A story")' in text
     assert "Signed electronically by Asha Wanjiru on 14 December 2026" in sig
     assert not any("Internet Archive at" in p for p in pts)   # no mirror, no claim of one
+
+
+def test_wrong_password_is_reported_not_left_waiting(tmp_path, capsys, monkeypatch):
+    import base64
+    k = load_key(tmp_path, capsys)
+    monkeypatch.setenv("SIGNING_P12_B64", base64.b64encode(k.p12).decode())
+    monkeypatch.setenv("SIGNING_P12_PASSWORD", "SIGNING_P12_PASSWORD = " + k.password)   # the whole printed line pasted
+    with pytest.raises(S.KeyProblem):
+        S.Key.from_env()
+    monkeypatch.setenv("SIGNING_P12_PASSWORD", "  " + k.password + "\n")                   # stray spaces are fine
+    assert S.Key.from_env().test

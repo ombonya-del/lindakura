@@ -156,7 +156,7 @@ function certPanel() {
   const again = s.unsigned || s.test_only ? `<div class="seg"><button type="button" data-do="certcheck">Check the next items</button></div>` : "";
   if (!b) return h + again;
   const label = `Batch ${b.id}${b.test ? " (test)" : ""}`;
-  if (BUSY.includes(b.status)) return h + `<p class="st wait">${label}: ${b.status === "approved" || b.status === "signing" ? "signing. This takes about a minute for every 30 certificates." : "checking every item and its file. This takes a few minutes."}</p><div class="seg"><button type="button" data-do="certreload">Refresh</button></div>`;
+  if (BUSY.includes(b.status)) return h + `<p class="st wait">${label}: ${b.status === "approved" || b.status === "signing" ? "signing. This takes about a minute for every 30 certificates." : b.status === "requested" ? `waiting to start (asked ${when(b.created_at)}). If this stays for more than 10 minutes, open Health and look at Evidence certificates.` : "checking every item and its file. This takes a few minutes."}</p><div class="seg"><button type="button" data-do="certreload">Refresh</button></div>`;
   if (b.status === "signed") h += `<p class="st ok">${label}: ${n(b.signed_count)} certificate${b.signed_count === 1 ? "" : "s"} signed ${when(b.signed_at)}.${b.detail ? " " + esc(b.detail) : ""}</p>`;
   if (b.status === "failed") h += `<p class="err">${label} wasn't signed: ${esc(b.detail || "the run failed")}</p>`;
   if (b.status !== "ready") return h + again;

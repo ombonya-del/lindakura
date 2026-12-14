@@ -102,6 +102,22 @@ def pending(db, test, limit):
 
 
 # ---------- signing key ----------
+class KeyProblem(Exception):
+    pass
+
+
+def check_key(path):
+    """Try a certificate file and its password on this computer before saving them as secrets."""
+    import getpass
+    pw = getpass.getpass("Password (nothing shows as you paste): ").strip()
+    try:
+        k = Key(open(path, "rb").read(), pw)
+    except ValueError:
+        raise SystemExit("That password doesn't open this file. Copy only the password itself, with nothing before or after it.")
+    print(f"OK: {k.name}, issued by {k.issuer_name}, valid until {k.not_after:%Y-%m-%d}{' (TEST certificate)' if k.test else ''}.")
+    print("Now save exactly the same password with: gh secret set SIGNING_P12_PASSWORD -R ombonya-del/lindakura")
+
+
 class Key:
     def __init__(self, p12, password):
         from cryptography.hazmat.primitives.serialization import pkcs12
@@ -126,7 +142,11 @@ class Key:
         b64 = (os.environ.get("SIGNING_P12_B64") or "").strip()
         if not b64:
             return None
-        return cls(base64.b64decode(b64), os.environ.get("SIGNING_P12_PASSWORD") or "")
+        try:
+            return cls(base64.b64decode(b64), (os.environ.get("SIGNING_P12_PASSWORD") or "").strip())
+        except ValueError as e:
+            raise KeyProblem("GitHub couldn't open the signing certificate: the password secret (SIGNING_P12_PASSWORD) or the "
+                             "certificate secret (SIGNING_P12_B64) is wrong. Set them again, checking the password first.") from e
 
     def signer(self):
         from pyhanko.sign import signers
@@ -408,18 +428,29 @@ def main():
     ap.add_argument("--no-prepare", action="store_true")
     ap.add_argument("--make-test-key")
     ap.add_argument("--name", default="Test Signer")
+    ap.add_argument("--check-key")
     a = ap.parse_args()
     if a.make_test_key:
         return make_test_key(a.make_test_key, a.name)
+    if a.check_key:
+        return check_key(a.check_key)
     base, svc = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_SERVICE_KEY")
     if not base or not svc:
         raise SystemExit("SUPABASE_URL and SUPABASE_SERVICE_KEY are needed")
-    key = Key.from_env()
+    db = DB(base, svc)
+    try:
+        key = Key.from_env()
+    except KeyProblem as e:
+        # Say so in the admin app instead of leaving a batch waiting, then fail the run so Health shows it.
+        open_ = db.get("cert_batches?select=id,status&status=in.(requested,checking,approved,signing)&order=id.desc&limit=1")
+        if open_:
+            db.patch(f"cert_batches?id=eq.{open_[0]['id']}", {"status": "failed", "detail": str(e)})
+        raise SystemExit(str(e))
     if key:
         print(f"Signing certificate: {'TEST (self-issued)' if key.test else 'issued by a certification provider'}, valid until {key.not_after:%Y-%m-%d}.")
     else:
         print("No signing certificate added yet: checks run, nothing is signed.")
-    print("Result:", run(DB(base, svc), key, timestamper_from_env() if key else None, prepare=not a.no_prepare))
+    print("Result:", run(db, key, timestamper_from_env() if key else None, prepare=not a.no_prepare))
 
 
 if __name__ == "__main__":
