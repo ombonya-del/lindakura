@@ -97,7 +97,7 @@ async function change(p, patch, said) {
 /* ---------- evidence ---------- */
 const KIND = { x: "X post", radar: "News", gazette: "IEBC notice", source: "Source", manual: "Reported link" };
 const STOP = new Set("the and for with that this from are was were has have had its his her their they them who what when where which how not but all any can will would said says say about into over after before than then also just more most some such only even".split(" "));
-const ev = { q: "", kind: "", from: "", to: "", rows: [], total: 0, mirrors: {}, chain: "", checked: {}, certs: {}, exports: {}, cs: null, exporting: null, profileEdit: false };
+const ev = { q: "", kind: "", from: "", to: "", rows: [], total: 0, mirrors: {}, chain: "", checked: {}, certs: {}, exports: {}, cs: null, exporting: null, profileEdit: false, only: null };
 const words = () => [...new Set(ev.q.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/'s\b/g, "").split(/[^\p{L}\p{N}@_]+/u).map(w => w.replace(/^@/, "")).filter(w => w.length >= 3 && !STOP.has(w)))].slice(0, 8);
 const postOf = x => x.kind === "x" ? posts.find(p => p.id === x.ref) : null;
 const titleOf = x => { const p = postOf(x), m = x.meta || {}; return p ? p.summary : m.title || (m.author ? "@" + m.author : "") || x.ref; };
@@ -106,6 +106,7 @@ const size = b => b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, M
 async function findEvidence(more) {
   if (!more) ev.rows = [];
   const ws = words(); let q = "select=seq,kind,ref,url,method,content_sha256,bytes,storage_path,meta,captured_at,row_hash&order=seq.desc";
+  if (ev.only) q += `&seq=in.(${ev.only.seqs.join(",") || 0})`;
   if (ev.kind) q += "&kind=eq." + ev.kind;
   if (ev.from) q += "&captured_at=gte." + ev.from + "T00:00:00%2B03:00";
   if (ev.to) q += "&captured_at=lte." + ev.to + "T23:59:59%2B03:00";
@@ -131,7 +132,7 @@ async function forRows(rows) {
 async function loadEvidence() { if (!posts.length) await loadPosts(); [ev.cs] = await Promise.all([rpc("cert_status").catch(() => null), findEvidence()]); if (BUSY.includes(ev.cs?.batch?.status)) setTimeout(watchBatch); }
 const web = u => /^https?:\/\//.test(u) ? esc(u) : "#archive";
 function drawEvidence() {
-  main.innerHTML = `<h1>${ev.total.toLocaleString()} item${ev.total === 1 ? "" : "s"} ${ev.q || ev.kind || ev.from || ev.to ? "found" : "in the archive"}</h1><p class="muted">Copies of flagged posts, news and IEBC notices. Nothing here can be changed or deleted.</p>
+  main.innerHTML = `<h1>${ev.total.toLocaleString()} item${ev.total === 1 ? "" : "s"} ${ev.only ? "in " + esc(ev.only.label) : ev.q || ev.kind || ev.from || ev.to ? "found" : "in the archive"}</h1>${ev.only ? `<div class="seg"><button type="button" data-do="showall">Show the whole archive</button></div>` : ""}<p class="muted">Copies of flagged posts, news and IEBC notices. Nothing here can be changed or deleted.</p>
     <form id="ef"><label for="e-q">Search</label><div class="invite"><input id="e-q" type="search" value="${esc(ev.q)}"><button class="go">Search</button></div>
     <div class="cols"><div><label for="e-k">Type</label><select id="e-k"><option value="">All types</option>${Object.entries(KIND).map(([k, l]) => `<option value="${k}"${k === ev.kind ? " selected" : ""}>${l}</option>`).join("")}</select></div><div><label for="e-f">From</label><input id="e-f" type="date" value="${ev.from}"></div><div><label for="e-t">To</label><input id="e-t" type="date" value="${ev.to}"></div></div></form>
     <div class="seg"><button type="button" data-do="chain">Check nothing was altered</button></div>${ev.chain}${certPanel()}
@@ -157,7 +158,7 @@ function certPanel() {
   if (!b) return h + again;
   const label = `Batch ${b.id}${b.test ? " (test)" : ""}`;
   if (BUSY.includes(b.status)) return h + `<p class="st wait">${label}: ${b.status === "approved" || b.status === "signing" ? "signing. This takes about a minute for every 30 certificates." : b.status === "requested" ? `waiting to start (asked ${when(b.created_at)}). If this stays for more than 10 minutes, open Health and look at Evidence certificates.` : "checking every item and its file. This takes a few minutes."}</p><div class="seg"><button type="button" data-do="certreload">Refresh</button></div>`;
-  if (b.status === "signed") h += `<p class="st ok">${label}: ${n(b.signed_count)} certificate${b.signed_count === 1 ? "" : "s"} signed ${when(b.signed_at)}.${b.detail ? " " + esc(b.detail) : ""}</p>`;
+  if (b.status === "signed") h += `<p class="st ok">${label}: ${n(b.signed_count)} certificate${b.signed_count === 1 ? "" : "s"} signed ${when(b.signed_at)}.${b.detail ? " " + esc(b.detail) : ""}</p>${b.signed_count && !ev.only ? `<div class="seg"><button type="button" data-do="showbatch">Show these items</button></div>` : ""}`;
   if (b.status === "failed") h += `<p class="err">${label} wasn't signed: ${esc(b.detail || "the run failed")}</p>`;
   if (b.status !== "ready") return h + again;
   h += `<div class="card"><p class="sum">${label}: ${n(r.ok)} item${r.ok === 1 ? "" : "s"} passed the check${r.bad ? `, ${n(r.bad)} didn't` : ""}.</p><p class="muted">Checked ${when(b.checked_at)}: the whole chain of ${n(r.chain_items)} records, and each item's file against its fingerprint.</p>`;
@@ -298,6 +299,9 @@ main.addEventListener("click", e => {
   else if (d.do === "profile") { ev.profileEdit = true; redrawEv(); $("#sp-n").focus(); }
   else if (d.do === "profilecancel") { ev.profileEdit = false; redrawEv(); }
   else if (d.do === "certreload") busy(b, reloadCerts);
+  else if (d.do === "showbatch") busy(b, async () => { const id = ev.cs.batch.id, l = await api(`/rest/v1/evidence_certificates?select=evidence_seq&batch_id=eq.${id}`);
+    ev.only = { label: `batch ${id}`, seqs: [...new Set(l.map(c => c.evidence_seq))] }; await findEvidence(); drawEvidence(); scrollTo(0, 0); });
+  else if (d.do === "showall") busy(b, async () => { ev.only = null; await findEvidence(); drawEvidence(); });
   else if (d.do === "certcheck") busy(b, async () => { await rpc("cert_request_batch"); toast("Checking. This takes a few minutes."); await reloadCerts(); watchBatch(); });
   else if (d.do === "certcancel") busy(b, async () => { await rpc("cert_cancel_batch", { p_id: ev.cs.batch.id }); await reloadCerts(); toast("Batch cancelled"); });
   else if (d.do === "certsign") { if (!$("#c-ok").checked) { toast("Tick the box to confirm you have reviewed the results."); $("#c-ok").focus(); return; }
@@ -315,7 +319,7 @@ main.addEventListener("click", e => {
 main.addEventListener("change", e => { if (["e-k", "e-f", "e-t"].includes(e.target.id)) $("#ef").requestSubmit(); });
 main.addEventListener("submit", e => {
   if (e.target.id === "lf") return; e.preventDefault(); const b = e.target.querySelector("button.go");
-  if (e.target.id === "ef") { ev.q = $("#e-q").value.trim(); ev.kind = $("#e-k").value; ev.from = $("#e-f").value; ev.to = $("#e-t").value; busy(b, async () => { await findEvidence(); drawEvidence(); }); return; }
+  if (e.target.id === "ef") { ev.only = null; ev.q = $("#e-q").value.trim(); ev.kind = $("#e-k").value; ev.from = $("#e-f").value; ev.to = $("#e-t").value; busy(b, async () => { await findEvidence(); drawEvidence(); }); return; }
   if (e.target.id === "sp") { busy(b, async () => { await rpc("cert_save_profile", { p_name: $("#sp-n").value, p_position: $("#sp-p").value, p_address: $("#sp-a").value }); ev.profileEdit = false; await reloadCerts(); redrawEv(); toast("Saved"); }); return; }
   if (e.target.id === "xf") { const seq = +e.target.dataset.seq, recipient = $("#x-r").value.trim(), purpose = $("#x-p").value.trim(), c = ev.certs[seq];
     if (recipient.length < 2 || purpose.length < 3) { toast("Say who it went to and why."); return; }
