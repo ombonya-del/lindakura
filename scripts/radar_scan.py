@@ -54,7 +54,7 @@ RULES = [
 RELEVANT = re.compile(r"\b(iebc|elections?|electoral|re-?election|by-elections?|vote|voters?|voting|polls?|ballot|aspirants?|candidates?|candidacy|presidential|running mate|primaries|nominations?|(ahead of|before|in|for|by) (the )?2027(?![/-]\d)|2027 (polls?|elections?|general election|race|politics|vote|bid|ticket|state house|succession)|uchaguzi|kura|maisha namba|id cards?|ncic|tallying|kiems|orpp"
                       r"|women in (politics|leadership)|two-thirds gender|bid|seats?|contest|running for|vie|vying|defect\w*|(joins?|quits?|launch\w*|unveils?|forms?|new) [\w' ]{0,25}party|party (officials|tickets?|leaders?|line-up))\b", re.I)
 # ... and not about another country's vote or an election to some other body.
-EXCLUDE = re.compile(r"\b(icc|international criminal court|judge-elect|njoki|nigeria\w*|uganda\w*|tanzania\w*|south sudan\w*|ethiopia\w*|somalia|trump|u\.?s\. (election|midterms)|gender-based violence|gbv|grade 10|jamb|utme|kcse|kcpe|kjsea|unesco|miss \w+|fkf|lsk elections?|student (union|elections?))\b", re.I)
+EXCLUDE = re.compile(r"\b(icc|international criminal court|judge-elect|njoki|nigeria\w*|uganda\w*|tanzania\w*|south sudan\w*|ethiopia\w*|somalia|trump|u\.?s\. (election|midterms)|gender-based violence|gbv|grade 10|jamb|utme|kcse|kcpe|kjsea|unesco|miss \w+|fkf|lsk elections?|student (union|elections?)|india\w*|iit\w*|mba|cbse|jee|neet|admissions? (rules|criteria|process|cycle|policy))\b", re.I)
 
 
 def classify(title):

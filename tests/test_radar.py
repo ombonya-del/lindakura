@@ -41,7 +41,8 @@ def test_off_topic_headlines_are_dropped():
               "Miss & Mrs. India Inc. Opens Miss Category with Miss Grand India 2027",
               "The UNESCO-Equatorial Guinea Fellowship Programme 2027 for Young Women Scientists in Africa.",
               "JAMB 2027 UTME: Key timetable dates and 6 vital steps before registration starts",
-              "Activate Campaign takes Gender-Based Violence Fight Beyond Nairobi"]:
+              "Activate Campaign takes Gender-Based Violence Fight Beyond Nairobi",
+              "IIT Kharagpur Revises MBA Admission Rules For 2027, Cuts Weightage For Work Experience"]:
         assert not R.relevant(t), t
     assert R.relevant("ODM reveals number of MPs, governors it wants to win in 2027")
     assert R.relevant("Kenya: Editors Raise Concerns Ahead of 2027 Elections")
