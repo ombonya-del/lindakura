@@ -97,6 +97,8 @@ captured into a private, append-only, hash-chained archive in Supabase and saved
 Machine, so it can be produced later even if the original is deleted. Workflow
 `.github/workflows/evidence-archive.yml`, script `scripts/archive_evidence.py`. Full guide,
 including how to produce an item with an Evidence Act s.106B certificate: `docs/evidence.md`.
+Signed certificates: `.github/workflows/evidence-certificates.yml` checks new items every morning and
+signs them after one approval in the admin app (`scripts/sign_certificates.py`, same guide).
 
 ## The clock (Supabase pg_cron)
 

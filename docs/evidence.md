@@ -81,18 +81,70 @@ dashboards withhold. So it is private:
 
 ## Producing an item as evidence
 
-1. In Supabase → Table Editor → `evidence_items`, find the row (filter `ref` by X post id, or
-   `url`). Note `seq`, `captured_at`, `content_sha256`, `row_hash` and `storage_path`.
-2. Run `select * from evidence_verify();` and save the result.
-3. Download the file from Storage → `evidence` → `storage_path`. Check its fingerprint:
-   `shasum -a 256 <file>` must equal `content_sha256`.
-4. Find its Wayback link in `evidence_mirrors` (`evidence_seq` = `seq`).
-5. Find the first `data/evidence_head.json` commit dated after `captured_at` whose `last_seq` is
-   at least `seq`.
-6. Log the export: date, item `seq`, recipient, purpose, who sent it.
-7. Attach a certificate under section 106B(4) of the Evidence Act (Cap. 80), signed by the
-   person responsible for the archive. Use the template below. Have an advocate check it for
-   the specific case.
+1. In the admin app, open **Archive** and find the item.
+2. Select **Signed certificate** to download its signed PDF (the app checks the file against its
+   recorded fingerprint first). If it has none yet, see "Signed certificates" below, or use
+   **Draft certificate** and sign by hand.
+3. Select **Download** for the captured file, and **Check file** to confirm its fingerprint.
+4. Select **Log a copy sent** and record who it went to and why. The log is server-dated and can't be
+   changed afterwards (table `evidence_exports`).
+5. For a court, also find the first `data/evidence_head.json` commit dated after `captured_at` whose
+   `last_seq` is at least `seq`, and have an advocate check the certificate for the specific case.
+
+## Signed certificates
+
+Every archive item gets its own certificate under section 106B(4) of the Evidence Act, signed
+electronically by the person responsible for the archive. The text is the template below.
+
+**How a batch is signed**
+
+1. Every morning at 07:29 the workflow `.github/workflows/evidence-certificates.yml`
+   (`scripts/sign_certificates.py`) takes up to 300 items that have no signed certificate, oldest
+   first. It re-runs the chain check over the whole archive and re-hashes each item's file.
+   An editor can also select **Check the next items** in the Archive tab.
+2. The result waits in the Archive tab: how many passed, and which didn't and why.
+3. The signer reads it, ticks the confirmation and selects **Sign**. That one approval signs the
+   whole batch. Only the signer can approve, only while the check is under a day old, and never
+   when the chain check found a problem.
+4. The workflow builds one PDF per item that passed, signs it (PAdES certification signature, which
+   locks the document, with an RFC 3161 timestamp from DigiCert's timestamp service, or `TSA_URL`)
+   and stores it in the private bucket under `certificates/<seq>/`, with a locked Backblaze copy.
+   Each one is recorded in `evidence_certificates`, which can't be changed or deleted. It then checks
+   the next batch straight away, so the archive's backlog is cleared one approval at a time.
+
+**Older items.** Items captured before signing started go through the same batches, oldest first.
+Their certificates are dated the day they are signed and say when the check ran. They are never
+backdated to the capture date, which would make them false.
+
+**A failed item** is not signed. A file that no longer matches its fingerprint, or a broken chain,
+means something is wrong: don't sign, and ask Claude to look.
+
+**Test certificates.** A self-issued certificate lets you try everything before the real one arrives:
+`python3 scripts/sign_certificates.py --make-test-key test.p12 --name "Your Name"`. Its batches hold at
+most 5 items, are only made when someone asks, and every PDF says TEST. When the real certificate is
+added, every item is signed again for real; test certificates don't count.
+
+### Setting up the signer (once)
+
+1. **Get a signing certificate.** Ask one of the e-certification service providers licensed by the
+   Communications Authority of Kenya (the current list is at
+   https://ke-cirt.go.ke/licensed-accredited-e-csps/) for a personal document-signing certificate in
+   the signer's name, delivered as a **PKCS#12 file (.p12 or .pfx) with its password**, not only on a
+   USB token, because it has to work on GitHub's servers. Ask them to confirm it counts as an advanced
+   electronic signature under the Kenya Information and Communications Act.
+2. **Name the signer** in Supabase → SQL editor:
+   `insert into signer_profiles (email, can_sign) values ('signer@…', true) on conflict (email) do update set can_sign = true;`
+   The signer then opens the Archive tab and fills in their full name, position and address.
+3. **Add the repository secrets** (GitHub → Settings → Secrets and variables → Actions):
+   `SIGNING_P12_B64` (the output of `base64 -i certificate.p12`), `SIGNING_P12_PASSWORD`, and
+   `SIGNER_EMAIL` (the same address as in step 2). The workflow signs only batches approved by
+   `SIGNER_EMAIL`.
+4. Apply `supabase/migrations/20261214120000_evidence_certificates.sql` (`supabase db push`).
+
+The key lives in GitHub's encrypted secrets and is only read by this workflow, whose log prints
+counts and item numbers only. Anyone who can change the repository's workflows could misuse it, so
+keep write access to the repository to as few people as possible. When the certificate is renewed,
+replace the two secrets. An expired certificate stops signing.
 
 ### Certificate template (Evidence Act, section 106B(4))
 
@@ -110,15 +162,19 @@ dashboards withhold. So it is private:
 >    storage bucket (hosted by Supabase Inc.). The database rejects any change or deletion of
 >    archived entries, and links each entry to the one before it by a cryptographic hash.
 > 4. Throughout the material period the system was operating properly. [Or describe any
->    interruption and why it does not affect the record.] On [date] I re-ran the archive's
->    integrity check, which confirmed the entry and the chain were unaltered, and I re-computed
->    the file's SHA-256 fingerprint, which matched.
+>    interruption and why it does not affect the record.] On [date] the archive's integrity check
+>    was re-run over the whole archive and confirmed that this entry and the chain were unaltered,
+>    and the file's SHA-256 fingerprint was re-computed and matched. I reviewed the results of
+>    those checks before signing this certificate.
 > 5. An independent copy is held by the Internet Archive at [Wayback link].
 > 6. The attached printout or file is a true reproduction of the record.
 >
 > To the best of my knowledge and belief, the above is true.
 >
 > Signed: ______________  Date: ______________
+>
+> (Signed certificates replace the last line with a statement that the PDF is signed
+> electronically, with the signing certificate and a trusted timestamp embedded.)
 
 ## Files
 
@@ -127,3 +183,7 @@ dashboards withhold. So it is private:
 - `scripts/archive_evidence.py`: the capture script.
 - `.github/workflows/evidence-archive.yml`: schedule, manual runs, daily anchor.
 - `tests/test_evidence.py`: tests.
+- `supabase/migrations/20261214120000_evidence_certificates.sql`: signer, batches, signed
+  certificates and the export log.
+- `scripts/sign_certificates.py`, `.github/workflows/evidence-certificates.yml`: checking and signing.
+- `tests/test_certificates.py`: the whole cycle, including validating a signed PDF.

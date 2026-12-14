@@ -38,3 +38,4 @@ nav a[aria-current]{color:var(--green);border-color:var(--green)}
 @media(min-width:720px){.acts .go{flex:0 0 160px}}
 .links{display:flex;gap:18px}summary{font-weight:600;font-size:14px;padding:12px 0;cursor:pointer}.cols{display:grid;gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.note{margin:10px 0 0}.card .st{margin:0 0 10px}
 @media(max-width:719px){nav a{font-size:13px;padding:17px 2px;position:relative}nav .n{position:absolute;top:2px;right:4px;font-size:11px;padding:0 6px}}
+.tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:14px 0 4px}.tick input{width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none}
