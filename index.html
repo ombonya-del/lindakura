@@ -727,7 +727,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     <div class="two">
       <div class="panel">
         <h2>Where women are most under-registered</h2>
-        <p class="muted" style="font-size:13px;margin-top:2px">Counties with the lowest share of women on the 2022 register (LindaKura estimate from IEBC and 2019 census data), and how many women are missing compared with men's registration rate.</p>
+        <p class="muted" style="font-size:13px;margin-top:2px">Counties with the lowest share of women on IEBC's register at 8 December 2026, and how many more women would be registered at men's rate (eligible adults from KNBS census projections).</p>
         <div class="tbl-wrap"><table id="reg-table"></table></div>
       </div>
       <div class="panel">
@@ -742,7 +742,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
   <section id="d-women" role="tabpanel" hidden>
     <div class="panel" style="margin-bottom:16px">
       <div class="panel-head">
-        <div><h2>Transparency tracker: IEBC sex-disaggregated data</h2><span class="muted" style="font-size:13px">Access to Information Act request, ref. CMT/LK/ATI/001. IEBC has 21 days to respond once the request is delivered.</span></div>
+        <div><h2>Transparency tracker: IEBC sex-disaggregated data</h2><span class="muted" style="font-size:13px">Access to Information Act request, ref. CMT/LK/ATI/001. IEBC has 21 days to respond once the request is delivered. On 15 December 2026 IEBC published the register by sex, age band, county and constituency; the request stays open for anything that release leaves out.</span></div>
         <button class="ghost" id="ati-demo" aria-pressed="false">Preview: delivered 30 days ago</button>
       </div>
       <div id="ati"></div>
@@ -750,7 +750,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     <div class="grid-ov">
       <div class="panel">
         <div class="panel-head">
-          <div><h2>Women's share of registered voters, by county</h2><span class="muted" style="font-size:13px">IEBC has not released this by sex, so these are model estimates from census and IEBC totals. If women registered at the same rate as men, about <b id="w-missing"></b> more would have been on the 2022 register. Choose a county from the list or the map.</span></div>
+          <div><h2>Women's share of registered voters, by county</h2><span class="muted" style="font-size:13px">IEBC released the register by sex on 15 December 2026 (figures as at 8 December). Women are 49.2% of the 25.4 million voters. If women registered at the same rate as men, about <b id="w-missing"></b> more would be on the register. The 2022 layers are model estimates. Choose a county from the list or the map.</span></div>
         </div>
         <div class="filters" id="w-layer"></div>
         <label class="cty-pick"><span class="kicker">County</span><select id="cp-w" aria-label="Choose a county"></select></label>
@@ -760,7 +760,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
       </div>
       <div class="panel">
         <div class="panel-head">
-          <div><h2>Furthest from parity</h2><span class="muted" style="font-size:13px">Dot = best estimate, line = plausible range. Dashed line = 50%.</span></div>
+          <div><h2>Furthest from parity</h2><span class="muted" style="font-size:13px">Dot = share of women; for model estimates, the line is the plausible range. Dashed line = 50%. Constituencies show the 2022 model until IEBC's constituency figures are loaded.</span></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip" data-wu="county" aria-pressed="true">Counties</button><button class="chip" data-wu="con" aria-pressed="false">Constituencies</button><button class="ghost" id="w-all" aria-pressed="false">Show all 47</button></div>
         </div>
         <div id="wrange"></div>
@@ -1201,8 +1201,8 @@ function renderNarratives(){
     <div><span class="kicker">Fact-check</span><p style="margin:4px 0 12px"><a href="${esc(n.url)}" target="_blank" rel="noopener">Read ${esc(n.by)}'s fact-check ↗</a></p><p class="muted" style="font-size:12px">The claim is summarised in our own words. We link to the fact-check, not to the posts that spread the claim.</p></div></div></details>`).join("");
 }
 function renderRegister(){
-  const rows=Object.entries(W).map(([c,v])=>({c,est:v.all.est,lo:v.all.lo,hi:v.all.hi,miss:v.missing})).sort((a,b)=>a.est-b.est).slice(0,10);
-  $("#reg-table").innerHTML=`<thead><tr><th>County</th><th>Women on the register</th><th>Range</th><th>Women missing</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.c)}</b></td><td>${r.est.toFixed(1)}%</td><td class="muted">${r.lo.toFixed(1)}–${r.hi.toFixed(1)}%</td><td>${r.miss.toLocaleString()}</td></tr>`).join("")}</tbody>`;
+  const rows=Object.entries(W).map(([c,v])=>({c,est:v.dec26.est,y:v.off.yShareW,miss:v.off.missing})).sort((a,b)=>a.est-b.est).slice(0,10);
+  $("#reg-table").innerHTML=`<thead><tr><th>County</th><th>Women on the register</th><th>Women aged 18–35</th><th>Women missing</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.c)}</b></td><td>${r.est.toFixed(1)}%</td><td>${r.y.toFixed(1)}%</td><td>${r.miss.toLocaleString()}</td></tr>`).join("")}</tbody>`;
   const m={};incidents.filter(i=>i.type==="registration"&&i.county&&!i.mine).forEach(i=>m[i.county]=(m[i.county]||0)+1);
   const top=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);const mx=top.length?top[0][1]:1;
   $("#moved").innerHTML=top.length?top.map(([c,n])=>`<div style="display:grid;grid-template-columns:110px 1fr 40px;gap:10px;align-items:center;margin:10px 0;font-size:14px"><b>${esc(c)}</b><div class="bar" style="height:14px"><i style="width:${n/mx*100}%;background:var(--teal)"></i></div><span style="text-align:right">${n}</span></div>`).join("")+`<p class="muted" style="font-size:12px">${incidents.filter(i=>i.type==="registration"&&!i.mine).length.toLocaleString()} register and ID reports since 2022; the rest don't name a county.</p>`
@@ -1261,20 +1261,20 @@ function goLayer(t){const p=TABP[t]||"theluthi";const h="#"+p+"/"+t;if(location.
 function renderPipeline(){
   const sel=$("#pl-county");if(!sel.options.length){sel.innerHTML='<option value="national">All Kenya</option>'+[...COUNTIES].sort().map(c=>`<option>${esc(c)}</option>`).join("");sel.onchange=()=>{plArea=sel.value;renderPipeline();};}
   sel.value=plArea;const nat=plArea==="national";
-  let regW,regLo,regHi,miss,reg,elig,eligW,yShare,yWomen;
-  if(nat){reg=Object.values(W).reduce((a,v)=>a+v.reg,0);const wn=Object.values(W).reduce((a,v)=>a+v.women,0);regW=+(wn/reg*100).toFixed(1);miss=W_MISSING;
-    elig=WY_NAT.adult_f+WY_NAT.adult_m;eligW=WY_NAT.adult_f/elig*100;yShare=(WY_NAT.youth_f+WY_NAT.youth_m)/elig*100;yWomen=WY_NAT.youth_f/(WY_NAT.youth_f+WY_NAT.youth_m)*100;}
-  else{const w=W[plArea],y=WY[plArea];reg=w.reg;regW=w.all.est;regLo=w.all.lo;regHi=w.all.hi;miss=w.missing;elig=y[0];eligW=y[1]/y[0]*100;yShare=y[4];yWomen=y[5];}
+  let regW,miss,elig,eligW,yWomen,ryW;
+  if(nat){const N=IEBC26_NAT;regW=+(N.f/N.total*100).toFixed(1);miss=OFF_MISSING;ryW=N.yf/(N.ym+N.yf+N.yo)*100;
+    elig=WY_NAT.adult_f+WY_NAT.adult_m;eligW=WY_NAT.adult_f/elig*100;yWomen=WY_NAT.youth_f/(WY_NAT.youth_f+WY_NAT.youth_m)*100;}
+  else{const w=W[plArea],y=WY[plArea];regW=w.dec26.est;miss=w.off.missing;ryW=w.off.yShareW;elig=y[0];eligW=y[1]/y[0]*100;yWomen=y[5];}
   const days=Math.floor((Date.now()-DEADLINE)/864e5);
   const c3=nat?chSum(CH_NAT["2022"].mp,CH_NAT["2022"].mca):(CH_CTY[CCODE[plArea]]||[0,0,0,0]);
   const stages=[
-    {n:1,t:"Eligible → registered",layer:"women",big:`${regW}%`,hot:regW<eligW-1,sub:`women on the 2022 register${regLo?` (range ${regLo}–${regHi}%)`:""}, against ${eligW.toFixed(1)}% of eligible adults. About <b>${fmtM(miss)}</b> fewer women than at men's rate. ${yShare.toFixed(0)}% of 2026 eligible voters are 18–34; ${yWomen.toFixed(1)}% of them women.`,lever:"ATI request for registration by sex and age; drives where the gap is widest",who:"IEBC",st:["Model estimate","src-estimated"]},
+    {n:1,t:"Eligible → registered",layer:"women",big:`${regW}%`,hot:regW<eligW-1,sub:`women on IEBC's register at 8 December 2026, against ${eligW.toFixed(1)}% of eligible adults. ${miss?`About <b>${fmtM(miss)}</b> fewer women than at men's rate.`:"Women are registered at least at men's rate."} Among registered voters aged 18–35, ${(+ryW).toFixed(1)}% are women, against ${yWomen.toFixed(1)}% of eligible young adults.`,lever:"Aim the January–February 2027 registration drive where the gap is widest",who:"IEBC",st:["IEBC, Dec 2026","src-official"]},
     {n:2,t:"Registered → aspirant",layer:"overview",big:"Collecting",sub:"Violence, harassment and gendered disinformation against women and young aspirants, online and offline. Verified incidents appear here and in Electoral Watch.",lever:"Rapid referral; evidence packs for NCIC and police; platform escalation",who:"NCIC, police, platforms, ORPP",st:["Setting up","src-estimated"]},
     {n:3,t:"Aspirant → nominated",layer:"nominations",big:`${pct(c3[1],c3[0]).toFixed(1)}%`,hot:true,sub:`of 2022 MP and MCA candidates${nat?"":" here"} were women (estimated). The biggest drop-off in the pipeline. 2027 party primaries will replace this baseline.`,lever:"Party scorecards; complaints to ORPP and the Political Parties Disputes Tribunal",who:"Political parties, ORPP, PPDT",st:["2022, estimated","src-estimated"]},
     {n:4,t:"Nominated → elected",layer:"results",big:`${c3[3]} / ${c3[2]}`,sub:`MP and MCA seats won by women in 2022${nat?"":" here"} (estimated). ${nat?"Women won "+pct(c3[3],c3[1]).toFixed(1)+"% of the races they entered; men "+pct(c3[2]-c3[3],c3[0]-c3[1]).toFixed(1)+"%. Also 7 of 47 governors and 3 of 47 senators.":"Women won "+c3[3]+" of the "+c3[1]+" races they entered."}`,lever:"Results checks on every station; documented cases for petitions",who:"IEBC",st:["2022, estimated","src-estimated"]},
     {n:5,t:"Elected → seated",layer:null,big:`${NA.women} / ${NA.seats}`,hot:true,sub:`women in the National Assembly (${(NA.women/NA.seats*100).toFixed(0)}%). The floor is ${Math.ceil(NA.seats/3)}: <b>${Math.ceil(NA.seats/3)-NA.women} short</b>, and ${days.toLocaleString()} days past the courts' 2015 deadline.`,lever:"Compliance counter; track Bill No. 29 of 2025",who:"Parliament, Attorney General",st:["National","src-official"]}];
   $("#pipe").innerHTML=stages.map(x=>`<li tabindex="0" role="button" data-layer="${x.layer||""}" aria-label="Stage ${x.n}: ${esc(x.t)}"><span class="stg">Stage ${x.n} · <span class="src ${x.st[1]}">${x.st[0]}</span></span><h3>${esc(x.t)}</h3><span class="big${x.hot?" hot":""}">${x.big}</span><span class="sub">${x.sub}</span><span class="lever"><b>Lever:</b> ${esc(x.lever)}</span><span class="who"><b>Responsible:</b> ${esc(x.who)}</span></li>`).join("");
-  $$("#pipe li").forEach(li=>{const go=()=>{if(li.dataset.layer){if(li.dataset.layer==="women"){wLayer="all";if(!nat)wSel=plArea;}goLayer(li.dataset.layer);}};li.onclick=go;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
+  $$("#pipe li").forEach(li=>{const go=()=>{if(li.dataset.layer){if(li.dataset.layer==="women"){wLayer="dec26";if(!nat)wSel=plArea;}goLayer(li.dataset.layer);}};li.onclick=go;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
   const floor=Math.ceil(NA.seats/3);
   $("#pl-comply").innerHTML=`<div class="cand-row" style="grid-template-columns:150px 1fr 90px"><b>National Assembly</b><div class="bar2"><i style="width:${NA.women/NA.seats*100}%;background:var(--red)"></i><i style="left:${floor/NA.seats*100}%;width:2px;background:var(--ink)"></i></div><span style="text-align:right">${NA.women} of ${NA.seats}</span></div>
     <p style="font-size:14px;margin:10px 0 4px"><b>${floor-NA.women} more women</b> are needed to reach the floor of ${floor} (the black line). Women members: ${esc(NA.parts)}.</p>
@@ -1375,9 +1375,19 @@ const WC={};WCON.forEach(r=>{(WC[r[0]]=WC[r[0]]||[]).push({c:r[0],n:r[1],all:{es
 const WCODE={};WCON.forEach(r=>WCODE[r[12]]=r);
 let wUnit="county";
 const W_MISSING=Object.values(W).reduce((t,v)=>t+v.missing,0);
+// IEBC register by sex and age band, as at 8 Dec 2026 (press release of 15 Dec 2026, county annex).
+// Row: [18–35 male, female, others, 36+ male, female, others]. Full table: data/iebc_register_2026-12-08.json.
+// The 47 counties add up to 16,774 fewer than IEBC's national total; IEBC does not explain the gap.
+const IEBC26={"Mombasa":[146510,136686,78,244312,197766,9],"Kwale":[67046,66213,31,115190,126342,8],"Kilifi":[136191,129527,93,189298,225139,16],"Tana River":[34492,35928,18,45364,46016,3],"Lamu":[20667,18157,23,29951,26285,4],"Taita-Taveta":[40562,35094,23,69838,66255,7],"Garissa":[62005,51913,55,66555,59599,13],"Wajir":[57779,51129,35,66611,60195,3],"Mandera":[61130,57138,33,62339,59655,6],"Marsabit":[41368,39877,20,57614,54937,2],"Isiolo":[20412,19641,24,31656,30932,2],"Meru":[152860,127752,86,285016,287001,16],"Tharaka-Nithi":[45325,38789,28,84884,87214,4],"Embu":[62585,53013,29,125586,128666,4],"Kitui":[113065,96592,92,184233,219514,15],"Machakos":[140249,113354,88,262342,265198,25],"Makueni":[98738,73803,59,175167,192255,11],"Nyandarua":[73414,59544,36,127258,137341,6],"Nyeri":[83086,72680,64,180351,188507,2],"Kirinyaga":[65293,58166,35,145570,148292,3],"Murang'a":[111728,94687,62,235500,248174,10],"Kiambu":[260521,257445,141,447480,462524,9],"Turkana":[58968,69415,74,74772,101845,14],"West Pokot":[67952,62354,66,68621,77318,13],"Samburu":[26022,31761,65,32140,35880,8],"Trans Nzoia":[102680,81949,48,145413,141020,11],"Uasin Gishu":[142235,119033,138,176727,171374,23],"Elgeyo-Marakwet":[68941,59898,62,68468,69728,2],"Nandi":[120732,104805,103,139898,138866,12],"Baringo":[86547,77279,80,87405,92371,5],"Laikipia":[52277,46588,33,99159,96411,3],"Nakuru":[238166,208805,125,367206,363666,13],"Narok":[114298,89834,92,135486,135092,11],"Kajiado":[106762,92686,63,166263,154895,4],"Kericho":[126071,113383,171,145167,141300,8],"Bomet":[122532,109212,151,126135,128938,15],"Kakamega":[192277,166388,94,291882,320279,21],"Vihiga":[64129,55898,54,108374,122067,8],"Bungoma":[165463,140994,119,221349,228639,12],"Busia":[101543,90330,53,132969,149441,8],"Siaya":[126061,123290,199,163336,198079,16],"Kisumu":[156457,158721,131,189284,203261,8],"Homa Bay":[155979,151686,146,159976,195530,29],"Migori":[140465,135615,275,139736,161194,25],"Kisii":[154995,130273,110,219371,234860,15],"Nyamira":[71139,59840,42,115231,120416,3],"Nairobi":[527698,501462,308,910336,750384,33]};
+const IEBC26_NAT={total:25442749,m:12914981,f:12523315,o:4453,ym:5187672,yf:4669413,yo:3955};
+Object.entries(IEBC26).forEach(([c,a])=>{const m=a[0]+a[3],f=a[1]+a[4],o=a[2]+a[5],reg=m+f+o,y=WY[c],em=y[0]-y[1];
+  const est=+(f/reg*100).toFixed(1);W[c].dec26={est,lo:est,hi:est,src:"official"};
+  W[c].off={reg,m,f,o,yShareW:+(a[1]/(a[0]+a[1]+a[2])*100).toFixed(1),missing:Math.max(0,Math.round(y[1]*m/em-f))};});
+// Women short of men's registration rate, against KNBS census projections of adults by sex.
+const OFF_MISSING=Math.max(0,Math.round(WY_NAT.adult_f*IEBC26_NAT.m/WY_NAT.adult_m-IEBC26_NAT.f));
 const ATI={ref:"CMT/LK/ATI/001",delivered:null,escalated:null,outcome:null,demo:false};
 const DAY=864e5, fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
-let wLayer="fresh", wSrc="all", wSel=null, wAll=false; const tallies=[];
+let wLayer="dec26", wSrc="all", wSel=null, wAll=false; const tallies=[];
 const WBIN=[[0,42,"#9E1810"],[42,45,"#C8102E"],[45,48,"#E9B8BE"],[48,50,"#D7E6DE"],[50,101,"#1E8A57"]];
 const wColor=v=>WBIN.find(b=>v>=b[0]&&v<b[1])[2];
 const SRC_LABEL={official:"Official",observed:"Observed",estimated:"Estimated"};
@@ -1428,15 +1438,15 @@ function wardTable(code){const ws=(WARDS&&WARDS[code])||[];const r=WCODE[code];i
   <p class="muted" style="font-size:12px;margin:4px 0 8px">Wards take their constituency's share (${sh}%, range ${lo}–${hi}%): no source gives adults by sex per ward. Observer counts are how real ward differences show up.</p>`;}
 const miniBar=(lo,est,hi)=>{const X0=30,X1=62,x=v=>(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0)*120;
   return `<svg viewBox="0 0 120 14" width="120" height="14" aria-hidden="true"><line x1="${x(50)}" y1="0" x2="${x(50)}" y2="14" stroke="#1C1B17" stroke-dasharray="2 2"/><line x1="${x(lo)}" y1="7" x2="${x(hi)}" y2="7" stroke="${wColor(est)}" stroke-width="3" opacity=".55" stroke-linecap="round"/><circle cx="${x(est)}" cy="7" r="4" fill="${wColor(est)}" stroke="#fff"/></svg>`;};
-function conTable(county){const rows=(WC[county]||[]).slice().sort((a,b)=>a[wLayer].est-b[wLayer].est);if(!rows.length)return "";
+function conTable(county){const L=wLayer==="dec26"?"all":wLayer;const rows=(WC[county]||[]).slice().sort((a,b)=>a[L].est-b[L].est);if(!rows.length)return "";
   const grouped=rows.filter(r=>r.grouped);
-  return `<div class="tbl-wrap" style="margin-top:10px"><table class="con-tbl"><thead><tr><th>Constituency</th><th>Women</th><th class="hide-s">Range</th><th style="text-align:right">2022 voters</th></tr></thead><tbody>${rows.map(r=>{const v=r[wLayer];
+  return `<div class="tbl-wrap" style="margin-top:10px"><table class="con-tbl"><thead><tr><th>Constituency</th><th>Women</th><th class="hide-s">Range</th><th style="text-align:right">2022 voters</th></tr></thead><tbody>${rows.map(r=>{const v=r[L];
     return `<tr class="con-row" data-con="${r.code}" tabindex="0" role="button" aria-expanded="${openCon===r.code}"><td><span class="caret">${openCon===r.code?"▾":"▸"}</span> <b>${esc(r.n)}</b>${r.grouped?' <span class="src src-estimated" title="Shares one estimate with the other grouped constituencies in this county">Grouped</span>':""}</td><td style="white-space:nowrap">${v.est}%</td><td class="hide-s">${miniBar(v.lo,v.est,v.hi)}</td><td style="text-align:right">${r.reg.toLocaleString()}</td></tr>${openCon===r.code?`<tr class="ward-row"><td colspan="4">${wardTable(r.code)}</td></tr>`:""}`;}).join("")}</tbody></table></div>
   <p class="muted" style="font-size:12px;margin:6px 0 0">Select a constituency to see its wards.</p>
   ${grouped.length?`<p class="muted" style="font-size:12px;margin:6px 0 0">Grouped: the census sub-counties here don't line up with these ${grouped.length} constituencies, so they share one estimate until ward-level data is loaded.</p>`:""}`;}
 function renderWomen(){
   renderAti();
-  const layers=[["fresh","New registrants, 2025–26"],["all","2022 register"]];
+  const layers=[["dec26","IEBC register, Dec 2026"],["fresh","New registrants (model)"],["all","2022 register (model)"]];
   const srcs=[["all","All sources"],["official","Official"],["observed","Observed"],["estimated","Estimated"]];
   $("#w-layer").innerHTML=layers.map(([k,l])=>`<button class="chip" data-wl="${k}" aria-pressed="${wLayer===k}">${esc(l)}</button>`).join("")+
     '<span style="width:12px"></span>'+srcs.map(([k,l])=>`<button class="chip" data-ws="${k}" aria-pressed="${wSrc===k}">${esc(l)}</button>`).join("");
@@ -1447,9 +1457,15 @@ function renderWomen(){
     el.style.fill=on?wColor(v.est):"#F3EEE3";el.classList.toggle("sel",wSel===c);
     el.dataset.tip=`${c} · ${on?v.est+"% women ("+SRC_LABEL[v.src].toLowerCase()+")":"no "+wSrc+" data"}`;
     el.setAttribute("aria-label",el.dataset.tip);});
-  $("#wlegend").innerHTML=WBIN.map((b,i)=>`<i style="background:${b[2]}"></i>${i===0?"under 42%":i===4?"50%+":b[0]+"–"+b[1]+"%"}`).join(" ")+" &nbsp;·&nbsp; Model estimates";
-  $("#w-missing").textContent=Math.round(W_MISSING/1000).toLocaleString()+",000";
-  if(wSel){const v=W[wSel][wLayer];const t=tallies.filter(x=>x.county===wSel);
+  $("#wlegend").innerHTML=WBIN.map((b,i)=>`<i style="background:${b[2]}"></i>${i===0?"under 42%":i===4?"50%+":b[0]+"–"+b[1]+"%"}`).join(" ")+" &nbsp;·&nbsp; "+(wLayer==="dec26"?"IEBC figures, 8 Dec 2026":"Model estimates");
+  $("#w-missing").textContent=Math.round((wLayer==="dec26"?OFF_MISSING:W_MISSING)/1000).toLocaleString()+",000";
+  if(wSel&&wLayer==="dec26"){const o=W[wSel].off;
+    $("#wpanel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--fg)">${esc(wSel)}</b> ${srcPill("official")}
+      <div style="margin:6px 0"><b>${W[wSel].dec26.est}%</b> women on IEBC's register at 8 December 2026: ${o.f.toLocaleString()} women and ${o.m.toLocaleString()} men${o.o?`, plus ${o.o} others`:""}.</div>
+      <div style="font-size:13px;margin-bottom:4px">Among voters aged 18–35, <b>${o.yShareW.toFixed(1)}%</b> are women. ${o.missing?`If women here registered at men's rate, about <b>${o.missing.toLocaleString()}</b> more women would be on the roll.`:"Women here are registered at least at men's rate."}</div>
+      <div class="muted" style="font-size:13px">Registration rates use KNBS census projections of adults by sex. Our 2022 model put women at ${W[wSel].all.est}% here. IEBC's release also has constituencies by sex; until those are loaded, the list below shows the 2022 model.</div>
+      ${conTable(wSel)}`;}
+  else if(wSel){const v=W[wSel][wLayer];const t=tallies.filter(x=>x.county===wSel);
     const tw=t.reduce((a,x)=>a+x.w,0),tm=t.reduce((a,x)=>a+x.m,0);
     $("#wpanel").innerHTML=`<b style="font-family:var(--display);font-size:17px;color:var(--fg)">${esc(wSel)}</b> ${srcPill(v.src)}
       <div style="margin:6px 0">Best estimate <b>${v.est}%</b> women · plausible range ${v.lo}–${v.hi}%</div>
@@ -1460,7 +1476,7 @@ function renderWomen(){
   $$(".con-row").forEach(tr=>{const go=async()=>{const c=tr.dataset.con;openCon=openCon===c?null:c;if(openCon)await loadWards();renderWomen();};
     tr.onclick=go;tr.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
   // range chart
-  const rows=(wUnit==="county"?COUNTIES.map(c=>({c,...W[c][wLayer]})):WCON.map((r,i)=>({c:r[1],sub:r[0],grouped:!!r[11],est:wLayer==="all"?r[2]:r[5],lo:wLayer==="all"?r[3]:r[6],hi:wLayer==="all"?r[4]:r[7],src:"estimated"}))).filter(r=>wSrc==="all"||r.src===wSrc).sort((a,b)=>a.est-b.est);
+  const rows=(wUnit==="county"?COUNTIES.map(c=>({c,...W[c][wLayer]})):WCON.map((r,i)=>({c:r[1],sub:r[0],grouped:!!r[11],est:wLayer==="fresh"?r[5]:r[2],lo:wLayer==="fresh"?r[6]:r[3],hi:wLayer==="fresh"?r[7]:r[4],src:"estimated"}))).filter(r=>wSrc==="all"||r.src===wSrc).sort((a,b)=>a.est-b.est);
   const shown=wAll?rows:rows.slice(0,12);const unitN=rows.length;const X0=34,X1=58,x=v=>(Math.max(X0,Math.min(X1,v))-X0)/(X1-X0)*300;
   $("#wrange").innerHTML=rows.length?`<div class="wrow" style="color:var(--grey);font-size:11px"><span></span><svg viewBox="0 0 300 22" preserveAspectRatio="none">${[35,40,45,50,55].map(v=>`<text x="${x(v)}" y="15" text-anchor="middle" font-size="10" fill="#6A675C">${v}%</text>`).join("")}</svg><span></span></div>`+
     shown.map(r=>`<div class="wrow"><b class="wrap-any">${esc(r.c)}${r.sub?`<small class="muted" style="display:block;font-weight:600;font-size:11px">${esc(r.sub)}${r.grouped?" · grouped":""}</small>`:""}</b><svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-label="${esc(r.c)}: ${r.est}%, range ${r.lo} to ${r.hi}%">
@@ -1471,7 +1487,7 @@ function renderWomen(){
   $("#w-all").textContent=wAll?"Show 12 lowest":"Show all "+unitN;
   $$("[data-wu]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.wu===wUnit));
   // sources
-  const sources=[["official","IEBC figures by sex","Requested under the Access to Information Act. Nothing released yet; the tracker above shows the clock."],
+  const sources=[["official","IEBC figures by sex (live now)","Released 15 December 2026: the register at 8 December by county and constituency, sex and age band (18–35, 36+). County figures are loaded here. The 47 counties add up to 16,774 fewer than IEBC's national total, and IEBC does not explain the gap."],
     ["observed","Observer counts at sampled registration centres","Opens with the 30-day public inspection of the register. Observers count every stream at a centre. Gives ground truth below ward level."],
     ["estimated","Census-based model (live now)","KNBS 2019 census adults by age and sex per county, IEBC 2022 registered voters per constituency, calibrated to IEBC's national 49.12% women. Ranges show how much the answer moves under different assumptions."],
     ["estimated","National ID issuance by sex","Requested from the State Department for Immigration. Shows who can register at all."]];

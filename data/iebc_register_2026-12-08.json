@@ -1,0 +1,721 @@
+{
+ "source": "IEBC press release, 15 December 2026: Status update on the statistics of voter registration and register of voters as at 8 December 2026, annex by county",
+ "source_url": "https://www.iebc.or.ke/uploads/resources/5b068272ae82138e.pdf",
+ "as_at": "2026-12-08",
+ "released": "2026-12-15",
+ "national": {
+  "total": 25442749,
+  "male": 12914981,
+  "female": 12523315,
+  "others": 4453,
+  "youth_18_35": 9861040
+ },
+ "note": "The 47 county rows add up to 25,425,975, which is 16,774 less than IEBC's national total. IEBC does not explain the gap; its 2022 county tables left out prison and diaspora voters.",
+ "counties": [
+  {
+   "code": "001",
+   "county": "Mombasa",
+   "youth_18_35": {
+    "male": 146510,
+    "female": 136686,
+    "others": 78
+   },
+   "age_36_plus": {
+    "male": 244312,
+    "female": 197766,
+    "others": 9
+   },
+   "total": 725361
+  },
+  {
+   "code": "002",
+   "county": "Kwale",
+   "youth_18_35": {
+    "male": 67046,
+    "female": 66213,
+    "others": 31
+   },
+   "age_36_plus": {
+    "male": 115190,
+    "female": 126342,
+    "others": 8
+   },
+   "total": 374830
+  },
+  {
+   "code": "003",
+   "county": "Kilifi",
+   "youth_18_35": {
+    "male": 136191,
+    "female": 129527,
+    "others": 93
+   },
+   "age_36_plus": {
+    "male": 189298,
+    "female": 225139,
+    "others": 16
+   },
+   "total": 680264
+  },
+  {
+   "code": "004",
+   "county": "Tana River",
+   "youth_18_35": {
+    "male": 34492,
+    "female": 35928,
+    "others": 18
+   },
+   "age_36_plus": {
+    "male": 45364,
+    "female": 46016,
+    "others": 3
+   },
+   "total": 161821
+  },
+  {
+   "code": "005",
+   "county": "Lamu",
+   "youth_18_35": {
+    "male": 20667,
+    "female": 18157,
+    "others": 23
+   },
+   "age_36_plus": {
+    "male": 29951,
+    "female": 26285,
+    "others": 4
+   },
+   "total": 95087
+  },
+  {
+   "code": "006",
+   "county": "Taita-Taveta",
+   "youth_18_35": {
+    "male": 40562,
+    "female": 35094,
+    "others": 23
+   },
+   "age_36_plus": {
+    "male": 69838,
+    "female": 66255,
+    "others": 7
+   },
+   "total": 211779
+  },
+  {
+   "code": "007",
+   "county": "Garissa",
+   "youth_18_35": {
+    "male": 62005,
+    "female": 51913,
+    "others": 55
+   },
+   "age_36_plus": {
+    "male": 66555,
+    "female": 59599,
+    "others": 13
+   },
+   "total": 240140
+  },
+  {
+   "code": "008",
+   "county": "Wajir",
+   "youth_18_35": {
+    "male": 57779,
+    "female": 51129,
+    "others": 35
+   },
+   "age_36_plus": {
+    "male": 66611,
+    "female": 60195,
+    "others": 3
+   },
+   "total": 235752
+  },
+  {
+   "code": "009",
+   "county": "Mandera",
+   "youth_18_35": {
+    "male": 61130,
+    "female": 57138,
+    "others": 33
+   },
+   "age_36_plus": {
+    "male": 62339,
+    "female": 59655,
+    "others": 6
+   },
+   "total": 240301
+  },
+  {
+   "code": "010",
+   "county": "Marsabit",
+   "youth_18_35": {
+    "male": 41368,
+    "female": 39877,
+    "others": 20
+   },
+   "age_36_plus": {
+    "male": 57614,
+    "female": 54937,
+    "others": 2
+   },
+   "total": 193818
+  },
+  {
+   "code": "011",
+   "county": "Isiolo",
+   "youth_18_35": {
+    "male": 20412,
+    "female": 19641,
+    "others": 24
+   },
+   "age_36_plus": {
+    "male": 31656,
+    "female": 30932,
+    "others": 2
+   },
+   "total": 102667
+  },
+  {
+   "code": "012",
+   "county": "Meru",
+   "youth_18_35": {
+    "male": 152860,
+    "female": 127752,
+    "others": 86
+   },
+   "age_36_plus": {
+    "male": 285016,
+    "female": 287001,
+    "others": 16
+   },
+   "total": 852731
+  },
+  {
+   "code": "013",
+   "county": "Tharaka-Nithi",
+   "youth_18_35": {
+    "male": 45325,
+    "female": 38789,
+    "others": 28
+   },
+   "age_36_plus": {
+    "male": 84884,
+    "female": 87214,
+    "others": 4
+   },
+   "total": 256244
+  },
+  {
+   "code": "014",
+   "county": "Embu",
+   "youth_18_35": {
+    "male": 62585,
+    "female": 53013,
+    "others": 29
+   },
+   "age_36_plus": {
+    "male": 125586,
+    "female": 128666,
+    "others": 4
+   },
+   "total": 369883
+  },
+  {
+   "code": "015",
+   "county": "Kitui",
+   "youth_18_35": {
+    "male": 113065,
+    "female": 96592,
+    "others": 92
+   },
+   "age_36_plus": {
+    "male": 184233,
+    "female": 219514,
+    "others": 15
+   },
+   "total": 613511
+  },
+  {
+   "code": "016",
+   "county": "Machakos",
+   "youth_18_35": {
+    "male": 140249,
+    "female": 113354,
+    "others": 88
+   },
+   "age_36_plus": {
+    "male": 262342,
+    "female": 265198,
+    "others": 25
+   },
+   "total": 781256
+  },
+  {
+   "code": "017",
+   "county": "Makueni",
+   "youth_18_35": {
+    "male": 98738,
+    "female": 73803,
+    "others": 59
+   },
+   "age_36_plus": {
+    "male": 175167,
+    "female": 192255,
+    "others": 11
+   },
+   "total": 540033
+  },
+  {
+   "code": "018",
+   "county": "Nyandarua",
+   "youth_18_35": {
+    "male": 73414,
+    "female": 59544,
+    "others": 36
+   },
+   "age_36_plus": {
+    "male": 127258,
+    "female": 137341,
+    "others": 6
+   },
+   "total": 397599
+  },
+  {
+   "code": "019",
+   "county": "Nyeri",
+   "youth_18_35": {
+    "male": 83086,
+    "female": 72680,
+    "others": 64
+   },
+   "age_36_plus": {
+    "male": 180351,
+    "female": 188507,
+    "others": 2
+   },
+   "total": 524690
+  },
+  {
+   "code": "020",
+   "county": "Kirinyaga",
+   "youth_18_35": {
+    "male": 65293,
+    "female": 58166,
+    "others": 35
+   },
+   "age_36_plus": {
+    "male": 145570,
+    "female": 148292,
+    "others": 3
+   },
+   "total": 417359
+  },
+  {
+   "code": "021",
+   "county": "Murang'a",
+   "youth_18_35": {
+    "male": 111728,
+    "female": 94687,
+    "others": 62
+   },
+   "age_36_plus": {
+    "male": 235500,
+    "female": 248174,
+    "others": 10
+   },
+   "total": 690161
+  },
+  {
+   "code": "022",
+   "county": "Kiambu",
+   "youth_18_35": {
+    "male": 260521,
+    "female": 257445,
+    "others": 141
+   },
+   "age_36_plus": {
+    "male": 447480,
+    "female": 462524,
+    "others": 9
+   },
+   "total": 1428120
+  },
+  {
+   "code": "023",
+   "county": "Turkana",
+   "youth_18_35": {
+    "male": 58968,
+    "female": 69415,
+    "others": 74
+   },
+   "age_36_plus": {
+    "male": 74772,
+    "female": 101845,
+    "others": 14
+   },
+   "total": 305088
+  },
+  {
+   "code": "024",
+   "county": "West Pokot",
+   "youth_18_35": {
+    "male": 67952,
+    "female": 62354,
+    "others": 66
+   },
+   "age_36_plus": {
+    "male": 68621,
+    "female": 77318,
+    "others": 13
+   },
+   "total": 276324
+  },
+  {
+   "code": "025",
+   "county": "Samburu",
+   "youth_18_35": {
+    "male": 26022,
+    "female": 31761,
+    "others": 65
+   },
+   "age_36_plus": {
+    "male": 32140,
+    "female": 35880,
+    "others": 8
+   },
+   "total": 125876
+  },
+  {
+   "code": "026",
+   "county": "Trans Nzoia",
+   "youth_18_35": {
+    "male": 102680,
+    "female": 81949,
+    "others": 48
+   },
+   "age_36_plus": {
+    "male": 145413,
+    "female": 141020,
+    "others": 11
+   },
+   "total": 471121
+  },
+  {
+   "code": "027",
+   "county": "Uasin Gishu",
+   "youth_18_35": {
+    "male": 142235,
+    "female": 119033,
+    "others": 138
+   },
+   "age_36_plus": {
+    "male": 176727,
+    "female": 171374,
+    "others": 23
+   },
+   "total": 609530
+  },
+  {
+   "code": "028",
+   "county": "Elgeyo-Marakwet",
+   "youth_18_35": {
+    "male": 68941,
+    "female": 59898,
+    "others": 62
+   },
+   "age_36_plus": {
+    "male": 68468,
+    "female": 69728,
+    "others": 2
+   },
+   "total": 267099
+  },
+  {
+   "code": "029",
+   "county": "Nandi",
+   "youth_18_35": {
+    "male": 120732,
+    "female": 104805,
+    "others": 103
+   },
+   "age_36_plus": {
+    "male": 139898,
+    "female": 138866,
+    "others": 12
+   },
+   "total": 504416
+  },
+  {
+   "code": "030",
+   "county": "Baringo",
+   "youth_18_35": {
+    "male": 86547,
+    "female": 77279,
+    "others": 80
+   },
+   "age_36_plus": {
+    "male": 87405,
+    "female": 92371,
+    "others": 5
+   },
+   "total": 343687
+  },
+  {
+   "code": "031",
+   "county": "Laikipia",
+   "youth_18_35": {
+    "male": 52277,
+    "female": 46588,
+    "others": 33
+   },
+   "age_36_plus": {
+    "male": 99159,
+    "female": 96411,
+    "others": 3
+   },
+   "total": 294471
+  },
+  {
+   "code": "032",
+   "county": "Nakuru",
+   "youth_18_35": {
+    "male": 238166,
+    "female": 208805,
+    "others": 125
+   },
+   "age_36_plus": {
+    "male": 367206,
+    "female": 363666,
+    "others": 13
+   },
+   "total": 1177981
+  },
+  {
+   "code": "033",
+   "county": "Narok",
+   "youth_18_35": {
+    "male": 114298,
+    "female": 89834,
+    "others": 92
+   },
+   "age_36_plus": {
+    "male": 135486,
+    "female": 135092,
+    "others": 11
+   },
+   "total": 474813
+  },
+  {
+   "code": "034",
+   "county": "Kajiado",
+   "youth_18_35": {
+    "male": 106762,
+    "female": 92686,
+    "others": 63
+   },
+   "age_36_plus": {
+    "male": 166263,
+    "female": 154895,
+    "others": 4
+   },
+   "total": 520673
+  },
+  {
+   "code": "035",
+   "county": "Kericho",
+   "youth_18_35": {
+    "male": 126071,
+    "female": 113383,
+    "others": 171
+   },
+   "age_36_plus": {
+    "male": 145167,
+    "female": 141300,
+    "others": 8
+   },
+   "total": 526100
+  },
+  {
+   "code": "036",
+   "county": "Bomet",
+   "youth_18_35": {
+    "male": 122532,
+    "female": 109212,
+    "others": 151
+   },
+   "age_36_plus": {
+    "male": 126135,
+    "female": 128938,
+    "others": 15
+   },
+   "total": 486983
+  },
+  {
+   "code": "037",
+   "county": "Kakamega",
+   "youth_18_35": {
+    "male": 192277,
+    "female": 166388,
+    "others": 94
+   },
+   "age_36_plus": {
+    "male": 291882,
+    "female": 320279,
+    "others": 21
+   },
+   "total": 970941
+  },
+  {
+   "code": "038",
+   "county": "Vihiga",
+   "youth_18_35": {
+    "male": 64129,
+    "female": 55898,
+    "others": 54
+   },
+   "age_36_plus": {
+    "male": 108374,
+    "female": 122067,
+    "others": 8
+   },
+   "total": 350530
+  },
+  {
+   "code": "039",
+   "county": "Bungoma",
+   "youth_18_35": {
+    "male": 165463,
+    "female": 140994,
+    "others": 119
+   },
+   "age_36_plus": {
+    "male": 221349,
+    "female": 228639,
+    "others": 12
+   },
+   "total": 756576
+  },
+  {
+   "code": "040",
+   "county": "Busia",
+   "youth_18_35": {
+    "male": 101543,
+    "female": 90330,
+    "others": 53
+   },
+   "age_36_plus": {
+    "male": 132969,
+    "female": 149441,
+    "others": 8
+   },
+   "total": 474344
+  },
+  {
+   "code": "041",
+   "county": "Siaya",
+   "youth_18_35": {
+    "male": 126061,
+    "female": 123290,
+    "others": 199
+   },
+   "age_36_plus": {
+    "male": 163336,
+    "female": 198079,
+    "others": 16
+   },
+   "total": 610981
+  },
+  {
+   "code": "042",
+   "county": "Kisumu",
+   "youth_18_35": {
+    "male": 156457,
+    "female": 158721,
+    "others": 131
+   },
+   "age_36_plus": {
+    "male": 189284,
+    "female": 203261,
+    "others": 8
+   },
+   "total": 707862
+  },
+  {
+   "code": "043",
+   "county": "Homa Bay",
+   "youth_18_35": {
+    "male": 155979,
+    "female": 151686,
+    "others": 146
+   },
+   "age_36_plus": {
+    "male": 159976,
+    "female": 195530,
+    "others": 29
+   },
+   "total": 663346
+  },
+  {
+   "code": "044",
+   "county": "Migori",
+   "youth_18_35": {
+    "male": 140465,
+    "female": 135615,
+    "others": 275
+   },
+   "age_36_plus": {
+    "male": 139736,
+    "female": 161194,
+    "others": 25
+   },
+   "total": 577310
+  },
+  {
+   "code": "045",
+   "county": "Kisii",
+   "youth_18_35": {
+    "male": 154995,
+    "female": 130273,
+    "others": 110
+   },
+   "age_36_plus": {
+    "male": 219371,
+    "female": 234860,
+    "others": 15
+   },
+   "total": 739624
+  },
+  {
+   "code": "046",
+   "county": "Nyamira",
+   "youth_18_35": {
+    "male": 71139,
+    "female": 59840,
+    "others": 42
+   },
+   "age_36_plus": {
+    "male": 115231,
+    "female": 120416,
+    "others": 3
+   },
+   "total": 366671
+  },
+  {
+   "code": "047",
+   "county": "Nairobi",
+   "youth_18_35": {
+    "male": 527698,
+    "female": 501462,
+    "others": 308
+   },
+   "age_36_plus": {
+    "male": 910336,
+    "female": 750384,
+    "others": 33
+   },
+   "total": 2690221
+  }
+ ]
+}
