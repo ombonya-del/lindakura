@@ -1,8 +1,7 @@
-# Gazette watch: 2026-12-17 04:17 UTC
+# Gazette watch: 2026-12-17 10:59 UTC
 
-New documents checked: 1. Election-related: 1. Polling-station rows parsed: 0.
+New documents checked: 0. Election-related: 0. Polling-station rows parsed: 0.
 
-- **registration_centres**: [Independent Electoral and Boundaries Commission](https://www.iebc.or.ke/uploads/resources/0fce3de91819a41e.pdf)
 
 Gazetted 2027 stations on file: **61** across 20 counties.
 
