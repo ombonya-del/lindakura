@@ -2722,5 +2722,14 @@
   "sha256": "9b848587789a0204cf182e06e2cd280344cf0e5d52881171b2f19b82f3f1bb9f",
   "type": "registration_centres",
   "title": "Independent Electoral and Boundaries Commission"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/0fce3de91819a41e.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-17T04:17:32+00:00",
+  "sha256": "9df0d3c76e8e32dd0670bbebe7df10d20fe01e02b2d191d0e716df3342f7cedc",
+  "type": "registration_centres",
+  "title": "Independent Electoral and Boundaries Commission"
  }
 ]
