@@ -2749,5 +2749,23 @@
   "sha256": "890f6979092f3085ec487b4cdd0b50cd47222ea9e6e25dea10fe363f30753938",
   "type": "other",
   "title": "Independent Electoral and Boundaries Commission(IEBC)"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/1da266b4e9e1745f.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-19T04:17:26+00:00",
+  "sha256": "ea5d6e524f59e491224fe30d933992ab751503dd2c2df0d4b1872b5e4a8e54f3",
+  "type": "other",
+  "title": "Independent Electoral and Boundaries Commission"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/67f810d43a6a16c5.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-19T04:17:31+00:00",
+  "sha256": "ca9e1edb5ec2f76184e1a7a6937eb403f1be9e602f9ea328194f1fe9cc4058e1",
+  "type": "other",
+  "title": "Independent Electoral and Boundaries Commission"
  }
 ]
