@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-12-20",
  "note": "Public figures compiled from official bodies, human-rights monitors, observer groups and news reports. Each figure links to where it was published. Figures from different monitors use different methods and are not always comparable.",
  "areas": [
   {
@@ -162,6 +162,12 @@
      "v": "6.3 million",
      "d": "New voters sought before 2027, set when continuous registration resumed.",
      "u": "https://www.iebc.or.ke/uploads/resources/ZXbRauWQ2U.pdf"
+    },
+    {
+     "k": "Net register growth, Aug 2022–Dec 2026",
+     "v": "+3,322,291",
+     "d": "Up 15.02% to 25,442,749; at least 68% of the net rise is voters aged 36 and over. Independent analysis of IEBC data by Juliet Atellah. Net of transfers and removals, so not a count of new voters.",
+     "u": "https://atellahj.substack.com/p/kenya-has-33-million-more-registered"
     }
    ]
   },
