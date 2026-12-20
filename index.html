@@ -41,7 +41,7 @@ html{font-synthesis-weight:none}
 .foot-brand,.sheet-head b,.res b,.kit b{font-weight:500!important;letter-spacing:-.01em}
 h1,h2,h3{font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;letter-spacing:0}
 .brand{font-family:var(--body)!important;font-weight:700!important;letter-spacing:-.005em}
-.kpi b,.pipe .big,.idx .sc,.bl-v,.bl-sc b,.sum b,.ati-clock b,.rung b,.count b,.n{font-weight:400!important}
+.kpi b,.pipe .big,.idx .sc,.bl-v,.bl-sc b,.sum b,.rung b,.count b,.n{font-weight:400!important}
 body{font-family:var(--body);color:var(--fg);background:var(--bg);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -188,20 +188,13 @@ tr.mis td{background:var(--red-soft)}
 .toast.show{opacity:1}
 [hidden]{display:none!important}
 /* ---------- women on the register ---------- */
-.ati-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:4px 0 12px;list-style:none;padding:0}
-.ati-steps li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;background:var(--surface)}
-.ati-steps li b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
-.ati-steps li.done{border-color:var(--green-2);background:#E5F2EB}.ati-steps li.done b{color:var(--green-2)}
-.ati-steps li.now{border-color:var(--amber-bright);background:#FFF5DA}.ati-steps li.now b{color:#7a5200}
-.ati-steps li.late{border-color:var(--red);background:var(--red-soft)}.ati-steps li.late b{color:var(--red)}
-.ati-clock{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;align-items:baseline}
-.ati-clock b{font-family:var(--display);font-size:30px;margin-right:4px}
 .src{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .src-official{background:var(--green);color:#fff}.src-observed{background:#DDEFF2;color:var(--teal)}.src-estimated{background:var(--mist);color:var(--grey);border:1px dashed #9AAAA2}
 .wrow{display:grid;grid-template-columns:150px 1fr 104px;gap:10px;align-items:center;font-size:13px;margin:2px 0}
 .wrow svg{width:100%;height:22px;display:block}
 .wsrc{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--mist);font-size:14px}
 .wsrc .muted{grid-column:2;font-size:12.5px}
+.wsrc>.src{align-self:start;justify-self:start}
 .tally-form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:10px}
 .tally-form .field:nth-child(1),.tally-form .field:nth-child(2){grid-column:span 1}
 .tally-form .primary{grid-column:1/-1}
@@ -238,9 +231,8 @@ tr.mis td{background:var(--red-soft)}
 @media (max-width:640px){#nom-kpis{grid-template-columns:repeat(2,1fr)!important}}
 @media (max-width:640px){#r-kpis{grid-template-columns:repeat(2,1fr)!important}#r-kpis .kpi:last-child,#p-kpis .kpi:last-child{grid-column:auto}#r-kpis .kpi b{font-size:22px}}
 @media (max-width:640px){#p-kpis{grid-template-columns:repeat(2,1fr)!important}}
-@media (max-width:1100px){.ati-steps{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:1100px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe li:not(:last-child)::after{display:none}.pipe li{min-height:0}}
-@media (max-width:640px){.pipe{grid-template-columns:1fr}.tab-sep{display:none}.hide-s{display:none}.cand-row{grid-template-columns:90px 1fr 110px!important}.ati-steps{grid-template-columns:repeat(2,1fr)}.wrow{grid-template-columns:84px 1fr 96px}}
+@media (max-width:640px){.pipe{grid-template-columns:1fr}.tab-sep{display:none}.hide-s{display:none}.cand-row{grid-template-columns:90px 1fr 110px!important}.wrow{grid-template-columns:84px 1fr 96px}}
 
 @media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-ov,.two{grid-template-columns:1fr}.narr-body{grid-template-columns:1fr}.side-copy{display:none}}
 @media (max-width:640px){
@@ -273,9 +265,9 @@ body{font-size:14.5px;background:var(--bg)}
 .signout:hover{border-color:var(--steel);color:#fff}
 .proto{background:var(--ink-2);color:var(--sage);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:center;gap:18px;padding:5px 12px;border-bottom:1px solid #1A3A2A}
 .proto span:first-child{color:var(--amber-bright)}
-.panel,.kpi,.card,.narr,.kit div,.pipe li,.ati-steps li{border-radius:var(--r)}
+.panel,.kpi,.card,.narr,.kit div,.pipe li{border-radius:var(--r)}
 .panel h2{font-size:17px}
-.kpi b,.pipe .big,.sum b,.ati-clock b,.rung b,.count b{font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi b,.pipe .big,.sum b,.rung b,.count b{font-family:var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .kpi b{font-size:28px}
 .pipe .big{color:var(--fg)}.pipe .big.hot{color:var(--red)}
 .kit b{color:var(--fg);font-size:15px}
@@ -447,8 +439,6 @@ a.tk-item:hover .tk-t{text-decoration:underline}
 [data-theme="dark"] .res-strip{background:#0A1610}
 [data-theme="dark"] .dtabs button:hover{background:#1C2A22}
 [data-theme="dark"] .dtabs button{color:var(--fg2)}
-[data-theme="dark"] .ati-steps li.done{background:#173322}[data-theme="dark"] .ati-steps li.now{background:#2E2410}[data-theme="dark"] .ati-steps li.late{background:#3A1519}
-[data-theme="dark"] .ati-steps li.now b{color:var(--amber-bright)}
 [data-theme="dark"] .quiz button.right{background:#173322}
 [data-theme="dark"] .ward-row>td,[data-theme="dark"] .con-row:hover td{background:#11171C}
 [data-theme="dark"] .res .go,[data-theme="dark"] .kit b{color:var(--fg)}
@@ -570,7 +560,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
     <div class="idx-head"><span class="kicker">Integrity indices<span class="hide-s"> · pressure from 0 to 100</span></span><span class="idx-btns"><button type="button" class="idx-howbtn" id="idx-blbtn">Baseline and sources</button><button type="button" class="idx-howbtn" id="idx-howbtn" aria-expanded="false">How they're calculated</button></span></div>
     <div class="idx-row" id="idx-row"></div>
     <div class="idx-how" id="idx-how" hidden>
-      <p>Each tile is anchored to a public baseline built from the 2022 election and everything documented since: KNCHR, IEBC, NCIC, ACLED, Human Rights Watch, Amnesty International, FIDA-Kenya, observer groups and news reports. <b>Violence</b>: protest deaths KNCHR documented in mid-2025 against the 99 deaths of the 2017 election. <b>Registration</b>: share of IEBC's 6.3 million new-voter target still unmet. <b>ID cards</b>: estimated share of ID holders not on the register. <b>Station transfers</b>: share of projected 2027 stations whose locations are not yet public. <b>Women's nominations</b>: distance from the one-third floor among 2022 MP and MCA candidates. <b>Disinformation</b> has no comparable count yet; it scores live radar headlines once the scanner is running.</p>
+      <p>Each tile is anchored to a public baseline built from the 2022 election and everything documented since: KNCHR, IEBC, NCIC, ACLED, Human Rights Watch, Amnesty International, FIDA-Kenya, observer groups and news reports. <b>Violence</b>: protest deaths KNCHR documented in mid-2025 against the 99 deaths of the 2017 election. <b>Registration</b>: share of IEBC's 6.3 million new-voter target still unmet. <b>ID cards</b>: estimated share of ID holders not on the register. <b>Station transfers</b>: share of projected 2027 stations whose locations are not yet public. <b>Women's nominations</b>: distance from the one-third floor among 2022 MP and MCA candidates. <b>Disinformation</b>: disinformation news reports in the last 7 days plus four times the disinformation headlines on the live radar in the last 72 hours, on the same 0–100 curve as the other live counts. 2022 news coverage is too thin to compare against, so it has no 2022 anchor yet.</p>
       <p>As live radar headlines and verified reports arrive, they are shown on each tile alongside its baseline. Where you load your own records (2022 to today), they replace the public figure for that tile. Bands: under 25 low, 25–49 elevated, 50–74 high, 75 and over severe.</p>
     </div>
   </section>
@@ -740,13 +730,6 @@ a.tk-item:hover .tk-t{text-decoration:underline}
   </section>
 
   <section id="d-women" role="tabpanel" hidden>
-    <div class="panel" style="margin-bottom:16px">
-      <div class="panel-head">
-        <div><h2>Transparency tracker: IEBC sex-disaggregated data</h2><span class="muted" style="font-size:13px">Access to Information Act request, ref. CMT/LK/ATI/001. IEBC has 21 days to respond once the request is delivered. On 15 December 2026 IEBC published the register by sex, age band, county and constituency; the request stays open for anything that release leaves out.</span></div>
-        <button class="ghost" id="ati-demo" aria-pressed="false">Preview: delivered 30 days ago</button>
-      </div>
-      <div id="ati"></div>
-    </div>
     <div class="grid-ov">
       <div class="panel">
         <div class="panel-head">
@@ -1386,30 +1369,13 @@ Object.entries(IEBC26).forEach(([c,a])=>{const m=a[0]+a[3],f=a[1]+a[4],o=a[2]+a[
   W[c].off={reg,m,f,o,yShareW:+(a[1]/(a[0]+a[1]+a[2])*100).toFixed(1),missing:Math.max(0,Math.round(y[1]*m/em-f))};});
 // Women short of men's registration rate, against KNBS census projections of adults by sex.
 const OFF_MISSING=Math.max(0,Math.round(WY_NAT.adult_f*IEBC26_NAT.m/WY_NAT.adult_m-IEBC26_NAT.f));
-const ATI={ref:"CMT/LK/ATI/001",delivered:null,escalated:null,outcome:null,demo:false};
-const DAY=864e5, fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const DAY=864e5;
 let wLayer="dec26", wSrc="all", wSel=null, wAll=false; const tallies=[];
 const WBIN=[[0,42,"#9E1810"],[42,45,"#C8102E"],[45,48,"#E9B8BE"],[48,50,"#D7E6DE"],[50,101,"#1E8A57"]];
 const wColor=v=>WBIN.find(b=>v>=b[0]&&v<b[1])[2];
 const SRC_LABEL={official:"Official",observed:"Observed",estimated:"Estimated"};
 const srcPill=s=>`<span class="src src-${s}">${SRC_LABEL[s]}</span>`;
 
-function renderAti(){
-  const d=ATI.delivered;const now=Date.now();
-  const due=d?new Date(d.getTime()+21*DAY):null;
-  const elapsed=d?Math.floor((now-d.getTime())/DAY):0;
-  const late=d&&now>due.getTime()&&!ATI.outcome;
-  const steps=[
-    ["Drafted","Letter ready for signature","done"],
-    ["Delivered",d?fmtD(d):"Not yet delivered",d?"done":"now"],
-    ["Due",due?fmtD(due):"Delivery + 21 days",!d?"":late?"late":"now"],
-    ["Overdue",late?(elapsed-21)+" days":"—",late?"late":""],
-    ["Escalated to CAJ",ATI.escalated?fmtD(ATI.escalated):late?"Can file now":"If no reply",ATI.escalated?"done":late?"now":""],
-    ["Outcome",ATI.outcome||"Awaiting reply",ATI.outcome?"done":""]];
-  $("#ati").innerHTML=`<ol class="ati-steps">${steps.map(([h,s,c])=>`<li class="${c}"><b>${h}</b>${esc(s)}</li>`).join("")}</ol>
-  <div class="ati-clock">${d?`<span><b>${elapsed}</b>days since delivery</span><span><b style="color:${late?"var(--red)":"var(--ink)"}">${late?elapsed-21:21-elapsed}</b>${late?"days past the legal deadline":"days left before the deadline"}</span>`:
-  `<span class="muted">The clock starts on the date IEBC stamps the delivered copy. Hand-deliver and email it the same day.</span>`}</div>`;
-}
 function buildWMap(){ if(buildWMap.el) return; const el={};
   const NS="http://www.w3.org/2000/svg";const svg=document.createElementNS(NS,"svg");
   svg.setAttribute("viewBox",`-70 0 ${KENYA.w+70} ${KENYA.h}`);svg.setAttribute("role","img");
@@ -1446,7 +1412,6 @@ function conTable(county){const L=wLayer==="dec26"?"all":wLayer;const rows=(WC[c
   <p class="muted" style="font-size:12px;margin:6px 0 0">Select a constituency to see its wards.</p>
   ${grouped.length?`<p class="muted" style="font-size:12px;margin:6px 0 0">Grouped: the census sub-counties here don't line up with these ${grouped.length} constituencies, so they share one estimate until ward-level data is loaded.</p>`:""}`;}
 function renderWomen(){
-  renderAti();
   const layers=[["dec26","IEBC register, Dec 2026"],["fresh","New registrants (model)"],["all","2022 register (model)"]];
   const srcs=[["all","All sources"],["official","Official"],["observed","Observed"],["estimated","Estimated"]];
   $("#w-layer").innerHTML=layers.map(([k,l])=>`<button class="chip" data-wl="${k}" aria-pressed="${wLayer===k}">${esc(l)}</button>`).join("")+
@@ -1488,7 +1453,7 @@ function renderWomen(){
   $("#w-all").textContent=wAll?"Show 12 lowest":"Show all "+unitN;
   $$("[data-wu]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.wu===wUnit));
   // sources
-  const sources=[["official","IEBC figures by sex (live now)","Released 15 December 2026: the register at 8 December by county and constituency, sex and age band (18–35, 36+). County figures are loaded here. The 47 counties add up to 16,774 fewer than IEBC's national total because the county breakdown leaves out 9,943 diaspora and 6,831 prison voters, IEBC said on 17 December."],
+  const sources=[["official","IEBC figures by sex (live now)","Released 15 December 2026: the register at 8 December by county and constituency, sex and age band (18–35, 36+). County figures are loaded here. The 47 counties add up to 16,774 fewer than IEBC's national total because the county breakdown leaves out 9,943 diaspora and 6,831 prison voters, IEBC said on 17 December. Ward and polling-station figures by sex are not published yet."],
     ["observed","Observer counts at sampled registration centres","Opens with the 30-day public inspection of the register. Observers count every stream at a centre. Gives ground truth below ward level."],
     ["estimated","Census-based model (live now)","KNBS 2019 census adults by age and sex per county, IEBC 2022 registered voters per constituency, calibrated to IEBC's national 49.12% women. Ranges show how much the answer moves under different assumptions."],
     ["estimated","National ID issuance by sex","Requested from the State Department for Immigration. Shows who can register at all."]];
@@ -1536,8 +1501,6 @@ $("#tally-form").onsubmit=e=>{e.preventDefault();
   toast("Tally logged for "+(x.name||x.station)+". Counts only, no names.");renderWomen();};
 $$("[data-wu]").forEach(b=>b.onclick=()=>{wUnit=b.dataset.wu;wAll=false;$("#w-all").setAttribute("aria-pressed",false);renderWomen();});
 $("#w-all").onclick=()=>{wAll=!wAll;$("#w-all").setAttribute("aria-pressed",wAll);renderWomen();};
-$("#ati-demo").onclick=()=>{ATI.demo=!ATI.demo;ATI.delivered=ATI.demo?new Date(Date.now()-30*DAY):null;
-  $("#ati-demo").setAttribute("aria-pressed",ATI.demo);$("#ati-demo").textContent=ATI.demo?"Back to current status":"Preview: delivered 30 days ago";renderAti();};
 $("#r-filter").onchange=()=>{RSHOW=15;renderResults();};
 $$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("[role=tabpanel]").forEach(p=>p.hidden=p.id!=="d-"+dTab);if(dTab==="women")renderWomen();if(dTab==="pipeline")renderPipeline();if(dTab==="nominations")renderNominations();if(dTab==="overview")renderDash();if(dTab==="stations")renderStations();if(dTab==="results")renderResults();});
 
@@ -1675,8 +1638,9 @@ function renderIndices(){
   const dr=rad("disinfo");
   const xwn=(...k)=>{const n=xwCount(k);return n?` · ${n} flagged X post${n>1?"s":""}`:"";};
   const T=[
-    Object.assign(dr?{k:"Disinformation",v:sat(4*dr),d:radD("disinfo"),nt:`${dr} disinformation headlines on the radar in 72 hours · 2022 baseline: 812 NCIC-validated hate-speech cases`,src:["Live radar","src-observed"],go:"disinfo"}
-      :{k:"Disinformation",v:null,nt:"Waiting for the live radar · 2022: 812 NCIC-validated hate-speech cases"+xwn("disinfo","results","stations"),src:["Awaiting radar","src-estimated"],go:"disinfo"},H22("disinfo","events")||{}),
+    (()=>{const n7=idxCount(["disinfo"],[],now()-7*24*H,now()+H)[0],n30=idxCount(["disinfo"],[],now()-30*24*H,now()+H)[0];
+      const d1=idxCount(["disinfo"],[],now()-24*H,now()+H)[0]-idxCount(["disinfo"],[],now()-48*H,now()-24*H)[0];
+      return {k:"Disinformation",v:sat(n7+4*dr),d:d1+4*radD("disinfo"),nt:`${n7} disinformation news report${n7===1?"":"s"} in the last 7 days, ${n30} in 30 days · ${dr} radar headline${dr===1?"":"s"} in 72 hours`+xwn("disinfo","results","stations")+" · 2022 baseline: 812 NCIC-validated hate-speech cases",src:[dr?"Live radar + news":"News reports","src-observed"],go:"disinfo"};})(),
     Object.assign({k:"Violence",go:"overview",f:"intimidation"},fromBase("violence",(rad("violence")?`${rad("violence")} radar headlines in 72 h`:"")+xwn("violence")),H22("violence","incidents")||{}),
     Object.assign({k:"Registration",go:"women"},fromBase("registration",xwn("registration").replace(/^ · /,""))),
     Object.assign({k:"ID cards",go:"baseline"},fromBase("id",(rad("id")?`${rad("id")} radar headlines in 72 h`:"")+xwn("id")),H22("id","events")||{}),
