@@ -1,6 +1,6 @@
 // theluthi service worker: offline shell and fast repeat visits.
-// Pages: network first (fresh data and the sign-in check), cached copy when offline.
-// Data and fonts: served from cache, refreshed in the background.
+// Pages, data files (data/) and reports (reports/): network first, cached copy when offline.
+// Fonts and other static files: served from cache, refreshed in the background.
 // Never cached: Supabase, X and other APIs, so live feeds and sign-in stay live.
 const V = "theluthi-v2";
 const SHELL = ["/", "/index.html", "/login.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
@@ -22,7 +22,9 @@ self.addEventListener("fetch", e => {
   if (!sameOrigin(url) && !isFont(url)) return;             // APIs go straight to the network
   if (url.pathname === "/config.json") return;               // always fresh
 
-  if (req.mode === "navigate") {                             // pages: network first
+  // Pages, data files and reports: network first, so new figures and bulletins show on the
+  // first visit after they're published; the cached copy is only for offline use.
+  if (req.mode === "navigate" || url.pathname.startsWith("/data/") || url.pathname.startsWith("/reports/")) {
     e.respondWith(fetch(req).then(res => {
       if (res.ok && !res.redirected) caches.open(V).then(c => c.put(req, res.clone()));
       return res;
