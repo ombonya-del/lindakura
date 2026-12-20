@@ -10,7 +10,7 @@
   "others": 4453,
   "youth_18_35": 9861040
  },
- "note": "The 47 county rows add up to 25,425,975, which is 16,774 less than IEBC's national total. IEBC does not explain the gap; its 2022 county tables left out prison and diaspora voters.",
+ "note": "The 47 county rows add up to 25,425,975, which is 16,774 less than IEBC's national total. IEBC said on 17 December 2026 that the county breakdown left out 9,943 diaspora and 6,831 prison voters (https://www.iebc.or.ke/uploads/resources/ade18ab966402b14.pdf).",
  "counties": [
   {
    "code": "001",
