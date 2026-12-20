@@ -64,7 +64,7 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2;color:var(--fg);fon
 
 /* ---------- PUBLIC APP ---------- */
 #view-app{display:flex;justify-content:center;gap:48px;padding:32px 20px 48px;align-items:flex-start}
-.phone{width:390px;max-width:100%;height:780px;background:var(--ink);border-radius:44px;padding:12px;box-shadow:0 20px 60px rgba(20,32,27,.25);flex:none}
+.phone{width:390px;max-width:100%;height:min(780px,max(560px,calc(100dvh - var(--chrome,80px) - 64px)));background:var(--ink);border-radius:44px;padding:12px;box-shadow:0 20px 60px rgba(20,32,27,.25);flex:none}
 .screen{background:#FBF8F1;border-radius:34px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
 .app-head{padding:18px 20px 10px;display:flex;align-items:center;justify-content:space-between}
 .app-head .t{font-family:var(--display);font-weight:700;color:var(--green);font-size:17px}
@@ -291,6 +291,18 @@ body{font-size:14.5px;background:var(--bg)}
   .dtabs .tab-sep.first{margin-top:0}
 }
 @media (max-width:1099px){.dtabs .tab-sep.first{display:none}}
+/* KuraMaisha on phones: full page, menu fixed to the bottom like the dashboards' bar */
+@media (max-width:640px){
+  body.app-on{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .phone{height:auto}
+  .screen{height:auto;overflow:visible}
+  .app-body{overflow:visible}
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);border-top:1px solid #1A3A2A}
+  .bnav button{color:#9FB39F;padding:9px 0 8px;font-size:10.5px;font-weight:600;letter-spacing:.02em;position:relative}
+  .bnav button svg{width:21px;height:21px}
+  .bnav button[aria-current="page"],.bnav button[aria-current="page"] svg{color:#fff}
+  .bnav button[aria-current="page"]::before{content:"";position:absolute;top:0;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:#3FBF7F}
+}
 /* mobile bottom nav + sheet */
 .mnav,.sheet{display:none}
 @media (max-width:640px){
@@ -1042,7 +1054,7 @@ function renderApp(){
   document.querySelector(".screen").setAttribute("lang",lang);
   $$(".bnav button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===appTab?"page":"false"));
   $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
-  const v={home,report,check,learn,alerts}[appTab]; body.innerHTML=v(); body.scrollTop=0; bindApp();
+  const v={home,report,check,learn,alerts}[appTab]; body.innerHTML=v(); body.scrollTop=0; if(matchMedia("(max-width:640px)").matches&&!$("#view-app").hidden)window.scrollTo(0,0); bindApp();
 }
 function home(){
   const a=ALERTS[0][lang];
@@ -1745,7 +1757,7 @@ $("#install").onclick=async()=>{if(!deferredInstall)return;deferredInstall.promp
 /* ---------- routing ---------- */
 function route(){const [a,b]=location.hash.replace("#","").split("/");
   const v=(a==="app"||a==="kuramaisha")?"app":"dash";
-  $("#view-app").hidden=v!=="app";$("#view-dash").hidden=v!=="dash";document.body.classList.toggle("dash-on",v==="dash");
+  $("#view-app").hidden=v!=="app";$("#view-dash").hidden=v!=="dash";document.body.classList.toggle("dash-on",v==="dash");document.body.classList.toggle("app-on",v==="app");
   if(v==="dash"){const p=a==="watch"?"watch":"theluthi";if(p!==prod||!$("#mnav").children.length)setProduct(p);
     const t=(b&&TABP[b]===p)?b:(TABP[dTab]===p?dTab:PROD[p].def);
     const btn=$(`.dtabs button[data-d="${t}"]`);if(btn)btn.click();}
