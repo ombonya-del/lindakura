@@ -56,8 +56,9 @@ class Fake:
             body = json.loads(data)
             assert "IEBC will close registration early" in body["messages"][0]["content"]
             return json.dumps({"choices": [{"message": {"content": "```\n" + DRAFT + "```"}}]}).encode()
-        if "/text-to-speech/" in url:
-            self.tts.append((url.split("/text-to-speech/")[1].split("?")[0], json.loads(data)["model_id"]))
+        if "/text-to-dialogue" in url:
+            body = json.loads(data)
+            self.tts.append(body)
             return self.mp3
         if "/storage/v1/object/chanzo-episodes/" in url:
             self.uploads[url.split("chanzo-episodes/")[1]] = len(data)
@@ -109,13 +110,26 @@ class EpisodeTest(unittest.TestCase):
         self.assertEqual({c["claim_id"] for c in f.saved["clips"]}, {"c1", "c2"})
         self.assertGreater(f.saved["duration_en"], 3)
         self.assertIn(f"{EID}/clip-2-sw.mp3", f.uploads)
-        voices = {v for v, _ in f.tts}
-        self.assertEqual(voices, {ce.VOICES["CHANZO"], ce.VOICES["FACTCHEKA"]})
-        self.assertIn(("v9jveNHRvJGBWJrgURbD", "eleven_v3"), f.tts)
+        voices = {i["voice_id"] for b in f.tts for i in b["inputs"]}
+        self.assertEqual(voices, {"v9jveNHRvJGBWJrgURbD", "KK5Gx9EDWa7fLFEQYUn3"})
+        self.assertEqual({b["model_id"] for b in f.tts}, {"eleven_v4"})
+        texts = [i["text"] for b in f.tts for i in b["inputs"]]
+        # the podcast's delivery cues per language, and its Sheng pronunciations
+        self.assertTrue(any(t.startswith("[upbeat, playful, Nairobi accent] They say IEBC") for t in texts))
+        self.assertTrue(any(t.startswith("[upbeat, playful, teasing, relaxed, Nairobi accent") for t in texts))
+        self.assertTrue(any("Kura Maisha" in t for t in texts))
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VoiceSetupTest(unittest.TestCase):
+    def test_say_as_and_cues(self):
+        self.assertEqual(ce.say_as("Send it in KuraMaisha", "en"), "Send it in Kura Maisha")
+        self.assertIn("Man-ze", ce.say_as("Manze", "sheng", "CHANZO"))
+        self.assertEqual(ce.voiced_line("FACTCHEKA", "False.", "en"), "False.")   # too short for a cue
+        self.assertTrue(ce.voiced_line("FACTCHEKA", "That poll is fake, check first.", "sw").startswith("[calm, confident"))
 
 
 class BulletinTest(unittest.TestCase):

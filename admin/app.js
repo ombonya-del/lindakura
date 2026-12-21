@@ -185,23 +185,33 @@ function drawFactChecks() {
 const VS_LANG = { en: "English", sw: "Kiswahili", sheng: "Sheng" }, VS_WHO = { CHANZO: "Chanzo (host)", FACTCHEKA: "Miss FactCheka" };
 function firstLine(script, who) { const m = String(script || "").match(new RegExp("^\\s*" + who + "\\s*:\\s*(.+)$", "im")); return m ? m[1].trim() : ""; }
 const sampleOut = k => chz.audio["vs:" + k] ? `<audio controls autoplay src="${chz.audio["vs:" + k]}" style="width:100%;margin:4px 0"></audio>` : "";
+// The first claim's exchange in a script: Chanzo reads the claim, Miss FactCheka answers (up to the first two answers).
+function claimExchange(script) {
+  const m = String(script || "").match(/^##\s*CLAIM[^\n]*\n([\s\S]*?)(?=^##\s|(?![\s\S]))/im); if (!m) return [];
+  const out = [];
+  for (const l of m[1].split("\n")) { const x = l.match(/^\s*(CHANZO|FACTCHEKA)\s*:\s*(.+)$/i); if (x) out.push({ speaker: x[1].toUpperCase(), text: x[2].trim() }); }
+  const f = out.findIndex(x => x.speaker === "FACTCHEKA"); return f < 0 ? out.slice(0, 1) : out.slice(0, Math.min(out.length, f + 2));
+}
 function samples(e) {
   if (!e.script_en || ["drafting", "published"].includes(e.status)) return "";
-  const rows = Object.keys(VS_LANG).flatMap(l => Object.keys(VS_WHO).map(w => [l, w, firstLine(e["script_" + l], w)])).filter(x => x[2]);
+  const row = (k, label, lang, lines) => `<div style="margin:8px 0"><button type="button" data-vs="${esc(k)}" data-vsl="${lang}" data-vslines="${esc(JSON.stringify(lines))}">${esc(label)}</button>
+      <span class="muted" style="font-size:13px">“${esc(lines.map(x => x.text).join(" … ").slice(0, 110))}${lines.map(x => x.text).join(" … ").length > 110 ? "…" : ""}”</span>${sampleOut(k)}</div>`;
+  const out = Object.keys(VS_LANG).map(l => { const sc = e["script_" + l]; if (!sc) return "";
+    const ex = claimExchange(sc), solo = Object.keys(VS_WHO).map(w => [w, firstLine(sc, w)]).filter(x => x[1]);
+    return `<p style="margin:12px 0 0"><b>${VS_LANG[l]}</b></p>${ex.length > 1 ? row(e.id + "|" + l + "|ex", "▶ Both together: claim 1", l, ex) : ""}${solo.map(([w, line]) => row(e.id + "|" + l + "|" + w, VS_WHO[w], l, [{ speaker: w, text: line }])).join("")}`; }).join("");
   return `<details${e.status === "approved" ? " open" : ""}><summary>🎧 Sample the voices before voicing</summary>
-    <p class="muted">Each plays the first line that character speaks in that script. It uses a few ElevenLabs credits.</p>
-    ${rows.map(([l, w, line]) => { const k = e.id + "|" + l + "|" + w; return `<div style="margin:8px 0"><button type="button" data-vs="${esc(k)}" data-vsl="${l}" data-vsw="${w}" data-vst="${esc(line)}">${esc(VS_WHO[w])} · ${VS_LANG[l]}</button>
-      <span class="muted" style="font-size:13px">“${esc(line.length > 90 ? line.slice(0, 90) + "…" : line)}”</span>${sampleOut(k)}</div>`; }).join("")}</details>`;
+    <p class="muted">Voiced exactly as the episode will be: the Imaarisha podcast's voice setup (dialogue model, each character's cue, the locked pronunciations). Each sample uses a few ElevenLabs credits.</p>${out}</details>`;
 }
 function voiceLab() {
   return `<details class="card" style="background:var(--bg)"><summary><b>🎧 Voice lab</b>: try any line in any voice and language</summary>
     <form data-vlab="1" style="margin-top:8px"><label for="vl-w">Voice</label><select id="vl-w" name="who">${Object.entries(VS_WHO).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
       <label for="vl-l">Language</label><select id="vl-l" name="lang">${Object.entries(VS_LANG).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
-      <label for="vl-t">Line (up to 400 characters)</label><textarea id="vl-t" name="text" rows="3" maxlength="400">${esc(chz.labText || "Sasa wasee! Karibu Chanzo?, the show that asks one question about every election claim: who says so?")}</textarea>
+      <label for="vl-t">Line</label><textarea id="vl-t" name="text" rows="3" maxlength="300">${esc(chz.labText || "Sasa wasee! Karibu Chanzo?, the show that asks one question about every election claim: who says so?")}</textarea>
+      <label for="vl-r">Reply from the other voice (optional, to hear them together)</label><textarea id="vl-r" name="reply" rows="2" maxlength="300">${esc(chz.labReply || "")}</textarea>
       <div class="acts edit"><button class="go">Play it</button></div></form>${sampleOut("lab")}</details>`;
 }
-async function voiceSample(key, who, lang, text) {
-  const blob = await api("/functions/v1/chanzo-voice-sample", { method: "POST", body: { speaker: who, lang, text }, blob: true });
+async function voiceSample(key, lang, lines) {
+  const blob = await api("/functions/v1/chanzo-voice-sample", { method: "POST", body: { lang, lines }, blob: true });
   if (!(blob instanceof Blob)) throw new Error("No audio came back.");
   if (chz.audio["vs:" + key]) URL.revokeObjectURL(chz.audio["vs:" + key]);
   chz.audio["vs:" + key] = URL.createObjectURL(blob); const y = scrollY; drawChanzo(); scrollTo(0, y);
@@ -436,7 +446,7 @@ main.addEventListener("click", e => {
   else if (d.znotdone || d.znotfix) { const f = b.closest("form"), id = f.dataset.zv, v = Object.fromEntries(new FormData(f)); chzW.said[id] = v.said; chzW.text[id] = v.evidence; chzPut();
     chz.fixing = d.znotdone && chz.fixing !== id ? id : null; const y = scrollY; drawChanzo(); scrollTo(0, y); }
   else if (d.zrestore) { const id = d.zrestore; chzW.text[id] = chzW.prev[id]; delete chzW.prev[id]; delete chzW.ai[id]; chzPut(); const y = scrollY; drawChanzo(); scrollTo(0, y); }
-  else if (d.vs) busy(b, async () => { toast("Voicing the sample…"); await voiceSample(d.vs, d.vsw, d.vsl, d.vst); });
+  else if (d.vs) busy(b, async () => { toast("Voicing the sample…"); await voiceSample(d.vs, d.vsl, JSON.parse(d.vslines)); });
   else if (d.fcset) busy(b, async () => { const id = b.closest("[data-fc]").dataset.fc, f = chz.fc.find(x => x.id === id);
     const out = await api("/rest/v1/fact_checks?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: d.fcset }, prefer: "return=representation" });
     if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(f, out[0]);
@@ -501,9 +511,11 @@ main.addEventListener("submit", e => {
     const claims = ep.claims.map((c, i) => ({ ...c, claim_sw: (v["claim_sw_" + i] || "").trim() || null, evidence_sw: (v["evidence_sw_" + i] || "").trim() || null }));
     busy(b, async () => { const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { claims }, prefer: "return=representation" });
       if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(ep, out[0]); const y = scrollY; drawChanzo(); scrollTo(0, y); toast("Card text saved"); }); return; }
-  if (e.target.dataset.vlab) { const v = Object.fromEntries(new FormData(e.target)); chz.labText = v.text;
+  if (e.target.dataset.vlab) { const v = Object.fromEntries(new FormData(e.target)); chz.labText = v.text; chz.labReply = v.reply;
     if (v.text.trim().length < 2) { toast("Write a line to hear."); return; }
-    busy(b, async () => { toast("Voicing…"); await voiceSample("lab", v.who, v.lang, v.text.trim()); }); return; }
+    busy(b, async () => { toast("Voicing…"); const lines = [{ speaker: v.who, text: v.text.trim() }];
+      if ((v.reply || "").trim()) lines.push({ speaker: v.who === "CHANZO" ? "FACTCHEKA" : "CHANZO", text: v.reply.trim() });
+      await voiceSample("lab", v.lang, lines); }); return; }
   if (e.target.dataset.epf) { const f = e.target, id = f.dataset.epf, v = Object.fromEntries(new FormData(f));
     for (const [k, name] of [["script_en", "English"], ["script_sw", "Kiswahili"], ["script_sheng", "Sheng"]]) {
       if (k === "script_sheng" && !v[k].trim()) continue;

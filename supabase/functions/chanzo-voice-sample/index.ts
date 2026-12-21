@@ -1,21 +1,49 @@
-// chanzo-voice-sample: voice one short line straight away, so editors can hear a voice before an episode is voiced.
-// Same voices, models and settings as scripts/chanzo_episode.py (keep the two in step). Editors only.
+// chanzo-voice-sample: voice a line or a short exchange straight away, so editors can hear the cast before an
+// episode is voiced. It uses the same setup as the episodes (supabase/functions/_shared/chanzo_voice.json, read by
+// scripts/chanzo_episode.py too): the Imaarisha podcast's ElevenLabs Text to Dialogue, eleven_v4, delivery cues per
+// character and language, and the podcast's locked pronunciations. Editors only.
 //
-// Body: { speaker: "CHANZO" | "FACTCHEKA", lang: "en" | "sw" | "sheng", text }  → audio/mpeg
+// Body: { lang: "en" | "sw" | "sheng", lines: [{ speaker: "CHANZO" | "FACTCHEKA", text }] }  → audio/mpeg
+//   (or the older { speaker, lang, text } for one line)
 // Deploy:  supabase functions deploy chanzo-voice-sample --project-ref ctwekfmjkxatixpfbour
 // Secret:  ELEVENLABS_API_KEY (Edge Functions → Secrets), the same key as in GitHub.
 import { createClient } from "npm:@supabase/supabase-js@2"
+import CFG from "../_shared/chanzo_voice.json" with { type: "json" }
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? ""
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
 const ANON = Deno.env.get("SUPABASE_ANON_KEY") ?? ""
 const XI = Deno.env.get("ELEVENLABS_API_KEY") ?? ""
 const sb = createClient(SUPABASE_URL, SERVICE)
+const MAX_CHARS = 600
+type Cfg = { model: string; fallback_model: string; min_tag_words: number; voices: Record<string, string>;
+  tags: Record<string, Record<string, string>>; say_as: Record<string, Record<string, string>> }
+const C = CFG as unknown as Cfg
+const TAG_RE = /\[[^\]]*\]\s*/g
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
-export const VOICES: Record<string, string> = { CHANZO: "v9jveNHRvJGBWJrgURbD", FACTCHEKA: "KK5Gx9EDWa7fLFEQYUn3" }
-export const MODELS: Record<string, string> = { en: "eleven_multilingual_v2", sw: "eleven_v3", sheng: "eleven_v3" }
-const FALLBACK = "eleven_multilingual_v2"
-const MAX_CHARS = 400
+// The same rules as say_as() in scripts/chanzo_episode.py and the podcast's imaarisha_dialogue.py.
+export function sayAs(text: string, lang: string, speaker: string): string {
+  const tweaks = C.say_as[lang] ?? {}
+  const tail = (k: string) => k.includes("::") ? k.split("::").slice(1).join("::") : k
+  const whole = new Set(Object.keys(tweaks).map(tail).filter((k) => k.startsWith("=")).map((k) => k.slice(1)))
+  const scoped: Record<string, string> = {}, general: Record<string, string> = {}
+  for (const [k, v] of Object.entries(tweaks)) if (k.includes("::") && k.split("::")[0] === speaker) scoped[tail(k)] = v
+  for (const [k, v] of Object.entries(tweaks)) if (!k.includes("::") && !(k in scoped)) general[k] = v
+  for (const table of [scoped, general]) {
+    const t: Record<string, string> = {}
+    for (const [k, v] of Object.entries(table)) t[k.replace(/^=+/, "")] = v
+    const keys = Object.keys(t).sort((a, b) => b.length - a.length)
+    if (!keys.length) continue
+    const pat = new RegExp(keys.map((k) => whole.has(k) ? `(?<![\\w'-])${esc(k)}(?![\\w'-])` : esc(k)).join("|"), "g")
+    text = text.replace(pat, (m) => t[m])
+  }
+  return text
+}
+export function voicedLine(speaker: string, text: string, lang: string): string {
+  const t = sayAs(text, lang, speaker), tag = C.tags[lang]?.[speaker]
+  return tag && t.replace(TAG_RE, "").trim().split(/\s+/).length >= C.min_tag_words ? `${tag} ${t}` : t
+}
 
 const ORIGINS = ["https://admin.theluthi.org"]
 const cors = (req: Request) => ({
@@ -46,21 +74,27 @@ if (import.meta.main) Deno.serve(async (req) => {
   const who = await editor(req)
   if (!who) return json({ error: "Editors only. Sign out and in again." }, 403)
   const b = await req.json().catch(() => ({}))
-  const speaker = String(b?.speaker || ""), lang = String(b?.lang || ""), text = String(b?.text || "").trim().slice(0, MAX_CHARS)
-  if (!VOICES[speaker] || !MODELS[lang] || text.length < 2) return json({ error: "Choose a voice, a language and a line." }, 400)
+  const lang = String(b?.lang || "")
+  const lines = (Array.isArray(b?.lines) ? b.lines : [{ speaker: b?.speaker, text: b?.text }])
+    .map((l: any) => ({ speaker: String(l?.speaker || ""), text: String(l?.text || "").trim() }))
+    .filter((l: any) => C.voices[l.speaker] && l.text.length > 1).slice(0, 4)
+  const chars = lines.reduce((n: number, l: any) => n + l.text.length, 0)
+  if (!C.tags[lang] || !lines.length) return json({ error: "Choose a voice, a language and a line." }, 400)
+  if (chars > MAX_CHARS) return json({ error: `Keep samples under ${MAX_CHARS} characters.` }, 400)
+  const inputs = lines.map((l: any) => ({ text: voicedLine(l.speaker, l.text, lang), voice_id: C.voices[l.speaker] }))
 
-  for (const model of [...new Set([MODELS[lang], FALLBACK])]) {
-    const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICES[speaker]}?output_format=mp3_44100_128`, {
+  for (const model of [...new Set([Deno.env.get("CHANZO_VOICE_MODEL") || C.model, C.fallback_model])]) {
+    const r = await fetch("https://api.elevenlabs.io/v1/text-to-dialogue?output_format=mp3_44100_128", {
       method: "POST",
       headers: { "xi-api-key": XI, "Content-Type": "application/json", Accept: "audio/mpeg" },
-      body: JSON.stringify({ text, model_id: model, voice_settings: { stability: 0.45, similarity_boost: 0.8, style: 0.15 } }),
+      body: JSON.stringify({ inputs, model_id: model }),
     })
     if (r.ok) {
-      await sb.from("admin_log").insert({ who, action: "chanzo voice sample", target: speaker, detail: { lang, model, chars: text.length } })
+      await sb.from("admin_log").insert({ who, action: "chanzo voice sample", target: lines.map((l: any) => l.speaker).join("+"), detail: { lang, model, chars } })
       return new Response(await r.arrayBuffer(), { headers: { "Content-Type": "audio/mpeg", "X-Model": model, ...CORS } })
     }
     console.error(`chanzo-voice-sample: ${model} ${r.status}`)
-    if (![400, 422].includes(r.status)) return json({ error: `ElevenLabs refused it (${r.status}). Check the key and your credits.` }, 502)
+    if (![400, 404, 422].includes(r.status)) return json({ error: `ElevenLabs refused it (${r.status}). Check the key and your credits.` }, 502)
   }
-  return json({ error: "No voice model accepted that line." }, 502)
+  return json({ error: "No voice model accepted that sample." }, 502)
 })

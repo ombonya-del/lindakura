@@ -37,14 +37,39 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-VOICES = {  # ElevenLabs voice IDs (not secret)
-    "CHANZO": os.environ.get("CHANZO_VOICE_HOST", "v9jveNHRvJGBWJrgURbD"),
-    "FACTCHEKA": os.environ.get("CHANZO_VOICE_FACTCHECKER", "KK5Gx9EDWa7fLFEQYUn3"),
-}
-TTS_MODEL = {"en": os.environ.get("ELEVENLABS_MODEL_EN", "eleven_multilingual_v2"),
-             "sw": os.environ.get("ELEVENLABS_MODEL_SW", "eleven_v3"),
-             "sheng": os.environ.get("ELEVENLABS_MODEL_SHENG", "eleven_v3")}
-TTS_FALLBACK = "eleven_multilingual_v2"
+# Voices are set up exactly like the Imaarisha podcast's final builds; see supabase/functions/_shared/chanzo_voice.json
+# (shared with the chanzo-voice-sample Edge Function, so samples sound like the episode).
+VOICE_CFG = json.loads((Path(__file__).resolve().parent.parent / "supabase" / "functions" / "_shared" / "chanzo_voice.json").read_text())
+VOICES = VOICE_CFG["voices"]                                   # ElevenLabs voice IDs (not secret)
+VOICE_MODEL = os.environ.get("CHANZO_VOICE_MODEL", VOICE_CFG["model"])
+VOICE_FALLBACK = VOICE_CFG["fallback_model"]
+TAG_RE = re.compile(r"\[[^\]]*\]\s*")
+
+
+def say_as(text, lang, speaker=""):
+    """The podcast's pronunciation tweaks (imaarisha_dialogue.say_as): "SPEAKER::word" entries apply to that speaker
+    and win over plain ones; the longest match wins; a key starting with "=" matches the whole word only."""
+    tweaks = VOICE_CFG["say_as"].get(lang, {})
+    whole = {k.split("::", 1)[-1][1:] for k in tweaks if k.split("::", 1)[-1].startswith("=")}
+    scoped = {k.split("::", 1)[1]: v for k, v in tweaks.items() if "::" in k and k.split("::", 1)[0] == speaker}
+    general = {k: v for k, v in tweaks.items() if "::" not in k and k not in scoped}
+    for table in (scoped, general):
+        if table:
+            table = {k.lstrip("="): v for k, v in table.items()}
+            keys = sorted(table, key=len, reverse=True)
+            pat = re.compile("|".join((r"(?<![\w'-])" + re.escape(k) + r"(?![\w'-])") if k in whole else re.escape(k) for k in keys))
+            text = pat.sub(lambda m: table[m.group(0)], text)
+    return text
+
+
+def voiced_line(speaker, text, lang):
+    """What the voice hears: pronunciation tweaks, then the character's delivery cue (not on very short lines,
+    where a cue can get read aloud)."""
+    t = say_as(text, lang, speaker)
+    tag = VOICE_CFG["tags"].get(lang, {}).get(speaker)
+    return f"{tag} {t}" if tag and len(TAG_RE.sub("", t).split()) >= VOICE_CFG["min_tag_words"] else t
+
+
 SCRIPT_MODEL = os.environ.get("CHANZO_SCRIPT_MODEL", "gpt-4o")
 DISCLOSURE = {
     "en": "Before we start: Chanzo? uses AI voices. Every verdict is checked and approved by our editors at the·lu·thi.",
@@ -288,21 +313,61 @@ class Studio:
         self.save(eid, values)
 
     # ---------- voicing ----------
-    def tts(self, speaker, text, lang):
-        model = TTS_MODEL[lang]
-        for m in dict.fromkeys([model, TTS_FALLBACK]):
-            body = {"text": text, "model_id": m, "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15}}
+    def dialogue(self, lines, lang):
+        """Voice consecutive lines together, as the podcast does (Text to Dialogue, tight pacing): the characters
+        react to each other. Returns one or more MP3 parts (requests are kept under the character limit)."""
+        inputs = [{"text": voiced_line(sp, t, lang), "voice_id": VOICES[sp]} for sp, t in lines]
+        chunks, cur, n = [], [], 0
+        for i in inputs:
+            if cur and n + len(i["text"]) > VOICE_CFG["max_chars"]:
+                chunks.append(cur)
+                cur, n = [], 0
+            cur.append(i)
+            n += len(i["text"])
+        if cur:
+            chunks.append(cur)
+        return [self._dialogue(c) for c in chunks]
+
+    def _dialogue(self, inputs):
+        for m in dict.fromkeys([VOICE_MODEL, VOICE_FALLBACK]):
             try:
                 self.tts_calls += 1
-                return self.fetch("POST", f"https://api.elevenlabs.io/v1/text-to-speech/{VOICES[speaker]}?output_format=mp3_44100_128",
+                return self.fetch("POST", "https://api.elevenlabs.io/v1/text-to-dialogue?output_format=mp3_44100_128",
                                   {"xi-api-key": self.xi, "Content-Type": "application/json", "Accept": "audio/mpeg"},
-                                  json.dumps(body).encode(), timeout=180)
+                                  json.dumps({"inputs": inputs, "model_id": m}).encode(), timeout=240)
             except urllib.error.HTTPError as e:
-                if e.code in (400, 422) and m != TTS_FALLBACK:
-                    print(f"  {m} refused a {lang} line ({e.code}); trying {TTS_FALLBACK}", file=sys.stderr)
+                if e.code in (400, 404, 422) and m != VOICE_FALLBACK:
+                    print(f"  {m} refused a request ({e.code}); trying {VOICE_FALLBACK}", file=sys.stderr)
                     continue
                 raise
         raise RuntimeError("no voice model worked")
+
+    def section_audio(self, lines, lang, work):
+        """Files for one script section: each run of spoken lines voiced together, the buzzer between runs."""
+        files, run = [], []
+
+        def flush():
+            if run:
+                k = hashlib.sha256(json.dumps([lang, run]).encode()).hexdigest()[:16]
+                for i, part in enumerate(self.dialogue(run, lang)):
+                    f = work / f"{k}-{i}.mp3"
+                    f.write_bytes(part)
+                    files.append(f)
+                run.clear()
+        for speaker, text in lines:
+            if speaker == "BUZZER":
+                flush()
+                files.append(work / "buzzer.mp3")
+            else:
+                run.append((speaker, text))
+        flush()
+        return files
+
+    def tag_audio(self, lang, work):
+        tag = work / f"tag-{lang}.mp3"
+        if not tag.exists():
+            tag.write_bytes(b"".join(self.dialogue([("FACTCHEKA", CLIP_TAG[lang])], lang)))
+        return tag
 
     @staticmethod
     def _ff(*args):
@@ -337,32 +402,17 @@ class Studio:
         self._ff("-f", "lavfi", "-i", "sine=f=220:d=0.28", "-f", "lavfi", "-i", "sine=f=165:d=0.42",
                  "-filter_complex", "[0][1]concat=n=2:v=0:a=1,volume=0.5", "-ar", "44100", "-ac", "1", "-b:a", "128k", str(work / "buzzer.mp3"))
         values, clips = {"status": "voiced", "error": None}, []
-        cache = {}
         for lang in ("en", "sw"):
             script = ensure_disclosure(ep[f"script_{lang}"] or "", lang)
-            parsed = parse(script)
             whole, claim_no = [], 0
-            for sec in parsed["sections"]:
-                files = []
-                for speaker, text in sec["lines"]:
-                    if speaker == "BUZZER":
-                        files.append(work / "buzzer.mp3")
-                        continue
-                    k = hashlib.sha256(f"{speaker}|{lang}|{text}".encode()).hexdigest()[:16]
-                    f = work / f"{k}.mp3"
-                    if k not in cache:
-                        f.write_bytes(self.tts(speaker, text, lang))
-                        cache[k] = f
-                    files.append(f)
+            for sec in parse(script)["sections"]:
+                files = self.section_audio(sec["lines"], lang, work)
                 whole += files
                 if sec["name"].startswith("CLAIM") and files:
                     claim = ep["claims"][claim_no] if claim_no < len(ep["claims"]) else {}
                     claim_no += 1
-                    tag = work / f"tag-{lang}.mp3"
-                    if not tag.exists():
-                        tag.write_bytes(self.tts("FACTCHEKA", CLIP_TAG[lang], lang))
                     out = work / f"clip-{claim_no}-{lang}.mp3"
-                    self.join(files + [tag], out, work)
+                    self.join(files + [self.tag_audio(lang, work)], out, work)
                     path = f"{eid}/clip-{claim_no}-{lang}.mp3"
                     self.upload(path, out.read_bytes())
                     clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": lang, "path": path, "seconds": self.seconds(out)})
@@ -374,25 +424,15 @@ class Studio:
             print(f"Voiced {lang}: {values[f'duration_{lang}']} s, {claim_no} clips")
         # Sheng: clips only, one per claim, from the approved Sheng script.
         if (ep.get("script_sheng") or "").strip():
-            tag = work / "tag-sheng.mp3"
-            tag.write_bytes(self.tts("FACTCHEKA", CLIP_TAG["sheng"], "sheng"))
             claim_no = 0
             for sec in parse(ep["script_sheng"])["sections"]:
                 if not sec["name"].startswith("CLAIM"):
                     continue
-                files = []
-                for speaker, text in sec["lines"]:
-                    if speaker == "BUZZER":
-                        files.append(work / "buzzer.mp3")
-                        continue
-                    f = work / (hashlib.sha256(f"{speaker}|sheng|{text}".encode()).hexdigest()[:16] + ".mp3")
-                    if not f.exists():
-                        f.write_bytes(self.tts(speaker, text, "sheng"))
-                    files.append(f)
+                files = self.section_audio(sec["lines"], "sheng", work)
                 claim = ep["claims"][claim_no] if claim_no < len(ep["claims"]) else {}
                 claim_no += 1
                 out = work / f"clip-{claim_no}-sheng.mp3"
-                self.join(files + [tag], out, work)
+                self.join(files + [self.tag_audio("sheng", work)], out, work)
                 path = f"{eid}/clip-{claim_no}-sheng.mp3"
                 self.upload(path, out.read_bytes())
                 clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": "sheng", "path": path, "seconds": self.seconds(out)})
