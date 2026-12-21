@@ -1172,11 +1172,11 @@ function chanzo(){
       <div class="chz-hero-t">${esc(latest["title_"+lang]||latest.title_en||"")}</div>
       <div class="muted" style="font-size:12px">${dur?mmss(dur)+" · ":""}${esc(n===1?t("z_checked1"):t("z_checked",{n}))}</div>
       ${latest["audio_"+L]?(CHZ.audio[latest["audio_"+L]]?chzPlayer(latest["audio_"+L],""):`<button class="primary" data-zplay="${esc(latest["audio_"+L])}" style="margin-top:10px">▶ ${esc(t("z_listen_ep"))}</button>`):""}
-      <div class="muted" style="font-size:12px;margin-top:8px">${esc(t("z_next"))}</div></div>`;})()
-    :`<div class="card chz-hero"><div class="chz-hero-t">${esc(t("z_title"))}</div><div class="muted" style="font-size:13px">${esc(t("z_eps_none"))}</div></div>`;
-  const onAir=latest&&(latest.claims||[]).length?`<span class="kicker" style="display:block;margin-top:14px">${esc(t("z_onair"))}</span>`+latest.claims.map((k,i)=>{
+      <div class="muted" style="font-size:12px;margin-top:8px">${esc(t("z_next"))}</div>`;})()
+    :`<div class="card chz-hero"><div class="chz-hero-t">${esc(t("z_title"))}</div><div class="muted" style="font-size:13px">${esc(t("z_eps_none"))}</div>`;
+  const onAir=latest&&(latest.claims||[]).length?`<span class="kicker" style="display:block;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">${esc(t("z_onair"))}</span>`+latest.claims.map((k,i)=>{
       const L=latest["audio_"+lang]?lang:"en",clip=(latest.clips||[]).find(x=>x.n===i+1&&x.lang===L),sheng=(latest.clips||[]).find(x=>x.n===i+1&&x.lang==="sheng");
-      return `<div class="card" style="margin-top:6px;padding:12px">${vpill(k.verdict)}<div style="font-size:14px;font-weight:700;margin-top:6px">“${esc(chzT(k,"claim"))}”</div>
+      return `<div style="margin-top:10px;${i?"padding-top:10px;border-top:1px dashed var(--line)":""}">${vpill(k.verdict)}<div style="font-size:14px;font-weight:700;margin-top:6px">“${esc(chzT(k,"claim"))}”</div>
         ${k.evidence?`<details style="margin-top:4px"><summary class="muted" style="font-size:12px;cursor:pointer">${esc(t("z_why"))}</summary><div class="muted" style="font-size:12px;margin-top:4px">${esc(chzT(k,"evidence"))}${/^https:\/\//.test(k.evidence_url||"")?` · <a href="${esc(k.evidence_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">${esc(t("z_ev"))}</a>`:""}</div></details>`:""}
         <div class="chz-acts">${clip?chzPlayer(clip.path,t("z_clip")):""}${sheng?chzPlayer(sheng.path,"Sheng"):""}<button class="ghost" data-zcard="${latest.number}:${i}">${esc(t("z_share"))}</button></div></div>`;}).join(""):"";
   const ask=`<div class="card chz-ask" style="margin-top:14px"><div style="display:flex;gap:12px;align-items:center">
@@ -1200,7 +1200,7 @@ function chanzo(){
   const past=older.length?`<details class="chz-fold"><summary>${esc(t("z_older",{n:older.length}))}</summary>${older.map(e=>{const L=e["audio_"+lang]?lang:"en";
       return `<div style="border-top:1px solid var(--line);padding:8px 0"><div style="font-size:14px;font-weight:700">${esc(e["title_"+lang]||e.title_en||"")}</div><div class="muted" style="font-size:12px">${e.kind==="bulletin"?esc(t("z_bul")):esc(t("z_ep"))+" "+e.number} · ${esc(day(e.published_at))}</div>${e["audio_"+L]?chzPlayer(e["audio_"+L],t("z_play")):""}</div>`;}).join("")}</details>`:"";
   const desk=d.desk.length?`<details class="chz-fold"><summary>${esc(t("z_desk"))}</summary>${d.desk.map(x=>`<div style="border-top:1px solid var(--line);padding:8px 0"><span class="pill p-unv">${esc(t("z_debate"))}</span><div style="font-weight:800;margin-top:6px">${esc(x.title[lang]||x.title.en)}</div><div class="muted" style="font-size:12px;margin:2px 0 6px">${esc(x.source)}</div><div style="font-size:13px">${esc(x.why[lang]||x.why.en)}</div>${/^https:\/\/(www\.|m\.)?youtube\.com\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;color:var(--green);font-weight:800;font-size:13px">${esc(t("z_watch"))} →</a>`:""}</div>`).join("")}</details>`:"";
-  return `<h2 style="font-size:21px;margin:6px 0 10px">${esc(t("z_title"))}</h2>${hero}${onAir}${ask}<div style="margin-top:14px">${mine}${past}${desk}</div>
+  return `<h2 style="font-size:21px;margin:6px 0 10px">${esc(t("z_title"))}</h2>${hero}${onAir}</div>${ask}<div style="margin-top:14px">${mine}${past}${desk}</div>
   <p class="muted" style="font-size:12px;margin-top:12px">${esc(t("z_ai"))}</p>`;
 }
 function chzPlayer(path,label){return CHZ.audio[path]?`<audio controls${CHZ.playNow===path?" autoplay":""} src="${CHZ.audio[path]}" style="width:100%;margin:6px 0"></audio>`:`<button class="ghost" data-zplay="${esc(path)}" style="margin:6px 6px 0 0">▶ ${esc(label)}</button>`;}
