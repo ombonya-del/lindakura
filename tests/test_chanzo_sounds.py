@@ -6,6 +6,8 @@ import chanzo_sounds as cs
 def run(names, refuse=()):
     calls = {"music": [], "sfx": [], "uploads": [], "rows": []}
     def fetch(method, url, headers=None, data=None, timeout=300):
+        if "/v1/user/subscription" in url:
+            return json.dumps({"tier": "creator", "character_count": 10, "character_limit": 100}).encode()
         if "chanzo_sounds?select=take" in url:
             return json.dumps([{"take": 2}] if "reveal" in url else []).encode()
         if "/v1/music" in url:
@@ -33,4 +35,4 @@ def test_two_takes_each_numbered_after_existing():
 
 def test_music_refused_is_reported():
     (made, failed), c = run(["theme_outro", "verdict_true"], refuse=("music",))
-    assert failed == ["theme_outro (402)"] and made == 2
+    assert failed == ["theme_outro (402: no explanation given)"] and made == 2

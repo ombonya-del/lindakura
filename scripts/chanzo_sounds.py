@@ -27,13 +27,20 @@ def http(method, url, headers=None, data=None, timeout=300):
 
 
 def reason(e):
-    """ElevenLabs' own explanation (e.g. a missing permission on the API key). Never contains the key."""
-    try:
-        d = json.loads(e.read() or b"{}").get("detail")
-        msg = d.get("message") or d.get("status") if isinstance(d, dict) else d
-        return str(msg or "")[:200]
-    except Exception:
-        return ""
+    """ElevenLabs' own explanation (e.g. a missing permission on the API key), read once. Never contains the key."""
+    if getattr(e, "_why", None) is None:
+        try:
+            raw = (e.read() or b"").decode("utf-8", "replace")
+        except Exception:
+            raw = ""
+        why = raw
+        try:
+            d = json.loads(raw).get("detail")
+            why = (d.get("message") or d.get("status")) if isinstance(d, dict) else (d or raw)
+        except Exception:
+            pass
+        e._why = " ".join(str(why or "no explanation given").split())[:300]
+    return e._why
 
 
 class Kit:
@@ -45,6 +52,16 @@ class Kit:
         h = {"apikey": self.key, "Authorization": "Bearer " + self.key}
         h.update(extra or {})
         return h
+
+    def plan(self):
+        """The key's plan, to tell 'no permission' from 'plan has no music'. Needs the key's User read permission."""
+        try:
+            sub = json.loads(self.fetch("GET", "https://api.elevenlabs.io/v1/user/subscription", {"xi-api-key": self.xi}))
+            return f"{sub.get('tier')}, {sub.get('character_count')} of {sub.get('character_limit')} credits used this period"
+        except urllib.error.HTTPError as e:
+            return f"couldn't read it ({e.code}: {reason(e)})"
+        except Exception:
+            return "couldn't read it"
 
     def next_take(self, name):
         rows = json.loads(self.fetch("GET", f"{self.sb}/rest/v1/chanzo_sounds?select=take&name=eq.{urllib.parse.quote(name)}&order=take.desc&limit=1",
@@ -63,6 +80,8 @@ class Kit:
         sounds = self.cfg["sounds"]
         todo = [n for n in (names or list(sounds)) if n in sounds]
         made, failed = 0, []
+        if any(sounds[n]["kind"] == "music" for n in todo):
+            print("ElevenLabs plan: " + self.plan())
         for name in todo:
             s = sounds[name]
             start = self.next_take(name)
