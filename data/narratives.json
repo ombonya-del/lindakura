@@ -2,6 +2,62 @@
  "note": "False election claims checked by independent fact-checkers. Keep in step with NARRATIVES and NARR_SW in index.html (tests/test_reports.py checks).",
  "items": [
   {
+   "id": "N-2026-12d",
+   "verdict": "FALSE",
+   "date": "Dec 2026",
+   "claim": "Wiper leader Kalonzo Musyoka has dropped out of the 2027 presidential race to back Edwin Sifuna.",
+   "debunk": "The 'memo' dated 15 December is fake. Wiper said on 16 December that it was falsely attributed to Musyoka, and it appears on none of the party's official channels.",
+   "by": "Africa Check",
+   "url": "https://africacheck.org/fact-checks/meta-programme-fact-checks/no-kenyas-kalonzo-musyoka-has-not-dropped-out-2027",
+   "where": "Facebook posts and groups",
+   "sw": {
+    "claim": "Kiongozi wa Wiper Kalonzo Musyoka amejiondoa kwenye kinyang'anyiro cha urais 2027 ili kumuunga mkono Edwin Sifuna.",
+    "debunk": "'Memo' hiyo ya tarehe 15 Desemba ni bandia. Wiper ilisema tarehe 16 Desemba kuwa Musyoka alihusishwa nayo kwa uongo, na haipatikani kwenye njia zozote rasmi za chama."
+   }
+  },
+  {
+   "id": "N-2026-12c",
+   "verdict": "FALSE",
+   "date": "Dec 2026",
+   "claim": "Former US president Barack Obama launched Edwin Sifuna's 2027 presidential campaign.",
+   "debunk": "The video was manipulated with AI. The footage is from Obama's speech at the opening of the Obama Presidential Center in Chicago in June 2026, with fake audio added.",
+   "by": "Africa Check",
+   "url": "https://africacheck.org/fact-checks/meta-programme-fact-checks/manipulated-video-falsely-claims-barack-obama-launched",
+   "where": "Social media videos",
+   "sw": {
+    "claim": "Rais mstaafu wa Marekani Barack Obama alizindua kampeni ya urais ya Edwin Sifuna ya 2027.",
+    "debunk": "Video hiyo ilihaririwa kwa akili bandia (AI). Picha zake ni za hotuba ya Obama alipofungua Kituo cha Rais Obama huko Chicago Juni 2026, zikawekewa sauti bandia."
+   }
+  },
+  {
+   "id": "N-2026-12b",
+   "verdict": "FALSE",
+   "date": "Dec 2026",
+   "claim": "An Infotrak poll puts Wanjiru Wachira far ahead in the 2027 Nyandarua woman representative race.",
+   "debunk": "Infotrak's own poll verification tool flags the graphic as fake, and there is no record of the poll. Fake polls with real pollsters' logos are common before elections.",
+   "by": "Africa Check",
+   "url": "https://africacheck.org/fact-checks/meta-programme-fact-checks/kenya-poll-showing-wanjiru-wachira-leading-nyandarua-woman",
+   "where": "Facebook graphic",
+   "sw": {
+    "claim": "Kura ya maoni ya Infotrak inamweka Wanjiru Wachira mbele sana katika kinyang'anyiro cha mwakilishi wa wanawake Nyandarua 2027.",
+    "debunk": "Huduma ya Infotrak ya kuhakiki kura za maoni inaonyesha picha hiyo ni bandia, na hakuna rekodi ya kura hiyo. Kura bandia zenye nembo za kampuni halisi ni za kawaida kabla ya uchaguzi."
+   }
+  },
+  {
+   "id": "N-2026-12a",
+   "verdict": "FALSE",
+   "date": "Dec 2026",
+   "claim": "A Daily Nation front page of 10 December reported that Edwin Sifuna's running-mate shortlist had surfaced.",
+   "debunk": "The cover is doctored. The real 10 December front page had a different headline; the fake reuses the 4 December edition's issue number and stories.",
+   "by": "PesaCheck",
+   "url": "https://pesacheck.org/altered-this-daily-nation-cover-on-edwin-sifunas-running-mate-shortlist-is-doctored/",
+   "where": "Social media image",
+   "sw": {
+    "claim": "Ukurasa wa mbele wa Daily Nation wa tarehe 10 Desemba uliripoti kuwa orodha ya Edwin Sifuna ya wagombea wenza imefichuka.",
+    "debunk": "Ukurasa huo umeghushiwa. Ukurasa halisi wa tarehe 10 Desemba ulikuwa na kichwa tofauti; bandia hiyo inatumia namba na habari za toleo la tarehe 4 Desemba."
+   }
+  },
+  {
    "id": "N-2026-07",
    "verdict": "FALSE",
    "date": "Jul 2026",
