@@ -169,7 +169,7 @@ function epCard(e) {
     approved: `<button class="go" data-epa="voice">Voice it</button><button data-epa="redraft">Redraft</button>`,
     voiced: `<button class="go" data-epa="publish">Publish in KuraMaisha</button><button data-epa="voice">Voice again</button>`,
     published: `<button data-epa="unpublish">Unpublish</button>`, failed: `<button class="go" data-epa="redraft">Try drafting again</button>` }[e.status] || "";
-  return `<article class="card" data-ep="${esc(e.id)}"><div class="meta"><b>Episode ${e.number}</b><span class="${e.status === "failed" ? "bad" : e.status === "published" ? "ok" : ""}">${esc(EP_ST[e.status] || e.status)}</span><span>${(e.claims || []).length} claim${(e.claims || []).length === 1 ? "" : "s"}</span><span>${when(e.created_at)}</span>${e.approved_by ? `<span>Approved by ${esc(e.approved_by)}</span>` : ""}</div>
+  return `<article class="card" data-ep="${esc(e.id)}"><div class="meta"><b>${e.kind === "bulletin" ? "Election-week bulletin" : "Episode " + e.number}</b><span class="${e.status === "failed" ? "bad" : e.status === "published" ? "ok" : ""}">${esc(EP_ST[e.status] || e.status)}</span><span>${(e.claims || []).length} claim${(e.claims || []).length === 1 ? "" : "s"}</span><span>${when(e.created_at)}</span>${e.approved_by ? `<span>Approved by ${esc(e.approved_by)}</span>` : ""}</div>
     <p class="sum">${esc(e.title_en || (busyNow ? "Working on it. This page updates by itself." : "Untitled"))}${e.title_sw ? `<br><span class="muted">${esc(e.title_sw)}</span>` : ""}</p>
     ${e.error ? `<p class="err">${esc(e.error)}</p>` : ""}${scripts}${cards}${audio}<div class="acts" style="margin-top:12px">${acts}</div></article>`;
 }

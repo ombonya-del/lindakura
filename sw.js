@@ -2,7 +2,7 @@
 // Pages, data files (data/) and reports (reports/): network first, cached copy when offline.
 // Fonts and other static files: served from cache, refreshed in the background.
 // Never cached: Supabase, X and other APIs, so live feeds and sign-in stay live.
-const V = "theluthi-v10";
+const V = "theluthi-v11";
 const SHELL = ["/", "/index.html", "/login.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", e => {

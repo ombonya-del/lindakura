@@ -130,7 +130,11 @@ Nothing is voiced or published without an editor's approval.
 **Campaign Tuesdays (29 May to 7 August 2027):** a second release every Tuesday on the same cycle, two days earlier:
 Sunday 06:00 draft (claims shortlisted by Saturday), Monday 10:00 voice, Tuesday 07:00 publish
 (`theluthi-chanzo-tue-*`, through `public.chanzo_campaign`, which does nothing outside those dates).
-Election week (daily bulletins) is still to be scheduled.
+**Election week (Sunday 8 to Saturday 14 August 2027):** a short bulletin (about 3 minutes, no debate segment) every
+day on a same-day cycle: 05:00 draft from claims shortlisted overnight, an editor approves, 08:00 voice, 09:00 publish
+(`theluthi-chanzo-day-*`). The Friday episode pauses that week and resumes on Friday 20 August. One timetable,
+`public.chanzo_scheduled(slot, step)`, decides which release is active on each day, so nothing doubles up.
+Bulletins show as "Election-week bulletin" in KuraMaisha and the admin app.
 
 Episode 0 (the introduction and timetable) is in `supabase/seed/chanzo_episode_0.sql`, with the scripts in
 `data/chanzo/episode-0-en.txt` and `episode-0-sw.txt`.

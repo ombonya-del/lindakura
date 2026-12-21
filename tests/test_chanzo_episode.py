@@ -102,3 +102,33 @@ class EpisodeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BulletinTest(unittest.TestCase):
+    def run_draft(self, kind):
+        prompts = []
+
+        def fetch(method, url, headers=None, data=None, timeout=120):
+            if "/rest/v1/chanzo_episodes" in url and method == "GET":
+                return json.dumps([{"id": EID, "kind": kind, "claims": CLAIMS}]).encode()
+            if method == "PATCH":
+                return b""
+            body = json.loads(data)
+            if body.get("response_format"):
+                return json.dumps({"choices": [{"message": {"content": '{"items":[]}'}}]}).encode()
+            prompts.append(body["messages"][0]["content"])
+            return json.dumps({"choices": [{"message": {"content": DRAFT}}]}).encode()
+        ce.Studio("https://sb.test", "k", "o", "e", fetch=fetch).draft(EID)
+        return prompts
+
+    def test_bulletin_is_short_and_has_no_debate(self):
+        p = self.run_draft("bulletin")
+        self.assertEqual(len(p), 2)
+        self.assertIn("SHORT DAILY BULLETIN", p[0])
+        self.assertIn(f"about {ce.BULLETIN_WORDS} words", p[0])
+        self.assertIn("DEBATE POINTS:\n(none)", p[0])
+
+    def test_episode_keeps_full_length(self):
+        p = self.run_draft("episode")
+        self.assertNotIn("SHORT DAILY BULLETIN", p[0])
+        self.assertIn(f"about {ce.WORDS_TARGET} words", p[0])

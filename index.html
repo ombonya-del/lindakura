@@ -1047,7 +1047,7 @@ const STR={
   l_title:"Learn in two minutes",l_sub:"Short lessons on how manipulation works, so you can spot it before it spreads.",t_right:"Correct, nice one.",t_wrong:"Not quite. The right answer is highlighted.",
   nav_chanzo:"Chanzo?",b_chz:"Chanzo? Ask for the source",b_chz_s:"Send a claim you heard, by voice or text",
   z_title:"Chanzo?",z_sub:"Heard something about the election? Ask for the source. Send it as a voice note or in writing. Our editors check it, and the strongest questions go on the weekly show.",
-  z_voice:"Voice note",z_spk:"I'll speak in (optional)",z_lvl:"Sound level",z_keep:"Keep this screen open while you speak.",z_e_quiet:"We couldn't hear anything in that recording. Check that your microphone isn't muted or in use by another app, then record again.",z_w_low:"That was very quiet. Play it back; if it's hard to hear, record again closer to the phone.",z_e_left:"Recording stopped when you left the page. Play it back to check, or record again.",z_write:"Write it",z_rec:"Record",z_stop:"Stop",z_max:"Up to one minute.",z_again:"Record again",z_text:"What did you hear, and where?",z_text_ph:"e.g. A WhatsApp message says registration closes early in Mathare",
+  z_voice:"Voice note",z_spk:"I'll speak in (optional)",z_bul:"Election-week bulletin",z_lvl:"Sound level",z_keep:"Keep this screen open while you speak.",z_e_quiet:"We couldn't hear anything in that recording. Check that your microphone isn't muted or in use by another app, then record again.",z_w_low:"That was very quiet. Play it back; if it's hard to hear, record again closer to the phone.",z_e_left:"Recording stopped when you left the page. Play it back to check, or record again.",z_write:"Write it",z_rec:"Record",z_stop:"Stop",z_max:"Up to one minute.",z_again:"Record again",z_text:"What did you hear, and where?",z_text_ph:"e.g. A WhatsApp message says registration closes early in Mathare",
   z_topic:"What is it about? (optional)",z_other:"Something else",z_county:"County (optional)",z_any:"Any county",
   z_consent:"I agree that the·lu·thi keeps this for up to 30 days to transcribe it. My voice is never played on air: the show's AI voices read the question.",
   z_tip:"Don't include anyone's phone number or address.",z_send:"Send to the editors",z_sending:"Sending…",
@@ -1070,7 +1070,7 @@ const STR={
   l_title:"Jifunze kwa dakika mbili",l_sub:"Masomo mafupi kuhusu jinsi upotoshaji unavyofanya kazi, ili uweze kuutambua kabla haujaenea.",t_right:"Sahihi, vizuri sana.",t_wrong:"Si sahihi. Jibu sahihi limeangaziwa.",
   nav_chanzo:"Chanzo?",b_chz:"Chanzo? Uliza chanzo",b_chz_s:"Tuma dai ulilosikia, kwa sauti au maandishi",
   z_title:"Chanzo?",z_sub:"Umesikia jambo kuhusu uchaguzi? Uliza chanzo. Litume kama ujumbe wa sauti au kwa maandishi. Wahariri wetu hulichunguza, na maswali yenye nguvu zaidi huingia kwenye kipindi cha kila wiki.",
-  z_voice:"Ujumbe wa sauti",z_spk:"Nitazungumza kwa (si lazima)",z_lvl:"Kiwango cha sauti",z_keep:"Usifunge skrini hii unapozungumza.",z_e_quiet:"Hatukusikia chochote kwenye rekodi hiyo. Hakikisha kipaza sauti hakijazimwa wala kutumiwa na programu nyingine, kisha urekodi tena.",z_w_low:"Sauti ilikuwa ya chini sana. Isikilize; kama haisikiki vizuri, rekodi tena ukiwa karibu na simu.",z_e_left:"Kurekodi kulisimama ulipoondoka kwenye ukurasa. Isikilize kuhakikisha, au rekodi tena.",z_write:"Liandike",z_rec:"Rekodi",z_stop:"Simamisha",z_max:"Hadi dakika moja.",z_again:"Rekodi tena",z_text:"Ulisikia nini, na wapi?",z_text_ph:"mf. Ujumbe wa WhatsApp unasema usajili utafungwa mapema Mathare",
+  z_voice:"Ujumbe wa sauti",z_spk:"Nitazungumza kwa (si lazima)",z_bul:"Taarifa fupi ya wiki ya uchaguzi",z_lvl:"Kiwango cha sauti",z_keep:"Usifunge skrini hii unapozungumza.",z_e_quiet:"Hatukusikia chochote kwenye rekodi hiyo. Hakikisha kipaza sauti hakijazimwa wala kutumiwa na programu nyingine, kisha urekodi tena.",z_w_low:"Sauti ilikuwa ya chini sana. Isikilize; kama haisikiki vizuri, rekodi tena ukiwa karibu na simu.",z_e_left:"Kurekodi kulisimama ulipoondoka kwenye ukurasa. Isikilize kuhakikisha, au rekodi tena.",z_write:"Liandike",z_rec:"Rekodi",z_stop:"Simamisha",z_max:"Hadi dakika moja.",z_again:"Rekodi tena",z_text:"Ulisikia nini, na wapi?",z_text_ph:"mf. Ujumbe wa WhatsApp unasema usajili utafungwa mapema Mathare",
   z_topic:"Linahusu nini? (si lazima)",z_other:"Jambo jingine",z_county:"Kaunti (si lazima)",z_any:"Kaunti yoyote",
   z_consent:"Nakubali the·lu·thi ihifadhi hili hadi siku 30 ili kulinakili. Sauti yangu haitachezwa hewani: sauti za AI za kipindi ndizo husoma swali.",
   z_tip:"Usiweke nambari ya simu au anwani ya mtu yeyote.",z_send:"Tuma kwa wahariri",z_sending:"Inatuma…",
@@ -1185,7 +1185,7 @@ function chzPlayer(path,label){return CHZ.audio[path]?`<audio controls autoplay 
 const chzT=(k,f)=>lang==="sw"&&k[f+"_sw"]?k[f+"_sw"]:k[f];
 function chzEp(e){
   const L=e["audio_"+lang]?lang:"en", dur=e["duration_"+L], n=(e.claims||[]).length;
-  return `<div class="card" style="border-color:var(--red)"><span class="kicker" style="color:var(--red)">${esc(t("z_ep"))} ${e.number} · ${esc(new Date(e.published_at).toLocaleDateString(lang==="sw"?"sw-KE":"en-GB",{day:"numeric",month:"short"}))}</span>
+  return `<div class="card" style="border-color:var(--red)"><span class="kicker" style="color:var(--red)">${e.kind==="bulletin"?esc(t("z_bul")):esc(t("z_ep"))+" "+e.number} · ${esc(new Date(e.published_at).toLocaleDateString(lang==="sw"?"sw-KE":"en-GB",{day:"numeric",month:"short"}))}</span>
     <div style="font-weight:800;font-size:17px;margin:4px 0">${esc(e["title_"+lang]||e.title_en||"")}</div>
     <div class="muted" style="font-size:12px">${dur?mmss(dur)+" · ":""}${esc(n===1?t("z_checked1"):t("z_checked",{n}))}</div>
     ${e["audio_"+L]?chzPlayer(e["audio_"+L],t("z_play")):""}
@@ -1221,7 +1221,7 @@ const chzUid=()=>{try{return JSON.parse(atob(userTok().split(".")[1].replace(/-/
 async function chzLoad(){
   if(!CHZ.data)CHZ.data=await fetch("data/chanzo/episodes.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)||{episodes:[],desk:[]};
   try{CHZ.mine=await (await sbUser("/rest/v1/chanzo_submissions?select=id,kind,text,duration_s,status,created_at&order=created_at.desc&limit=10")).json();}catch(e){CHZ.mine=[];}
-  try{CHZ.eps=await (await sbUser("/rest/v1/chanzo_episodes?select=id,number,title_en,title_sw,claims,audio_en,audio_sw,duration_en,duration_sw,clips,published_at&status=eq.published&order=published_at.desc&limit=6")).json();}catch(e){CHZ.eps=[];}
+  try{CHZ.eps=await (await sbUser("/rest/v1/chanzo_episodes?select=id,number,kind,title_en,title_sw,claims,audio_en,audio_sw,duration_en,duration_sw,clips,published_at&status=eq.published&order=published_at.desc&limit=6")).json();}catch(e){CHZ.eps=[];}
   if(appTab==="chanzo"&&!CHZ.rec)renderApp();
 }
 // Recording: keep the screen awake, show the sound level, and catch silent notes before they are sent.

@@ -55,6 +55,12 @@ CLIP_TAG = {
 }
 VERDICT_WORDS = {"FALSE": "false", "MISLEADING": "misleading", "TRUE": "true", "UNVERIFIED": "not yet verified"}
 WORDS_TARGET = 1150  # about 8 minutes of speech
+BULLETIN_WORDS = 380  # election week's daily bulletin: about 3 minutes
+BULLETIN_NOTE = """
+THIS IS A SHORT DAILY BULLETIN for election week, not a full episode. These limits replace the lengths above:
+about {words} words in total (about 3 minutes); INTRO under 40 words; each CLAIM about 110 words (it must still work as
+a clip on its own); no DEBATE section; OUTRO under 30 words, reminding listeners to send claims and to rely only on
+IEBC's official results. If there are more than three claims, keep each one shorter. Calm, clear, no hype."""
 DESK = Path(__file__).resolve().parent.parent / "data" / "chanzo" / "episodes.json"
 
 PROMPT = """You write scripts for "Chanzo?" ("Source?"), a weekly, strictly non-partisan Kenyan election fact-check show.
@@ -174,7 +180,7 @@ class Studio:
                    self._h({"Content-Type": mime, "x-upsert": "true"}), blob, timeout=300)
 
     # ---------- drafting ----------
-    def write(self, lang, claims, debate):
+    def write(self, lang, claims, debate, kind="episode"):
         lines = []
         for i, c in enumerate(claims, 1):
             lines.append(f"{i}. Claim: {c['claim']}\n   Verdict: {VERDICT_WORDS.get(c.get('verdict'), c.get('verdict'))}\n"
@@ -182,9 +188,12 @@ class Studio:
         deb = "\n".join(f"- {d['title'].get(lang) or d['title']['en']} (from: {d['source']}). Context: {d['why'].get(lang) or d['why']['en']}"
                         for d in debate) or "(none)"
         name, note = LANG[lang]
-        body = {"model": SCRIPT_MODEL, "temperature": 0.6,
-                "messages": [{"role": "user", "content": PROMPT.format(language=name, lang_note=note, words=WORDS_TARGET,
-                                                                       claims="\n".join(lines), debate=deb)}]}
+        bulletin = kind == "bulletin"
+        prompt = PROMPT.format(language=name, lang_note=note, words=BULLETIN_WORDS if bulletin else WORDS_TARGET,
+                               claims="\n".join(lines), debate="(none)" if bulletin else deb)
+        if bulletin:
+            prompt += BULLETIN_NOTE.format(words=BULLETIN_WORDS)
+        body = {"model": SCRIPT_MODEL, "temperature": 0.6, "messages": [{"role": "user", "content": prompt}]}
         out = self.fetch("POST", "https://api.openai.com/v1/chat/completions",
                          {"Authorization": "Bearer " + self.oa, "Content-Type": "application/json"}, json.dumps(body).encode(), timeout=240)
         text = json.loads(out)["choices"][0]["message"]["content"].strip()
@@ -222,9 +231,12 @@ class Studio:
             debate = json.loads(DESK.read_text())["desk"][:1]
         except Exception:
             debate = []
+        kind = ep.get("kind") or "episode"
+        if kind == "bulletin":
+            debate = []
         values = {"status": "ready", "error": None, "debate": debate}
         for lang in ("en", "sw"):
-            title, script = self.write(lang, claims, debate)
+            title, script = self.write(lang, claims, debate, kind)
             values[f"title_{lang}"], values[f"script_{lang}"] = title, script
             print(f"Drafted {lang}: {words(script)} words, {len(claims)} claims")
         values["claims"] = self.cards_sw(claims)
