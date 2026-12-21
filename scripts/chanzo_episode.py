@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Chanzo? episodes: draft a script from checked claims, then voice it with the AI cast.
+
+    python3 scripts/chanzo_episode.py draft <episode id>
+    python3 scripts/chanzo_episode.py voice <episode id>
+
+Needs SUPABASE_URL, SUPABASE_SERVICE_KEY, OPENAI_API_KEY (draft) and ELEVENLABS_API_KEY (voice).
+Started from the admin app through chanzo-episode.yml. The log is public: it prints counts and
+timings only, never script text.
+
+Script format (what editors see and edit in the admin app):
+
+    TITLE: Is the register rigged?
+    ## INTRO
+    CHANZO: Karibu kwa Chanzo? ...
+    FACTCHEKA: ...
+    ## CLAIM 1
+    CHANZO: ...
+    [BUZZER]
+    FACTCHEKA: ...
+    ## DEBATE
+    ## OUTRO
+
+CLAIM n matches the n-th claim in the episode; each CLAIM section also becomes a 60-90 second clip.
+"""
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+VOICES = {  # ElevenLabs voice IDs (not secret)
+    "CHANZO": os.environ.get("CHANZO_VOICE_HOST", "v9jveNHRvJGBWJrgURbD"),
+    "FACTCHEKA": os.environ.get("CHANZO_VOICE_FACTCHECKER", "KK5Gx9EDWa7fLFEQYUn3"),
+}
+TTS_MODEL = {"en": os.environ.get("ELEVENLABS_MODEL_EN", "eleven_multilingual_v2"),
+             "sw": os.environ.get("ELEVENLABS_MODEL_SW", "eleven_v3")}
+TTS_FALLBACK = "eleven_multilingual_v2"
+SCRIPT_MODEL = os.environ.get("CHANZO_SCRIPT_MODEL", "gpt-4o")
+DISCLOSURE = {
+    "en": "Before we start: Chanzo? uses AI voices. Every verdict is checked and approved by our editors at the·lu·thi.",
+    "sw": "Kabla hatujaanza: Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wetu wa the·lu·thi.",
+}
+CLIP_TAG = {
+    "en": "That was Chanzo?, with AI voices, checked by the·lu·thi editors. Heard something? Send it to us in KuraMaisha.",
+    "sw": "Hiyo ilikuwa Chanzo?, kwa sauti za AI, zilizohakikiwa na wahariri wa the·lu·thi. Umesikia jambo? Tutumie kupitia KuraMaisha.",
+}
+VERDICT_WORDS = {"FALSE": "false", "MISLEADING": "misleading", "TRUE": "true", "UNVERIFIED": "not yet verified"}
+WORDS_TARGET = 1150  # about 8 minutes of speech
+DESK = Path(__file__).resolve().parent.parent / "data" / "chanzo" / "episodes.json"
+
+PROMPT = """You write scripts for "Chanzo?" ("Source?"), a weekly, strictly non-partisan Kenyan election fact-check show.
+Two AI characters speak:
+- CHANZO, the host: young, warm, quick, sounds like a Nairobi radio host. Reads each claim, then challenges it: "Chanzo?"
+- FACTCHEKA (Miss FactCheka), the fact-checker: calm, precise, a little dry. Gives the verdict and the evidence.
+
+Write the episode in {language}. {lang_note}
+Length: about {words} words of speech in total (about 8 minutes).
+
+Use ONLY the claims, verdicts and evidence given below. Do not add facts, figures, dates or names that are not given.
+Never say or imply which party or candidate to support. Rate claims, never people. Do not name private individuals.
+Do not mention that the voices are AI; that line is added automatically.
+
+Structure, using exactly these headings and line prefixes, one spoken line per line:
+TITLE: <a short, catchy episode title>
+## INTRO
+(CHANZO welcomes listeners and previews the claims; under 120 words)
+## CLAIM 1
+(CHANZO reads the claim and asks "Chanzo?"; then a line with only [BUZZER];
+ FACTCHEKA gives the verdict in the first sentence, explains the evidence simply, and says what listeners can do;
+ about 200 words; it must make sense on its own as a 60-90 second clip)
+... one section per claim, numbered in the order given ...
+## DEBATE
+(only if debate points are given: present the question fairly, with the points different sides make; no verdict)
+## OUTRO
+(CHANZO invites listeners to send claims through the Chanzo? tab in KuraMaisha, as a voice note or in writing; under 80 words)
+
+Every spoken line starts with "CHANZO: " or "FACTCHEKA: ". Short sentences that sound natural aloud. No stage directions.
+
+CLAIMS:
+{claims}
+
+DEBATE POINTS:
+{debate}
+"""
+LANG = {
+    "en": ("English", "Plain Kenyan English. A few Kiswahili greetings are fine."),
+    "sw": ("Kiswahili", "Natural spoken Kiswahili, as heard on Kenyan radio, not a word-for-word translation. "
+                        "Keep IEBC, KuraMaisha, Chanzo? and FactCheka as they are."),
+}
+
+
+def http(method, url, headers=None, data=None, timeout=120):
+    req = urllib.request.Request(url, data=data, method=method, headers=headers or {})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+# ---------- the script format ----------
+def parse(script):
+    """Text -> {"title", "sections": [{"name", "lines": [(speaker, text)]}]}. Raises ValueError on a bad line."""
+    title, sections = "", []
+    for n, raw in enumerate(script.splitlines(), 1):
+        line = raw.strip()
+        if not line:
+            continue
+        if line.upper().startswith("TITLE:"):
+            title = line.split(":", 1)[1].strip()
+        elif line.startswith("## "):
+            sections.append({"name": line[3:].strip().upper(), "lines": []})
+        elif line.upper() == "[BUZZER]":
+            if not sections:
+                raise ValueError(f"line {n}: [BUZZER] before the first ## heading")
+            sections[-1]["lines"].append(("BUZZER", ""))
+        else:
+            m = re.match(r"^(CHANZO|FACTCHEKA)\s*:\s*(.+)$", line, re.I)
+            if not m:
+                raise ValueError(f"line {n}: start it with CHANZO: or FACTCHEKA:")
+            if not sections:
+                raise ValueError(f"line {n}: put it under a ## heading")
+            sections[-1]["lines"].append((m.group(1).upper(), m.group(2).strip()))
+    if not any(s["name"].startswith("CLAIM") for s in sections):
+        raise ValueError("the script has no ## CLAIM section")
+    return {"title": title, "sections": sections}
+
+
+def ensure_disclosure(script, lang):
+    """The AI-voices line always opens the episode, whatever the draft or the editor wrote."""
+    if DISCLOSURE[lang] in script:
+        return script
+    lines = script.splitlines()
+    for i, line in enumerate(lines):
+        if line.strip().upper() == "## INTRO":
+            lines.insert(i + 1, "CHANZO: " + DISCLOSURE[lang])
+            return "\n".join(lines)
+    return f"## INTRO\nCHANZO: {DISCLOSURE[lang]}\n" + script
+
+
+def words(script):
+    return sum(len(t.split()) for s in parse(script)["sections"] for _, t in s["lines"])
+
+
+class Studio:
+    def __init__(self, sb_url, sb_key, openai_key="", eleven_key="", fetch=http):
+        self.sb, self.key, self.oa, self.xi, self.fetch = sb_url.rstrip("/"), sb_key, openai_key, eleven_key, fetch
+        self.tts_calls = 0
+
+    # ---------- Supabase ----------
+    def _h(self, extra=None):
+        h = {"apikey": self.key, "Authorization": "Bearer " + self.key}
+        h.update(extra or {})
+        return h
+
+    def episode(self, eid):
+        rows = json.loads(self.fetch("GET", f"{self.sb}/rest/v1/chanzo_episodes?id=eq.{urllib.parse.quote(eid)}&select=*", self._h()))
+        if not rows:
+            raise SystemExit("Episode not found")
+        return rows[0]
+
+    def save(self, eid, values):
+        self.fetch("PATCH", f"{self.sb}/rest/v1/chanzo_episodes?id=eq.{urllib.parse.quote(eid)}",
+                   self._h({"Content-Type": "application/json", "Prefer": "return=minimal"}), json.dumps(values).encode())
+
+    def upload(self, path, blob, mime="audio/mpeg"):
+        self.fetch("POST", f"{self.sb}/storage/v1/object/chanzo-episodes/{urllib.parse.quote(path)}",
+                   self._h({"Content-Type": mime, "x-upsert": "true"}), blob, timeout=300)
+
+    # ---------- drafting ----------
+    def write(self, lang, claims, debate):
+        lines = []
+        for i, c in enumerate(claims, 1):
+            lines.append(f"{i}. Claim: {c['claim']}\n   Verdict: {VERDICT_WORDS.get(c.get('verdict'), c.get('verdict'))}\n"
+                         f"   Evidence: {c.get('evidence') or '(none given)'}")
+        deb = "\n".join(f"- {d['title'].get(lang) or d['title']['en']} (from: {d['source']}). Context: {d['why'].get(lang) or d['why']['en']}"
+                        for d in debate) or "(none)"
+        name, note = LANG[lang]
+        body = {"model": SCRIPT_MODEL, "temperature": 0.6,
+                "messages": [{"role": "user", "content": PROMPT.format(language=name, lang_note=note, words=WORDS_TARGET,
+                                                                       claims="\n".join(lines), debate=deb)}]}
+        out = self.fetch("POST", "https://api.openai.com/v1/chat/completions",
+                         {"Authorization": "Bearer " + self.oa, "Content-Type": "application/json"}, json.dumps(body).encode(), timeout=240)
+        text = json.loads(out)["choices"][0]["message"]["content"].strip()
+        text = re.sub(r"^```\w*\n|\n```$", "", text)
+        script = ensure_disclosure(text, lang)
+        parsed = parse(script)
+        n = sum(1 for s in parsed["sections"] if s["name"].startswith("CLAIM"))
+        if n != len(claims):
+            raise ValueError(f"the {name} draft has {n} claim sections for {len(claims)} claims")
+        return parsed["title"], script
+
+    def draft(self, eid):
+        ep = self.episode(eid)
+        claims = ep["claims"]
+        try:
+            debate = json.loads(DESK.read_text())["desk"][:1]
+        except Exception:
+            debate = []
+        values = {"status": "ready", "error": None, "debate": debate}
+        for lang in ("en", "sw"):
+            title, script = self.write(lang, claims, debate)
+            values[f"title_{lang}"], values[f"script_{lang}"] = title, script
+            print(f"Drafted {lang}: {words(script)} words, {len(claims)} claims")
+        self.save(eid, values)
+
+    # ---------- voicing ----------
+    def tts(self, speaker, text, lang):
+        model = TTS_MODEL[lang]
+        for m in dict.fromkeys([model, TTS_FALLBACK]):
+            body = {"text": text, "model_id": m, "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.15}}
+            try:
+                self.tts_calls += 1
+                return self.fetch("POST", f"https://api.elevenlabs.io/v1/text-to-speech/{VOICES[speaker]}?output_format=mp3_44100_128",
+                                  {"xi-api-key": self.xi, "Content-Type": "application/json", "Accept": "audio/mpeg"},
+                                  json.dumps(body).encode(), timeout=180)
+            except urllib.error.HTTPError as e:
+                if e.code in (400, 422) and m != TTS_FALLBACK:
+                    print(f"  {m} refused a {lang} line ({e.code}); trying {TTS_FALLBACK}", file=sys.stderr)
+                    continue
+                raise
+        raise RuntimeError("no voice model worked")
+
+    @staticmethod
+    def _ff(*args):
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args], check=True)
+
+    @staticmethod
+    def seconds(path):
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        return round(float(out or 0), 1)
+
+    def join(self, parts, out, work):
+        """Join line files with short pauses, even out loudness, write one MP3."""
+        lst = work / (out.stem + ".txt")
+        gap = work / "gap.mp3"
+        items = []
+        for i, p in enumerate(parts):
+            if i:
+                items.append(gap)
+            items.append(p)
+        lst.write_text("".join(f"file '{p}'\n" for p in items))
+        self._ff("-f", "concat", "-safe", "0", "-i", str(lst), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
+                 "-ar", "44100", "-ac", "1", "-b:a", "96k", str(out))
+
+    def voice(self, eid):
+        ep = self.episode(eid)
+        if not shutil.which("ffmpeg"):
+            raise SystemExit("ffmpeg is missing")
+        work = Path(tempfile.mkdtemp(prefix="chanzo-"))
+        self._ff("-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", "0.35", "-b:a", "128k", str(work / "gap.mp3"))
+        # The buzzer: two short falling tones, like a quiz-show "wrong answer".
+        self._ff("-f", "lavfi", "-i", "sine=f=220:d=0.28", "-f", "lavfi", "-i", "sine=f=165:d=0.42",
+                 "-filter_complex", "[0][1]concat=n=2:v=0:a=1,volume=0.5", "-ar", "44100", "-ac", "1", "-b:a", "128k", str(work / "buzzer.mp3"))
+        values, clips = {"status": "voiced", "error": None}, []
+        cache = {}
+        for lang in ("en", "sw"):
+            script = ensure_disclosure(ep[f"script_{lang}"] or "", lang)
+            parsed = parse(script)
+            whole, claim_no = [], 0
+            for sec in parsed["sections"]:
+                files = []
+                for speaker, text in sec["lines"]:
+                    if speaker == "BUZZER":
+                        files.append(work / "buzzer.mp3")
+                        continue
+                    k = hashlib.sha256(f"{speaker}|{lang}|{text}".encode()).hexdigest()[:16]
+                    f = work / f"{k}.mp3"
+                    if k not in cache:
+                        f.write_bytes(self.tts(speaker, text, lang))
+                        cache[k] = f
+                    files.append(f)
+                whole += files
+                if sec["name"].startswith("CLAIM") and files:
+                    claim = ep["claims"][claim_no] if claim_no < len(ep["claims"]) else {}
+                    claim_no += 1
+                    tag = work / f"tag-{lang}.mp3"
+                    if not tag.exists():
+                        tag.write_bytes(self.tts("FACTCHEKA", CLIP_TAG[lang], lang))
+                    out = work / f"clip-{claim_no}-{lang}.mp3"
+                    self.join(files + [tag], out, work)
+                    path = f"{eid}/clip-{claim_no}-{lang}.mp3"
+                    self.upload(path, out.read_bytes())
+                    clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": lang, "path": path, "seconds": self.seconds(out)})
+            out = work / f"episode-{lang}.mp3"
+            self.join(whole, out, work)
+            path = f"{eid}/episode-{lang}.mp3"
+            self.upload(path, out.read_bytes())
+            values[f"audio_{lang}"], values[f"duration_{lang}"] = path, self.seconds(out)
+            print(f"Voiced {lang}: {values[f'duration_{lang}']} s, {claim_no} clips")
+        values["clips"] = clips
+        self.save(eid, values)
+        print(f"Voice requests: {self.tts_calls}")
+
+
+def main(argv):
+    if len(argv) != 3 or argv[1] not in ("draft", "voice") or not re.fullmatch(r"[0-9a-f-]{36}", argv[2]):
+        raise SystemExit(__doc__)
+    action, eid = argv[1], argv[2]
+    st = Studio(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"],
+                os.environ.get("OPENAI_API_KEY", ""), os.environ.get("ELEVENLABS_API_KEY", ""))
+    need = "OPENAI_API_KEY" if action == "draft" else "ELEVENLABS_API_KEY"
+    try:
+        if not os.environ.get(need):
+            raise RuntimeError(f"{need} is not set in GitHub secrets")
+        st.draft(eid) if action == "draft" else st.voice(eid)
+    except Exception as e:
+        # Editors see this message in the admin app; keep it plain and free of script text.
+        msg = f"{'Drafting' if action == 'draft' else 'Voicing'} failed: {type(e).__name__}"
+        if isinstance(e, (ValueError, RuntimeError)):
+            msg += f": {e}"
+        elif isinstance(e, urllib.error.HTTPError):
+            msg += f" {e.code} from {urllib.parse.urlparse(e.url).hostname}"
+        st.save(eid, {"status": "failed" if action == "draft" else "approved", "error": msg[:300]})
+        print(msg, file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main(sys.argv)

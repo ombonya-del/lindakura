@@ -1,0 +1,39 @@
+name: Chanzo episode
+
+# Drafts or voices a Chanzo? episode. Started from the admin app (public.chanzo_episode_run).
+# This log is public: the script prints counts and timings only, never script text.
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "draft or voice"
+        required: true
+      id:
+        description: "Episode id"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chanzo-episode-${{ github.event.inputs.id }}
+  cancel-in-progress: false
+
+jobs:
+  studio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Make sure ffmpeg is there
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: ${{ github.event.inputs.action }}
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ACTION: ${{ github.event.inputs.action }}
+          EPISODE: ${{ github.event.inputs.id }}
+        run: python3 -u scripts/chanzo_episode.py "$ACTION" "$EPISODE"

@@ -55,14 +55,47 @@ less. Check current prices on OpenAI's site before setting the limit.
   analysis. Never re-upload a whole video.
 - **Election period:** follow the Media Council of Kenya's election coverage guidelines once campaigning formally starts.
 
+## Episodes (built)
+
+| Step | Where | What happens |
+| --- | --- | --- |
+| Verdict | admin app → Chanzo → Shortlisted | For each shortlisted claim, an editor writes the claim as it will be read, chooses a verdict (False, Misleading, True, Unverified), and gives the evidence and a link to it. |
+| Draft | Episodes → **Draft an episode** | `chanzo-episode.yml` asks OpenAI (gpt-4o) for an 8-minute script in English and a separate one in natural Kiswahili, using only those verdicts and evidence, plus the week's debate point. About a minute. |
+| Check | Episodes → Scripts | Editors read and edit both scripts, then **Approve**. Editing an approved script sends it back for approval. |
+| Voice | **Voice it** | ElevenLabs voices every line: Chanzo (host, voice `v9jveNHRvJGBWJrgURbD`) and Miss FactCheka (fact-checker, voice `KK5Gx9EDWa7fLFEQYUn3`). The workflow adds the buzzer, short pauses and even loudness, and cuts each claim into a clip that ends with the AI-voices tag. A few minutes. |
+| Publish | **Publish in KuraMaisha** | The episode, its claim cards, the clips and a "Share this verdict" image appear in KuraMaisha's Chanzo? tab. The claims are marked "On the show". |
+
+The AI-voices line ("Chanzo? uses AI voices. Every verdict is checked and approved by our editors") is added to the
+start of every episode automatically, and every clip ends with a short tag saying the same.
+
+Script format (what editors edit):
+
+```
+TITLE: Is the register rigged?
+## INTRO
+CHANZO: ...
+## CLAIM 1
+CHANZO: They say ... Chanzo?
+[BUZZER]
+FACTCHEKA: False. ...
+## DEBATE
+## OUTRO
+```
+
+Settings that can be changed in the workflow's environment: `CHANZO_SCRIPT_MODEL`, `ELEVENLABS_MODEL_EN`
+(default eleven_multilingual_v2), `ELEVENLABS_MODEL_SW` (default eleven_v3, which handles Kiswahili; it falls back to
+eleven_multilingual_v2), `CHANZO_VOICE_HOST`, `CHANZO_VOICE_FACTCHECKER`.
+
+Setup: run `supabase/migrations/20261221190000_chanzo_episodes.sql`, and add `ELEVENLABS_API_KEY` to GitHub
+secrets (Actions). The key is not needed in Supabase.
+
+The cast voices are cloned from two staff members, with their written agreement to their use for election
+content as AI-generated speech.
+
 ## Next to build
 
-1. **Episode builder:** from shortlisted claims with an approved verdict, draft a script (cold open, three claims with
-   the buzzer moment, one debate point, sign-off), an editor approves it, then ElevenLabs voices it in English and
-   Kiswahili. Output: audio for radio and podcasts, plus captioned clips.
-2. **Publishing:** approved episodes are added to `data/chanzo/episodes.json`, which KuraMaisha shows with each claim,
-   its verdict and its receipt.
-3. **Radio:** a 5-minute cut for community radio partners.
+1. **Captioned video clips** for TikTok and Reels, from the audio clips and the share card.
+2. **Radio:** a 5-minute cut for community radio partners.
 
 `data/chanzo/episodes.json` holds published episodes and the "On the desk this week" items. A desk item is a debate
 point, not a verdict.

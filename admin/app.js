@@ -96,26 +96,65 @@ async function change(p, patch, said) {
 
 
 /* ---------- Chanzo? claims sent from KuraMaisha ---------- */
-const chz = { rows: [], show: "todo", audio: {} };
+const chz = { rows: [], eps: [], show: "todo", audio: {}, poll: null };
 const CHZ_LISTS = { todo: ["To read", r => ["new", "transcribed", "failed"].includes(r.status)], shortlisted: ["Shortlisted", r => r.status === "shortlisted"], done: ["Used or rejected", r => ["used", "rejected"].includes(r.status)] };
 const CHZ_ST = { new: "Transcribing", transcribed: "Ready to read", failed: "Couldn't transcribe: listen to it", shortlisted: "Shortlisted", used: "Used on the show", rejected: "Rejected" };
 const CHZ_TOPIC = { disinfo: "Disinformation", bribery: "Vote buying", intimidation: "Intimidation", registration: "Registration", station: "Polling station", results: "Results", other: "Other" };
-async function loadChanzo() { chz.rows = await api("/rest/v1/chanzo_submissions?select=*&order=created_at.desc&limit=300"); count("#n-chanzo", chz.rows.filter(r => r.status === "transcribed").length); }
+async function loadChanzo() { [chz.rows, chz.eps] = await Promise.all([api("/rest/v1/chanzo_submissions?select=*&order=created_at.desc&limit=300"), api("/rest/v1/chanzo_episodes?select=*&order=created_at.desc&limit=30")]); count("#n-chanzo", chz.rows.filter(r => r.status === "transcribed").length); }
 function chzCard(r) {
   const audio = r.kind === "voice" ? (r.audio_deleted_at ? `<p class="muted">Audio deleted after 30 days.</p>` : chz.audio[r.id] ? `<audio controls src="${chz.audio[r.id]}" style="width:100%;margin:6px 0"></audio>` : `<button type="button" data-zlisten="${esc(r.id)}">Listen</button>`) : "";
   const body = r.kind === "voice" ? r.transcript : r.text;
-  const acts = r.status === "shortlisted" ? `<button class="go" data-zset="used">Mark as used</button><button data-zset="transcribed">Back to the list</button>`
+  const VERD = { FALSE: "False", MISLEADING: "Misleading", TRUE: "True", UNVERIFIED: "Unverified" };
+  const vform = r.status === "shortlisted" ? `<form class="card" style="background:var(--bg);margin:10px 0" data-zv="${esc(r.id)}">
+      <label for="v-a-${esc(r.id)}">The claim as it will be read on air</label><textarea id="v-a-${esc(r.id)}" name="on_air" rows="2" maxlength="300" required>${esc(r.on_air || r.summary || r.text || "")}</textarea>
+      <label for="v-v-${esc(r.id)}">Verdict</label><select id="v-v-${esc(r.id)}" name="verdict"><option value="">Choose…</option>${Object.entries(VERD).map(([k, l]) => `<option value="${k}"${r.verdict === k ? " selected" : ""}>${l}</option>`).join("")}</select>
+      <label for="v-e-${esc(r.id)}">The evidence, in plain words</label><textarea id="v-e-${esc(r.id)}" name="evidence" rows="3" maxlength="1000" placeholder="What shows it, and who says so">${esc(r.evidence || "")}</textarea>
+      <label for="v-u-${esc(r.id)}">Link to the evidence (archive copy or official page)</label><input id="v-u-${esc(r.id)}" name="evidence_url" type="url" placeholder="https://" value="${esc(r.evidence_url || "")}">
+      <div class="acts edit"><button class="go">Save verdict</button></div></form>` : "";
+  const acts = r.status === "shortlisted" ? `<button data-zset="transcribed">Back to the list</button>`
     : ["used", "rejected"].includes(r.status) ? `<button data-zset="transcribed">Back to the list</button>`
     : `<button class="go" data-zset="shortlisted">Shortlist</button><button class="danger" data-zset="rejected">Reject</button>${["new", "failed"].includes(r.status) ? `<button data-zredo="${esc(r.id)}">Transcribe again</button>` : ""}`;
-  return `<article class="card" data-zid="${esc(r.id)}"><div class="meta"><b>${r.kind === "voice" ? "Voice note" + (r.duration_s ? " · " + Math.round(r.duration_s) + "s" : "") : "Written"}</b><span>${r.lang === "sw" ? "Kiswahili" : "English"}</span>${r.county ? `<span>${esc(r.county)}</span>` : ""}${r.topic ? `<span>${esc(CHZ_TOPIC[r.topic] || r.topic)}</span>` : ""}<span>${when(r.created_at)}</span><span class="${r.status === "failed" ? "bad" : ""}">${esc(CHZ_ST[r.status] || r.status)}</span></div>
+  return `<article class="card" data-zid="${esc(r.id)}"><div class="meta"><b>${r.kind === "voice" ? "Voice note" + (r.duration_s ? " · " + Math.round(r.duration_s) + "s" : "") : "Written"}</b><span>${r.lang === "sw" ? "Kiswahili" : "English"}</span>${r.county ? `<span>${esc(r.county)}</span>` : ""}${r.topic ? `<span>${esc(CHZ_TOPIC[r.topic] || r.topic)}</span>` : ""}<span>${when(r.created_at)}</span><span class="${r.status === "failed" ? "bad" : ""}">${esc(CHZ_ST[r.status] || r.status)}</span>${r.verdict ? `<b class="${r.verdict === "TRUE" ? "ok" : "hot"}">Verdict: ${esc(VERD[r.verdict])}</b>` : ""}</div>
     <p class="sum">${esc(r.summary || (r.status === "new" ? "Being transcribed…" : "No summary yet."))}</p>
-    ${body ? `<details><summary>${r.kind === "voice" ? "Transcript" : "What they wrote"}</summary><p>${esc(body)}</p></details>` : ""}${audio}<div class="acts">${acts}</div></article>`;
+    ${body ? `<details><summary>${r.kind === "voice" ? "Transcript" : "What they wrote"}</summary><p>${esc(body)}</p></details>` : ""}${audio}${vform}<div class="acts">${acts}</div></article>`;
+}
+const EP_ST = { drafting: "Drafting the script…", ready: "Script ready to check", approved: "Approved, not voiced yet", voicing: "Voicing…", voiced: "Voiced: listen, then publish", published: "Published in KuraMaisha", failed: "Drafting failed" };
+const mins = s => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "";
+const listen = (path, label) => chz.audio[path] ? `<audio controls src="${chz.audio[path]}" style="width:100%;margin:4px 0"></audio>` : `<button type="button" data-eplisten="${esc(path)}">${esc(label)}</button>`;
+function epCard(e) {
+  const busyNow = ["drafting", "voicing"].includes(e.status);
+  const scripts = e.script_en || e.script_sw ? `<details${e.status === "ready" ? " open" : ""}><summary>Scripts (English and Kiswahili)</summary><form data-epf="${esc(e.id)}">
+      <p class="muted">One spoken line per line, starting CHANZO: or FACTCHEKA:. [BUZZER] on its own line. Keep the ## headings. Editing an approved script sends it back for approval.</p>
+      <label for="s-en-${esc(e.id)}">English</label><textarea id="s-en-${esc(e.id)}" name="script_en" rows="16">${esc(e.script_en || "")}</textarea>
+      <label for="s-sw-${esc(e.id)}">Kiswahili</label><textarea id="s-sw-${esc(e.id)}" name="script_sw" rows="16">${esc(e.script_sw || "")}</textarea>
+      <div class="acts edit"><button class="go">Save scripts</button></div></form></details>` : "";
+  const audio = e.audio_en ? `<h2 style="margin:16px 0 4px">Listen</h2><div class="acts">${listen(e.audio_en, `English episode · ${mins(e.duration_en)}`)}${e.audio_sw ? listen(e.audio_sw, `Kiswahili episode · ${mins(e.duration_sw)}`) : ""}</div>
+      <p class="muted" style="margin:10px 0 4px">Clips for WhatsApp and social media</p><div class="acts">${(e.clips || []).map(c => listen(c.path, `Claim ${c.n} · ${c.lang === "sw" ? "SW" : "EN"} · ${Math.round(c.seconds)}s`)).join("")}</div>` : "";
+  const acts = { ready: `<button class="go" data-epa="approve">Approve script</button><button data-epa="redraft">Redraft</button>`,
+    approved: `<button class="go" data-epa="voice">Voice it</button><button data-epa="redraft">Redraft</button>`,
+    voiced: `<button class="go" data-epa="publish">Publish in KuraMaisha</button><button data-epa="voice">Voice again</button>`,
+    published: `<button data-epa="unpublish">Unpublish</button>`, failed: `<button class="go" data-epa="redraft">Try drafting again</button>` }[e.status] || "";
+  return `<article class="card" data-ep="${esc(e.id)}"><div class="meta"><b>Episode ${e.number}</b><span class="${e.status === "failed" ? "bad" : e.status === "published" ? "ok" : ""}">${esc(EP_ST[e.status] || e.status)}</span><span>${(e.claims || []).length} claim${(e.claims || []).length === 1 ? "" : "s"}</span><span>${when(e.created_at)}</span>${e.approved_by ? `<span>Approved by ${esc(e.approved_by)}</span>` : ""}</div>
+    <p class="sum">${esc(e.title_en || (busyNow ? "Working on it. This page updates by itself." : "Untitled"))}${e.title_sw ? `<br><span class="muted">${esc(e.title_sw)}</span>` : ""}</p>
+    ${e.error ? `<p class="err">${esc(e.error)}</p>` : ""}${scripts}${audio}<div class="acts" style="margin-top:12px">${acts}</div></article>`;
+}
+function drawEpisodes() {
+  const ready = chz.rows.filter(r => r.status === "shortlisted" && r.verdict).length;
+  return `<div class="card" style="background:var(--mist)"><p style="margin:0 0 10px">${ready ? `${ready} shortlisted claim${ready > 1 ? "s have" : " has"} a verdict.` : "Shortlist claims and give them a verdict first."} A draft takes about a minute; voicing both languages takes a few minutes.</p>
+    <button class="go" type="button" data-epa="new"${ready ? "" : " disabled"}>Draft an episode</button></div>
+    ${chz.eps.length ? chz.eps.map(epCard).join("") : `<p class="muted">No episodes yet.</p>`}`;
+}
+function watchEpisodes() {
+  clearTimeout(chz.poll);
+  if (chz.eps.some(e => ["drafting", "voicing"].includes(e.status)))
+    chz.poll = setTimeout(async () => { if (tab() !== "chanzo" || chz.show !== "episodes") return; const y = scrollY; await loadChanzo(); if (!main.querySelector("[data-epf] textarea:focus")) { drawChanzo(); scrollTo(0, y); } watchEpisodes(); }, 15000);
 }
 function drawChanzo() {
-  const list = chz.rows.filter(CHZ_LISTS[chz.show][1]), ready = chz.rows.filter(r => r.status === "transcribed").length;
+  const list = chz.show === "episodes" ? [] : chz.rows.filter(CHZ_LISTS[chz.show][1]), ready = chz.rows.filter(r => r.status === "transcribed").length;
   main.innerHTML = `<h1>${ready ? `${ready} claim${ready > 1 ? "s" : ""} to read` : "Chanzo?"}</h1><p class="muted">Claims people sent from KuraMaisha for the weekly show. Shortlist the ones worth checking; the desk then finds the evidence. Voice notes are never played on air, and their audio is deleted after 30 days.</p>
-    <div class="seg" role="group" aria-label="Show">${Object.entries(CHZ_LISTS).map(([k, [l, f]]) => `<button type="button" data-zshow="${k}" aria-pressed="${k === chz.show}">${l} ${chz.rows.filter(f).length}</button>`).join("")}</div>
-    ${list.length ? list.map(chzCard).join("") : `<p class="muted">Nothing here.</p>`}`;
+    <div class="seg" role="group" aria-label="Show">${Object.entries(CHZ_LISTS).map(([k, [l, f]]) => `<button type="button" data-zshow="${k}" aria-pressed="${k === chz.show}">${l} ${chz.rows.filter(f).length}</button>`).join("")}<button type="button" data-zshow="episodes" aria-pressed="${chz.show === "episodes"}">Episodes ${chz.eps.length}</button></div>
+    ${chz.show === "episodes" ? drawEpisodes() : list.length ? list.map(chzCard).join("") : `<p class="muted">Nothing here.</p>`}`;
+  watchEpisodes();
 }
 
 /* ---------- evidence ---------- */
@@ -305,6 +344,13 @@ main.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset, p = posts.find(x => x.id === b.closest("[data-id]")?.dataset.id);
   if (d.show) { show = d.show; editing = null; drawReview(); main.querySelector(`[data-show="${show}"]`).focus(); }
   else if (d.zshow) { chz.show = d.zshow; drawChanzo(); main.querySelector(`[data-zshow="${chz.show}"]`).focus(); }
+  else if (d.eplisten) busy(b, async () => { chz.audio[d.eplisten] = URL.createObjectURL(await api("/storage/v1/object/chanzo-episodes/" + d.eplisten.split("/").map(encodeURIComponent).join("/"), { blob: true })); const y = scrollY; drawChanzo(); scrollTo(0, y); });
+  else if (d.epa) busy(b, async () => { const id = b.closest("[data-ep]")?.dataset.ep;
+    if (d.epa === "new" || d.epa === "redraft" || d.epa === "voice") await rpc("chanzo_episode_run", { p_action: d.epa === "voice" ? "voice" : "draft", p_id: id || null });
+    else { const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: { approve: "approved", publish: "published", unpublish: "voiced" }[d.epa] }, prefer: "return=representation" });
+      if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); }
+    await loadChanzo(); const y = scrollY; drawChanzo(); scrollTo(0, y);
+    toast({ new: "Drafting started", redraft: "Redrafting started", voice: "Voicing started", approve: "Approved", publish: "Published in KuraMaisha", unpublish: "Taken down" }[d.epa]); });
   else if (d.zredo) busy(b, async () => { const r = chz.rows.find(x => x.id === d.zredo); toast("Transcribing…");
     await api("/functions/v1/chanzo-transcribe", { method: "POST", body: { id: r.id } }); await loadChanzo(); drawChanzo(); toast("Done"); });
   else if (d.zlisten) busy(b, async () => { const r = chz.rows.find(x => x.id === d.zlisten); chz.audio[r.id] = URL.createObjectURL(await api("/storage/v1/object/chanzo/" + r.audio_path.split("/").map(encodeURIComponent).join("/"), { blob: true })); drawChanzo(); });
@@ -352,6 +398,18 @@ main.addEventListener("click", e => {
 main.addEventListener("change", e => { if (["e-k", "e-f", "e-t"].includes(e.target.id)) $("#ef").requestSubmit(); });
 main.addEventListener("submit", e => {
   if (e.target.id === "lf") return; e.preventDefault(); const b = e.target.querySelector("button.go");
+  if (e.target.dataset.zv) { const f = e.target, id = f.dataset.zv, r = chz.rows.find(x => x.id === id), v = Object.fromEntries(new FormData(f));
+    if (!v.verdict) { toast("Choose a verdict."); return; } if (v.evidence.trim().length < 10) { toast("Say what the evidence is."); return; }
+    if (v.evidence_url && !/^https:\/\//.test(v.evidence_url)) { toast("The link must start with https://"); return; }
+    busy(b, async () => { const out = await api("/rest/v1/chanzo_submissions?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { on_air: v.on_air.trim(), verdict: v.verdict, evidence: v.evidence.trim(), evidence_url: v.evidence_url || null }, prefer: "return=representation" });
+      if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(r, out[0]); const y = scrollY; drawChanzo(); scrollTo(0, y); toast("Verdict saved"); }); return; }
+  if (e.target.dataset.epf) { const f = e.target, id = f.dataset.epf, v = Object.fromEntries(new FormData(f));
+    for (const [k, name] of [["script_en", "English"], ["script_sw", "Kiswahili"]]) {
+      const bad = v[k].split("\n").findIndex(l => l.trim() && !/^\s*(##\s|title:|chanzo\s*:|factcheka\s*:|\[buzzer\]\s*$)/i.test(l));
+      if (bad >= 0) { toast(`${name} script, line ${bad + 1}: start it with CHANZO: or FACTCHEKA:`); f.querySelector(`[name=${k}]`).focus(); return; }
+      if (!/^##\s*claim/im.test(v[k])) { toast(`The ${name} script needs at least one ## CLAIM section.`); return; } }
+    busy(b, async () => { const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { script_en: v.script_en, script_sw: v.script_sw }, prefer: "return=representation" });
+      if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); await loadChanzo(); const y = scrollY; drawChanzo(); scrollTo(0, y); toast("Scripts saved"); }); return; }
   if (e.target.id === "ef") { ev.only = null; ev.q = $("#e-q").value.trim(); ev.kind = $("#e-k").value; ev.from = $("#e-f").value; ev.to = $("#e-t").value; busy(b, async () => { await findEvidence(); drawEvidence(); }); return; }
   if (e.target.id === "sp") { busy(b, async () => { await rpc("cert_save_profile", { p_name: $("#sp-n").value, p_position: $("#sp-p").value, p_address: $("#sp-a").value }); ev.profileEdit = false; await reloadCerts(); redrawEv(); toast("Saved"); }); return; }
   if (e.target.id === "xf") { const seq = +e.target.dataset.seq, recipient = $("#x-r").value.trim(), purpose = $("#x-p").value.trim(), c = ev.certs[seq];
