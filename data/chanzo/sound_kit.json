@@ -1,0 +1,20 @@
+{
+ "_note": "Chanzo? sound kit: prompts for ElevenLabs Music (kind music) and Sound Effects (kind sfx). The chanzo-sounds.yml workflow makes takes; editors choose one per sound in the admin app. Bumpers and the clip tail are cut from the chosen theme_intro at no cost. Its own identity, not the Imaarisha podcast's tune. Instrumental only: no voices or lyrics.",
+ "takes": 2,
+ "sounds": {
+  "theme_intro": {"label": "Signature tune (opening)", "kind": "music", "seconds": 15,
+   "prompt": "Signature tune for a youth fact-check radio show in Nairobi. Punchy, upbeat Kenyan gengetone and afro-pop blend: driving drums, a deep bass line, bright synth stabs and a short, catchy four-note hook that rises at the end like a question. Playful, confident and a little cheeky, then a clean, punchy ending. Instrumental, no vocals."},
+  "theme_outro": {"label": "Signature tune (closing)", "kind": "music", "seconds": 20,
+   "prompt": "Closing theme for the same youth fact-check radio show in Nairobi: upbeat Kenyan gengetone and afro-pop blend, driving drums, deep bass, bright synth stabs and the same rising four-note question hook. Warm and celebratory, builds a little, then ends with a clear, satisfying finish. Instrumental, no vocals."},
+  "reveal": {"label": "Claim reveal (before \"Chanzo?\")", "kind": "sfx", "seconds": 1.5,
+   "prompt": "Quick, punchy radio whoosh that lands on a short record scratch and a bright synth stab, playful and energetic"},
+  "verdict_false": {"label": "Verdict: False", "kind": "sfx", "seconds": 1.6,
+   "prompt": "Loud, playful game-show wrong-answer buzzer: two short descending buzzes, comic but clear, not harsh"},
+  "verdict_misleading": {"label": "Verdict: Misleading", "kind": "sfx", "seconds": 1.6,
+   "prompt": "Comic 'not quite' sting: a wobbly, bending synth note that slides down and wobbles, playful and clear"},
+  "verdict_true": {"label": "Verdict: True", "kind": "sfx", "seconds": 1.6,
+   "prompt": "Bright, satisfying correct-answer bell ding with a sparkling shimmer tail, cheerful and clear"},
+  "verdict_unverified": {"label": "Verdict: Not yet verified", "kind": "sfx", "seconds": 1.8,
+   "prompt": "Curious suspense sting: plucked strings rise in three notes and stop unresolved, like an open question, light and playful"}
+ }
+}

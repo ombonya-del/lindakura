@@ -1,0 +1,34 @@
+name: Chanzo sound kit
+
+# Makes takes of Chanzo?'s signature tune and sound effects with ElevenLabs, for editors to choose from in the
+# admin app (Chanzo → Episodes → Sound kit). Started from the admin app through public.chanzo_sounds_make().
+# Uses ElevenLabs credits. This log is public: it prints sound names and counts only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      names:
+        description: "Sounds to make, comma-separated (empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chanzo-sounds
+  cancel-in-progress: false
+
+jobs:
+  kit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Make takes
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          NAMES: ${{ inputs.names }}
+        run: python3 -u scripts/chanzo_sounds.py "$NAMES"

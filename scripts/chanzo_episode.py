@@ -369,8 +369,8 @@ class Studio:
                 raise
         raise RuntimeError("no voice model worked")
 
-    def section_audio(self, lines, lang, work):
-        """Files for one script section: each run of spoken lines voiced together, the buzzer between runs."""
+    def section_audio(self, lines, lang, work, buzzer=None):
+        """Files for one script section: each run of spoken lines voiced together, the verdict sound between runs."""
         files, run = [], []
 
         def flush():
@@ -384,7 +384,7 @@ class Studio:
         for speaker, text in lines:
             if speaker == "BUZZER":
                 flush()
-                files.append(work / "buzzer.mp3")
+                files.append(buzzer or work / "buzzer.mp3")
             else:
                 run.append((speaker, text))
         flush()
@@ -395,6 +395,28 @@ class Studio:
         if not tag.exists():
             tag.write_bytes(b"".join(self.dialogue([("FACTCHEKA", CLIP_TAG[lang])], lang)))
         return tag
+
+    def load_kit(self, work):
+        """The chosen sound-kit takes (admin app → Sound kit), evened out for mixing. Bumpers are cut from the opening
+        tune. An empty kit means no music and the plain buzzer, as before."""
+        try:
+            rows = json.loads(self.fetch("GET", f"{self.sb}/rest/v1/chanzo_sounds?select=name,path&chosen=is.true", self._h()) or b"[]")
+        except Exception:
+            rows = []   # before the sound-kit migration
+        kit = {}
+        for r in rows:
+            raw = work / f"kit-raw-{r['name']}.mp3"
+            raw.write_bytes(self.fetch("GET", f"{self.sb}/storage/v1/object/chanzo-episodes/{r['path']}", self._h(), timeout=120))
+            out = work / f"kit-{r['name']}.mp3"
+            level = "-20" if r["name"].startswith("theme") else "-18"   # music sits a little under the voices
+            self._ff("-i", str(raw), "-af", f"loudnorm=I={level}:TP=-2", "-ar", "44100", "-ac", "1", "-b:a", "128k", str(out))
+            kit[r["name"]] = out
+        if "theme_intro" in kit:
+            self._ff("-i", str(kit["theme_intro"]), "-t", "3.5", "-af", "afade=t=out:st=2.7:d=0.8", "-ar", "44100", "-ac", "1", "-b:a", "128k", str(work / "kit-bumper.mp3"))
+            kit["bumper"] = work / "kit-bumper.mp3"
+        if kit:
+            print(f"Sound kit: {', '.join(sorted(kit))}")
+        return kit
 
     @staticmethod
     def _ff(*args):
@@ -431,20 +453,37 @@ class Studio:
         self._ff("-f", "lavfi", "-i", "sine=f=220:d=0.28", "-f", "lavfi", "-i", "sine=f=165:d=0.42",
                  "-filter_complex", "[0][1]concat=n=2:v=0:a=1,volume=0.5", "-ar", "44100", "-ac", "1", "-b:a", "128k", str(work / "buzzer.mp3"))
         values, clips = {"status": "voiced", "error": None}, []
+        kit = self.load_kit(work)
+        bulletin = ep.get("kind") == "bulletin"
+
+        def verdict_sound(n):
+            c = ep["claims"][n] if n < len(ep["claims"]) else {}
+            return kit.get("verdict_" + str(c.get("verdict") or "").lower())
+        opener = [kit["bumper"] if bulletin else kit["theme_intro"]] if ("bumper" if bulletin else "theme_intro") in kit else []
+        clip_open = [kit["bumper"]] if "bumper" in kit else []
         for lang in ("en", "sw"):
             script = ensure_disclosure(ep[f"script_{lang}"] or "", lang)
-            whole, claim_no = [], 0
-            for sec in parse(script)["sections"]:
-                files = self.section_audio(sec["lines"], lang, work)
+            whole, claim_no = list(opener), 0
+            for i, sec in enumerate(parse(script)["sections"]):
+                is_claim = sec["name"].startswith("CLAIM")
+                if i and is_claim and ("reveal" in kit or "bumper" in kit):
+                    whole.append(kit.get("reveal") or kit["bumper"])
+                elif i and "bumper" in kit and sec["name"] != "OUTRO":
+                    whole.append(kit["bumper"])
+                files = self.section_audio(sec["lines"], lang, work, verdict_sound(claim_no) if is_claim else None)
                 whole += files
-                if sec["name"].startswith("CLAIM") and files:
+                if is_claim and files:
                     claim = ep["claims"][claim_no] if claim_no < len(ep["claims"]) else {}
                     claim_no += 1
                     out = work / f"clip-{claim_no}-{lang}.mp3"
-                    self.join(files + [self.tag_audio(lang, work)], out, work)
+                    self.join(clip_open + files + [self.tag_audio(lang, work)], out, work)
                     path = f"{eid}/clip-{claim_no}-{lang}.mp3"
                     self.upload(path, out.read_bytes())
                     clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": lang, "path": path, "seconds": self.seconds(out)})
+            if "theme_outro" in kit and not bulletin:
+                whole.append(kit["theme_outro"])
+            elif bulletin and "bumper" in kit:
+                whole.append(kit["bumper"])
             out = work / f"episode-{lang}.mp3"
             self.join(whole, out, work)
             path = f"{eid}/episode-{lang}.mp3"
@@ -457,11 +496,11 @@ class Studio:
             for sec in parse(ep["script_sheng"])["sections"]:
                 if not sec["name"].startswith("CLAIM"):
                     continue
-                files = self.section_audio(sec["lines"], "sheng", work)
+                files = self.section_audio(sec["lines"], "sheng", work, verdict_sound(claim_no))
                 claim = ep["claims"][claim_no] if claim_no < len(ep["claims"]) else {}
                 claim_no += 1
                 out = work / f"clip-{claim_no}-sheng.mp3"
-                self.join(files + [self.tag_audio("sheng", work)], out, work)
+                self.join(clip_open + files + [self.tag_audio("sheng", work)], out, work)
                 path = f"{eid}/clip-{claim_no}-sheng.mp3"
                 self.upload(path, out.read_bytes())
                 clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": "sheng", "path": path, "seconds": self.seconds(out)})

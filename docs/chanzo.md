@@ -175,3 +175,20 @@ Lines under 4 words get no cue or direction (it can be read aloud). In the admin
 "🎧 Sample the voices before voicing", switch between the two setups, compare, then press
 **Use … for this episode**. The Voice lab has the same choice. To change a cue or a pronunciation, edit the shared file,
 redeploy `chanzo-voice-sample`, and test in the Voice lab. Never mention microphones or studios in a cue: it adds an echo.
+
+## Sound kit: signature tune, bumpers, verdict sounds
+
+Chanzo? has its own sound identity, made the way the Imaarisha podcast's was: the tune with **ElevenLabs Music**, the
+stings with **ElevenLabs Sound Effects** (prompts in `data/chanzo/sound_kit.json`; instrumental only).
+
+| Sound | Where it plays |
+|---|---|
+| Signature tune (opening) | Start of every episode. Bumpers (3.5 s cut from it, no extra credits) go between sections, open each clip, and open and close the election-week bulletins |
+| Signature tune (closing) | End of every episode |
+| Claim reveal | Before each claim |
+| Verdict: False / Misleading / True / Not yet verified | Where the script says [BUZZER], matching that claim's verdict |
+
+In the admin app: Chanzo → Episodes → 🎵 **Sound kit**. **Make takes** (two per sound, uses credits; music needs a paid
+ElevenLabs plan), listen, **Use this take**. Every episode and clip voiced after that uses the chosen takes; until a
+sound is chosen, episodes are voiced without it (and with the plain buzzer). To change the style, edit the prompts in
+`sound_kit.json` and make new takes.

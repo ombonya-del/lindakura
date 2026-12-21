@@ -185,3 +185,36 @@ class BulletinTest(unittest.TestCase):
         p = self.run_draft("episode")
         self.assertNotIn("SHORT DAILY BULLETIN", p[0])
         self.assertIn(f"about {ce.WORDS_TARGET} words", p[0])
+
+
+class SoundKitTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
+    def test_kit_is_mixed_in(self):
+        tmp = Path(tempfile.mkdtemp())
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:d=0.4", "-ar", "44100", "-ac", "1", str(tmp / "v.mp3")], check=True)
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=f=660:d=5", "-ar", "44100", "-ac", "2", str(tmp / "m.mp3")], check=True)
+        voice, music = (tmp / "v.mp3").read_bytes(), (tmp / "m.mp3").read_bytes()
+        f = Fake(voice)
+        base = f.__call__
+        names = ["theme_intro", "theme_outro", "reveal", "verdict_false", "verdict_misleading"]
+
+        def fetch(method, url, headers=None, data=None, timeout=120):
+            if "/rest/v1/chanzo_sounds" in url:
+                return json.dumps([{"name": n, "path": f"_kit/{n}-1.mp3"} for n in names]).encode()
+            if "/storage/v1/object/chanzo-episodes/_kit/" in url and method == "GET":
+                return music
+            return base(method, url, headers, data, timeout)
+        st = ce.Studio("https://sb", "svc", "", "xi", fetch=fetch)
+        joined = {}
+        real = st.join
+        st.join = lambda parts, out, work: (joined.__setitem__(out.name, [Path(p).name for p in parts]), real(parts, out, work))
+        st.voice(EID)
+        ep = joined["episode-en.mp3"]
+        self.assertEqual(ep[0], "kit-theme_intro.mp3")
+        self.assertEqual(ep[-1], "kit-theme_outro.mp3")
+        self.assertEqual(ep.count("kit-reveal.mp3"), 2)                       # before each claim
+        self.assertIn("kit-verdict_false.mp3", ep)                            # claim 1 is FALSE
+        self.assertIn("kit-verdict_misleading.mp3", ep)                       # claim 2 is MISLEADING
+        self.assertNotIn("buzzer.mp3", ep)
+        self.assertEqual(joined["clip-1-en.mp3"][0], "kit-bumper.mp3")
+        self.assertIn("kit-verdict_false.mp3", joined["clip-1-sheng.mp3"])

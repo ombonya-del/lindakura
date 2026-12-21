@@ -96,7 +96,7 @@ async function change(p, patch, said) {
 
 
 /* ---------- Chanzo? claims sent from KuraMaisha ---------- */
-const chz = { rows: [], eps: [], fc: [], show: "todo", audio: {}, poll: null, fixing: null };
+const chz = { rows: [], eps: [], fc: [], sounds: [], show: "todo", audio: {}, poll: null, fixing: null };
 const VERD = { FALSE: "False", MISLEADING: "Misleading", TRUE: "True", UNVERIFIED: "Unverified" };
 // Work in progress, kept on this device until saved (like UkweliSRHR's Uliza desk): text being written, whether it
 // came from the AI, and your own words from before an AI draft replaced them.
@@ -116,7 +116,8 @@ const CHZ_LISTS = { todo: ["To read", r => ["new", "transcribed", "failed"].incl
 const CHZ_ST = { new: "Transcribing", transcribed: "Ready to read", failed: "Couldn't transcribe: listen to it", shortlisted: "Shortlisted", used: "Used on the show", rejected: "Rejected" };
 const CHZ_TOPIC = { disinfo: "Disinformation", bribery: "Vote buying", intimidation: "Intimidation", registration: "Registration", station: "Polling station", results: "Results", other: "Other" };
 async function loadChanzo() { [chz.rows, chz.eps, chz.fc] = await Promise.all([api("/rest/v1/chanzo_submissions?select=*&order=created_at.desc&limit=300"), api("/rest/v1/chanzo_episodes?select=*&order=created_at.desc&limit=30"),
-    api("/rest/v1/fact_checks?select=id,url,source,published_on,verdict,claim,claim_sw,alert_t,status,hidden_by&status=neq.skipped&order=published_on.desc.nullslast&limit=100").catch(() => [])]); count("#n-chanzo", chz.rows.filter(r => r.status === "transcribed").length); }
+    api("/rest/v1/fact_checks?select=id,url,source,published_on,verdict,claim,claim_sw,alert_t,status,hidden_by&status=neq.skipped&order=published_on.desc.nullslast&limit=100").catch(() => [])]);
+  chz.sounds = await api("/rest/v1/chanzo_sounds?select=id,name,take,path,chosen,chosen_by,created_at&order=take.desc").catch(() => []); count("#n-chanzo", chz.rows.filter(r => r.status === "transcribed").length); }
 function chzCard(r) {
   const audio = r.kind === "voice" ? (r.audio_deleted_at ? `<p class="muted">Audio deleted after 30 days.</p>` : chz.audio[r.id] ? `<audio controls src="${chz.audio[r.id]}" style="width:100%;margin:6px 0"></audio>` : `<button type="button" data-zlisten="${esc(r.id)}">Listen</button>`) : "";
   const body = r.kind === "voice" ? r.transcript : r.text;
@@ -149,16 +150,16 @@ function chzForm(r) {
 }
 const EP_ST = { drafting: "Drafting the script…", ready: "Script ready to check", approved: "Approved, not voiced yet", voicing: "Voicing…", voiced: "Voiced: listen, then publish", published: "Published in KuraMaisha", failed: "Drafting failed" };
 const mins = s => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "";
-const listen = (path, label) => chz.audio[path] ? `<audio controls src="${chz.audio[path]}" style="width:100%;margin:4px 0"></audio>` : `<button type="button" data-eplisten="${esc(path)}">${esc(label)}</button>`;
+const listen = (path, label) => chz.audio[path] ? `<audio controls${chz.vsNew === path ? " autoplay" : ""} src="${chz.audio[path]}" style="width:100%;margin:4px 0"></audio>` : `<button type="button" data-eplisten="${esc(path)}">${esc(label)}</button>`;
 function epCard(e) {
   const busyNow = ["drafting", "voicing"].includes(e.status);
-  const scripts = e.script_en || e.script_sw ? `<details${e.status === "ready" ? " open" : ""}><summary>Scripts (English and Kiswahili, plus Sheng clips)</summary><form data-epf="${esc(e.id)}">
+  const scripts = e.script_en || e.script_sw ? `<details data-keep="sc-${esc(e.id)}"${e.status === "ready" ? " open" : ""}><summary>Scripts (English and Kiswahili, plus Sheng clips)</summary><form data-epf="${esc(e.id)}">
       <p class="muted">One spoken line per line, starting CHANZO: or FACTCHEKA:. [BUZZER] on its own line. Keep the ## headings. Editing an approved script sends it back for approval.</p>
       <label for="s-en-${esc(e.id)}">English</label><textarea id="s-en-${esc(e.id)}" name="script_en" rows="16">${esc(e.script_en || "")}</textarea>
       <label for="s-sw-${esc(e.id)}">Kiswahili</label><textarea id="s-sw-${esc(e.id)}" name="script_sw" rows="16">${esc(e.script_sw || "")}</textarea>
       <label for="s-sh-${esc(e.id)}">Sheng clips (one ## CLAIM section per claim; clips only, no full episode). Have a Sheng speaker read it.</label><textarea id="s-sh-${esc(e.id)}" name="script_sheng" rows="10">${esc(e.script_sheng || "")}</textarea>
       <div class="acts edit"><button class="go">Save scripts</button></div></form></details>` : "";
-  const cards = (e.claims || []).length && e.status !== "drafting" ? `<details><summary>Claim cards in KuraMaisha (English and Kiswahili)</summary><form data-epc="${esc(e.id)}">
+  const cards = (e.claims || []).length && e.status !== "drafting" ? `<details data-keep="cc-${esc(e.id)}"><summary>Claim cards in KuraMaisha (English and Kiswahili)</summary><form data-epc="${esc(e.id)}">
       <p class="muted">What people see under the episode. The Kiswahili is translated when the episode is drafted; correct it here.</p>
       ${e.claims.map((c, i) => `<div class="card" style="background:var(--bg)"><b>Claim ${i + 1}</b> · ${esc(c.verdict)}<p style="margin:6px 0">${esc(c.claim)}</p><p class="muted">${esc(c.evidence || "")}</p>
         <label for="c-sw-${i}-${esc(e.id)}">Claim in Kiswahili</label><textarea id="c-sw-${i}-${esc(e.id)}" name="claim_sw_${i}" rows="2" maxlength="300">${esc(c.claim_sw || "")}</textarea>
@@ -204,13 +205,13 @@ function samples(e) {
   const out = Object.keys(VS_LANG).map(l => { const sc = e["script_" + l]; if (!sc) return "";
     const ex = claimExchange(sc), solo = Object.keys(VS_WHO).map(w => [w, firstLine(sc, w)]).filter(x => x[1]);
     return `<p style="margin:12px 0 0"><b>${VS_LANG[l]}</b></p>${ex.length > 1 ? row(e.id + "|" + l + "|ex", "▶ Both together: claim 1", l, ex) : ""}${solo.map(([w, line]) => row(e.id + "|" + l + "|" + w, VS_WHO[w], l, [{ speaker: w, text: line }])).join("")}`; }).join("");
-  return `<details${e.status === "approved" ? " open" : ""}><summary>🎧 Sample the voices before voicing</summary>
+  return `<details data-keep="vs-${esc(e.id)}"${e.status === "approved" ? " open" : ""}><summary>🎧 Sample the voices before voicing</summary>
     <p class="muted">Voiced exactly as the episode will be. Compare the two setups, then choose one for this episode. Each sample uses a few ElevenLabs credits.</p>
     <div class="seg" role="group" aria-label="Voice setup to sample">${Object.entries(VS_SETUP).map(([k, [l, d]]) => `<button type="button" data-vsset="${k}" aria-pressed="${k === su}" style="flex-direction:column;align-items:flex-start;text-align:left;gap:2px">${esc(l)}<span style="font-size:11.5px;font-weight:400;opacity:.8">${esc(d)}</span></button>`).join("")}</div>
     <p style="margin:8px 0">This episode will be voiced with: <b>${esc(VS_SETUP[chosen][0])}</b>${su !== chosen ? ` <button type="button" class="go" data-vsuse="${su}">Use ${esc(VS_SETUP[su][0])} for this episode</button>` : ""}</p>${out}</details>`;
 }
 function voiceLab() {
-  return `<details class="card" style="background:var(--bg)"><summary><b>🎧 Voice lab</b>: try any line in any voice and language</summary>
+  return `<details class="card" style="background:var(--bg)" data-keep="lab"><summary><b>🎧 Voice lab</b>: try any line in any voice and language</summary>
     <form data-vlab="1" style="margin-top:8px"><label for="vl-w">Voice</label><select id="vl-w" name="who">${Object.entries(VS_WHO).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
       <label for="vl-s">Setup</label><select id="vl-s" name="setup">${Object.entries(VS_SETUP).map(([k, [l, d]]) => `<option value="${k}"${k === vsSetup() ? " selected" : ""}>${esc(l)}: ${esc(d)}</option>`).join("")}</select>
       <label for="vl-l">Language</label><select id="vl-l" name="lang">${Object.entries(VS_LANG).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
@@ -224,10 +225,26 @@ async function voiceSample(key, lang, lines, setup) {
   if (chz.audio["vs:" + key]) URL.revokeObjectURL(chz.audio["vs:" + key]);
   chz.audio["vs:" + key] = URL.createObjectURL(blob); chz.vsNew = key; const y = scrollY; drawChanzo(); chz.vsNew = null; scrollTo(0, y);
 }
+// The sound kit (data/chanzo/sound_kit.json has the prompts). Takes are made by chanzo-sounds.yml; one is chosen per sound.
+const KIT = [["theme_intro", "Signature tune (opening)", "Opens every episode; the bumpers between sections are cut from it."],
+  ["theme_outro", "Signature tune (closing)", "Closes every episode."],
+  ["reveal", "Claim reveal", "Plays before each claim."],
+  ["verdict_false", "Verdict: False", "Replaces the buzzer when the verdict is False."],
+  ["verdict_misleading", "Verdict: Misleading", ""], ["verdict_true", "Verdict: True", ""], ["verdict_unverified", "Verdict: Not yet verified", ""]];
+function soundKit() {
+  const ready = KIT.filter(([n]) => chz.sounds.some(x => x.name === n && x.chosen)).length;
+  return `<details class="card" style="background:var(--bg)" data-keep="kit"><summary><b>🎵 Sound kit</b>: signature tune, bumpers and verdict sounds · ${ready} of ${KIT.length} chosen</summary>
+    <p class="muted">Made with ElevenLabs Music and Sound Effects (uses credits; music costs more). Listen to the takes and choose one for each sound; every episode and clip voiced after that uses them. Takes appear in a minute or two: press Refresh.</p>
+    <div class="acts"><button type="button" class="go" data-kitmake="">Make takes of the whole kit</button><button type="button" data-kitrefresh="1">Refresh</button></div>
+    ${KIT.map(([n, label, what]) => { const takes = chz.sounds.filter(x => x.name === n);
+      return `<div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px"><b>${esc(label)}</b>${what ? `<span class="muted" style="font-size:13px"> · ${esc(what)}</span>` : ""}
+        ${takes.length ? takes.map(t => `<div style="margin:8px 0"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><b>Take ${t.take}</b>${chz.audio[t.path] ? "" : listen(t.path, "▶ Listen")}${t.chosen ? `<span class="ok"><b>✓ In use</b></span>` : `<button type="button" data-kituse="${esc(t.id)}">Use this take</button>`}</div>${chz.audio[t.path] ? listen(t.path, "") : ""}</div>`).join("") : `<p class="muted" style="margin:6px 0">No takes yet.</p>`}
+        <button type="button" data-kitmake="${n}">Make 2 new takes</button></div>`; }).join("")}</details>`;
+}
 function drawEpisodes() {
   const ready = chz.rows.filter(r => r.status === "shortlisted").reduce((n, r) => n + chzReady(r), 0);
   return `<div class="card" style="background:var(--mist)"><p style="margin:0 0 10px">${ready ? `${ready} shortlisted claim${ready > 1 ? "s have" : " has"} a verdict.` : "Shortlist claims and give them a verdict first."} A draft takes about a minute; voicing both languages takes a few minutes.</p>
-    <button class="go" type="button" data-epa="new"${ready ? "" : " disabled"}>Draft an episode</button></div>${voiceLab()}
+    <button class="go" type="button" data-epa="new"${ready ? "" : " disabled"}>Draft an episode</button></div>${voiceLab()}${soundKit()}
     ${chz.eps.length ? chz.eps.map(epCard).join("") : `<p class="muted">No episodes yet.</p>`}`;
 }
 function watchEpisodes() {
@@ -236,6 +253,10 @@ function watchEpisodes() {
     chz.poll = setTimeout(async () => { if (tab() !== "chanzo" || chz.show !== "episodes") return; const y = scrollY; await loadChanzo(); if (!main.querySelector("[data-epf] textarea:focus")) { drawChanzo(); scrollTo(0, y); } watchEpisodes(); }, 15000);
 }
 function drawChanzo() {
+  // Keep open sections open across redraws (playing a take or a sample redraws the page).
+  const opened = new Set([...main.querySelectorAll("details[data-keep]")].filter(d => d.open).map(d => d.dataset.keep));
+  const closed = new Set([...main.querySelectorAll("details[data-keep]")].filter(d => !d.open).map(d => d.dataset.keep));
+  queueMicrotask(() => main.querySelectorAll("details[data-keep]").forEach(d => { if (opened.has(d.dataset.keep)) d.open = true; else if (closed.has(d.dataset.keep)) d.open = false; }));
   const list = CHZ_LISTS[chz.show] ? chz.rows.filter(CHZ_LISTS[chz.show][1]) : [], ready = chz.rows.filter(r => r.status === "transcribed").length;
   main.innerHTML = `<h1>${ready ? `${ready} claim${ready > 1 ? "s" : ""} to read` : "Chanzo?"}</h1><p class="muted">Claims people sent from KuraMaisha for the weekly show. Draft the fact-check with AI, edit it until you are satisfied, then save to shortlist it. Voice notes are never played on air, and their audio is deleted after 30 days.</p>
     <div class="seg" role="group" aria-label="Show">${Object.entries(CHZ_LISTS).map(([k, [l, f]]) => `<button type="button" data-zshow="${k}" aria-pressed="${k === chz.show}">${l} ${chz.rows.filter(f).length}</button>`).join("")}<button type="button" data-zshow="episodes" aria-pressed="${chz.show === "episodes"}">Episodes ${chz.eps.length}</button><button type="button" data-zshow="factchecks" aria-pressed="${chz.show === "factchecks"}">Fact-checks ${chz.fc.filter(f => f.status === "published").length}</button></div>
@@ -430,7 +451,7 @@ main.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset, p = posts.find(x => x.id === b.closest("[data-id]")?.dataset.id);
   if (d.show) { show = d.show; editing = null; drawReview(); main.querySelector(`[data-show="${show}"]`).focus(); }
   else if (d.zshow) { chz.show = d.zshow; drawChanzo(); main.querySelector(`[data-zshow="${chz.show}"]`).focus(); }
-  else if (d.eplisten) busy(b, async () => { chz.audio[d.eplisten] = URL.createObjectURL(await api("/storage/v1/object/chanzo-episodes/" + d.eplisten.split("/").map(encodeURIComponent).join("/"), { blob: true })); const y = scrollY; drawChanzo(); scrollTo(0, y); });
+  else if (d.eplisten) busy(b, async () => { chz.audio[d.eplisten] = URL.createObjectURL(await api("/storage/v1/object/chanzo-episodes/" + d.eplisten.split("/").map(encodeURIComponent).join("/"), { blob: true })); chz.vsNew = d.eplisten; const y = scrollY; drawChanzo(); chz.vsNew = null; scrollTo(0, y); });
   else if (d.epa) busy(b, async () => { const id = b.closest("[data-ep]")?.dataset.ep;
     if (d.epa === "new" || d.epa === "redraft" || d.epa === "voice") await rpc("chanzo_episode_run", { p_action: d.epa === "voice" ? "voice" : "draft", p_id: id || null });
     else { const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: { approve: "approved", publish: "published", unpublish: "voiced" }[d.epa] }, prefer: "return=representation" });
@@ -455,6 +476,9 @@ main.addEventListener("click", e => {
     chz.fixing = d.znotdone && chz.fixing !== id ? id : null; const y = scrollY; drawChanzo(); scrollTo(0, y); }
   else if (d.zrestore) { const id = d.zrestore; chzW.text[id] = chzW.prev[id]; delete chzW.prev[id]; delete chzW.ai[id]; chzPut(); const y = scrollY; drawChanzo(); scrollTo(0, y); }
   else if (d.vs) busy(b, async () => { toast("Voicing the sample…"); await voiceSample(d.vs, d.vsl, JSON.parse(d.vslines), d.vssu); });
+  else if (d.kitmake != null) busy(b, async () => { await rpc("chanzo_sounds_make", { p_names: d.kitmake }); toast(d.kitmake ? "Making 2 new takes. Press Refresh in a minute or two." : "Making the whole kit. Press Refresh in a few minutes."); });
+  else if (d.kitrefresh) busy(b, async () => { await loadChanzo(); const y = scrollY; drawChanzo(); scrollTo(0, y); });
+  else if (d.kituse) busy(b, async () => { await rpc("chanzo_sound_choose", { p_id: d.kituse }); await loadChanzo(); const y = scrollY; drawChanzo(); scrollTo(0, y); toast("In use from the next voicing"); });
   else if (d.vsset) { chz.vsSetup = d.vsset; const y = scrollY; drawChanzo(); scrollTo(0, y); }
   else if (d.vsuse) busy(b, async () => { const id = b.closest("[data-ep]").dataset.ep;
     const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { voice_setup: d.vsuse }, prefer: "return=representation" });
