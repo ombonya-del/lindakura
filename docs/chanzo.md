@@ -15,7 +15,8 @@ The cast are named, fictional AI characters. People decide every verdict; the AI
 | Step | Where | What happens |
 | --- | --- | --- |
 | Send | KuraMaisha → Chanzo? | Signed-in person records or types a claim, ticks consent. Audio goes to the private `chanzo` bucket; a row goes to `chanzo_submissions`. At most 10 a day per person. |
-| Transcribe | `chanzo.yml` (every 20 min when there is work, and each morning) | Whisper transcribes voice notes; a model writes one neutral English sentence summarising the claim. Status becomes *Ready to read*. |
+| Transcribe | Edge Function `chanzo-transcribe`, called the moment the claim is sent | OpenAI transcribes the voice note (gpt-4o-transcribe, falling back to whisper-1) and writes one neutral English sentence summarising the claim. Status becomes *Ready to read* within seconds. |
+| Backup | `chanzo.yml` (every 20 min when a claim is still new after 10 minutes, and each morning) | Picks up anything the function missed. Editors can also select **Transcribe again**. |
 | Read | admin.theluthi.org → Chanzo | Editors read the summary and transcript, can listen, then **Shortlist** or **Reject**. Every change is in the activity log. |
 | Check | Verification desk | For shortlisted claims, the desk finds the evidence and, where it exists, the archived receipt. |
 | Tidy | `chanzo.yml` | Audio older than 30 days is deleted; the transcript stays. |
@@ -27,9 +28,15 @@ show, or Not taken up.
 
 1. **Supabase → SQL Editor:** run `supabase/migrations/20261221120000_chanzo.sql` (or `supabase db push`). It adds the
    table, the private bucket, the 20-minute clock and a line on the Health screen.
-2. **GitHub → Settings → Secrets and variables → Actions → New repository secret:** `OPENAI_API_KEY`. Use a new key
-   made for this project, with a monthly spending limit. Paste it straight into GitHub, never into chat or the repo.
-3. In the admin app, **Health → Chanzo voice notes → Run now** once, to confirm it works.
+   Then run `supabase/migrations/20261221170000_chanzo_instant.sql`, which makes the clock a backup only.
+2. **The OpenAI key, in two places.** Use a new key made for this project, with a monthly spending limit, and paste it
+   straight in, never into chat or the repo:
+   - Supabase → Edge Functions → Secrets → add `OPENAI_API_KEY` (for instant transcription);
+   - GitHub → Settings → Secrets and variables → Actions → New repository secret `OPENAI_API_KEY` (for the backup).
+3. **Deploy the function** from the repo folder: `supabase functions deploy chanzo-transcribe --project-ref ctwekfmjkxatixpfbour`.
+   Or in Supabase → Edge Functions → Deploy a new function → name `chanzo-transcribe`, paste
+   `supabase/functions/chanzo-transcribe/index.ts`, and leave "Verify JWT" on.
+4. Send a test voice note from KuraMaisha → Chanzo?. It should show *Ready to read* in the admin app within seconds.
 
 Cost: Whisper is charged per minute of audio, so 1,000 one-minute notes cost a few US dollars. The summaries cost
 less. Check current prices on OpenAI's site before setting the limit.

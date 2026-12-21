@@ -106,7 +106,7 @@ function chzCard(r) {
   const body = r.kind === "voice" ? r.transcript : r.text;
   const acts = r.status === "shortlisted" ? `<button class="go" data-zset="used">Mark as used</button><button data-zset="transcribed">Back to the list</button>`
     : ["used", "rejected"].includes(r.status) ? `<button data-zset="transcribed">Back to the list</button>`
-    : `<button class="go" data-zset="shortlisted">Shortlist</button><button class="danger" data-zset="rejected">Reject</button>`;
+    : `<button class="go" data-zset="shortlisted">Shortlist</button><button class="danger" data-zset="rejected">Reject</button>${["new", "failed"].includes(r.status) ? `<button data-zredo="${esc(r.id)}">Transcribe again</button>` : ""}`;
   return `<article class="card" data-zid="${esc(r.id)}"><div class="meta"><b>${r.kind === "voice" ? "Voice note" + (r.duration_s ? " · " + Math.round(r.duration_s) + "s" : "") : "Written"}</b><span>${r.lang === "sw" ? "Kiswahili" : "English"}</span>${r.county ? `<span>${esc(r.county)}</span>` : ""}${r.topic ? `<span>${esc(CHZ_TOPIC[r.topic] || r.topic)}</span>` : ""}<span>${when(r.created_at)}</span><span class="${r.status === "failed" ? "bad" : ""}">${esc(CHZ_ST[r.status] || r.status)}</span></div>
     <p class="sum">${esc(r.summary || (r.status === "new" ? "Being transcribed…" : "No summary yet."))}</p>
     ${body ? `<details><summary>${r.kind === "voice" ? "Transcript" : "What they wrote"}</summary><p>${esc(body)}</p></details>` : ""}${audio}<div class="acts">${acts}</div></article>`;
@@ -305,6 +305,8 @@ main.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset, p = posts.find(x => x.id === b.closest("[data-id]")?.dataset.id);
   if (d.show) { show = d.show; editing = null; drawReview(); main.querySelector(`[data-show="${show}"]`).focus(); }
   else if (d.zshow) { chz.show = d.zshow; drawChanzo(); main.querySelector(`[data-zshow="${chz.show}"]`).focus(); }
+  else if (d.zredo) busy(b, async () => { const r = chz.rows.find(x => x.id === d.zredo); toast("Transcribing…");
+    await api("/functions/v1/chanzo-transcribe", { method: "POST", body: { id: r.id } }); await loadChanzo(); drawChanzo(); toast("Done"); });
   else if (d.zlisten) busy(b, async () => { const r = chz.rows.find(x => x.id === d.zlisten); chz.audio[r.id] = URL.createObjectURL(await api("/storage/v1/object/chanzo/" + r.audio_path.split("/").map(encodeURIComponent).join("/"), { blob: true })); drawChanzo(); });
   else if (d.zset) busy(b, async () => { const id = b.closest("[data-zid]").dataset.zid, r = chz.rows.find(x => x.id === id), was = r.status;
     const out = await api("/rest/v1/chanzo_submissions?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: d.zset }, prefer: "return=representation" });

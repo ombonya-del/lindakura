@@ -1209,6 +1209,9 @@ async function chzSend(){
       if(!r.ok)throw new Error("upload "+r.status);
     }else row.text=c.text.trim();
     await sbUser("/rest/v1/chanzo_submissions",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(row)});
+    // Transcribe straight away (the scheduled job picks up anything this misses).
+    fetch(`${conf.supabaseUrl}/functions/v1/chanzo-transcribe`,{method:"POST",headers:{apikey:conf.supabaseAnonKey,Authorization:"Bearer "+tok,"Content-Type":"application/json"},body:JSON.stringify({id})})
+      .catch(()=>{}).finally(()=>{CHZ.mine=null;chzLoad();});
     if(c.url)URL.revokeObjectURL(c.url);
     Object.assign(c,{blob:null,url:null,secs:0,text:"",topic:"",county:"",consent:false,ok:t("z_sent")});
     toast(t("z_sent"));c.mine=null;chzLoad();

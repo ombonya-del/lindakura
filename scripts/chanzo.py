@@ -83,7 +83,11 @@ class Desk:
     # ---------- the run ----------
     def process_new(self, limit=40):
         done = failed = 0
-        for r in self.rows(f"select=id,kind,lang,text,audio_path&status=eq.new&order=created_at.asc&limit={limit}"):
+        # Claims are normally transcribed the moment they are sent (Edge Function chanzo-transcribe);
+        # this backup only takes those still new after 10 minutes.
+        stale = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=10)).isoformat()
+        for r in self.rows(f"select=id,kind,lang,text,audio_path&status=eq.new&created_at=lt.{urllib.parse.quote(stale)}"
+                           f"&order=created_at.asc&limit={limit}"):
             try:
                 if r["kind"] == "voice":
                     transcript = self.transcribe(self.audio(r["audio_path"]), r["audio_path"], r.get("lang"))
