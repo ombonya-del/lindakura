@@ -44,16 +44,20 @@ class Fake:
 
 class ChanzoTest(unittest.TestCase):
     def test_voice_and_text(self):
-        f = Fake([{"id": "v1", "kind": "voice", "lang": "sw", "audio_path": "u1/v1.webm"},
+        f = Fake([{"id": "v1", "kind": "voice", "lang": "en", "spoken": "sw", "audio_path": "u1/v1.webm"},
+                  {"id": "v2", "kind": "voice", "lang": "en", "spoken": "sheng", "audio_path": "u1/v2.webm"},
                   {"id": "t1", "kind": "text", "lang": "en", "text": "They say ink can be washed off easily"}])
         done, failed = chanzo.Desk("https://sb", "svc", "oa", fetch=f).process_new()
-        self.assertEqual((done, failed), (2, 0))
+        self.assertEqual((done, failed), (3, 0))
         self.assertEqual(f.patches["v1"]["status"], "transcribed")
         self.assertEqual(f.patches["v1"]["transcript"], "Wanasema IEBC itafunga usajili mapema")
         self.assertEqual(f.patches["v1"]["summary"], "Claim that IEBC will close registration early.")
         self.assertNotIn("transcript", f.patches["t1"])
-        lang = [c for c in f.calls if c[1].endswith("/audio/transcriptions")][0][3]
-        self.assertIn(b'name="language"\r\n\r\nsw', lang)
+        stt = [c[3] for c in f.calls if c[1].endswith("/audio/transcriptions")]
+        self.assertIn(b'name="language"\r\n\r\nsw', stt[0])
+        self.assertNotIn(b'name="language"', stt[1])          # Sheng: no forced language
+        self.assertIn(b"gpt-4o-transcribe", stt[0])
+        self.assertIn(b"mbogi", stt[0])                        # the vocabulary hint is sent
 
     def test_failure_is_marked_not_fatal(self):
         f = Fake([{"id": "v1", "kind": "voice", "lang": "en", "audio_path": "u1/v1.webm"}], fail_audio=True)

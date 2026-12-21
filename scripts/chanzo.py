@@ -15,7 +15,14 @@ import urllib.parse
 import urllib.request
 import uuid
 
-STT_MODEL = os.environ.get("CHANZO_STT_MODEL", "whisper-1")
+STT_MODELS = [m for m in (os.environ.get("CHANZO_STT_MODEL"), "gpt-4o-transcribe", "whisper-1") if m]
+# Shared with supabase/functions/chanzo-transcribe: keep the two in step.
+HINT = ("A young Kenyan describing something they heard about the 2027 election, in English, Kiswahili or "
+        "Sheng, often mixed in one sentence. Election words: IEBC, usajili, kujiandikisha, kitambulisho, ID, Huduma, kura, "
+        "kupiga kura, kituo cha kupigia kura, MCA, mbunge, gavana, seneta, Woman Rep, chama, uteuzi, Form 34A, KIEMS, "
+        "wino, rushwa, hongo, kununua kura. Sheng: msee, wasee, mbogi, mabeste, mtaa, ghetto, rada, poa, sanse, doh, "
+        "ganji, chapaa, mkwanja, kitu kidogo, keja, kanjo, karao, mapolo, ma-goons, wahuni, kuchomeka, kuteka, form ni "
+        "gani, uko na form, nimeskia, wanasema, eti, ati, buda, manzi, dem, kijana, vijana, Gen Z.")
 LLM_MODEL = os.environ.get("CHANZO_LLM_MODEL", "gpt-4o-mini")
 KEEP_AUDIO_DAYS = 30
 SUMMARY_PROMPT = (
@@ -59,10 +66,20 @@ class Desk:
 
     # ---------- OpenAI ----------
     def transcribe(self, blob, filename, lang):
+        last = None
+        for model in dict.fromkeys(STT_MODELS):
+            try:
+                return self._transcribe(blob, filename, lang, model)
+            except urllib.error.HTTPError as e:
+                last = e
+        raise last
+
+    def _transcribe(self, blob, filename, lang, model):
+        """lang is the language the person said they would speak; Sheng or unknown is left to the model."""
         boundary = "chanzo" + uuid.uuid4().hex
         ext = filename.rsplit(".", 1)[-1].lower()
         parts = []
-        for name, value in (("model", STT_MODEL), ("language", lang if lang in ("en", "sw") else "")):
+        for name, value in (("model", model), ("prompt", HINT), ("language", lang if lang in ("en", "sw") else "")):
             if value:
                 parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
         parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="file"; filename="note.{ext}"\r\n'
@@ -86,11 +103,11 @@ class Desk:
         # Claims are normally transcribed the moment they are sent (Edge Function chanzo-transcribe);
         # this backup only takes those still new after 10 minutes.
         stale = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=10)).isoformat()
-        for r in self.rows(f"select=id,kind,lang,text,audio_path&status=eq.new&created_at=lt.{urllib.parse.quote(stale)}"
+        for r in self.rows(f"select=id,kind,lang,spoken,text,audio_path&status=eq.new&created_at=lt.{urllib.parse.quote(stale)}"
                            f"&order=created_at.asc&limit={limit}"):
             try:
                 if r["kind"] == "voice":
-                    transcript = self.transcribe(self.audio(r["audio_path"]), r["audio_path"], r.get("lang"))
+                    transcript = self.transcribe(self.audio(r["audio_path"]), r["audio_path"], r.get("spoken"))
                     if not transcript:
                         raise ValueError("empty transcript")
                     claim = transcript

@@ -29,9 +29,13 @@ const cors = (req: Request) => {
   }
 }
 
-const HINT = "A Kenyan voter describing something they heard about the 2027 election. They may mix English, " +
-  "Kiswahili and Sheng. Words like: IEBC, usajili, kitambulisho, Huduma, kura, kituo cha kupigia kura, " +
-  "MCA, mbunge, gavana, seneta, Woman Rep, chama, uteuzi, Form 34A, KIEMS, wino, rushwa, hongo."
+// Shared with scripts/chanzo.py (the backup): keep the two in step.
+const HINT = "A young Kenyan describing something they heard about the 2027 election, in English, Kiswahili or " +
+  "Sheng, often mixed in one sentence. Election words: IEBC, usajili, kujiandikisha, kitambulisho, ID, Huduma, kura, " +
+  "kupiga kura, kituo cha kupigia kura, MCA, mbunge, gavana, seneta, Woman Rep, chama, uteuzi, Form 34A, KIEMS, " +
+  "wino, rushwa, hongo, kununua kura. Sheng: msee, wasee, mbogi, mabeste, mtaa, ghetto, rada, poa, sanse, doh, " +
+  "ganji, chapaa, mkwanja, kitu kidogo, keja, kanjo, karao, mapolo, ma-goons, wahuni, kuchomeka, kuteka, form ni " +
+  "gani, uko na form, nimeskia, wanasema, eti, ati, buda, manzi, dem, kijana, vijana, Gen Z."
 
 const SUMMARY_PROMPT = "You help a non-partisan Kenyan election fact-checking desk. A member of the public sent the " +
   "claim below, in English, Kiswahili or Sheng. Write ONE neutral sentence in English, under 30 words, saying what is " +
@@ -47,6 +51,7 @@ async function transcribe(audio: Blob, filename: string, lang: string): Promise<
     fd.append("file", audio, filename)
     fd.append("model", model)
     fd.append("prompt", HINT)
+    // Force a language only when the person said which one; Sheng and mixed speech are left to the model.
     if (lang === "en" || lang === "sw") fd.append("language", lang)
     const res = await fetch("https://api.openai.com/v1/audio/transcriptions", {
       method: "POST", headers: { Authorization: `Bearer ${OPENAI_KEY}` }, body: fd,
@@ -104,7 +109,7 @@ Deno.serve(async (req) => {
   if (!id || !/^[0-9a-f-]{36}$/i.test(String(id))) return json({ error: "Missing claim id" }, 400)
 
   const { data: c, error } = await sb.from("chanzo_submissions")
-    .select("id, user_id, kind, lang, text, audio_path, status").eq("id", id).single()
+    .select("id, user_id, kind, lang, spoken, text, audio_path, status").eq("id", id).single()
   if (error || !c) return json({ error: "Claim not found" }, 404)
   // A sender may only start their own new claim; editors may redo a new or failed one.
   const mine = c.user_id === who.uid && c.status === "new"
@@ -117,7 +122,7 @@ Deno.serve(async (req) => {
     if (c.kind === "voice") {
       const { data: audio, error: dlErr } = await sb.storage.from("chanzo").download(c.audio_path)
       if (dlErr || !audio) throw new Error("audio missing")
-      claim = await transcribe(audio, c.audio_path.split("/").pop() || "note.webm", String(c.lang || "en"))
+      claim = await transcribe(audio, c.audio_path.split("/").pop() || "note.webm", String(c.spoken || ""))
       if (claim.length < 3) throw new Error("empty transcript")
       patch.transcript = claim.slice(0, 4000)
     }

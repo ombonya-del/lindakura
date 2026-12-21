@@ -113,7 +113,7 @@ function chzCard(r) {
       <div class="acts edit"><button class="go">Save verdict</button></div></form>` : "";
   const acts = r.status === "shortlisted" ? `<button data-zset="transcribed">Back to the list</button>`
     : ["used", "rejected"].includes(r.status) ? `<button data-zset="transcribed">Back to the list</button>`
-    : `<button class="go" data-zset="shortlisted">Shortlist</button><button class="danger" data-zset="rejected">Reject</button>${["new", "failed"].includes(r.status) ? `<button data-zredo="${esc(r.id)}">Transcribe again</button>` : ""}`;
+    : `<button class="go" data-zset="shortlisted">Shortlist</button><button class="danger" data-zset="rejected">Reject</button>${["new", "failed", "transcribed"].includes(r.status) && r.kind === "voice" ? `<button data-zredo="${esc(r.id)}">Transcribe again</button>` : ""}`;
   return `<article class="card" data-zid="${esc(r.id)}"><div class="meta"><b>${r.kind === "voice" ? "Voice note" + (r.duration_s ? " · " + Math.round(r.duration_s) + "s" : "") : "Written"}</b><span>${r.lang === "sw" ? "Kiswahili" : "English"}</span>${r.county ? `<span>${esc(r.county)}</span>` : ""}${r.topic ? `<span>${esc(CHZ_TOPIC[r.topic] || r.topic)}</span>` : ""}<span>${when(r.created_at)}</span><span class="${r.status === "failed" ? "bad" : ""}">${esc(CHZ_ST[r.status] || r.status)}</span>${r.verdict ? `<b class="${r.verdict === "TRUE" ? "ok" : "hot"}">Verdict: ${esc(VERD[r.verdict])}</b>` : ""}</div>
     <p class="sum">${esc(r.summary || (r.status === "new" ? "Being transcribed…" : "No summary yet."))}</p>
     ${body ? `<details><summary>${r.kind === "voice" ? "Transcript" : "What they wrote"}</summary><p>${esc(body)}</p></details>` : ""}${audio}${vform}<div class="acts">${acts}</div></article>`;
