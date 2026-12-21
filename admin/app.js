@@ -62,7 +62,7 @@ function toast(text, undo) { const t = $("#toast"); t.innerHTML = `<span>${esc(t
 const busy = async (b, fn) => { b.disabled = true; try { return await fn(); } catch (e) { toast(e.message); } finally { b.disabled = false; } };
 const setBadge = n => { try { n ? navigator.setAppBadge?.(n)?.catch(() => {}) : navigator.clearAppBadge?.()?.catch(() => {}); } catch {} };
 const count = (id, n) => { const e = $(id); e.textContent = n; e.hidden = !n; };
-const TABS = ["review", "archive", "reports", "health", "people"];
+const TABS = ["review", "chanzo", "archive", "reports", "health", "people"];
 const tab = () => { const t = location.hash.slice(1).replace("evidence", "archive"); return TABS.includes(t) ? t : "review"; };
 
 /* ---------- review ---------- */
@@ -92,6 +92,30 @@ async function change(p, patch, said) {
   const was = Object.fromEntries(Object.keys(patch).map(k => [k, p[k]]));
   const save = async v => { const r = await api("/rest/v1/x_watch_items?id=eq." + encodeURIComponent(p.id), { method: "PATCH", body: v, prefer: "return=representation" }); if (!r || !r.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(p, v); counts(); if (tab() === "review") drawReview(); };
   await save(patch); toast(said, () => save(was).catch(e => toast(e.message)));
+}
+
+
+/* ---------- Chanzo? claims sent from KuraMaisha ---------- */
+const chz = { rows: [], show: "todo", audio: {} };
+const CHZ_LISTS = { todo: ["To read", r => ["new", "transcribed", "failed"].includes(r.status)], shortlisted: ["Shortlisted", r => r.status === "shortlisted"], done: ["Used or rejected", r => ["used", "rejected"].includes(r.status)] };
+const CHZ_ST = { new: "Transcribing", transcribed: "Ready to read", failed: "Couldn't transcribe: listen to it", shortlisted: "Shortlisted", used: "Used on the show", rejected: "Rejected" };
+const CHZ_TOPIC = { disinfo: "Disinformation", bribery: "Vote buying", intimidation: "Intimidation", registration: "Registration", station: "Polling station", results: "Results", other: "Other" };
+async function loadChanzo() { chz.rows = await api("/rest/v1/chanzo_submissions?select=*&order=created_at.desc&limit=300"); count("#n-chanzo", chz.rows.filter(r => r.status === "transcribed").length); }
+function chzCard(r) {
+  const audio = r.kind === "voice" ? (r.audio_deleted_at ? `<p class="muted">Audio deleted after 30 days.</p>` : chz.audio[r.id] ? `<audio controls src="${chz.audio[r.id]}" style="width:100%;margin:6px 0"></audio>` : `<button type="button" data-zlisten="${esc(r.id)}">Listen</button>`) : "";
+  const body = r.kind === "voice" ? r.transcript : r.text;
+  const acts = r.status === "shortlisted" ? `<button class="go" data-zset="used">Mark as used</button><button data-zset="transcribed">Back to the list</button>`
+    : ["used", "rejected"].includes(r.status) ? `<button data-zset="transcribed">Back to the list</button>`
+    : `<button class="go" data-zset="shortlisted">Shortlist</button><button class="danger" data-zset="rejected">Reject</button>`;
+  return `<article class="card" data-zid="${esc(r.id)}"><div class="meta"><b>${r.kind === "voice" ? "Voice note" + (r.duration_s ? " · " + Math.round(r.duration_s) + "s" : "") : "Written"}</b><span>${r.lang === "sw" ? "Kiswahili" : "English"}</span>${r.county ? `<span>${esc(r.county)}</span>` : ""}${r.topic ? `<span>${esc(CHZ_TOPIC[r.topic] || r.topic)}</span>` : ""}<span>${when(r.created_at)}</span><span class="${r.status === "failed" ? "bad" : ""}">${esc(CHZ_ST[r.status] || r.status)}</span></div>
+    <p class="sum">${esc(r.summary || (r.status === "new" ? "Being transcribed…" : "No summary yet."))}</p>
+    ${body ? `<details><summary>${r.kind === "voice" ? "Transcript" : "What they wrote"}</summary><p>${esc(body)}</p></details>` : ""}${audio}<div class="acts">${acts}</div></article>`;
+}
+function drawChanzo() {
+  const list = chz.rows.filter(CHZ_LISTS[chz.show][1]), ready = chz.rows.filter(r => r.status === "transcribed").length;
+  main.innerHTML = `<h1>${ready ? `${ready} claim${ready > 1 ? "s" : ""} to read` : "Chanzo?"}</h1><p class="muted">Claims people sent from KuraMaisha for the weekly show. Shortlist the ones worth checking; the desk then finds the evidence. Voice notes are never played on air, and their audio is deleted after 30 days.</p>
+    <div class="seg" role="group" aria-label="Show">${Object.entries(CHZ_LISTS).map(([k, [l, f]]) => `<button type="button" data-zshow="${k}" aria-pressed="${k === chz.show}">${l} ${chz.rows.filter(f).length}</button>`).join("")}</div>
+    ${list.length ? list.map(chzCard).join("") : `<p class="muted">Nothing here.</p>`}`;
 }
 
 /* ---------- evidence ---------- */
@@ -269,7 +293,7 @@ async function sendInvite(email) {
 
 /* ---------- routing and events ---------- */
 const counts = () => { const n = pick("todo").length, h = problems(); count("#n-review", n); count("#n-health", h); setBadge(n + h); };
-const LOAD = { review: loadPosts, archive: loadEvidence, reports: loadReports, health: loadHealth, people: loadPeople }, DRAW = { review: drawReview, archive: drawEvidence, reports: drawReports, health: drawHealth, people: () => drawPeople() };
+const LOAD = { review: loadPosts, chanzo: loadChanzo, archive: loadEvidence, reports: loadReports, health: loadHealth, people: loadPeople }, DRAW = { review: drawReview, chanzo: drawChanzo, archive: drawEvidence, reports: drawReports, health: drawHealth, people: () => drawPeople() };
 async function route(focus) {
   const t = tab(); editing = removing = null;
   document.querySelectorAll("nav a").forEach(a => a.getAttribute("href") === "#" + t ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -280,6 +304,13 @@ async function route(focus) {
 main.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset, p = posts.find(x => x.id === b.closest("[data-id]")?.dataset.id);
   if (d.show) { show = d.show; editing = null; drawReview(); main.querySelector(`[data-show="${show}"]`).focus(); }
+  else if (d.zshow) { chz.show = d.zshow; drawChanzo(); main.querySelector(`[data-zshow="${chz.show}"]`).focus(); }
+  else if (d.zlisten) busy(b, async () => { const r = chz.rows.find(x => x.id === d.zlisten); chz.audio[r.id] = URL.createObjectURL(await api("/storage/v1/object/chanzo/" + r.audio_path.split("/").map(encodeURIComponent).join("/"), { blob: true })); drawChanzo(); });
+  else if (d.zset) busy(b, async () => { const id = b.closest("[data-zid]").dataset.zid, r = chz.rows.find(x => x.id === id), was = r.status;
+    const out = await api("/rest/v1/chanzo_submissions?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: d.zset }, prefer: "return=representation" });
+    if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again.");
+    Object.assign(r, out[0]); count("#n-chanzo", chz.rows.filter(x => x.status === "transcribed").length); drawChanzo();
+    toast({ shortlisted: "Shortlisted", rejected: "Rejected", used: "Marked as used", transcribed: "Back on the list" }[d.zset], () => api("/rest/v1/chanzo_submissions?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: was }, prefer: "return=representation" }).then(o => { Object.assign(r, o[0]); drawChanzo(); }).catch(e => toast(e.message))); });
   else if (d.do === "approve") busy(b, () => change(p, { reviewed: true }, "Approved"));
   else if (d.do === "hide") busy(b, () => change(p, { hidden: true }, "Hidden from the dashboards"));
   else if (d.do === "restore") busy(b, () => change(p, { hidden: false }, "Back on the dashboards"));
@@ -338,7 +369,7 @@ $("#signout").onclick = async () => { try { await fetch(cfg.supabaseUrl + "/auth
   const h = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams(location.search), err = h.get("error_description") || q.get("error_description");
   let tried = null; try { tried = sessionStorage.getItem("ta_try"); } catch {}
   if (h.get("access_token") || err) history.replaceState(null, "", "/" + (store.get("ta_tab") || ""));
-  else if (/^#(review|archive|reports|health|people)$/.test(location.hash)) store.set("ta_tab", location.hash);
+  else if (/^#(review|chanzo|archive|reports|health|people)$/.test(location.hash)) store.set("ta_tab", location.hash);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("/admin-sw.js").catch(() => {});
   try { const r = await fetch("/config.json", { cache: "no-store" }); if (!r.ok) throw 0; cfg = await r.json(); } catch { main.innerHTML = `<p class="err">No connection. Check your internet, then reopen the app.</p>`; return; }
   if (err) { store.set("ta_google", null); return showLogin(tried ? "Google sign-in didn't work. Choose your admin Google account." : "That link has expired or was already used."); }

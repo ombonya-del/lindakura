@@ -1,0 +1,21 @@
+{
+  "note": "Chanzo? episodes and the items on the editors' desk. Verdicts appear only after an editor approves them. Video clips are linked, never re-uploaded.",
+  "episodes": [],
+  "desk": [
+    {
+      "id": "acacia-s2e4",
+      "kind": "debate",
+      "title": {
+        "en": "From qualifying to voting: what gets young people to the ballot?",
+        "sw": "Kutoka kustahili hadi kupiga kura: nini huwafikisha vijana kwenye debe?"
+      },
+      "source": "Under The Acacia, season 2, episode 4: Youth, Politics and the Future",
+      "url": "https://www.youtube.com/watch?v=qlJpdEjbklQ",
+      "date": "2026-12-20",
+      "why": {
+        "en": "IEBC's December register: women are 47.4% of registered voters aged 18 to 35, against 50.6% of eligible young adults.",
+        "sw": "Daftari la IEBC la Desemba: wanawake ni asilimia 47.4 ya wapiga kura waliosajiliwa wenye umri wa miaka 18 hadi 35, ikilinganishwa na asilimia 50.6 ya vijana wanaostahili."
+      }
+    }
+  ]
+}

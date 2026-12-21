@@ -1,0 +1,34 @@
+name: Chanzo voice notes
+
+# Transcribes claims sent from KuraMaisha's Chanzo? tab and deletes audio older than 30 days.
+# Started by Supabase (public.chanzo_tick, every 20 minutes when there is work, and each morning).
+# This log is public: the script prints counts only, never a claim or a transcript.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chanzo
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Transcribe and tidy
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 -u scripts/chanzo.py
+      - name: Report to Health
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/heartbeat.py chanzo ${{ job.status }}

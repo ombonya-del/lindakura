@@ -72,7 +72,7 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2;color:var(--fg);fon
 .lang button{border:0;background:none;padding:4px 10px;font-size:12px;font-weight:700;color:var(--grey)}
 .lang button[aria-pressed="true"]{background:var(--green);color:#fff}
 .app-body{flex:1;overflow-y:auto;padding:4px 20px 20px}
-.bnav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom)}
+.bnav{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:var(--surface);padding-bottom:env(safe-area-inset-bottom)}
 .bnav button{border:0;background:none;padding:9px 0 10px;font-size:11px;font-weight:700;color:var(--grey);display:flex;flex-direction:column;align-items:center;gap:3px}
 .bnav button svg{width:22px;height:22px}
 .bnav button[aria-current="page"]{color:var(--green)}
@@ -84,7 +84,15 @@ h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2;color:var(--fg);fon
 .big-btn{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:var(--r);padding:14px 16px;margin-bottom:10px;color:#fff;text-align:left;font-weight:700;font-size:15px}
 .big-btn small{display:block;font-weight:500;font-size:12px;opacity:.85}
 .big-btn svg{flex:none;width:26px;height:26px}
-.b-red{background:var(--red)}.b-green{background:var(--green)}.b-teal{background:var(--teal)}.b-lime{background:var(--green-2)}
+.b-red{background:var(--red)}.b-green{background:var(--green)}.b-teal{background:var(--teal)}.b-lime{background:var(--green-2)}.b-ink{background:#0F2A1E}
+.chz-rec{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.chz-mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.chz-mic svg{width:28px;height:28px}.chz-mic[aria-pressed="true"]{background:#0F2A1E;animation:chzp 1.4s ease-in-out infinite}
+@keyframes chzp{50%{box-shadow:0 0 0 8px rgba(200,16,46,.25)}}
+@media (prefers-reduced-motion:reduce){.chz-mic[aria-pressed="true"]{animation:none}}
+.chz-time{font-variant-numeric:tabular-nums;font-weight:800;font-size:18px}
+.chz-err{color:var(--red);font-size:13px;font-weight:700;min-height:1em;margin:6px 0}
+.chz-st{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:12px}
 .alert-card{border-left:0;position:relative}
 .pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;text-transform:uppercase}
@@ -540,6 +548,7 @@ a.tk-item:hover .tk-t{text-decoration:underline}
         <button data-tab="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i="nav_check">Check</span></button>
         <button data-tab="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v6c3 2 9 2 12 0v-6"/></svg><span data-i="nav_learn">Learn</span></button>
         <button data-tab="alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg><span data-i="nav_alerts">Alerts</span></button>
+        <button data-tab="chanzo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span data-i="nav_chanzo">Chanzo?</span></button>
       </nav>
     </div>
   </div>
@@ -1025,6 +1034,17 @@ const STR={
   c_moved:"This station is far from where most voters with your registration details are listed.",c_ok_txt:"Registered and matched to a nearby station.",c_yes:"Yes, this is right",c_bad:"This isn't where I registered",t_ready:"Great. You're ready to vote.",
   c_flag:"Flag sent ({id}).",c_flag_s:"We've logged it, and here's how to correct it with IEBC before the register is finalised.",t_flag:"Flag {id} sent",
   l_title:"Learn in two minutes",l_sub:"Short lessons on how manipulation works, so you can spot it before it spreads.",t_right:"Correct, nice one.",t_wrong:"Not quite. The right answer is highlighted.",
+  nav_chanzo:"Chanzo?",b_chz:"Chanzo? Ask for the source",b_chz_s:"Send a claim you heard, by voice or text",
+  z_title:"Chanzo?",z_sub:"Heard something about the election? Ask for the source. Send it as a voice note or in writing. Our editors check it, and the strongest questions go on the weekly show.",
+  z_voice:"Voice note",z_write:"Write it",z_rec:"Record",z_stop:"Stop",z_max:"Up to one minute.",z_again:"Record again",z_text:"What did you hear, and where?",z_text_ph:"e.g. A WhatsApp message says registration closes early in Mathare",
+  z_topic:"What is it about? (optional)",z_other:"Something else",z_county:"County (optional)",z_any:"Any county",
+  z_consent:"I agree that the·lu·thi keeps this for up to 30 days to transcribe it. My voice is never played on air: the show's AI voices read the question.",
+  z_tip:"Don't include anyone's phone number or address.",z_send:"Send to the editors",z_sending:"Sending…",
+  z_e_rec:"Record a voice note first.",z_e_text:"Write at least 10 characters.",z_e_consent:"Tick the box to agree before sending.",z_e_mic:"The microphone isn't available. Allow it in your browser, or write it instead.",z_e_net:"It didn't send. Check your connection and try again.",z_e_in:"Sign in again to send.",z_e_limit:"You have sent 10 claims today. Try again tomorrow.",
+  z_sent:"Sent. You can follow it below.",z_mine:"Your questions",z_none:"Nothing sent yet.",
+  z_s_new:"Received",z_s_transcribed:"With the editors",z_s_failed:"With the editors",z_s_shortlisted:"Shortlisted for the show",z_s_used:"On the show",z_s_rejected:"Not taken up",
+  z_eps:"Episodes",z_eps_none:"The first episode is coming in January 2027.",z_desk:"On the desk this week",z_debate:"Debate point",z_watch:"Watch the source",
+  z_ai:"Chanzo? uses AI voices. Every verdict is checked and approved by our editors before it is voiced.",
   a_title:"Alerts",a_sub:"Debunks and prebunks for your area, drawn from what partners are seeing."},
  sw:{nav_home:"Nyumbani",nav_report:"Ripoti",nav_check:"Hakiki",nav_learn:"Jifunze",nav_alerts:"Arifa",s_label:"Jina la kituo au kituo cha kupigia kura",s_ph:"mf. Kariobangi North",s_go:"Tafuta",s_short:"Andika angalau herufi 3.",s_none:"Hakuna kinacholingana kwenye orodha ya 2022. Hakiki tahajia, au jaribu sehemu ya jina.",s_head:"Vituo vya kupigia kura vya 2022",s_streams:"Mikondo {n} · wapiga kura {v} waliosajiliwa mwaka 2022",s_note:"Hii ni orodha ya IEBC ya 2022. Vituo vya 2027 hutangazwa na IEBC kabla ya uchaguzi; thibitisha kituo chako kupitia huduma rasmi ya IEBC ya kuhakiki wapiga kura.",s_report:"Ripoti tatizo la kituo",
   hello:"Habari! Ungependa kufanya nini?",days:"siku hadi siku ya kupiga kura",
@@ -1037,6 +1057,17 @@ const STR={
   c_moved:"Kituo hiki kiko mbali na mahali ambapo wapiga kura wengi wenye maelezo kama yako ya usajili wameorodheshwa.",c_ok_txt:"Umesajiliwa na umeunganishwa na kituo kilicho karibu.",c_yes:"Ndiyo, ni sahihi",c_bad:"Sikujisajili hapa",t_ready:"Vizuri. Uko tayari kupiga kura.",
   c_flag:"Taarifa imetumwa ({id}).",c_flag_s:"Tumeiandika, na hivi ndivyo unavyoweza kuirekebisha na IEBC kabla daftari la wapiga kura kukamilishwa.",t_flag:"Taarifa {id} imetumwa",
   l_title:"Jifunze kwa dakika mbili",l_sub:"Masomo mafupi kuhusu jinsi upotoshaji unavyofanya kazi, ili uweze kuutambua kabla haujaenea.",t_right:"Sahihi, vizuri sana.",t_wrong:"Si sahihi. Jibu sahihi limeangaziwa.",
+  nav_chanzo:"Chanzo?",b_chz:"Chanzo? Uliza chanzo",b_chz_s:"Tuma dai ulilosikia, kwa sauti au maandishi",
+  z_title:"Chanzo?",z_sub:"Umesikia jambo kuhusu uchaguzi? Uliza chanzo. Litume kama ujumbe wa sauti au kwa maandishi. Wahariri wetu hulichunguza, na maswali yenye nguvu zaidi huingia kwenye kipindi cha kila wiki.",
+  z_voice:"Ujumbe wa sauti",z_write:"Liandike",z_rec:"Rekodi",z_stop:"Simamisha",z_max:"Hadi dakika moja.",z_again:"Rekodi tena",z_text:"Ulisikia nini, na wapi?",z_text_ph:"mf. Ujumbe wa WhatsApp unasema usajili utafungwa mapema Mathare",
+  z_topic:"Linahusu nini? (si lazima)",z_other:"Jambo jingine",z_county:"Kaunti (si lazima)",z_any:"Kaunti yoyote",
+  z_consent:"Nakubali the·lu·thi ihifadhi hili hadi siku 30 ili kulinakili. Sauti yangu haitachezwa hewani: sauti za AI za kipindi ndizo husoma swali.",
+  z_tip:"Usiweke nambari ya simu au anwani ya mtu yeyote.",z_send:"Tuma kwa wahariri",z_sending:"Inatuma…",
+  z_e_rec:"Rekodi ujumbe wa sauti kwanza.",z_e_text:"Andika angalau herufi 10.",z_e_consent:"Weka alama kwenye kisanduku kukubali kabla ya kutuma.",z_e_mic:"Kipaza sauti hakipatikani. Kiruhusu kwenye kivinjari chako, au liandike badala yake.",z_e_net:"Halikutumwa. Hakiki mtandao wako kisha ujaribu tena.",z_e_in:"Ingia tena ili kutuma.",z_e_limit:"Umetuma madai 10 leo. Jaribu tena kesho.",
+  z_sent:"Limetumwa. Unaweza kulifuatilia hapa chini.",z_mine:"Maswali yako",z_none:"Bado hujatuma lolote.",
+  z_s_new:"Limepokelewa",z_s_transcribed:"Liko kwa wahariri",z_s_failed:"Liko kwa wahariri",z_s_shortlisted:"Limechaguliwa kwa kipindi",z_s_used:"Limo kwenye kipindi",z_s_rejected:"Halikuchukuliwa",
+  z_eps:"Vipindi",z_eps_none:"Kipindi cha kwanza kinakuja Januari 2027.",z_desk:"Mezani wiki hii",z_debate:"Hoja ya mjadala",z_watch:"Tazama chanzo",
+  z_ai:"Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wetu kabla ya kusomwa.",
   a_title:"Arifa",a_sub:"Ufafanuzi na tahadhari za mapema kwa eneo lako, kutokana na kile washirika wanachokiona."}
 };
 let lang="en";
@@ -1054,7 +1085,7 @@ function renderApp(){
   document.querySelector(".screen").setAttribute("lang",lang);
   $$(".bnav button").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===appTab?"page":"false"));
   $$("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
-  const v={home,report,check,learn,alerts}[appTab]; body.innerHTML=v(); body.scrollTop=0; if(matchMedia("(max-width:640px)").matches&&!$("#view-app").hidden)window.scrollTo(0,0); bindApp();
+  const v={home,report,check,learn,alerts,chanzo}[appTab]; body.innerHTML=v(); body.scrollTop=0; if(matchMedia("(max-width:640px)").matches&&!$("#view-app").hidden)window.scrollTo(0,0); bindApp(); if(appTab==="chanzo")bindChanzo();
 }
 function home(){
   const a=ALERTS[0][lang];
@@ -1064,6 +1095,7 @@ function home(){
   <button class="big-btn b-green" data-go="check" data-sub="station">${ICON("station")}<span>${esc(t("b_station"))}<small>${esc(t("b_station_s"))}</small></span></button>
   <button class="big-btn b-teal" data-go="check">${ICON("disinfo")}<span>${esc(t("b_true"))}<small>${esc(t("b_true_s"))}</small></span></button>
   <button class="big-btn b-lime" data-go="learn">${ICON("registration")}<span>${esc(t("b_learn"))}<small>${esc(t("b_learn_s"))}</small></span></button>
+  <button class="big-btn b-ink" data-go="chanzo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg><span>${esc(t("b_chz"))}<small>${esc(t("b_chz_s"))}</small></span></button>
   <span class="kicker">${esc(t("latest"))}</span>
   <div class="card" style="margin-top:6px">${vpill(ALERTS[0].v)}<div style="font-weight:800;margin-top:6px">${esc(a.t)}</div><div class="muted" style="font-size:13px">${esc(a.d)}</div></div>`;
 }
@@ -1109,6 +1141,91 @@ function alerts(){
   return `<h2 style="font-size:21px;margin-top:6px">${esc(t("a_title"))}</h2><p class="muted" style="font-size:13px;margin:4px 0 12px">${esc(t("a_sub"))}</p>`+
   ALERTS.map(A=>{const a=A[lang];return `<div class="card">${A.v==="PREBUNK"?`<span class="pill p-true">${esc(VERDICT[lang].PREBUNK)}</span>`:vpill(A.v)}<div style="font-weight:800;margin-top:6px">${esc(a.t)}</div><div class="muted" style="font-size:13px">${esc(a.d)}</div></div>`;}).join("");
 }
+
+/* ---------- Chanzo? (claims sent in for the weekly show) ---------- */
+const CHZ={mode:"voice",rec:null,stream:null,chunks:[],blob:null,url:null,secs:0,timer:null,topic:"",county:"",text:"",consent:false,sending:false,err:"",ok:"",mine:null,data:null};
+const CHZ_MAX=60, CHZ_TOPICS=["disinfo","bribery","intimidation","registration","station","results","other"];
+const mmss=n=>Math.floor(n/60)+":"+String(Math.floor(n%60)).padStart(2,"0");
+function chanzo(){
+  const c=CHZ, d=c.data||{episodes:[],desk:[]};
+  const tl=k=>k==="other"?t("z_other"):typeLabel(k);
+  const mine=c.mine===null?"":c.mine.length?c.mine.map(m=>`<div class="card" style="padding:10px 12px"><span class="chz-st">${esc(t("z_s_"+m.status)||m.status)}</span><div style="font-size:14px;margin-top:4px">${esc(m.kind==="voice"?t("z_voice")+" · "+mmss(+m.duration_s||0):(m.text||"").slice(0,120))}</div><div class="muted" style="font-size:12px">${esc(new Date(m.created_at).toLocaleDateString(lang==="sw"?"sw-KE":"en-GB",{day:"numeric",month:"short"}))}</div></div>`).join(""):`<p class="muted" style="font-size:13px">${esc(t("z_none"))}</p>`;
+  return `<h2 style="font-size:21px;margin-top:6px">${esc(t("z_title"))}</h2><p class="muted" style="font-size:13px;margin:4px 0 12px">${esc(t("z_sub"))}</p>
+  <div class="card">
+    <div class="chips" role="group" style="margin-bottom:10px">${["voice","write"].map(m=>`<button class="chip" data-zm="${m}" aria-pressed="${c.mode===m}">${esc(t(m==="voice"?"z_voice":"z_write"))}</button>`).join("")}</div>
+    ${c.mode==="voice"?`<div class="chz-rec"><button class="chz-mic" id="z-mic" aria-pressed="${!!c.rec}" aria-label="${esc(t(c.rec?"z_stop":"z_rec"))}">${c.rec?'<svg viewBox="0 0 24 24" fill="#fff"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>'}</button>
+      <div><div class="chz-time" id="z-time">${mmss(c.secs)} / ${mmss(CHZ_MAX)}</div><div class="muted" style="font-size:12px">${esc(c.rec?t("z_stop"):t("z_max"))}</div></div></div>
+      ${c.url&&!c.rec?`<audio controls src="${c.url}" style="width:100%;margin-bottom:6px"></audio><button class="ghost" id="z-again" style="width:100%;margin-bottom:8px">${esc(t("z_again"))}</button>`:""}`
+    :`<div class="field"><label for="z-text">${esc(t("z_text"))}</label><textarea id="z-text" maxlength="1000" placeholder="${esc(t("z_text_ph"))}">${esc(c.text)}</textarea></div>`}
+    <div class="field"><span class="lbl">${esc(t("z_topic"))}</span><div class="chips">${CHZ_TOPICS.map(k=>`<button class="chip" data-zt="${k}" aria-pressed="${c.topic===k}">${esc(tl(k))}</button>`).join("")}</div></div>
+    <div class="field"><label for="z-county">${esc(t("z_county"))}</label><select id="z-county"><option value="">${esc(t("z_any"))}</option>${[...COUNTIES].sort().map(x=>`<option ${c.county===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-bottom:8px"><input type="checkbox" id="z-consent" ${c.consent?"checked":""} style="margin-top:3px;width:18px;height:18px;flex:none"><span>${esc(t("z_consent"))}</span></label>
+    <div class="note" style="margin-bottom:8px"><span>${esc(t("z_tip"))}</span></div>
+    <div class="chz-err" id="z-err" aria-live="polite" aria-atomic="true" ${c.ok?'style="color:var(--green)"':""}>${esc(c.err||c.ok)}</div>
+    <button class="primary" id="z-send">${esc(t(c.sending?"z_sending":"z_send"))}</button>
+  </div>
+  <span class="kicker">${esc(t("z_mine"))}</span><div style="margin-top:6px">${mine}</div>
+  <span class="kicker" style="display:block;margin-top:14px">${esc(t("z_eps"))}</span>
+  ${d.episodes.length?d.episodes.map(e=>`<div class="card"><b>${esc(e.title[lang]||e.title.en)}</b>${(e.claims||[]).map(k=>`<div style="margin-top:8px">${vpill(k.verdict)} <span style="font-size:14px">"${esc(k.claim[lang]||k.claim.en)}"</span><div class="muted" style="font-size:12px">${esc(k.receipt)}</div></div>`).join("")}</div>`).join(""):`<p class="muted" style="font-size:13px;margin:6px 0">${esc(t("z_eps_none"))}</p>`}
+  ${d.desk.length?`<span class="kicker" style="display:block;margin-top:14px">${esc(t("z_desk"))}</span>`+d.desk.map(x=>`<div class="card" style="margin-top:6px"><span class="pill p-unv">${esc(t("z_debate"))}</span><div style="font-weight:800;margin-top:6px">${esc(x.title[lang]||x.title.en)}</div><div class="muted" style="font-size:12px;margin:2px 0 6px">${esc(x.source)}</div><div style="font-size:13px">${esc(x.why[lang]||x.why.en)}</div>${/^https:\/\/(www\.|m\.)?youtube\.com\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;color:var(--green);font-weight:800;font-size:13px">${esc(t("z_watch"))} →</a>`:""}</div>`).join(""):""}
+  <p class="muted" style="font-size:12px;margin-top:12px">${esc(t("z_ai"))}</p>`;
+}
+const chzUid=()=>{try{return JSON.parse(atob(userTok().split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub;}catch(e){return null;}};
+async function chzLoad(){
+  if(!CHZ.data)CHZ.data=await fetch("data/chanzo/episodes.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)||{episodes:[],desk:[]};
+  try{CHZ.mine=await (await sbUser("/rest/v1/chanzo_submissions?select=id,kind,text,duration_s,status,created_at&order=created_at.desc&limit=10")).json();}catch(e){CHZ.mine=[];}
+  if(appTab==="chanzo"&&!CHZ.rec)renderApp();
+}
+function chzStop(){const c=CHZ;if(c.rec&&c.rec.state!=="inactive")c.rec.stop();clearInterval(c.timer);}
+async function chzStart(){
+  const c=CHZ;c.err="";c.ok="";
+  if(!navigator.mediaDevices||!window.MediaRecorder){c.err=t("z_e_mic");return renderApp();}
+  try{c.stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){c.err=t("z_e_mic");return renderApp();}
+  const type=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"].find(x=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x))||"";
+  c.rec=new MediaRecorder(c.stream,type?{mimeType:type,audioBitsPerSecond:32000}:{});c.chunks=[];c.secs=0;
+  if(c.url)URL.revokeObjectURL(c.url);c.url=null;c.blob=null;
+  c.rec.ondataavailable=e=>{if(e.data&&e.data.size)c.chunks.push(e.data);};
+  c.rec.onstop=()=>{c.blob=new Blob(c.chunks,{type:(c.rec.mimeType||type||"audio/webm").split(";")[0]});c.url=URL.createObjectURL(c.blob);c.stream.getTracks().forEach(x=>x.stop());c.rec=null;renderApp();};
+  c.rec.start(1000);const t0=Date.now();
+  c.timer=setInterval(()=>{c.secs=(Date.now()-t0)/1000;const el=$("#z-time");if(el)el.textContent=mmss(c.secs)+" / "+mmss(CHZ_MAX);if(c.secs>=CHZ_MAX)chzStop();},250);
+  renderApp();
+}
+async function chzSend(){
+  const c=CHZ;c.err="";c.ok="";
+  if(c.mode==="voice"&&!c.blob)c.err=t("z_e_rec");
+  else if(c.mode==="write"&&c.text.trim().length<10)c.err=t("z_e_text");
+  else if(!c.consent)c.err=t("z_e_consent");
+  if(c.err)return renderApp();
+  const conf=await sbConf(),tok=userTok(),uid=chzUid();
+  if(!conf||!conf.supabaseUrl||!tok||!uid){c.err=t("z_e_in");return renderApp();}
+  c.sending=true;renderApp();
+  try{
+    const id=(crypto.randomUUID?crypto.randomUUID():([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,x=>(x^crypto.getRandomValues(new Uint8Array(1))[0]&15>>x/4).toString(16)));
+    const row={id,kind:c.mode==="voice"?"voice":"text",lang,consent:true,county:c.county||null,topic:c.topic||null};
+    if(c.mode==="voice"){
+      const mime=c.blob.type||"audio/webm",ext={"audio/mp4":"m4a","audio/ogg":"ogg","audio/mpeg":"mp3"}[mime]||"webm";
+      row.audio_path=`${uid}/${id}.${ext}`;row.duration_s=Math.min(75,Math.round(c.secs*10)/10);
+      const r=await fetch(`${conf.supabaseUrl}/storage/v1/object/chanzo/${row.audio_path}`,{method:"POST",headers:{apikey:conf.supabaseAnonKey,Authorization:"Bearer "+tok,"Content-Type":mime,"x-upsert":"false"},body:c.blob});
+      if(!r.ok)throw new Error("upload "+r.status);
+    }else row.text=c.text.trim();
+    await sbUser("/rest/v1/chanzo_submissions",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(row)});
+    if(c.url)URL.revokeObjectURL(c.url);
+    Object.assign(c,{blob:null,url:null,secs:0,text:"",topic:"",county:"",consent:false,ok:t("z_sent")});
+    toast(t("z_sent"));c.mine=null;chzLoad();
+  }catch(e){c.err=/^(401|403)|not signed in/.test(e.message)?t("z_e_in"):/10 claims/.test(e.message)?t("z_e_limit"):t("z_e_net");}
+  c.sending=false;renderApp();
+}
+function bindChanzo(){
+  const c=CHZ;if(c.mine===null&&!bindChanzo.busy){bindChanzo.busy=true;chzLoad().finally(()=>bindChanzo.busy=false);}
+  $$("[data-zm]",body).forEach(b=>b.onclick=()=>{if(c.rec)return;c.mode=b.dataset.zm;c.err="";renderApp();});
+  $$("[data-zt]",body).forEach(b=>b.onclick=()=>{c.topic=c.topic===b.dataset.zt?"":b.dataset.zt;renderApp();});
+  const m=$("#z-mic");if(m)m.onclick=()=>c.rec?chzStop():chzStart();
+  const a=$("#z-again");if(a)a.onclick=chzStart;
+  const x=$("#z-text");if(x)x.oninput=()=>{c.text=x.value;if(c.err){c.err="";$("#z-err").textContent="";}};
+  const co=$("#z-county");if(co)co.onchange=()=>c.county=co.value;
+  const k=$("#z-consent");if(k)k.onchange=()=>{c.consent=k.checked;if(c.err){c.err="";$("#z-err").textContent="";}};
+  const s=$("#z-send");if(s){s.disabled=c.sending||!!c.rec;s.onclick=chzSend;}
+}
 function bindApp(){
   $$("[data-go]",body).forEach(b=>b.onclick=()=>{appTab=b.dataset.go;renderApp();if(b.dataset.sub)$("#station-h")?.scrollIntoView();});
   if(appTab==="report"){
@@ -1147,7 +1264,7 @@ function bindApp(){
       if(!ok)$$("button",qz)[L.r].classList.add("right");toast(ok?t("t_right"):t("t_wrong"));});});
   }
 }
-$$(".bnav button").forEach(b=>b.onclick=()=>{appTab=b.dataset.tab;if(appTab==="report"&&draft.done===undefined&&!draft.step)draft={};renderApp();});
+$$(".bnav button").forEach(b=>b.onclick=()=>{if(appTab==="chanzo"&&b.dataset.tab!=="chanzo")chzStop();appTab=b.dataset.tab;if(appTab==="report"&&draft.done===undefined&&!draft.step)draft={};renderApp();});
 $$(".lang button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.lang===lang);b.onclick=()=>{lang=b.dataset.lang;try{localStorage.setItem("lk_lang",lang);}catch(e){}$$(".lang button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderApp();};});
 
 /* ---------- DASHBOARD ---------- */
