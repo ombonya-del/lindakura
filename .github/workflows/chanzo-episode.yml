@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "draft or voice"
+        description: "draft, voice (reuses recorded lines) or revoice (records every line again)"
         required: true
       id:
         description: "Episode id"

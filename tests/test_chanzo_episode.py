@@ -218,3 +218,41 @@ class SoundKitTest(unittest.TestCase):
         self.assertNotIn("buzzer.mp3", ep)
         self.assertEqual(joined["clip-1-en.mp3"][0], "kit-bumper.mp3")
         self.assertIn("kit-verdict_false.mp3", joined["clip-1-sheng.mp3"])
+
+
+class KeptLinesTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
+    def test_voice_again_reuses_lines_and_revoice_records_afresh(self):
+        tmp = Path(tempfile.mkdtemp()) / "t.mp3"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:d=0.4", "-ar", "44100", "-ac", "1", str(tmp)], check=True)
+        f = Fake(tmp.read_bytes())
+        store = {}
+        base = f.__call__
+
+        def fetch(method, url, headers=None, data=None, timeout=120):
+            if "/storage/v1/object/chanzo-episodes/_lines/" in url:
+                key = url.split("chanzo-episodes/")[1]
+                if method == "GET":
+                    if key not in store:
+                        raise OSError("400 not found")
+                    return store[key]
+                store[key] = data
+                return b"{}"
+            return base(method, url, headers, data, timeout)
+
+        def run(fresh=False):
+            st = ce.Studio("https://sb", "svc", "", "xi", fetch=fetch)
+            st.fresh = fresh
+            before = len(f.tts)
+            st.voice(EID)
+            return len(f.tts) - before, st.reused
+        made, reused = run()
+        self.assertGreater(made, 0)
+        self.assertEqual(reused, 0)
+        self.assertEqual(len(store), made)
+        again, reused2 = run()
+        self.assertEqual(again, 0)                 # Voice again: no voice credits
+        self.assertEqual(reused2, made)
+        fresh, reused3 = run(fresh=True)
+        self.assertEqual((fresh, reused3), (made, 0))   # Re-record voices: every line again
+        self.assertEqual(f.saved["status"], "voiced")

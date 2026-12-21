@@ -2,7 +2,8 @@
 """Chanzo? episodes: draft a script from checked claims, then voice it with the AI cast.
 
     python3 scripts/chanzo_episode.py draft <episode id>
-    python3 scripts/chanzo_episode.py voice <episode id>
+    python3 scripts/chanzo_episode.py voice <episode id>     # reuses lines already recorded
+    python3 scripts/chanzo_episode.py revoice <episode id>   # records every line again
 
 Needs SUPABASE_URL, SUPABASE_SERVICE_KEY, OPENAI_API_KEY (draft) and ELEVENLABS_API_KEY (voice).
 Started from the admin app through chanzo-episode.yml. The log is public: it prints counts and
@@ -219,6 +220,8 @@ class Studio:
         self.sb, self.key, self.oa, self.xi, self.fetch = sb_url.rstrip("/"), sb_key, openai_key, eleven_key, fetch
         self.tts_calls = 0
         self.setup = setup_of("")
+        self.fresh = False   # True: record every line again (Re-record voices); False: reuse lines already recorded
+        self.reused = 0
 
     # ---------- Supabase ----------
     def _h(self, extra=None):
@@ -319,12 +322,37 @@ class Studio:
         self.save(eid, values)
 
     # ---------- voicing ----------
+    def kept(self, request, make):
+        """Every recorded request is kept in the private bucket under _lines/, named by what was sent (voices, text,
+        cue, model, setup). Voicing again reuses it, so a new sound kit or a re-mix costs no voice credits and keeps
+        the same delivery. Re-record voices (self.fresh) records afresh and replaces it."""
+        path = "_lines/" + hashlib.sha256(json.dumps(request, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:40] + ".mp3"
+        if not self.fresh:
+            try:
+                audio = self.fetch("GET", f"{self.sb}/storage/v1/object/chanzo-episodes/{path}", self._h(), timeout=120)
+                if audio and len(audio) > 1000:
+                    self.reused += 1
+                    return audio
+            except Exception:
+                pass   # not recorded yet
+        audio = make()
+        try:
+            self.upload(path, audio)
+        except Exception:
+            pass       # keeping it is a saving, not a requirement
+        return audio
+
     def dialogue(self, lines, lang):
         """Voice consecutive lines. Podcast setup: together (Text to Dialogue, tight pacing), so the characters react
         to each other. InukaPamoja setup: one line at a time (Text to Speech). Returns one or more MP3 parts."""
         st = self.setup
         if st["method"] == "speech":
-            return [self._speech(sp, voiced_line(sp, t, lang, st), lang) for sp, t in lines]
+            out = []
+            for sp, t in lines:
+                text = voiced_line(sp, t, lang, st)
+                out.append(self.kept({"m": "speech", "model": st["model"], "voice": VOICES[sp], "text": text, "sim": st["similarity"].get(lang)},
+                                     lambda sp=sp, text=text: self._speech(sp, text, lang)))
+            return out
         inputs = [{"text": voiced_line(sp, t, lang, st), "voice_id": VOICES[sp]} for sp, t in lines]
         chunks, cur, n = [], [], 0
         for i in inputs:
@@ -335,7 +363,7 @@ class Studio:
             n += len(i["text"])
         if cur:
             chunks.append(cur)
-        return [self._dialogue(c) for c in chunks]
+        return [self.kept({"m": "dialogue", "model": st["model"], "inputs": c}, lambda c=c: self._dialogue(c)) for c in chunks]
 
     def _speech(self, speaker, text, lang):
         body = {"text": text}
@@ -507,15 +535,17 @@ class Studio:
             print(f"Voiced Sheng: {claim_no} clips")
         values["clips"] = clips
         self.save(eid, values)
-        print(f"Voice requests: {self.tts_calls}")
+        print(f"Voice requests: {self.tts_calls} recorded, {self.reused} reused")
 
 
 def main(argv):
-    if len(argv) != 3 or argv[1] not in ("draft", "voice") or not re.fullmatch(r"[0-9a-f-]{36}", argv[2]):
+    if len(argv) != 3 or argv[1] not in ("draft", "voice", "revoice") or not re.fullmatch(r"[0-9a-f-]{36}", argv[2]):
         raise SystemExit(__doc__)
     action, eid = argv[1], argv[2]
     st = Studio(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"],
                 os.environ.get("OPENAI_API_KEY", ""), os.environ.get("ELEVENLABS_API_KEY", ""))
+    if action == "revoice":
+        st.fresh, action = True, "voice"
     need = "OPENAI_API_KEY" if action == "draft" else "ELEVENLABS_API_KEY"
     try:
         if not os.environ.get(need):

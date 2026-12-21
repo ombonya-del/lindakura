@@ -192,3 +192,14 @@ In the admin app: Chanzo → Episodes → 🎵 **Sound kit**. **Make takes** (tw
 ElevenLabs plan), listen, **Use this take**. Every episode and clip voiced after that uses the chosen takes; until a
 sound is chosen, episodes are voiced without it (and with the plain buzzer). To change the style, edit the prompts in
 `sound_kit.json` and make new takes.
+
+## Voice again (re-mix) and Re-record voices
+
+Every recorded line is kept in the private `chanzo-episodes` bucket under `_lines/`, named by exactly what was sent
+to ElevenLabs (voice, text, cue, model, setup). So on a voiced episode:
+
+- **Voice again (re-mix)** rebuilds the episode and clips with the current sound kit and reuses every line that
+  hasn't changed: no voice credits for those, and the same delivery. Edited lines are recorded fresh.
+- **Re-record voices** records every line again (same credits as the first voicing), for a fresh delivery.
+
+The weekly schedule's Thursday voicing reuses lines too. The log shows "N recorded, M reused".
