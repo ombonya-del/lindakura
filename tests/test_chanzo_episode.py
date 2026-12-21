@@ -28,13 +28,24 @@ CHANZO: Send us what you hear in KuraMaisha.
 """
 
 
+SHENG = """## CLAIM 1
+CHANZO: Wasee wanasema IEBC itafunga registration mapema. Chanzo?
+[BUZZER]
+FACTCHEKA: Hiyo si ukweli. Notice ya IEBC inasema registration ni 11 Jan mpaka 9 Feb.
+## CLAIM 2
+CHANZO: Eti ink inatoka na maji. Chanzo?
+[BUZZER]
+FACTCHEKA: Hiyo inapotosha. Voters wanacheckiwa pia kwa KIEMS.
+"""
+
+
 class Fake:
     def __init__(self, mp3=b""):
         self.mp3, self.saved, self.uploads, self.tts = mp3, {}, {}, []
 
     def __call__(self, method, url, headers=None, data=None, timeout=120):
         if "/rest/v1/chanzo_episodes" in url and method == "GET":
-            return json.dumps([{"id": EID, "claims": CLAIMS, "script_en": DRAFT, "script_sw": DRAFT}]).encode()
+            return json.dumps([{"id": EID, "claims": CLAIMS, "script_en": DRAFT, "script_sw": DRAFT, "script_sheng": SHENG}]).encode()
         if method == "PATCH":
             self.saved.update(json.loads(data))
             return b""
@@ -81,6 +92,7 @@ class EpisodeTest(unittest.TestCase):
         self.assertEqual(f.saved["claims"][0]["claim_sw"], "SW IEBC will close registration early in Nairobi")
         self.assertEqual(f.saved["claims"][1]["evidence_sw"], "SW IEBC uses KIEMS kits, not ink alone")
         self.assertEqual(f.saved["claims"][0]["verdict"], "FALSE")
+        self.assertIn("## CLAIM 2", f.saved["script_sheng"])
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
     def test_voice(self):
@@ -91,7 +103,9 @@ class EpisodeTest(unittest.TestCase):
         st.voice(EID)
         self.assertEqual(f.saved["status"], "voiced")
         self.assertEqual(f.saved["audio_en"], f"{EID}/episode-en.mp3")
-        self.assertEqual(len(f.saved["clips"]), 4)
+        self.assertEqual(len(f.saved["clips"]), 6)
+        self.assertEqual(sorted(c["lang"] for c in f.saved["clips"] if c["n"] == 1), ["en", "sheng", "sw"])
+        self.assertIn(f"{EID}/clip-2-sheng.mp3", f.uploads)
         self.assertEqual({c["claim_id"] for c in f.saved["clips"]}, {"c1", "c2"})
         self.assertGreater(f.saved["duration_en"], 3)
         self.assertIn(f"{EID}/clip-2-sw.mp3", f.uploads)
@@ -123,7 +137,8 @@ class BulletinTest(unittest.TestCase):
 
     def test_bulletin_is_short_and_has_no_debate(self):
         p = self.run_draft("bulletin")
-        self.assertEqual(len(p), 2)
+        self.assertEqual(len(p), 3)
+        self.assertIn("Write in SHENG", p[2])
         self.assertIn("SHORT DAILY BULLETIN", p[0])
         self.assertIn(f"about {ce.BULLETIN_WORDS} words", p[0])
         self.assertIn("DEBATE POINTS:\n(none)", p[0])

@@ -32,7 +32,7 @@ async function api(path, { method = "GET", body, prefer, raw, blob } = {}) {
   catch { throw new Error("No connection. Check your internet and try again."); }
   if (blob && r.ok) return r.blob();
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
-  if (!r.ok) throw new Error((j && (j.message || j.msg)) || "Something went wrong (" + r.status + ").");
+  if (!r.ok) throw new Error((j && (j.message || j.msg || j.error)) || "Something went wrong (" + r.status + ").");
   return raw ? { data: j, range: r.headers.get("content-range") } : j;
 }
 const rpc = (f, body = {}) => api("/rest/v1/rpc/" + f, { method: "POST", body });
@@ -152,10 +152,11 @@ const mins = s => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padSta
 const listen = (path, label) => chz.audio[path] ? `<audio controls src="${chz.audio[path]}" style="width:100%;margin:4px 0"></audio>` : `<button type="button" data-eplisten="${esc(path)}">${esc(label)}</button>`;
 function epCard(e) {
   const busyNow = ["drafting", "voicing"].includes(e.status);
-  const scripts = e.script_en || e.script_sw ? `<details${e.status === "ready" ? " open" : ""}><summary>Scripts (English and Kiswahili)</summary><form data-epf="${esc(e.id)}">
+  const scripts = e.script_en || e.script_sw ? `<details${e.status === "ready" ? " open" : ""}><summary>Scripts (English and Kiswahili, plus Sheng clips)</summary><form data-epf="${esc(e.id)}">
       <p class="muted">One spoken line per line, starting CHANZO: or FACTCHEKA:. [BUZZER] on its own line. Keep the ## headings. Editing an approved script sends it back for approval.</p>
       <label for="s-en-${esc(e.id)}">English</label><textarea id="s-en-${esc(e.id)}" name="script_en" rows="16">${esc(e.script_en || "")}</textarea>
       <label for="s-sw-${esc(e.id)}">Kiswahili</label><textarea id="s-sw-${esc(e.id)}" name="script_sw" rows="16">${esc(e.script_sw || "")}</textarea>
+      <label for="s-sh-${esc(e.id)}">Sheng clips (one ## CLAIM section per claim; clips only, no full episode). Have a Sheng speaker read it.</label><textarea id="s-sh-${esc(e.id)}" name="script_sheng" rows="10">${esc(e.script_sheng || "")}</textarea>
       <div class="acts edit"><button class="go">Save scripts</button></div></form></details>` : "";
   const cards = (e.claims || []).length && e.status !== "drafting" ? `<details><summary>Claim cards in KuraMaisha (English and Kiswahili)</summary><form data-epc="${esc(e.id)}">
       <p class="muted">What people see under the episode. The Kiswahili is translated when the episode is drafted; correct it here.</p>
@@ -164,14 +165,14 @@ function epCard(e) {
         <label for="e-sw-${i}-${esc(e.id)}">Evidence in Kiswahili</label><textarea id="e-sw-${i}-${esc(e.id)}" name="evidence_sw_${i}" rows="3" maxlength="1000">${esc(c.evidence_sw || "")}</textarea></div>`).join("")}
       <div class="acts edit"><button class="go">Save card text</button></div></form></details>` : "";
   const audio = e.audio_en ? `<h2 style="margin:16px 0 4px">Listen</h2><div class="acts">${listen(e.audio_en, `English episode · ${mins(e.duration_en)}`)}${e.audio_sw ? listen(e.audio_sw, `Kiswahili episode · ${mins(e.duration_sw)}`) : ""}</div>
-      <p class="muted" style="margin:10px 0 4px">Clips for WhatsApp and social media</p><div class="acts">${(e.clips || []).map(c => listen(c.path, `Claim ${c.n} · ${c.lang === "sw" ? "SW" : "EN"} · ${Math.round(c.seconds)}s`)).join("")}</div>` : "";
+      <p class="muted" style="margin:10px 0 4px">Clips for WhatsApp and social media</p><div class="acts">${(e.clips || []).map(c => listen(c.path, `Claim ${c.n} · ${{ sw: "SW", sheng: "Sheng" }[c.lang] || "EN"} · ${Math.round(c.seconds)}s`)).join("")}</div>` : "";
   const acts = { ready: `<button class="go" data-epa="approve">Approve script</button><button data-epa="redraft">Redraft</button>`,
     approved: `<button class="go" data-epa="voice">Voice it</button><button data-epa="redraft">Redraft</button>`,
     voiced: `<button class="go" data-epa="publish">Publish in KuraMaisha</button><button data-epa="voice">Voice again</button>`,
     published: `<button data-epa="unpublish">Unpublish</button>`, failed: `<button class="go" data-epa="redraft">Try drafting again</button>` }[e.status] || "";
   return `<article class="card" data-ep="${esc(e.id)}"><div class="meta"><b>${e.kind === "bulletin" ? "Election-week bulletin" : "Episode " + e.number}</b><span class="${e.status === "failed" ? "bad" : e.status === "published" ? "ok" : ""}">${esc(EP_ST[e.status] || e.status)}</span><span>${(e.claims || []).length} claim${(e.claims || []).length === 1 ? "" : "s"}</span><span>${when(e.created_at)}</span>${e.approved_by ? `<span>Approved by ${esc(e.approved_by)}</span>` : ""}</div>
     <p class="sum">${esc(e.title_en || (busyNow ? "Working on it. This page updates by itself." : "Untitled"))}${e.title_sw ? `<br><span class="muted">${esc(e.title_sw)}</span>` : ""}</p>
-    ${e.error ? `<p class="err">${esc(e.error)}</p>` : ""}${scripts}${cards}${audio}<div class="acts" style="margin-top:12px">${acts}</div></article>`;
+    ${e.error ? `<p class="err">${esc(e.error)}</p>` : ""}${scripts}${cards}${samples(e)}${audio}<div class="acts" style="margin-top:12px">${acts}</div></article>`;
 }
 function drawFactChecks() {
   return `<div class="card" style="background:var(--mist)"><p style="margin:0">New Kenya election fact-checks from Africa Check and PesaCheck arrive every 3 hours and go straight to KuraMaisha's Alerts and "Is this true?", in English and Kiswahili. Take one down if the summary is wrong or unfair; it stays down.</p></div>
@@ -180,10 +181,35 @@ function drawFactChecks() {
       <a class="x" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">Read the fact-check</a>
       <div class="acts">${f.status === "hidden" ? `<button data-fcset="published">Put back</button>` : `<button class="danger" data-fcset="hidden">Take down</button>`}</div></article>`).join("") : `<p class="muted">None yet. The first run brings in the latest ones.</p>`}`;
 }
+// Hear each voice in each language before voicing: the first line each character speaks in that script.
+const VS_LANG = { en: "English", sw: "Kiswahili", sheng: "Sheng" }, VS_WHO = { CHANZO: "Chanzo (host)", FACTCHEKA: "Miss FactCheka" };
+function firstLine(script, who) { const m = String(script || "").match(new RegExp("^\\s*" + who + "\\s*:\\s*(.+)$", "im")); return m ? m[1].trim() : ""; }
+const sampleOut = k => chz.audio["vs:" + k] ? `<audio controls autoplay src="${chz.audio["vs:" + k]}" style="width:100%;margin:4px 0"></audio>` : "";
+function samples(e) {
+  if (!e.script_en || ["drafting", "published"].includes(e.status)) return "";
+  const rows = Object.keys(VS_LANG).flatMap(l => Object.keys(VS_WHO).map(w => [l, w, firstLine(e["script_" + l], w)])).filter(x => x[2]);
+  return `<details${e.status === "approved" ? " open" : ""}><summary>🎧 Sample the voices before voicing</summary>
+    <p class="muted">Each plays the first line that character speaks in that script. It uses a few ElevenLabs credits.</p>
+    ${rows.map(([l, w, line]) => { const k = e.id + "|" + l + "|" + w; return `<div style="margin:8px 0"><button type="button" data-vs="${esc(k)}" data-vsl="${l}" data-vsw="${w}" data-vst="${esc(line)}">${esc(VS_WHO[w])} · ${VS_LANG[l]}</button>
+      <span class="muted" style="font-size:13px">“${esc(line.length > 90 ? line.slice(0, 90) + "…" : line)}”</span>${sampleOut(k)}</div>`; }).join("")}</details>`;
+}
+function voiceLab() {
+  return `<details class="card" style="background:var(--bg)"><summary><b>🎧 Voice lab</b>: try any line in any voice and language</summary>
+    <form data-vlab="1" style="margin-top:8px"><label for="vl-w">Voice</label><select id="vl-w" name="who">${Object.entries(VS_WHO).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
+      <label for="vl-l">Language</label><select id="vl-l" name="lang">${Object.entries(VS_LANG).map(([k, l]) => `<option value="${k}">${l}</option>`).join("")}</select>
+      <label for="vl-t">Line (up to 400 characters)</label><textarea id="vl-t" name="text" rows="3" maxlength="400">${esc(chz.labText || "Sasa wasee! Karibu Chanzo?, the show that asks one question about every election claim: who says so?")}</textarea>
+      <div class="acts edit"><button class="go">Play it</button></div></form>${sampleOut("lab")}</details>`;
+}
+async function voiceSample(key, who, lang, text) {
+  const blob = await api("/functions/v1/chanzo-voice-sample", { method: "POST", body: { speaker: who, lang, text }, blob: true });
+  if (!(blob instanceof Blob)) throw new Error("No audio came back.");
+  if (chz.audio["vs:" + key]) URL.revokeObjectURL(chz.audio["vs:" + key]);
+  chz.audio["vs:" + key] = URL.createObjectURL(blob); const y = scrollY; drawChanzo(); scrollTo(0, y);
+}
 function drawEpisodes() {
   const ready = chz.rows.filter(r => r.status === "shortlisted").reduce((n, r) => n + chzReady(r), 0);
   return `<div class="card" style="background:var(--mist)"><p style="margin:0 0 10px">${ready ? `${ready} shortlisted claim${ready > 1 ? "s have" : " has"} a verdict.` : "Shortlist claims and give them a verdict first."} A draft takes about a minute; voicing both languages takes a few minutes.</p>
-    <button class="go" type="button" data-epa="new"${ready ? "" : " disabled"}>Draft an episode</button></div>
+    <button class="go" type="button" data-epa="new"${ready ? "" : " disabled"}>Draft an episode</button></div>${voiceLab()}
     ${chz.eps.length ? chz.eps.map(epCard).join("") : `<p class="muted">No episodes yet.</p>`}`;
 }
 function watchEpisodes() {
@@ -410,6 +436,7 @@ main.addEventListener("click", e => {
   else if (d.znotdone || d.znotfix) { const f = b.closest("form"), id = f.dataset.zv, v = Object.fromEntries(new FormData(f)); chzW.said[id] = v.said; chzW.text[id] = v.evidence; chzPut();
     chz.fixing = d.znotdone && chz.fixing !== id ? id : null; const y = scrollY; drawChanzo(); scrollTo(0, y); }
   else if (d.zrestore) { const id = d.zrestore; chzW.text[id] = chzW.prev[id]; delete chzW.prev[id]; delete chzW.ai[id]; chzPut(); const y = scrollY; drawChanzo(); scrollTo(0, y); }
+  else if (d.vs) busy(b, async () => { toast("Voicing the sample…"); await voiceSample(d.vs, d.vsw, d.vsl, d.vst); });
   else if (d.fcset) busy(b, async () => { const id = b.closest("[data-fc]").dataset.fc, f = chz.fc.find(x => x.id === id);
     const out = await api("/rest/v1/fact_checks?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: d.fcset }, prefer: "return=representation" });
     if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(f, out[0]);
@@ -474,12 +501,16 @@ main.addEventListener("submit", e => {
     const claims = ep.claims.map((c, i) => ({ ...c, claim_sw: (v["claim_sw_" + i] || "").trim() || null, evidence_sw: (v["evidence_sw_" + i] || "").trim() || null }));
     busy(b, async () => { const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { claims }, prefer: "return=representation" });
       if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(ep, out[0]); const y = scrollY; drawChanzo(); scrollTo(0, y); toast("Card text saved"); }); return; }
+  if (e.target.dataset.vlab) { const v = Object.fromEntries(new FormData(e.target)); chz.labText = v.text;
+    if (v.text.trim().length < 2) { toast("Write a line to hear."); return; }
+    busy(b, async () => { toast("Voicing…"); await voiceSample("lab", v.who, v.lang, v.text.trim()); }); return; }
   if (e.target.dataset.epf) { const f = e.target, id = f.dataset.epf, v = Object.fromEntries(new FormData(f));
-    for (const [k, name] of [["script_en", "English"], ["script_sw", "Kiswahili"]]) {
+    for (const [k, name] of [["script_en", "English"], ["script_sw", "Kiswahili"], ["script_sheng", "Sheng"]]) {
+      if (k === "script_sheng" && !v[k].trim()) continue;
       const bad = v[k].split("\n").findIndex(l => l.trim() && !/^\s*(##\s|title:|chanzo\s*:|factcheka\s*:|\[buzzer\]\s*$)/i.test(l));
       if (bad >= 0) { toast(`${name} script, line ${bad + 1}: start it with CHANZO: or FACTCHEKA:`); f.querySelector(`[name=${k}]`).focus(); return; }
       if (!/^##\s*claim/im.test(v[k])) { toast(`The ${name} script needs at least one ## CLAIM section.`); return; } }
-    busy(b, async () => { const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { script_en: v.script_en, script_sw: v.script_sw }, prefer: "return=representation" });
+    busy(b, async () => { const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { script_en: v.script_en, script_sw: v.script_sw, script_sheng: v.script_sheng.trim() || null }, prefer: "return=representation" });
       if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); await loadChanzo(); const y = scrollY; drawChanzo(); scrollTo(0, y); toast("Scripts saved"); }); return; }
   if (e.target.id === "ef") { ev.only = null; ev.q = $("#e-q").value.trim(); ev.kind = $("#e-k").value; ev.from = $("#e-f").value; ev.to = $("#e-t").value; busy(b, async () => { await findEvidence(); drawEvidence(); }); return; }
   if (e.target.id === "sp") { busy(b, async () => { await rpc("cert_save_profile", { p_name: $("#sp-n").value, p_position: $("#sp-p").value, p_address: $("#sp-a").value }); ev.profileEdit = false; await reloadCerts(); redrawEv(); toast("Saved"); }); return; }

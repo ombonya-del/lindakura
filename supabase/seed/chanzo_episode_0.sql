@@ -1,7 +1,8 @@
 -- Chanzo? Episode 0: the introduction (what the show tackles and the release timetable).
 -- Run once in the Supabase SQL Editor. It appears in the admin app under Chanzo → Episodes as "Script ready to check".
 -- Then: Approve script → Voice it → listen → Publish in KuraMaisha. That tests the whole chain.
--- The scripts are also kept in data/chanzo/episode-0-en.txt and episode-0-sw.txt.
+-- The scripts are also kept in data/chanzo/episode-0-en.txt and episode-0-sw.txt. The Sheng clip is added by
+-- chanzo_episode_0_sheng.sql, after the Sheng clips migration.
 insert into chanzo_episodes (number, status, title_en, title_sw, claims, script_en, script_sw)
 overriding system value
 select 0, 'ready', $t$Meet Chanzo?, your weekly check on election claims$t$, $t$Tunakuletea Chanzo?, ukaguzi wako wa kila wiki wa madai ya uchaguzi$t$, $j$[{"id": null, "claim": "An Infotrak opinion poll put one aspirant far ahead in the 2027 race for Nyandarua woman representative.", "verdict": "FALSE", "evidence": "Infotrak's own poll verification tool flagged the graphic as fake, and Africa Check found no record of the poll. Before sharing a poll, look for it on the pollster's own website or official pages.", "evidence_url": "https://africacheck.org/fact-checks/meta-programme-fact-checks/kenya-poll-showing-wanjiru-wachira-leading-nyandarua-woman", "claim_sw": "Kura ya maoni ya Infotrak ilimweka mgombea mmoja mbele sana katika kinyang'anyiro cha 2027 cha mwakilishi wa wanawake wa Nyandarua.", "evidence_sw": "Huduma ya Infotrak ya kuhakiki kura za maoni ilionyesha kuwa picha hiyo ni bandia, na Africa Check haikupata rekodi ya kura hiyo. Kabla ya kusambaza kura ya maoni, itafute kwenye tovuti au kurasa rasmi za kampuni iliyoifanya."}]$j$::jsonb, $ep$TITLE: Meet Chanzo?, your weekly check on election claims

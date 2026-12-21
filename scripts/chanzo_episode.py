@@ -42,7 +42,8 @@ VOICES = {  # ElevenLabs voice IDs (not secret)
     "FACTCHEKA": os.environ.get("CHANZO_VOICE_FACTCHECKER", "KK5Gx9EDWa7fLFEQYUn3"),
 }
 TTS_MODEL = {"en": os.environ.get("ELEVENLABS_MODEL_EN", "eleven_multilingual_v2"),
-             "sw": os.environ.get("ELEVENLABS_MODEL_SW", "eleven_v3")}
+             "sw": os.environ.get("ELEVENLABS_MODEL_SW", "eleven_v3"),
+             "sheng": os.environ.get("ELEVENLABS_MODEL_SHENG", "eleven_v3")}
 TTS_FALLBACK = "eleven_multilingual_v2"
 SCRIPT_MODEL = os.environ.get("CHANZO_SCRIPT_MODEL", "gpt-4o")
 DISCLOSURE = {
@@ -52,7 +53,36 @@ DISCLOSURE = {
 CLIP_TAG = {
     "en": "That was Chanzo?, with AI voices, checked by the·lu·thi editors. Heard something? Send it to us in KuraMaisha.",
     "sw": "Hiyo ilikuwa Chanzo?, kwa sauti za AI, zilizohakikiwa na wahariri wa the·lu·thi. Umesikia jambo? Tutumie kupitia KuraMaisha.",
+    "sheng": "Hiyo ni Chanzo?, na sauti za AI, imechekiwa na ma-editor wa the·lu·thi. Umeskia kitu? Tutumie kwa KuraMaisha.",
 }
+# Sheng: the Kiswahili-based everyday speech of young Nairobians, with English mixed in. Adapted from UkweliSRHR.
+SHENG_RULES = """Write in SHENG, not English. Sheng here means the everyday Kiswahili-based way young people in Nairobi
+talk, with English words mixed in where they naturally are (e.g. "Kama umeskia hii story, usiforward tu, check kwanza
+kama ni ya ukweli."). Kiswahili grammar and connecting words (kama, lakini, kwa sababu, ndio, sahii, aje, poa) must
+carry the sentences; do NOT write English sentences with a few Sheng words added. Keep it respectful and clear, no crude
+slang, and never mock anyone. Keep election terms precise (IEBC, KIEMS, Form 34A, register, polling station, verdict
+words) and explain them simply. Translate everything into Sheng even though the claims are given in English."""
+SHENG_PROMPT = """You write short clips for "Chanzo?" ("Source?"), a strictly non-partisan Kenyan election fact-check show,
+for young people to share on WhatsApp and TikTok. Two AI characters speak:
+- CHANZO, the host: young, warm, quick. Reads the claim, then challenges it: "Chanzo?"
+- FACTCHEKA (Miss FactCheka), the fact-checker: calm, precise. Gives the verdict and the evidence.
+
+{rules}
+
+Write ONE clip per claim below, about 130 words each (60 to 90 seconds), each making sense on its own.
+Use ONLY the claims, verdicts and evidence given. Do not add facts, figures, dates or names. Rate claims, never people.
+Never say or imply which party or candidate to support. Do not mention that the voices are AI; that line is added.
+
+Format, exactly, one spoken line per line:
+## CLAIM 1
+CHANZO: <the claim, then "Chanzo?">
+[BUZZER]
+FACTCHEKA: <the verdict first, then the evidence, then what to do>
+... one ## CLAIM section per claim, numbered in the order given. Nothing else.
+
+CLAIMS:
+{claims}
+"""
 VERDICT_WORDS = {"FALSE": "false", "MISLEADING": "misleading", "TRUE": "true", "UNVERIFIED": "not yet verified"}
 WORDS_TARGET = 1150  # about 8 minutes of speech
 BULLETIN_WORDS = 380  # election week's daily bulletin: about 3 minutes
@@ -205,6 +235,19 @@ class Studio:
             raise ValueError(f"the {name} draft has {n} claim sections for {len(claims)} claims")
         return parsed["title"], script
 
+    def write_sheng(self, claims):
+        lines = [f"{i}. Claim: {c['claim']}\n   Verdict: {VERDICT_WORDS.get(c.get('verdict'), c.get('verdict'))}\n"
+                 f"   Evidence: {c.get('evidence') or '(none given)'}" for i, c in enumerate(claims, 1)]
+        body = {"model": SCRIPT_MODEL, "temperature": 0.6, "messages": [{"role": "user", "content":
+                SHENG_PROMPT.format(rules=SHENG_RULES, claims="\n".join(lines))}]}
+        out = self.fetch("POST", "https://api.openai.com/v1/chat/completions",
+                         {"Authorization": "Bearer " + self.oa, "Content-Type": "application/json"}, json.dumps(body).encode(), timeout=240)
+        text = re.sub(r"^```\w*\n|\n```$", "", json.loads(out)["choices"][0]["message"]["content"].strip())
+        n = sum(1 for sec in parse(text)["sections"] if sec["name"].startswith("CLAIM"))
+        if n != len(claims):
+            raise ValueError(f"the Sheng draft has {n} clips for {len(claims)} claims")
+        return text
+
     def cards_sw(self, claims):
         """Kiswahili text for the claim cards in KuraMaisha. Editors can correct it in the admin app."""
         items = [{"n": i, "claim": c["claim"], "evidence": c.get("evidence") or ""} for i, c in enumerate(claims)]
@@ -239,6 +282,8 @@ class Studio:
             title, script = self.write(lang, claims, debate, kind)
             values[f"title_{lang}"], values[f"script_{lang}"] = title, script
             print(f"Drafted {lang}: {words(script)} words, {len(claims)} claims")
+        values["script_sheng"] = self.write_sheng(claims)
+        print(f"Drafted Sheng clips: {len(claims)}")
         values["claims"] = self.cards_sw(claims)
         self.save(eid, values)
 
@@ -327,6 +372,31 @@ class Studio:
             self.upload(path, out.read_bytes())
             values[f"audio_{lang}"], values[f"duration_{lang}"] = path, self.seconds(out)
             print(f"Voiced {lang}: {values[f'duration_{lang}']} s, {claim_no} clips")
+        # Sheng: clips only, one per claim, from the approved Sheng script.
+        if (ep.get("script_sheng") or "").strip():
+            tag = work / "tag-sheng.mp3"
+            tag.write_bytes(self.tts("FACTCHEKA", CLIP_TAG["sheng"], "sheng"))
+            claim_no = 0
+            for sec in parse(ep["script_sheng"])["sections"]:
+                if not sec["name"].startswith("CLAIM"):
+                    continue
+                files = []
+                for speaker, text in sec["lines"]:
+                    if speaker == "BUZZER":
+                        files.append(work / "buzzer.mp3")
+                        continue
+                    f = work / (hashlib.sha256(f"{speaker}|sheng|{text}".encode()).hexdigest()[:16] + ".mp3")
+                    if not f.exists():
+                        f.write_bytes(self.tts(speaker, text, "sheng"))
+                    files.append(f)
+                claim = ep["claims"][claim_no] if claim_no < len(ep["claims"]) else {}
+                claim_no += 1
+                out = work / f"clip-{claim_no}-sheng.mp3"
+                self.join(files + [tag], out, work)
+                path = f"{eid}/clip-{claim_no}-sheng.mp3"
+                self.upload(path, out.read_bytes())
+                clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": "sheng", "path": path, "seconds": self.seconds(out)})
+            print(f"Voiced Sheng: {claim_no} clips")
         values["clips"] = clips
         self.save(eid, values)
         print(f"Voice requests: {self.tts_calls}")

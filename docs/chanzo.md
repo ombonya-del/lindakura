@@ -145,3 +145,15 @@ Episode 0 (the introduction and timetable) is in `supabase/seed/chanzo_episode_0
 PesaCheck's feed, keeps Kenya election fact-checks, writes our own summary, alert and Kiswahili, and publishes them to
 KuraMaisha's Alerts and "Is this true?", the hub's fact-check list and the bulletins. Editors can take any item down
 under Chanzo → Fact-checks. The Health screen warns if it hasn't run for 12 hours.
+
+## Sheng clips and sampling the voices
+
+Full episodes are in English and Kiswahili. Each claim also gets a 60–90 second **Sheng clip** for WhatsApp and
+TikTok: the Sheng clip script is drafted with the episode (one `## CLAIM` section per claim), appears as a third box
+under Scripts, and must be read by a Sheng speaker before approval. Voicing makes the Sheng clips alongside the
+others; KuraMaisha shows "Clip in Sheng" under each claim.
+
+**Sample before voicing:** each episode has "🎧 Sample the voices before voicing", which plays the first line each
+character speaks in each language. The **Voice lab** at the top of Episodes plays any line in any voice and language.
+Both use the Edge Function `chanzo-voice-sample`, which needs `ELEVENLABS_API_KEY` in Edge Functions → Secrets
+(the same key as in GitHub). Each sample uses a few ElevenLabs credits.
