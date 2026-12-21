@@ -125,8 +125,12 @@ Deploy: `supabase functions deploy chanzo-draft --project-ref ctwekfmjkxatixpfbo
 | Thursday 10:00 | Approved episodes are voiced (`theluthi-chanzo-voice`); an editor can also press **Voice it** earlier | Automatic |
 | Friday 07:00 | Voiced, approved episodes go live in KuraMaisha with their clips (`theluthi-chanzo-publish`) | Automatic |
 
-Nothing is voiced or published without an editor's approval. During the campaign (from 29 May 2027) add a Tuesday
-release: ask Claude to add the Tuesday schedule then. Election week: daily bulletins.
+Nothing is voiced or published without an editor's approval.
+
+**Campaign Tuesdays (29 May to 7 August 2027):** a second release every Tuesday on the same cycle, two days earlier:
+Sunday 06:00 draft (claims shortlisted by Saturday), Monday 10:00 voice, Tuesday 07:00 publish
+(`theluthi-chanzo-tue-*`, through `public.chanzo_campaign`, which does nothing outside those dates).
+Election week (daily bulletins) is still to be scheduled.
 
 Episode 0 (the introduction and timetable) is in `supabase/seed/chanzo_episode_0.sql`, with the scripts in
 `data/chanzo/episode-0-en.txt` and `episode-0-sw.txt`.
