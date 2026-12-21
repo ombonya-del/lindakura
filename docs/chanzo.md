@@ -158,17 +158,20 @@ character speaks in each language. The **Voice lab** at the top of Episodes play
 Both use the Edge Function `chanzo-voice-sample`, which needs `ELEVENLABS_API_KEY` in Edge Functions → Secrets
 (the same key as in GitHub). Each sample uses a few ElevenLabs credits.
 
-## The voices: set up like the Imaarisha podcast
+## The voices: two setups to compare
 
-Chanzo and Miss FactCheka use the same cloned voices as the Imaarisha podcast's Kevo and Charity, and the same setup as
-the podcast's final builds (Episodes 4 and 5), all in `supabase/functions/_shared/chanzo_voice.json`:
+Chanzo and Miss FactCheka use the cloned voices of the Imaarisha podcast's Kevo and Charity. Two setups are in
+`supabase/functions/_shared/chanzo_voice.json`, read by both the voicing job and the sampler:
 
-- ElevenLabs **Text to Dialogue** with **eleven_v4** (eleven_v3 as fallback): a section's lines are voiced together,
-  so the characters react to each other.
-- A **delivery cue** per character and language, from the podcast (e.g. Chanzo in Sheng: "[upbeat, playful, teasing,
-  relaxed, Nairobi accent, English words said the Nairobi way]"). Lines under 4 words get no cue.
-- The podcast's **locked pronunciations** (`say_as`): English 95, Kiswahili 47, Sheng 224 entries, plus Chanzo's own
-  words (KuraMaisha, the·lu·thi, FactCheka). "CHANZO::word" entries apply only to Chanzo.
+| | **Imaarisha podcast** (default) | **InukaPamoja** |
+|---|---|---|
+| Method | Text to Dialogue: a section's lines voiced together, so the characters react to each other | Text to Speech: one line at a time |
+| Model | eleven_v4 (eleven_v3 fallback) | eleven_v4 (eleven_v3 fallback) |
+| Direction | A cue per character and language, from the podcast's final builds | "[Kenyan accent]" before each line |
+| Voice settings | The voice's own | The voice's own; English similarity 0.95 |
+| Pronunciations | Podcast's locked lists + InukaPamoja's additions, all languages | Same, but none in English (as InukaPamoja) |
 
-To change a cue or a pronunciation, edit that file (both the voicing job and the sampler read it), redeploy
-`chanzo-voice-sample`, and test it in the Voice lab. Never mention microphones or studios in a cue: it adds an echo.
+Lines under 4 words get no cue or direction (it can be read aloud). In the admin app, open an episode's
+"🎧 Sample the voices before voicing", switch between the two setups, compare, then press
+**Use … for this episode**. The Voice lab has the same choice. To change a cue or a pronunciation, edit the shared file,
+redeploy `chanzo-voice-sample`, and test in the Voice lab. Never mention microphones or studios in a cue: it adds an echo.

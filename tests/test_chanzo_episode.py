@@ -40,12 +40,12 @@ FACTCHEKA: Hiyo inapotosha. Voters wanacheckiwa pia kwa KIEMS.
 
 
 class Fake:
-    def __init__(self, mp3=b""):
-        self.mp3, self.saved, self.uploads, self.tts = mp3, {}, {}, []
+    def __init__(self, mp3=b"", setup=None):
+        self.mp3, self.saved, self.uploads, self.tts, self.speech, self.setup = mp3, {}, {}, [], [], setup
 
     def __call__(self, method, url, headers=None, data=None, timeout=120):
         if "/rest/v1/chanzo_episodes" in url and method == "GET":
-            return json.dumps([{"id": EID, "claims": CLAIMS, "script_en": DRAFT, "script_sw": DRAFT, "script_sheng": SHENG}]).encode()
+            return json.dumps([{"id": EID, "claims": CLAIMS, "script_en": DRAFT, "script_sw": DRAFT, "script_sheng": SHENG, "voice_setup": self.setup}]).encode()
         if method == "PATCH":
             self.saved.update(json.loads(data))
             return b""
@@ -56,6 +56,9 @@ class Fake:
             body = json.loads(data)
             assert "IEBC will close registration early" in body["messages"][0]["content"]
             return json.dumps({"choices": [{"message": {"content": "```\n" + DRAFT + "```"}}]}).encode()
+        if "/text-to-speech/" in url:
+            self.speech.append((url.split("/text-to-speech/")[1].split("?")[0], json.loads(data)))
+            return self.mp3
         if "/text-to-dialogue" in url:
             body = json.loads(data)
             self.tts.append(body)
@@ -130,6 +133,27 @@ class VoiceSetupTest(unittest.TestCase):
         self.assertIn("Man-ze", ce.say_as("Manze", "sheng", "CHANZO"))
         self.assertEqual(ce.voiced_line("FACTCHEKA", "False.", "en"), "False.")   # too short for a cue
         self.assertTrue(ce.voiced_line("FACTCHEKA", "That poll is fake, check first.", "sw").startswith("[calm, confident"))
+
+
+class InukaSetupTest(unittest.TestCase):
+    def test_lines(self):
+        st = ce.setup_of("inuka")
+        self.assertEqual(ce.voiced_line("CHANZO", "Send it to us in KuraMaisha today.", "en", st), "[Kenyan accent] Send it to us in KuraMaisha today.")
+        self.assertIn("Kura Maisha", ce.voiced_line("CHANZO", "Send it to us in KuraMaisha today.", "sw", st))
+        self.assertIn("helth", ce.say_as("health", "sheng", "FACTCHEKA"))   # InukaPamoja's addition
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
+    def test_voice_with_inuka(self):
+        tmp = Path(tempfile.mkdtemp()) / "t.mp3"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=f=440:d=0.4", "-ar", "44100", "-ac", "1", str(tmp)], check=True)
+        f = Fake(tmp.read_bytes(), setup="inuka")
+        ce.Studio("https://sb", "svc", "", "xi", fetch=f).voice(EID)
+        self.assertEqual(f.tts, [])                                   # no dialogue requests
+        self.assertEqual({b["model_id"] for _, b in f.speech}, {"eleven_v4"})
+        en = [b for _, b in f.speech if b["text"].startswith("[Kenyan accent] They say IEBC")]
+        self.assertEqual(en[0]["voice_settings"], {"similarity_boost": 0.95})
+        self.assertTrue(all("voice_settings" not in b for _, b in f.speech if "Wasee" in b["text"]))
+        self.assertEqual(len(f.saved["clips"]), 6)
 
 
 class BulletinTest(unittest.TestCase):

@@ -41,8 +41,12 @@ from pathlib import Path
 # (shared with the chanzo-voice-sample Edge Function, so samples sound like the episode).
 VOICE_CFG = json.loads((Path(__file__).resolve().parent.parent / "supabase" / "functions" / "_shared" / "chanzo_voice.json").read_text())
 VOICES = VOICE_CFG["voices"]                                   # ElevenLabs voice IDs (not secret)
-VOICE_MODEL = os.environ.get("CHANZO_VOICE_MODEL", VOICE_CFG["model"])
 VOICE_FALLBACK = VOICE_CFG["fallback_model"]
+
+
+def setup_of(name):
+    """'podcast' or 'inuka' (see chanzo_voice.json); anything else means the default."""
+    return VOICE_CFG["setups"].get(name or "", VOICE_CFG["setups"][VOICE_CFG["default_setup"]])
 TAG_RE = re.compile(r"\[[^\]]*\]\s*")
 
 
@@ -62,11 +66,12 @@ def say_as(text, lang, speaker=""):
     return text
 
 
-def voiced_line(speaker, text, lang):
-    """What the voice hears: pronunciation tweaks, then the character's delivery cue (not on very short lines,
-    where a cue can get read aloud)."""
-    t = say_as(text, lang, speaker)
-    tag = VOICE_CFG["tags"].get(lang, {}).get(speaker)
+def voiced_line(speaker, text, lang, setup=None):
+    """What the voice hears: pronunciation tweaks (not in English for the InukaPamoja setup), then the character's
+    delivery cue (podcast) or the accent direction (InukaPamoja). Very short lines get neither: it can be read aloud."""
+    st = setup or setup_of("")
+    t = text if lang == "en" and not st["respell_en"] else say_as(text, lang, speaker)
+    tag = VOICE_CFG["tags"].get(lang, {}).get(speaker) if st["cues"] else st["direction"]
     return f"{tag} {t}" if tag and len(TAG_RE.sub("", t).split()) >= VOICE_CFG["min_tag_words"] else t
 
 
@@ -213,6 +218,7 @@ class Studio:
     def __init__(self, sb_url, sb_key, openai_key="", eleven_key="", fetch=http):
         self.sb, self.key, self.oa, self.xi, self.fetch = sb_url.rstrip("/"), sb_key, openai_key, eleven_key, fetch
         self.tts_calls = 0
+        self.setup = setup_of("")
 
     # ---------- Supabase ----------
     def _h(self, extra=None):
@@ -314,9 +320,12 @@ class Studio:
 
     # ---------- voicing ----------
     def dialogue(self, lines, lang):
-        """Voice consecutive lines together, as the podcast does (Text to Dialogue, tight pacing): the characters
-        react to each other. Returns one or more MP3 parts (requests are kept under the character limit)."""
-        inputs = [{"text": voiced_line(sp, t, lang), "voice_id": VOICES[sp]} for sp, t in lines]
+        """Voice consecutive lines. Podcast setup: together (Text to Dialogue, tight pacing), so the characters react
+        to each other. InukaPamoja setup: one line at a time (Text to Speech). Returns one or more MP3 parts."""
+        st = self.setup
+        if st["method"] == "speech":
+            return [self._speech(sp, voiced_line(sp, t, lang, st), lang) for sp, t in lines]
+        inputs = [{"text": voiced_line(sp, t, lang, st), "voice_id": VOICES[sp]} for sp, t in lines]
         chunks, cur, n = [], [], 0
         for i in inputs:
             if cur and n + len(i["text"]) > VOICE_CFG["max_chars"]:
@@ -328,8 +337,26 @@ class Studio:
             chunks.append(cur)
         return [self._dialogue(c) for c in chunks]
 
+    def _speech(self, speaker, text, lang):
+        body = {"text": text}
+        sim = self.setup["similarity"].get(lang)
+        if sim is not None:
+            body["voice_settings"] = {"similarity_boost": sim}   # otherwise the voice's own saved settings
+        for m in dict.fromkeys([os.environ.get("CHANZO_VOICE_MODEL") or self.setup["model"], VOICE_FALLBACK]):
+            try:
+                self.tts_calls += 1
+                return self.fetch("POST", f"https://api.elevenlabs.io/v1/text-to-speech/{VOICES[speaker]}?output_format=mp3_44100_128",
+                                  {"xi-api-key": self.xi, "Content-Type": "application/json", "Accept": "audio/mpeg"},
+                                  json.dumps({**body, "model_id": m}).encode(), timeout=180)
+            except urllib.error.HTTPError as e:
+                if e.code in (400, 404, 422) and m != VOICE_FALLBACK:
+                    print(f"  {m} refused a line ({e.code}); trying {VOICE_FALLBACK}", file=sys.stderr)
+                    continue
+                raise
+        raise RuntimeError("no voice model worked")
+
     def _dialogue(self, inputs):
-        for m in dict.fromkeys([VOICE_MODEL, VOICE_FALLBACK]):
+        for m in dict.fromkeys([os.environ.get("CHANZO_VOICE_MODEL") or self.setup["model"], VOICE_FALLBACK]):
             try:
                 self.tts_calls += 1
                 return self.fetch("POST", "https://api.elevenlabs.io/v1/text-to-dialogue?output_format=mp3_44100_128",
@@ -348,7 +375,7 @@ class Studio:
 
         def flush():
             if run:
-                k = hashlib.sha256(json.dumps([lang, run]).encode()).hexdigest()[:16]
+                k = hashlib.sha256(json.dumps([lang, self.setup["method"], run]).encode()).hexdigest()[:16]
                 for i, part in enumerate(self.dialogue(run, lang)):
                     f = work / f"{k}-{i}.mp3"
                     f.write_bytes(part)
@@ -394,6 +421,8 @@ class Studio:
 
     def voice(self, eid):
         ep = self.episode(eid)
+        self.setup = setup_of(ep.get("voice_setup"))
+        print(f"Voice setup: {self.setup['label']}")
         if not shutil.which("ffmpeg"):
             raise SystemExit("ffmpeg is missing")
         work = Path(tempfile.mkdtemp(prefix="chanzo-"))

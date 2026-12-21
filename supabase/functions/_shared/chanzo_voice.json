@@ -1,6 +1,5 @@
 {
- "_note": "Chanzo? voices, set up exactly like the Imaarisha podcast's final builds (Episodes 4-5): ElevenLabs Text to Dialogue, eleven_v4, a scene's lines generated together, a delivery cue per character and language, and the podcast's locked pronunciations (say_as). CHANZO uses Kevo's voice and cues, FACTCHEKA uses Charity's. Read by scripts/chanzo_episode.py and the chanzo-voice-sample Edge Function. Never mention microphones or studios in cues: it adds an echo.",
- "model": "eleven_v4",
+ "_note": "Chanzo? voices. CHANZO uses Kevo's cloned voice and FACTCHEKA Charity's, as in the Imaarisha podcast. Two setups, compared by ear in the admin app's sampler and chosen per episode: 'podcast' = the podcast's final builds (Text to Dialogue, eleven_v4, a delivery cue per character and language, lines of a section voiced together); 'inuka' = InukaPamoja's settings of 15 Dec 2026 (Text to Speech, eleven_v4, '[Kenyan accent]' before each line, the voice's own saved settings, English similarity 0.95, no English respellings). Both use the podcast's locked pronunciations (say_as) plus InukaPamoja's additions. Read by scripts/chanzo_episode.py and the chanzo-voice-sample Edge Function. Never mention microphones or studios in cues: it adds an echo.",
  "fallback_model": "eleven_v3",
  "max_chars": 1800,
  "min_tag_words": 4,
@@ -393,7 +392,43 @@
    "the·lu·thi": "theluthi",
    "KuraMaisha": "Kura Maisha",
    "FactCheka": "Fact Checka",
-   "Miss FactCheka": "Miss Fact Checka"
+   "Miss FactCheka": "Miss Fact Checka",
+   "FACTCHEKA::i-blur": "ii-blaa",
+   "FACTCHEKA::ku-blur": "ku-blaa",
+   "FACTCHEKA::blurry": "blaari",
+   "FACTCHEKA::=thirds": "thads",
+   "FACTCHEKA::=third": "thad",
+   "FACTCHEKA::=thousand": "thao",
+   "FACTCHEKA::=through": "thru",
+   "FACTCHEKA::=threats": "threts",
+   "FACTCHEKA::=threat": "thret",
+   "FACTCHEKA::=health": "helth",
+   "FACTCHEKA::=smooth": "smudh",
+   "FACTCHEKA::=bandwidth": "bandwidh",
+   "FACTCHEKA::=two thousand": "thao mbili"
   }
- }
+ },
+ "setups": {
+  "podcast": {
+   "label": "Imaarisha podcast",
+   "method": "dialogue",
+   "model": "eleven_v4",
+   "cues": true,
+   "direction": "",
+   "similarity": {},
+   "respell_en": true
+  },
+  "inuka": {
+   "label": "InukaPamoja",
+   "method": "speech",
+   "model": "eleven_v4",
+   "cues": false,
+   "direction": "[Kenyan accent]",
+   "similarity": {
+    "en": 0.95
+   },
+   "respell_en": false
+  }
+ },
+ "default_setup": "podcast"
 }
