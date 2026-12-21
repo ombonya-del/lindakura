@@ -1,0 +1,34 @@
+name: Fact-check feed
+
+# Brings in Africa Check and PesaCheck fact-checks about Kenya's elections, in English and Kiswahili, for KuraMaisha.
+# Started by Supabase every 3 hours (pg_cron 'theluthi-fact-checks'); can also be run by hand.
+# This log is public: the script prints counts only.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fact-checks
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Bring in new fact-checks
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 -u scripts/fact_checks.py
+      - name: Report to Health
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/heartbeat.py fact-checks ${{ job.status }}

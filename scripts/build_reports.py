@@ -115,12 +115,29 @@ def narr_month(n):
     return f"{m[2]}-{MON[m[1]]:02d}" if m else None
 
 
+def live_fact_checks(sb, have):
+    """Fact-checks brought in by the fact-check feed (scripts/fact_checks.py), in the same shape as narratives.json."""
+    try:
+        rows = sb.get("fact_checks?select=url,source,published_on,verdict,claim,debunk,where_seen&status=eq.published&published_on=not.is.null&limit=1000")
+    except Exception:
+        return []   # before the fact-check migration is applied
+    out = []
+    for r in rows:
+        if r["url"] in have:
+            continue
+        d = date.fromisoformat(r["published_on"])
+        out.append({"id": "FC-" + r["url"][-12:], "verdict": r["verdict"], "date": d.strftime("%b %Y"), "claim": r["claim"],
+                    "debunk": r["debunk"], "by": r["source"], "url": r["url"], "where": r.get("where_seen") or ""})
+    return out
+
+
 def gather(a, b, sb):
     news = [x for x in load_json("data/incidents_history.json", {}).get("items", []) if in_range(x["d"], a, b)]
     m0, m1 = a.isoformat()[:7], (b - timedelta(days=1)).isoformat()[:7]
     narr = [n for n in load_json("data/narratives.json", {}).get("items", []) if narr_month(n) and m0 <= narr_month(n) <= m1]
     posts = []
     if sb:
+        narr += [n for n in live_fact_checks(sb, {n["url"] for n in narr}) if m0 <= narr_month(n) <= m1]
         rows = sb.get("x_watch_items?select=id,url,handle,posted_on,views,section,label,summary,reviewed&hidden=is.false&order=posted_on.desc&limit=2000")
         posts = [dict(r, date=r["posted_on"]) for r in rows]
     else:

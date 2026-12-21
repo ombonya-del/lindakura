@@ -96,7 +96,7 @@ async function change(p, patch, said) {
 
 
 /* ---------- Chanzo? claims sent from KuraMaisha ---------- */
-const chz = { rows: [], eps: [], show: "todo", audio: {}, poll: null, fixing: null };
+const chz = { rows: [], eps: [], fc: [], show: "todo", audio: {}, poll: null, fixing: null };
 const VERD = { FALSE: "False", MISLEADING: "Misleading", TRUE: "True", UNVERIFIED: "Unverified" };
 // Work in progress, kept on this device until saved (like UkweliSRHR's Uliza desk): text being written, whether it
 // came from the AI, and your own words from before an AI draft replaced them.
@@ -115,7 +115,8 @@ const chzReady = r => r.verdict ? 1 : 0;
 const CHZ_LISTS = { todo: ["To read", r => ["new", "transcribed", "failed"].includes(r.status)], shortlisted: ["Shortlisted", r => r.status === "shortlisted"], done: ["Used or rejected", r => ["used", "rejected"].includes(r.status)] };
 const CHZ_ST = { new: "Transcribing", transcribed: "Ready to read", failed: "Couldn't transcribe: listen to it", shortlisted: "Shortlisted", used: "Used on the show", rejected: "Rejected" };
 const CHZ_TOPIC = { disinfo: "Disinformation", bribery: "Vote buying", intimidation: "Intimidation", registration: "Registration", station: "Polling station", results: "Results", other: "Other" };
-async function loadChanzo() { [chz.rows, chz.eps] = await Promise.all([api("/rest/v1/chanzo_submissions?select=*&order=created_at.desc&limit=300"), api("/rest/v1/chanzo_episodes?select=*&order=created_at.desc&limit=30")]); count("#n-chanzo", chz.rows.filter(r => r.status === "transcribed").length); }
+async function loadChanzo() { [chz.rows, chz.eps, chz.fc] = await Promise.all([api("/rest/v1/chanzo_submissions?select=*&order=created_at.desc&limit=300"), api("/rest/v1/chanzo_episodes?select=*&order=created_at.desc&limit=30"),
+    api("/rest/v1/fact_checks?select=id,url,source,published_on,verdict,claim,claim_sw,alert_t,status,hidden_by&status=neq.skipped&order=published_on.desc.nullslast&limit=100").catch(() => [])]); count("#n-chanzo", chz.rows.filter(r => r.status === "transcribed").length); }
 function chzCard(r) {
   const audio = r.kind === "voice" ? (r.audio_deleted_at ? `<p class="muted">Audio deleted after 30 days.</p>` : chz.audio[r.id] ? `<audio controls src="${chz.audio[r.id]}" style="width:100%;margin:6px 0"></audio>` : `<button type="button" data-zlisten="${esc(r.id)}">Listen</button>`) : "";
   const body = r.kind === "voice" ? r.transcript : r.text;
@@ -172,6 +173,13 @@ function epCard(e) {
     <p class="sum">${esc(e.title_en || (busyNow ? "Working on it. This page updates by itself." : "Untitled"))}${e.title_sw ? `<br><span class="muted">${esc(e.title_sw)}</span>` : ""}</p>
     ${e.error ? `<p class="err">${esc(e.error)}</p>` : ""}${scripts}${cards}${audio}<div class="acts" style="margin-top:12px">${acts}</div></article>`;
 }
+function drawFactChecks() {
+  return `<div class="card" style="background:var(--mist)"><p style="margin:0">New Kenya election fact-checks from Africa Check and PesaCheck arrive every 3 hours and go straight to KuraMaisha's Alerts and "Is this true?", in English and Kiswahili. Take one down if the summary is wrong or unfair; it stays down.</p></div>
+    ${chz.fc.length ? chz.fc.map(f => `<article class="card" data-fc="${esc(f.id)}"><div class="meta"><b class="${f.verdict === "TRUE" ? "ok" : "hot"}">${esc(VERD[f.verdict] || f.verdict)}</b><span>${esc(f.source)}</span><span>${f.published_on ? day(f.published_on) : ""}</span>${f.status === "hidden" ? `<span class="bad">Taken down${f.hidden_by ? " by " + esc(f.hidden_by) : ""}</span>` : `<span class="ok">In KuraMaisha</span>`}</div>
+      ${f.alert_t ? `<p class="sum">${esc(f.alert_t)}</p>` : ""}<p>${esc(f.claim || "")}</p>${f.claim_sw ? `<p class="muted">${esc(f.claim_sw)}</p>` : ""}
+      <a class="x" href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">Read the fact-check</a>
+      <div class="acts">${f.status === "hidden" ? `<button data-fcset="published">Put back</button>` : `<button class="danger" data-fcset="hidden">Take down</button>`}</div></article>`).join("") : `<p class="muted">None yet. The first run brings in the latest ones.</p>`}`;
+}
 function drawEpisodes() {
   const ready = chz.rows.filter(r => r.status === "shortlisted").reduce((n, r) => n + chzReady(r), 0);
   return `<div class="card" style="background:var(--mist)"><p style="margin:0 0 10px">${ready ? `${ready} shortlisted claim${ready > 1 ? "s have" : " has"} a verdict.` : "Shortlist claims and give them a verdict first."} A draft takes about a minute; voicing both languages takes a few minutes.</p>
@@ -184,10 +192,10 @@ function watchEpisodes() {
     chz.poll = setTimeout(async () => { if (tab() !== "chanzo" || chz.show !== "episodes") return; const y = scrollY; await loadChanzo(); if (!main.querySelector("[data-epf] textarea:focus")) { drawChanzo(); scrollTo(0, y); } watchEpisodes(); }, 15000);
 }
 function drawChanzo() {
-  const list = chz.show === "episodes" ? [] : chz.rows.filter(CHZ_LISTS[chz.show][1]), ready = chz.rows.filter(r => r.status === "transcribed").length;
+  const list = CHZ_LISTS[chz.show] ? chz.rows.filter(CHZ_LISTS[chz.show][1]) : [], ready = chz.rows.filter(r => r.status === "transcribed").length;
   main.innerHTML = `<h1>${ready ? `${ready} claim${ready > 1 ? "s" : ""} to read` : "Chanzo?"}</h1><p class="muted">Claims people sent from KuraMaisha for the weekly show. Draft the fact-check with AI, edit it until you are satisfied, then save to shortlist it. Voice notes are never played on air, and their audio is deleted after 30 days.</p>
-    <div class="seg" role="group" aria-label="Show">${Object.entries(CHZ_LISTS).map(([k, [l, f]]) => `<button type="button" data-zshow="${k}" aria-pressed="${k === chz.show}">${l} ${chz.rows.filter(f).length}</button>`).join("")}<button type="button" data-zshow="episodes" aria-pressed="${chz.show === "episodes"}">Episodes ${chz.eps.length}</button></div>
-    ${chz.show === "episodes" ? drawEpisodes() : list.length ? list.map(chzCard).join("") : `<p class="muted">Nothing here.</p>`}`;
+    <div class="seg" role="group" aria-label="Show">${Object.entries(CHZ_LISTS).map(([k, [l, f]]) => `<button type="button" data-zshow="${k}" aria-pressed="${k === chz.show}">${l} ${chz.rows.filter(f).length}</button>`).join("")}<button type="button" data-zshow="episodes" aria-pressed="${chz.show === "episodes"}">Episodes ${chz.eps.length}</button><button type="button" data-zshow="factchecks" aria-pressed="${chz.show === "factchecks"}">Fact-checks ${chz.fc.filter(f => f.status === "published").length}</button></div>
+    ${chz.show === "factchecks" ? drawFactChecks() : chz.show === "episodes" ? drawEpisodes() : list.length ? list.map(chzCard).join("") : `<p class="muted">Nothing here.</p>`}`;
   watchEpisodes();
 }
 
@@ -402,6 +410,10 @@ main.addEventListener("click", e => {
   else if (d.znotdone || d.znotfix) { const f = b.closest("form"), id = f.dataset.zv, v = Object.fromEntries(new FormData(f)); chzW.said[id] = v.said; chzW.text[id] = v.evidence; chzPut();
     chz.fixing = d.znotdone && chz.fixing !== id ? id : null; const y = scrollY; drawChanzo(); scrollTo(0, y); }
   else if (d.zrestore) { const id = d.zrestore; chzW.text[id] = chzW.prev[id]; delete chzW.prev[id]; delete chzW.ai[id]; chzPut(); const y = scrollY; drawChanzo(); scrollTo(0, y); }
+  else if (d.fcset) busy(b, async () => { const id = b.closest("[data-fc]").dataset.fc, f = chz.fc.find(x => x.id === id);
+    const out = await api("/rest/v1/fact_checks?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: d.fcset }, prefer: "return=representation" });
+    if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(f, out[0]);
+    const y = scrollY; drawChanzo(); scrollTo(0, y); toast(d.fcset === "hidden" ? "Taken down from KuraMaisha" : "Back in KuraMaisha"); });
   else if (d.zredo) busy(b, async () => { const r = chz.rows.find(x => x.id === d.zredo); toast("Transcribing…");
     await api("/functions/v1/chanzo-transcribe", { method: "POST", body: { id: r.id } }); await loadChanzo(); drawChanzo(); toast("Done"); });
   else if (d.zlisten) busy(b, async () => { const r = chz.rows.find(x => x.id === d.zlisten); chz.audio[r.id] = URL.createObjectURL(await api("/storage/v1/object/chanzo/" + r.audio_path.split("/").map(encodeURIComponent).join("/"), { blob: true })); drawChanzo(); });

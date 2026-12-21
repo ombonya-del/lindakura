@@ -113,3 +113,27 @@ Works like UkweliSRHR's Uliza desk. On any note that is ready to read:
   **Save and shortlist**. A verdict can't be saved while a `[CHECK: …]` is left in the text.
 
 Deploy: `supabase functions deploy chanzo-draft --project-ref ctwekfmjkxatixpfbour` (uses the existing `OPENAI_API_KEY`).
+
+## Weekly schedule (automatic)
+
+| When (Nairobi) | What happens | Who |
+|---|---|---|
+| Saturday–Tuesday | Claims come in from KuraMaisha | Public |
+| Any time | AI draft, edit, verdict, **Save and shortlist** | Editors |
+| Wednesday 06:00 | The episode drafts itself from every shortlisted claim with a verdict (pg_cron `theluthi-chanzo-draft`) | Automatic |
+| Wednesday–Thursday | Read the scripts and **Approve** (editing an approved script sends it back for approval) | Editor |
+| Thursday 10:00 | Approved episodes are voiced (`theluthi-chanzo-voice`); an editor can also press **Voice it** earlier | Automatic |
+| Friday 07:00 | Voiced, approved episodes go live in KuraMaisha with their clips (`theluthi-chanzo-publish`) | Automatic |
+
+Nothing is voiced or published without an editor's approval. During the campaign (from 29 May 2027) add a Tuesday
+release: ask Claude to add the Tuesday schedule then. Election week: daily bulletins.
+
+Episode 0 (the introduction and timetable) is in `supabase/seed/chanzo_episode_0.sql`, with the scripts in
+`data/chanzo/episode-0-en.txt` and `episode-0-sw.txt`.
+
+## Fact-check feed (automatic)
+
+`fact-checks.yml` runs every 3 hours (pg_cron `theluthi-fact-checks`). It reads Africa Check's fact-check listing and
+PesaCheck's feed, keeps Kenya election fact-checks, writes our own summary, alert and Kiswahili, and publishes them to
+KuraMaisha's Alerts and "Is this true?", the hub's fact-check list and the bulletins. Editors can take any item down
+under Chanzo → Fact-checks. The Health screen warns if it hasn't run for 12 hours.

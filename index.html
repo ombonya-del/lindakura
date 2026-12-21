@@ -1012,8 +1012,8 @@ const LESSONS=[
 const ALERTS=[
   {v:"FALSE",en:{t:"No, Kalonzo Musyoka has not quit the 2027 race to back Edwin Sifuna",d:"The 'memo' circulating on Facebook is fake. Wiper says it was falsely attributed to Musyoka. (Africa Check, 21 Dec)"},sw:{t:"Hapana, Kalonzo Musyoka hajajiondoa kwenye kinyang'anyiro cha 2027 kumuunga mkono Edwin Sifuna",d:"'Memo' inayosambaa Facebook ni bandia. Wiper inasema Musyoka alihusishwa nayo kwa uongo. (Africa Check, 21 Des)"}},
   {v:"FALSE",en:{t:"Fake opinion polls are spreading with real pollsters' logos",d:"An 'Infotrak poll' on the Nyandarua woman rep race is fake. Before sharing a poll, check it on the pollster's own website or verification tool. (Africa Check, 18 Dec)"},sw:{t:"Kura bandia za maoni zinasambaa zikiwa na nembo za kampuni halisi",d:"'Kura ya Infotrak' kuhusu mwakilishi wa wanawake Nyandarua ni bandia. Kabla ya kusambaza kura ya maoni, ihakiki kwenye tovuti ya kampuni husika. (Africa Check, 18 Des)"}},
-  {v:"PREBUNK",en:{t:"Watch for AI-edited videos of leaders",d:"This month a real speech by Barack Obama was given fake AI audio to 'launch' a Kenyan campaign. Before sharing a shocking clip, look for the original."},sw:{t:"Jihadhari na video za viongozi zilizohaririwa kwa AI",d:"Mwezi huu hotuba halisi ya Barack Obama iliwekewa sauti bandia ya AI ili 'kuzindua' kampeni ya Kenya. Kabla ya kusambaza kipande cha kushtua, tafuta asili yake."}},
-  {v:"PREBUNK",en:{t:"Fake newspaper front pages are back",d:"Doctored Daily Nation, People Daily and Nairobian covers circulated in December. Check the paper's own website or e-paper before you share."},sw:{t:"Kurasa za mbele za magazeti bandia zimerudi",d:"Kurasa bandia za Daily Nation, People Daily na Nairobian zilisambaa Desemba. Hakiki kwenye tovuti au e-paper ya gazeti husika kabla ya kusambaza."}}
+  {v:"PREBUNK",en:{t:"Watch for AI-edited videos of leaders",d:"Real speeches are being given fake AI audio, including one of Barack Obama 'launching' a Kenyan campaign in December 2026. Before sharing a shocking clip, look for the original."},sw:{t:"Jihadhari na video za viongozi zilizohaririwa kwa AI",d:"Hotuba halisi zinawekewa sauti bandia ya AI, ikiwemo ya Barack Obama 'akizindua' kampeni ya Kenya Desemba 2026. Kabla ya kusambaza kipande cha kushtua, tafuta asili yake."}},
+  {v:"PREBUNK",en:{t:"Watch for fake newspaper front pages",d:"Doctored Daily Nation, People Daily and Nairobian covers keep circulating. Check the paper's own website or e-paper before you share."},sw:{t:"Jihadhari na kurasa za mbele za magazeti bandia",d:"Kurasa bandia za Daily Nation, People Daily na Nairobian zinaendelea kusambaa. Hakiki kwenye tovuti au e-paper ya gazeti husika kabla ya kusambaza."}}
 ];
 const NARR_SW={
   "N-2026-12d":{"claim": "Kiongozi wa Wiper Kalonzo Musyoka amejiondoa kwenye kinyang'anyiro cha urais 2027 ili kumuunga mkono Edwin Sifuna.", "debunk": "'Memo' hiyo ya tarehe 15 Desemba ni bandia. Wiper ilisema tarehe 16 Desemba kuwa Musyoka alihusishwa nayo kwa uongo, na haipatikani kwenye njia zozote rasmi za chama."},
@@ -1959,7 +1959,29 @@ $$(".dtabs button").forEach(b=>b.addEventListener("click",setHome));
 window.addEventListener("hashchange",route);
 const chrome=()=>document.documentElement.style.setProperty("--chrome",$(".topbar").offsetHeight+"px");
 window.addEventListener("resize",chrome);chrome();
-renderNarratives();renderRegister();renderWomen();renderPipeline();route();loadResults().then(()=>{if(!$("#view-dash").hidden&&dTab==="overview")renderDash();});
+/* ---------- live fact-checks (fact-check feed: Africa Check, PesaCheck) ---------- */
+// The fact-checks.yml workflow adds new Kenya election fact-checks every 3 hours. KuraMaisha's Alerts, "Is this true?"
+// and the fact-check list read them here; the lists written into this page are only the fallback when offline.
+const ALERT_PREBUNKS=ALERTS.filter(a=>a.v==="PREBUNK");
+const MON_EN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MON_SW=["Jan","Feb","Mac","Apr","Mei","Jun","Jul","Ago","Sep","Okt","Nov","Des"];
+const fcDay=(d,l)=>{if(!d)return "";const[y,m,dd]=d.split("-").map(Number);return dd+" "+(l==="sw"?MON_SW:MON_EN)[m-1];};
+async function loadFactChecks(){
+  try{const c=await sbConf();if(!c||!c.supabaseUrl||!c.supabaseAnonKey)return;
+    const r=await fetch(`${c.supabaseUrl}/rest/v1/fact_checks?select=id,url,source,published_on,verdict,claim,debunk,claim_sw,debunk_sw,alert_t,alert_d,alert_t_sw,alert_d_sw,where_seen&status=eq.published&order=published_on.desc.nullslast&limit=120`,
+      {headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+c.supabaseAnonKey}});
+    if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
+    const have=new Set(NARRATIVES.map(n=>n.url));
+    const fresh=rows.filter(x=>x.claim&&!have.has(x.url)).map(x=>{const id="FC-"+x.id;NARR_SW[id]={claim:x.claim_sw||x.claim,debunk:x.debunk_sw||x.debunk};
+      return {id,verdict:x.verdict,date:x.published_on?MON_EN[+x.published_on.slice(5,7)-1]+" "+x.published_on.slice(0,4):"",claim:x.claim,debunk:x.debunk,by:x.source,url:x.url,where:x.where_seen||""};});
+    NARRATIVES.unshift(...fresh);
+    const live=rows.filter(x=>x.alert_t&&x.alert_t_sw).slice(0,3).map(x=>({v:x.verdict,
+      en:{t:x.alert_t,d:`${x.alert_d||x.debunk} (${x.source}${x.published_on?", "+fcDay(x.published_on,"en"):""})`},
+      sw:{t:x.alert_t_sw,d:`${x.alert_d_sw||x.debunk_sw} (${x.source}${x.published_on?", "+fcDay(x.published_on,"sw"):""})`}}));
+    if(live.length)ALERTS.splice(0,ALERTS.length,...live,...ALERT_PREBUNKS);
+    renderNarratives();if(!$("#view-app").hidden&&(appTab==="home"||appTab==="alerts"))renderApp();
+  }catch(e){}
+}
+renderNarratives();renderRegister();renderWomen();renderPipeline();route();loadFactChecks();loadResults().then(()=>{if(!$("#view-dash").hidden&&dTab==="overview")renderDash();});
 })();
 </script>
 </body>
