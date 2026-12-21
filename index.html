@@ -1171,6 +1171,7 @@ function chanzo(){
   <p class="muted" style="font-size:12px;margin-top:12px">${esc(t("z_ai"))}</p>`;
 }
 function chzPlayer(path,label){return CHZ.audio[path]?`<audio controls autoplay src="${CHZ.audio[path]}" style="width:100%;margin:6px 0"></audio>`:`<button class="ghost" data-zplay="${esc(path)}" style="margin:6px 6px 0 0">▶ ${esc(label)}</button>`;}
+const chzT=(k,f)=>lang==="sw"&&k[f+"_sw"]?k[f+"_sw"]:k[f];
 function chzEp(e){
   const L=e["audio_"+lang]?lang:"en", dur=e["duration_"+L], n=(e.claims||[]).length;
   return `<div class="card" style="border-color:var(--red)"><span class="kicker" style="color:var(--red)">${esc(t("z_ep"))} ${e.number} · ${esc(new Date(e.published_at).toLocaleDateString(lang==="sw"?"sw-KE":"en-GB",{day:"numeric",month:"short"}))}</span>
@@ -1178,8 +1179,8 @@ function chzEp(e){
     <div class="muted" style="font-size:12px">${dur?mmss(dur)+" · ":""}${esc(n===1?t("z_checked1"):t("z_checked",{n}))}</div>
     ${e["audio_"+L]?chzPlayer(e["audio_"+L],t("z_play")):""}
     ${(e.claims||[]).map((k,i)=>{const clip=(e.clips||[]).find(x=>x.n===i+1&&x.lang===L);
-      return `<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">${vpill(k.verdict)}<div style="font-size:14px;margin-top:6px">“${esc(k.claim)}”</div>
-      ${k.evidence?`<div class="muted" style="font-size:12px;margin-top:4px">${esc(k.evidence)}${/^https:\/\//.test(k.evidence_url||"")?` · <a href="${esc(k.evidence_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">${esc(t("z_ev"))}</a>`:""}</div>`:""}
+      return `<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">${vpill(k.verdict)}<div style="font-size:14px;margin-top:6px">“${esc(chzT(k,"claim"))}”</div>
+      ${k.evidence?`<div class="muted" style="font-size:12px;margin-top:4px">${esc(chzT(k,"evidence"))}${/^https:\/\//.test(k.evidence_url||"")?` · <a href="${esc(k.evidence_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">${esc(t("z_ev"))}</a>`:""}</div>`:""}
       <div>${clip?chzPlayer(clip.path,t("z_clip")+" · "+Math.round(clip.seconds)+"s"):""}<button class="ghost" data-zcard="${e.number}:${i}" style="margin-top:6px">${esc(t("z_share"))}</button></div></div>`;}).join("")}</div>`;
 }
 async function chzAudio(path){const conf=await sbConf(),tok=userTok();
@@ -1197,8 +1198,8 @@ async function chzShare(epNo,i){
   const col={FALSE:"#C8102E",MISLEADING:"#E8B23A",TRUE:"#1E8A57",UNVERIFIED:"#6A675C"}[k.verdict]||"#6A675C";
   const vt=(VERDICT[lang][k.verdict]||k.verdict);x.font="800 40px 'DM Sans',sans-serif";const vw=x.measureText(vt).width+60;
   x.fillStyle=col;x.beginPath();x.roundRect(80,210,vw,70,35);x.fill();x.fillStyle=k.verdict==="MISLEADING"?"#1C1B17":"#fff";x.fillText(vt,110,258);
-  x.fillStyle="#fff";x.font="400 52px 'DM Serif Display',Georgia,serif";const n=chzWrap(x,"“"+k.claim+"”",80,380,920,66,6);
-  if(k.evidence){x.fillStyle="#B7C8B5";x.font="400 32px 'DM Sans',sans-serif";chzWrap(x,k.evidence,80,380+n*66+40,920,44,5);}
+  x.fillStyle="#fff";x.font="400 52px 'DM Serif Display',Georgia,serif";const n=chzWrap(x,"“"+chzT(k,"claim")+"”",80,380,920,66,6);
+  if(k.evidence){x.fillStyle="#B7C8B5";x.font="400 32px 'DM Sans',sans-serif";chzWrap(x,chzT(k,"evidence"),80,380+n*66+40,920,44,5);}
   x.fillStyle="#FAF7F0";x.font="700 30px 'DM Sans',sans-serif";x.fillText("the·lu·thi · KuraMaisha",80,990);
   x.fillStyle="#B7C8B5";x.font="400 24px 'DM Sans',sans-serif";x.fillText(t("z_card"),80,1030);
   const blob=await new Promise(r=>cv.toBlob(r,"image/png")),file=new File([blob],`chanzo-${epNo}-${+i+1}.png`,{type:"image/png"});

@@ -38,6 +38,9 @@ class Fake:
         if method == "PATCH":
             self.saved.update(json.loads(data))
             return b""
+        if url.endswith("/chat/completions") and json.loads(data).get("response_format"):
+            items = json.loads(json.loads(data)["messages"][1]["content"])["items"]
+            return json.dumps({"choices": [{"message": {"content": json.dumps({"items": [{"n": x["n"], "claim": "SW " + x["claim"], "evidence": "SW " + x["evidence"]} for x in items]})}}]}).encode()
         if url.endswith("/chat/completions"):
             body = json.loads(data)
             assert "IEBC will close registration early" in body["messages"][0]["content"]
@@ -75,6 +78,9 @@ class EpisodeTest(unittest.TestCase):
         self.assertEqual(f.saved["title_en"], "Registration rumours")
         self.assertIn(ce.DISCLOSURE["en"], f.saved["script_en"])
         self.assertIn(ce.DISCLOSURE["sw"], f.saved["script_sw"])
+        self.assertEqual(f.saved["claims"][0]["claim_sw"], "SW IEBC will close registration early in Nairobi")
+        self.assertEqual(f.saved["claims"][1]["evidence_sw"], "SW IEBC uses KIEMS kits, not ink alone")
+        self.assertEqual(f.saved["claims"][0]["verdict"], "FALSE")
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
     def test_voice(self):

@@ -196,6 +196,25 @@ class Studio:
             raise ValueError(f"the {name} draft has {n} claim sections for {len(claims)} claims")
         return parsed["title"], script
 
+    def cards_sw(self, claims):
+        """Kiswahili text for the claim cards in KuraMaisha. Editors can correct it in the admin app."""
+        items = [{"n": i, "claim": c["claim"], "evidence": c.get("evidence") or ""} for i, c in enumerate(claims)]
+        body = {"model": SCRIPT_MODEL, "temperature": 0.2, "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content":
+                              "Translate each item's claim and evidence into natural, plain Kiswahili as used in Kenyan news. "
+                              "Keep names, numbers, dates and IEBC exactly. Add nothing. Reply as JSON: "
+                              '{"items":[{"n":0,"claim":"...","evidence":"..."}]}'},
+                             {"role": "user", "content": json.dumps({"items": items}, ensure_ascii=False)}]}
+        out = self.fetch("POST", "https://api.openai.com/v1/chat/completions",
+                         {"Authorization": "Bearer " + self.oa, "Content-Type": "application/json"}, json.dumps(body).encode(), timeout=120)
+        got = {x["n"]: x for x in json.loads(json.loads(out)["choices"][0]["message"]["content"]).get("items", [])}
+        result = []
+        for i, c in enumerate(claims):
+            t = got.get(i, {})
+            result.append({**c, "claim_sw": (t.get("claim") or "").strip()[:300] or None,
+                           "evidence_sw": (t.get("evidence") or "").strip()[:1000] or None})
+        return result
+
     def draft(self, eid):
         ep = self.episode(eid)
         claims = ep["claims"]
@@ -208,6 +227,7 @@ class Studio:
             title, script = self.write(lang, claims, debate)
             values[f"title_{lang}"], values[f"script_{lang}"] = title, script
             print(f"Drafted {lang}: {words(script)} words, {len(claims)} claims")
+        values["claims"] = self.cards_sw(claims)
         self.save(eid, values)
 
     # ---------- voicing ----------

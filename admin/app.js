@@ -128,6 +128,12 @@ function epCard(e) {
       <label for="s-en-${esc(e.id)}">English</label><textarea id="s-en-${esc(e.id)}" name="script_en" rows="16">${esc(e.script_en || "")}</textarea>
       <label for="s-sw-${esc(e.id)}">Kiswahili</label><textarea id="s-sw-${esc(e.id)}" name="script_sw" rows="16">${esc(e.script_sw || "")}</textarea>
       <div class="acts edit"><button class="go">Save scripts</button></div></form></details>` : "";
+  const cards = (e.claims || []).length && e.status !== "drafting" ? `<details><summary>Claim cards in KuraMaisha (English and Kiswahili)</summary><form data-epc="${esc(e.id)}">
+      <p class="muted">What people see under the episode. The Kiswahili is translated when the episode is drafted; correct it here.</p>
+      ${e.claims.map((c, i) => `<div class="card" style="background:var(--bg)"><b>Claim ${i + 1}</b> · ${esc(c.verdict)}<p style="margin:6px 0">${esc(c.claim)}</p><p class="muted">${esc(c.evidence || "")}</p>
+        <label for="c-sw-${i}-${esc(e.id)}">Claim in Kiswahili</label><textarea id="c-sw-${i}-${esc(e.id)}" name="claim_sw_${i}" rows="2" maxlength="300">${esc(c.claim_sw || "")}</textarea>
+        <label for="e-sw-${i}-${esc(e.id)}">Evidence in Kiswahili</label><textarea id="e-sw-${i}-${esc(e.id)}" name="evidence_sw_${i}" rows="3" maxlength="1000">${esc(c.evidence_sw || "")}</textarea></div>`).join("")}
+      <div class="acts edit"><button class="go">Save card text</button></div></form></details>` : "";
   const audio = e.audio_en ? `<h2 style="margin:16px 0 4px">Listen</h2><div class="acts">${listen(e.audio_en, `English episode · ${mins(e.duration_en)}`)}${e.audio_sw ? listen(e.audio_sw, `Kiswahili episode · ${mins(e.duration_sw)}`) : ""}</div>
       <p class="muted" style="margin:10px 0 4px">Clips for WhatsApp and social media</p><div class="acts">${(e.clips || []).map(c => listen(c.path, `Claim ${c.n} · ${c.lang === "sw" ? "SW" : "EN"} · ${Math.round(c.seconds)}s`)).join("")}</div>` : "";
   const acts = { ready: `<button class="go" data-epa="approve">Approve script</button><button data-epa="redraft">Redraft</button>`,
@@ -136,7 +142,7 @@ function epCard(e) {
     published: `<button data-epa="unpublish">Unpublish</button>`, failed: `<button class="go" data-epa="redraft">Try drafting again</button>` }[e.status] || "";
   return `<article class="card" data-ep="${esc(e.id)}"><div class="meta"><b>Episode ${e.number}</b><span class="${e.status === "failed" ? "bad" : e.status === "published" ? "ok" : ""}">${esc(EP_ST[e.status] || e.status)}</span><span>${(e.claims || []).length} claim${(e.claims || []).length === 1 ? "" : "s"}</span><span>${when(e.created_at)}</span>${e.approved_by ? `<span>Approved by ${esc(e.approved_by)}</span>` : ""}</div>
     <p class="sum">${esc(e.title_en || (busyNow ? "Working on it. This page updates by itself." : "Untitled"))}${e.title_sw ? `<br><span class="muted">${esc(e.title_sw)}</span>` : ""}</p>
-    ${e.error ? `<p class="err">${esc(e.error)}</p>` : ""}${scripts}${audio}<div class="acts" style="margin-top:12px">${acts}</div></article>`;
+    ${e.error ? `<p class="err">${esc(e.error)}</p>` : ""}${scripts}${cards}${audio}<div class="acts" style="margin-top:12px">${acts}</div></article>`;
 }
 function drawEpisodes() {
   const ready = chz.rows.filter(r => r.status === "shortlisted" && r.verdict).length;
@@ -403,6 +409,10 @@ main.addEventListener("submit", e => {
     if (v.evidence_url && !/^https:\/\//.test(v.evidence_url)) { toast("The link must start with https://"); return; }
     busy(b, async () => { const out = await api("/rest/v1/chanzo_submissions?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { on_air: v.on_air.trim(), verdict: v.verdict, evidence: v.evidence.trim(), evidence_url: v.evidence_url || null }, prefer: "return=representation" });
       if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(r, out[0]); const y = scrollY; drawChanzo(); scrollTo(0, y); toast("Verdict saved"); }); return; }
+  if (e.target.dataset.epc) { const f = e.target, id = f.dataset.epc, ep = chz.eps.find(x => x.id === id), v = Object.fromEntries(new FormData(f));
+    const claims = ep.claims.map((c, i) => ({ ...c, claim_sw: (v["claim_sw_" + i] || "").trim() || null, evidence_sw: (v["evidence_sw_" + i] || "").trim() || null }));
+    busy(b, async () => { const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { claims }, prefer: "return=representation" });
+      if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(ep, out[0]); const y = scrollY; drawChanzo(); scrollTo(0, y); toast("Card text saved"); }); return; }
   if (e.target.dataset.epf) { const f = e.target, id = f.dataset.epf, v = Object.fromEntries(new FormData(f));
     for (const [k, name] of [["script_en", "English"], ["script_sw", "Kiswahili"]]) {
       const bad = v[k].split("\n").findIndex(l => l.trim() && !/^\s*(##\s|title:|chanzo\s*:|factcheka\s*:|\[buzzer\]\s*$)/i.test(l));
