@@ -26,6 +26,16 @@ def http(method, url, headers=None, data=None, timeout=300):
         return r.read()
 
 
+def reason(e):
+    """ElevenLabs' own explanation (e.g. a missing permission on the API key). Never contains the key."""
+    try:
+        d = json.loads(e.read() or b"{}").get("detail")
+        msg = d.get("message") or d.get("status") if isinstance(d, dict) else d
+        return str(msg or "")[:200]
+    except Exception:
+        return ""
+
+
 class Kit:
     def __init__(self, sb_url, sb_key, eleven_key, fetch=http):
         self.sb, self.key, self.xi, self.fetch = sb_url.rstrip("/"), sb_key, eleven_key, fetch
@@ -60,7 +70,7 @@ class Kit:
                 try:
                     audio = self.make(s)
                 except urllib.error.HTTPError as e:
-                    failed.append(f"{name} ({e.code})")
+                    failed.append(f"{name} ({e.code}{': ' + reason(e) if reason(e) else ''})")
                     break
                 path = f"_kit/{name}-{take}.mp3"
                 self.fetch("POST", f"{self.sb}/storage/v1/object/chanzo-episodes/{path}",
@@ -80,7 +90,8 @@ def main(argv):
     made, failed = Kit(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"], os.environ["ELEVENLABS_API_KEY"]).run(names)
     print(f"Takes made: {made}")
     if failed:
-        sys.exit("ElevenLabs refused: " + ", ".join(failed) + ". Music needs a paid ElevenLabs plan and enough credits.")
+        sys.exit("ElevenLabs refused: " + "; ".join(failed) + ". A 401 usually means the API key lacks that permission "
+                 "(ElevenLabs → Developers → API keys → edit the key → turn on Music / Sound Effects). Music also needs a paid plan.")
 
 
 if __name__ == "__main__":
