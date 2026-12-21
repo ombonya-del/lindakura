@@ -102,15 +102,14 @@ point, not a verdict.
 
 ## AI drafts in the admin app
 
-On a shortlisted note, **Draft with AI** (Edge Function `chanzo-draft`, OpenAI `gpt-4o`) lists every issue the note
-raises and drafts one claim per checkable issue: the line read on air, a draft of the evidence with `[CHECK: …]` where
-something must be confirmed, and where to confirm it. The AI suggests a verdict but never sets one.
+Works like UkweliSRHR's Uliza desk. On any note that is ready to read:
 
-- Edit any text, add or remove claims, and choose each verdict yourself. A claim can't get a verdict while a
-  `[CHECK: …]` note is left in its evidence.
-- If the draft misses something, tick the missed issues, add a note, and press **Redraft to cover the ticked issues**.
-- An optional cleaned-up transcript fixes transcription mistakes for the AI and the desk; the original is kept.
-- Every claim with a verdict goes into the next episode. Claims left as "Not decided yet" are skipped.
+- Correct the transcript if needed (the AI reads your corrected version; the original is kept).
+- **✨ AI draft** fills the fact-check box (Edge Function `chanzo-draft`, OpenAI `gpt-4o`). It covers every part of
+  the note, each in its own paragraph, and marks anything to confirm as `[CHECK: …]`. It never gives a verdict.
+- Edit the text until you are satisfied. **⚠ Not complete?** lists the parts of the note: tick what the draft missed,
+  add a note, and **Redraft** rewrites it to cover everything. **↩ Restore my own draft** brings back your own words.
+- Work in progress stays on your device until you save. Choose the verdict, add the evidence link, and
+  **Save and shortlist**. A verdict can't be saved while a `[CHECK: …]` is left in the text.
 
-Setup: run `supabase/migrations/20261221210000_chanzo_drafts.sql`, then
-`supabase functions deploy chanzo-draft --project-ref ctwekfmjkxatixpfbour` (uses the existing `OPENAI_API_KEY`).
+Deploy: `supabase functions deploy chanzo-draft --project-ref ctwekfmjkxatixpfbour` (uses the existing `OPENAI_API_KEY`).
