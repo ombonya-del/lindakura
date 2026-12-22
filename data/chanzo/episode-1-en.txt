@@ -52,7 +52,7 @@ CHANZO: Many explanations. The data will tell us more. Until then, the best answ
 CHANZO: FactCheka, give the people the plan.
 FACTCHEKA: One. If you applied for an ID, go and collect it. Ask at your chief's office or your registration office.
 FACTCHEKA: Two. If you don't have an ID, apply now. First-time IDs are free.
-FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February, IEBC registers voters in every ward. Take your ID or passport. It takes a few minutes.
+FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February, IEBC registration teams move from ward to ward. Find out when they will be in yours, and don't miss it. Take your ID or passport. It takes a few minutes.
 FACTCHEKA: Four. If you face a delay, note where, when, and what you were told, and send it to us. We will check it, wherever it happens.
 CHANZO: And bring a friend. Registration is a group project!
 ## OUTRO

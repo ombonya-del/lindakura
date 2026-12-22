@@ -63,7 +63,7 @@ CHANZO: Many explanations. The data will tell us more. Until then, the best answ
 CHANZO: FactCheka, give the people the plan.
 FACTCHEKA: One. If you applied for an ID, go and collect it. Ask at your chief's office or your registration office.
 FACTCHEKA: Two. If you don't have an ID, apply now. First-time IDs are free.
-FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February, IEBC registers voters in every ward. Take your ID or passport. It takes a few minutes.
+FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February, IEBC registration teams move from ward to ward. Find out when they will be in yours, and don't miss it. Take your ID or passport. It takes a few minutes.
 FACTCHEKA: Four. If you face a delay, note where, when, and what you were told, and send it to us. We will check it, wherever it happens.
 CHANZO: And bring a friend. Registration is a group project!
 ## OUTRO
@@ -126,7 +126,7 @@ CHANZO: Maelezo mengi. Takwimu zitatueleza zaidi. Hadi hapo, jibu bora kwa pengo
 CHANZO: FactCheka, wape watu mpango.
 FACTCHEKA: Moja. Kama uliomba kitambulisho, nenda ukakichukue. Uliza katika ofisi ya chifu au ofisi ya usajili.
 FACTCHEKA: Mbili. Kama huna kitambulisho, omba sasa. Kitambulisho cha kwanza ni bure.
-FACTCHEKA: Tatu. Kuanzia Jumatatu, tarehe kumi na moja Januari, hadi tarehe tisa Februari, IEBC inasajili wapiga kura katika kila wadi. Beba kitambulisho chako au pasipoti. Inachukua dakika chache.
+FACTCHEKA: Tatu. Kuanzia Jumatatu, tarehe kumi na moja Januari, hadi tarehe tisa Februari, timu za usajili za IEBC zitazunguka kutoka wadi moja hadi nyingine. Jua lini watafika katika wadi yako, na usikose. Beba kitambulisho chako au pasipoti. Inachukua dakika chache.
 FACTCHEKA: Nne. Ukikumbana na ucheleweshaji, andika wapi, lini, na uliambiwa nini, kisha ututumie. Tutalikagua, popote litakapotokea.
 CHANZO: Na mlete rafiki. Usajili ni kazi ya kikundi!
 ## OUTRO
@@ -148,7 +148,7 @@ CHANZO: Sasa ile kubwa. Upinzani unasema serikali inachelewesha ID za vijana Mli
 FACTCHEKA: Hii haijathibitishwa. Data ya umma haionyeshi ni ukweli, na pia haionyeshi ni uongo.
 FACTCHEKA: Serikali inasema hakuna delays. Data rasmi ya KNBS mpaka 2024: kwa hizo kaunti, vijana waliomba ID kama tu wale wa kaunti za nyumbani za Rais Rift Valley, ID zilitengenezwa kwa rate moja, na zaidi zilichukuliwa. Lakini hiyo data inaishia 2024, na malalamiko ni ya mwaka huu.
 FACTCHEKA: Lakini kwa ku-register kama wapiga kura, Rift Valley iko mbele. Ingawa Nyanza nayo iko juu hivyo hivyo, na Nyeri, Kirinyaga, Murang'a na Kisii ziko karibu. So pengo halifuati siasa straight.
-FACTCHEKA: Kitu itamaliza hii story ni ID huchukua muda gani kila kaunti. Hiyo data haiko public. The·lu·thi inaiitisha, na tutakuletea jibu. Wewe, collect ID yako, na u-register kuanzia tarehe kumi na moja January.$ep$
+FACTCHEKA: Kitu itamaliza hii story ni ID huchukua muda gani kila kaunti. Hiyo data haiko public. The·lu·thi inaiitisha, na tutakuletea jibu. Wewe, collect ID yako, na u-register: kuanzia tarehe kumi na moja January, ma-team za IEBC watakuwa wakizunguka ma-ward. Jua siku watafika kwa yako.$ep$
 where not exists (select 1 from chanzo_episodes where number = 1);
 -- Already loaded from an earlier version and not yet voiced? Bring it up to date (KNBS county figures).
 update chanzo_episodes set claims = $j$[{"id": null, "claim": "Young people don't care about voting: they protest online and in the streets, but won't register.", "verdict": "MISLEADING", "evidence": "In TIFA's June 2026 survey, half of unregistered 18 to 24-year-olds said their main reason was having no ID or other documents; fewer than one in five said they had no interest. If you have no ID yet, start there.", "evidence_url": "https://www.tifaresearch.com/kenyas-road-to-2027-general-election-political-parties-presidential-contest-and-coalition-dynamics/", "claim_sw": "Vijana hawajali kupiga kura: wanaandamana mitandaoni na barabarani, lakini hawajisajili.", "evidence_sw": "Katika utafiti wa TIFA wa Juni 2026, nusu ya vijana wa miaka 18 hadi 24 wasiosajiliwa walisema sababu kuu ni kukosa kitambulisho au hati nyingine; chini ya mmoja kati ya watano walisema hawana hamu. Kama huna kitambulisho bado, anzia hapo."}, {"id": null, "claim": "The government is delaying IDs for young people in Mt Kenya, Western, Kisii, Ukambani and Nairobi, while parts of the Rift Valley get them in days.", "verdict": "UNVERIFIED", "evidence": "The government says there are no delays. Official KNBS figures for 2021 to 2024 show no shortfall in the named counties: young people applied at least as often as in the President's Rift Valley home counties, applications became cards at the same rate, and more were collected. The complaints concern 2026; county figures and waiting times for 2025 and 2026 are not public, and the·lu·thi is requesting them.", "evidence_url": "https://theluthi.org/#theluthi/pipeline", "claim_sw": "Serikali inachelewesha vitambulisho vya vijana Mlima Kenya, Magharibi, Kisii, Ukambani na Nairobi, huku sehemu za Bonde la Ufa zikivipata kwa siku chache.", "evidence_sw": "Serikali inasema hakuna ucheleweshaji. Takwimu rasmi za KNBS za 2021 hadi 2024 hazionyeshi upungufu katika kaunti zilizotajwa: vijana waliomba angalau mara nyingi kama katika kaunti za nyumbani za Rais katika Bonde la Ufa, maombi yaligeuzwa kuwa kadi kwa kiwango sawa, na nyingi zaidi zilichukuliwa. Malalamiko yanahusu 2026; takwimu za kaunti na muda wa kusubiri wa 2025 na 2026 si za umma, na the·lu·thi inaziomba."}]$j$::jsonb,
@@ -206,7 +206,7 @@ CHANZO: Many explanations. The data will tell us more. Until then, the best answ
 CHANZO: FactCheka, give the people the plan.
 FACTCHEKA: One. If you applied for an ID, go and collect it. Ask at your chief's office or your registration office.
 FACTCHEKA: Two. If you don't have an ID, apply now. First-time IDs are free.
-FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February, IEBC registers voters in every ward. Take your ID or passport. It takes a few minutes.
+FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February, IEBC registration teams move from ward to ward. Find out when they will be in yours, and don't miss it. Take your ID or passport. It takes a few minutes.
 FACTCHEKA: Four. If you face a delay, note where, when, and what you were told, and send it to us. We will check it, wherever it happens.
 CHANZO: And bring a friend. Registration is a group project!
 ## OUTRO
@@ -268,7 +268,7 @@ CHANZO: Maelezo mengi. Takwimu zitatueleza zaidi. Hadi hapo, jibu bora kwa pengo
 CHANZO: FactCheka, wape watu mpango.
 FACTCHEKA: Moja. Kama uliomba kitambulisho, nenda ukakichukue. Uliza katika ofisi ya chifu au ofisi ya usajili.
 FACTCHEKA: Mbili. Kama huna kitambulisho, omba sasa. Kitambulisho cha kwanza ni bure.
-FACTCHEKA: Tatu. Kuanzia Jumatatu, tarehe kumi na moja Januari, hadi tarehe tisa Februari, IEBC inasajili wapiga kura katika kila wadi. Beba kitambulisho chako au pasipoti. Inachukua dakika chache.
+FACTCHEKA: Tatu. Kuanzia Jumatatu, tarehe kumi na moja Januari, hadi tarehe tisa Februari, timu za usajili za IEBC zitazunguka kutoka wadi moja hadi nyingine. Jua lini watafika katika wadi yako, na usikose. Beba kitambulisho chako au pasipoti. Inachukua dakika chache.
 FACTCHEKA: Nne. Ukikumbana na ucheleweshaji, andika wapi, lini, na uliambiwa nini, kisha ututumie. Tutalikagua, popote litakapotokea.
 CHANZO: Na mlete rafiki. Usajili ni kazi ya kikundi!
 ## OUTRO
@@ -289,7 +289,7 @@ CHANZO: Sasa ile kubwa. Upinzani unasema serikali inachelewesha ID za vijana Mli
 FACTCHEKA: Hii haijathibitishwa. Data ya umma haionyeshi ni ukweli, na pia haionyeshi ni uongo.
 FACTCHEKA: Serikali inasema hakuna delays. Data rasmi ya KNBS mpaka 2024: kwa hizo kaunti, vijana waliomba ID kama tu wale wa kaunti za nyumbani za Rais Rift Valley, ID zilitengenezwa kwa rate moja, na zaidi zilichukuliwa. Lakini hiyo data inaishia 2024, na malalamiko ni ya mwaka huu.
 FACTCHEKA: Lakini kwa ku-register kama wapiga kura, Rift Valley iko mbele. Ingawa Nyanza nayo iko juu hivyo hivyo, na Nyeri, Kirinyaga, Murang'a na Kisii ziko karibu. So pengo halifuati siasa straight.
-FACTCHEKA: Kitu itamaliza hii story ni ID huchukua muda gani kila kaunti. Hiyo data haiko public. The·lu·thi inaiitisha, na tutakuletea jibu. Wewe, collect ID yako, na u-register kuanzia tarehe kumi na moja January.$ep$
+FACTCHEKA: Kitu itamaliza hii story ni ID huchukua muda gani kila kaunti. Hiyo data haiko public. The·lu·thi inaiitisha, na tutakuletea jibu. Wewe, collect ID yako, na u-register: kuanzia tarehe kumi na moja January, ma-team za IEBC watakuwa wakizunguka ma-ward. Jua siku watafika kwa yako.$ep$
 where number = 1 and status = 'ready' and script_en is distinct from $ep$TITLE: Why are young people not registering?
 ## INTRO
 CHANZO: Sasa wasee! Welcome to Chanzo?, Episode One. And today, we are breaking our own rules.
@@ -344,7 +344,7 @@ CHANZO: Many explanations. The data will tell us more. Until then, the best answ
 CHANZO: FactCheka, give the people the plan.
 FACTCHEKA: One. If you applied for an ID, go and collect it. Ask at your chief's office or your registration office.
 FACTCHEKA: Two. If you don't have an ID, apply now. First-time IDs are free.
-FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February, IEBC registers voters in every ward. Take your ID or passport. It takes a few minutes.
+FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February, IEBC registration teams move from ward to ward. Find out when they will be in yours, and don't miss it. Take your ID or passport. It takes a few minutes.
 FACTCHEKA: Four. If you face a delay, note where, when, and what you were told, and send it to us. We will check it, wherever it happens.
 CHANZO: And bring a friend. Registration is a group project!
 ## OUTRO

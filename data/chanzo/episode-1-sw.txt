@@ -52,7 +52,7 @@ CHANZO: Maelezo mengi. Takwimu zitatueleza zaidi. Hadi hapo, jibu bora kwa pengo
 CHANZO: FactCheka, wape watu mpango.
 FACTCHEKA: Moja. Kama uliomba kitambulisho, nenda ukakichukue. Uliza katika ofisi ya chifu au ofisi ya usajili.
 FACTCHEKA: Mbili. Kama huna kitambulisho, omba sasa. Kitambulisho cha kwanza ni bure.
-FACTCHEKA: Tatu. Kuanzia Jumatatu, tarehe kumi na moja Januari, hadi tarehe tisa Februari, IEBC inasajili wapiga kura katika kila wadi. Beba kitambulisho chako au pasipoti. Inachukua dakika chache.
+FACTCHEKA: Tatu. Kuanzia Jumatatu, tarehe kumi na moja Januari, hadi tarehe tisa Februari, timu za usajili za IEBC zitazunguka kutoka wadi moja hadi nyingine. Jua lini watafika katika wadi yako, na usikose. Beba kitambulisho chako au pasipoti. Inachukua dakika chache.
 FACTCHEKA: Nne. Ukikumbana na ucheleweshaji, andika wapi, lini, na uliambiwa nini, kisha ututumie. Tutalikagua, popote litakapotokea.
 CHANZO: Na mlete rafiki. Usajili ni kazi ya kikundi!
 ## OUTRO

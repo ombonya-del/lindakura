@@ -51,6 +51,9 @@ follow the regions the claim names (`NAMED`, `RIFT_CORE`, `NYANZA`):
 
 ## Sources
 
+- IEBC register by county and age, 8 December 2026 (iebc.or.ke), also published in ELOG's Voter Registration
+  Observatory (elog.or.ke/iebc-2026-ecvr-data), the usual source of youth-share graphics. Linked from the panel.
+
 - KNBS 2025 Statistical Abstract, Table 17.13 (National Registration Bureau): IDs by county, 2020–2024.
 - KNBS Facts and Figures 2026, Table 55: national applications, produced and collected, 2021–2025 (2025 provisional).
 - IEBC register, December 2026, and 2022 register by constituency; KNBS 2019 Census (rKenyaCensus).
@@ -67,3 +70,10 @@ follow the regions the claim names (`NAMED`, `RIFT_CORE`, `NYANZA`):
 - The Access to Information request to the State Department for Immigration and Citizen Services: monthly figures by
   age, sex and county. Once sent, change "is requesting" to "has requested" in index.html; once answered, add the data.
 - The Chanzo desk carries a suggested debate segment on these findings (migration 20261222140000).
+
+## Fact-check: the youth-share graphic
+
+A graphic shared on X on 22 December 2026 ("Kenya's youth voter registration by county") credits IEBC, KNBS and ELOG.
+Rated MISLEADING (supabase/seed/fact_check_youth_share_graphic.sql): most youth shares match IEBC's register, but some
+figures don't (Garissa, the five lowest, the 2026 drive figures), and youth share is not registration coverage.
+The account is not named in the fact-check.
