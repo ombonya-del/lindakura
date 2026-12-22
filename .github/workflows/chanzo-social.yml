@@ -1,0 +1,42 @@
+name: Chanzo social pack
+
+# Runs when an episode is published (database trigger chanzo_social_release) or by hand. Packs the clip videos and
+# post texts into the public GitHub release chanzo-episode-<number>; the scheduled posting run reads it from there.
+# Published episodes only: nothing here goes public before KuraMaisha does. This log prints counts only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Episode id"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chanzo-social-${{ github.event.inputs.id }}
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Pack
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 -u scripts/chanzo_social.py release "${{ github.event.inputs.id }}" dist
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          N=$(python3 -c "import json;print(json.load(open('dist/social.json'))['number'])")
+          TAG="chanzo-episode-$N"
+          gh release delete "$TAG" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "$TAG" dist/* --title "Chanzo? Episode $N: social pack" \
+            --notes "Clip videos and post texts for Chanzo? Episode $N. See posts.md. AI voices; every verdict checked by the·lu·thi editors."
+          echo "Released $TAG with $(ls dist | wc -l) files"

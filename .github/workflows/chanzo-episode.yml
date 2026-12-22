@@ -28,6 +28,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: Make sure ffmpeg is there
         run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Pillow for the clip videos
+        run: python3 -m pip install -q --user pillow || true
       - name: ${{ github.event.inputs.action }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

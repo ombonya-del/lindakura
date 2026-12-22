@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Chanzo? clip videos and social post texts.
+
+Each claim clip becomes a 1080x1920 (9:16) MP4 for TikTok, Instagram Reels, YouTube Shorts and X: the claim card while
+Chanzo reads it, the verdict card from the buzzer, an end card pointing to KuraMaisha, and a live waveform throughout.
+Files stay under 3.8 MB so they can be uploaded through the browser. post_texts() writes the caption for each platform,
+always with the AI-voices disclosure. Used by scripts/chanzo_episode.py (voicing) and scripts/chanzo_social.py
+(release pack).
+"""
+import shutil
+import subprocess
+import textwrap
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+FONTS = ROOT / "assets" / "fonts"
+ICON = ROOT / "icons" / "icon-512.png"
+W, H = 1080, 1920
+INK, CREAM, RED, GREEN, AMBER, STEEL = "#0F2A1E", "#F4EFE6", "#C8102E", "#00663C", "#E8A317", "#5B6F7A"
+VERDICT = {
+    "FALSE": {"en": "FALSE", "sw": "SI KWELI", "sheng": "SI UKWELI", "colour": RED},
+    "MISLEADING": {"en": "MISLEADING", "sw": "INAPOTOSHA", "sheng": "INAPOTOSHA", "colour": AMBER},
+    "TRUE": {"en": "TRUE", "sw": "KWELI", "sheng": "NI UKWELI", "colour": GREEN},
+    "UNVERIFIED": {"en": "NOT YET VERIFIED", "sw": "HAIJATHIBITISHWA", "sheng": "HAIJATHIBITISHWA", "colour": STEEL},
+}
+TXT = {
+    "en": {"claim": "THE CLAIM", "ask": "Chanzo? Who says so?", "evidence": "THE EVIDENCE", "end1": "Heard a claim?",
+           "end2": "Send it to us in the Chanzo? tab of KuraMaisha", "ai": "AI voices · every verdict checked by the·lu·thi editors"},
+    "sw": {"claim": "DAI", "ask": "Chanzo? Nani anasema?", "evidence": "USHAHIDI", "end1": "Umesikia dai?",
+           "end2": "Tutumie kwenye kichupo cha Chanzo? ndani ya KuraMaisha", "ai": "Sauti za AI · kila uamuzi umehakikiwa na wahariri wa the·lu·thi"},
+}
+TXT["sheng"] = {**TXT["sw"], "claim": "STORI", "ask": "Chanzo? Nani amesema?", "evidence": "UKWELI NI HUU",
+                "end1": "Umeskia stori?", "end2": "Itume kwa Chanzo? tab ndani ya KuraMaisha"}
+SITE = "theluthi.org"
+MAX_BYTES = 3_800_000
+
+
+def font(size, serif=False, bold=False):
+    f = ImageFont.truetype(str(FONTS / ("DMSerifDisplay-Regular.ttf" if serif else "DMSans-Variable.ttf")), size)
+    if not serif:
+        try:
+            f.set_variation_by_axes([14, 800 if bold else 450])   # opsz, wght
+        except Exception:
+            pass
+    return f
+
+
+def wrap(draw, text, fnt, width):
+    """Lines of text that fit width pixels."""
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if draw.textlength(t, font=fnt) <= width or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def fit(draw, text, width, max_lines, start, smallest, serif=False):
+    """The largest font size (down to smallest) at which text fits in max_lines; the text is cut if it never does."""
+    size = start
+    while True:
+        f = font(size, serif=serif)
+        lines = wrap(draw, text, f, width)
+        if len(lines) <= max_lines or size <= smallest:
+            if len(lines) > max_lines:
+                lines = lines[:max_lines]
+                lines[-1] = lines[-1].rstrip(".,;: ") + "…"
+            return f, lines
+        size -= 4
+
+
+def base(label):
+    im = Image.new("RGB", (W, H), INK)
+    d = ImageDraw.Draw(im)
+    try:
+        icon = Image.open(ICON).convert("RGBA").resize((120, 120))
+        im.paste(icon, (80, 96), icon)
+    except Exception:
+        pass
+    d.text((228, 104), "Chanzo?", font=font(64, serif=True), fill=CREAM)
+    d.text((230, 178), label, font=font(30), fill="#9FB5A8")
+    d.rectangle([80, 1440, W - 80, 1442], fill="#2B4A3B")    # the waveform sits below this line
+    return im, d
+
+
+def card_claim(path, claim, lang, label):
+    im, d = base(label)
+    t = TXT[lang]
+    d.text((80, 360), t["claim"], font=font(34, bold=True), fill=RED)
+    f, lines = fit(d, f"“{claim}”", W - 160, 9, 78, 46, serif=True)
+    y = 430
+    for ln in lines:
+        d.text((80, y), ln, font=f, fill=CREAM)
+        y += int(f.size * 1.22)
+    d.text((80, min(y + 50, 1330)), t["ask"], font=font(44, bold=True), fill=AMBER)
+    im.save(path)
+
+
+def card_verdict(path, verdict, evidence, lang, label):
+    im, d = base(label)
+    t, v = TXT[lang], VERDICT.get(verdict, VERDICT["UNVERIFIED"])
+    word = v.get(lang) or v["en"]
+    f = font(110 if len(word) <= 10 else 84, bold=True)
+    tw = d.textlength(word, font=f)
+    d.rounded_rectangle([80, 330, 80 + tw + 80, 330 + f.size + 70], radius=28, fill=v["colour"])
+    d.text((120, 362), word, font=f, fill=CREAM)
+    y = 330 + f.size + 140
+    d.text((80, y), t["evidence"], font=font(34, bold=True), fill="#9FB5A8")
+    fe, lines = fit(d, evidence, W - 160, 12, 50, 34)
+    y += 64
+    for ln in lines:
+        d.text((80, y), ln, font=fe, fill=CREAM)
+        y += int(fe.size * 1.35)
+    im.save(path)
+
+
+def card_end(path, lang, label):
+    im, d = base(label)
+    t = TXT[lang]
+    d.text((80, 560), t["end1"], font=font(84, serif=True), fill=CREAM)
+    fe, lines = fit(d, t["end2"], W - 160, 3, 54, 40)
+    y = 700
+    for ln in lines:
+        d.text((80, y), ln, font=fe, fill=CREAM)
+        y += int(fe.size * 1.3)
+    d.text((80, y + 40), SITE, font=font(72, bold=True), fill=AMBER)
+    fa, al = fit(d, t["ai"], W - 160, 2, 32, 26)
+    y = 1240
+    for ln in al:
+        d.text((80, y), ln, font=fa, fill="#9FB5A8")
+        y += 44
+    im.save(path)
+
+
+def ffprobe_seconds(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    return float(out)
+
+
+def render_clip(audio, out, claim, verdict, evidence, lang, reveal, label, work):
+    """audio: the clip's MP3. reveal: seconds into the audio where the buzzer sounds (the verdict card appears)."""
+    work = Path(work)
+    total = ffprobe_seconds(audio)
+    reveal = max(1.0, min(reveal, total - 1.0))
+    end = 3.0
+    a, b, c = work / "card-claim.png", work / "card-verdict.png", work / "card-end.png"
+    card_claim(a, claim, lang, label)
+    card_verdict(b, verdict, evidence, lang, label)
+    card_end(c, lang, label)
+    for crf in (30, 34, 38):
+        cmd = ["ffmpeg", "-y", "-loglevel", "error",
+               "-loop", "1", "-framerate", "24", "-t", f"{reveal:.3f}", "-i", str(a),
+               "-loop", "1", "-framerate", "24", "-t", f"{total - reveal:.3f}", "-i", str(b),
+               "-loop", "1", "-framerate", "24", "-t", f"{end:.3f}", "-i", str(c),
+               "-i", str(audio),
+               "-filter_complex",
+               "[0][1][2]concat=n=3:v=1:a=0,format=yuv420p[bg];"
+               "[3]aformat=channel_layouts=mono,showwaves=s=920x300:mode=cline:rate=24:colors=0xF4EFE6,format=rgba,"
+               "colorkey=0x000000:0.1:0.0[w];"
+               f"[bg][w]overlay=80:1470:enable='lt(t,{total:.3f})'[v];"
+               f"[3]apad=pad_dur={end}[a]",
+               "-map", "[v]", "-map", "[a]", "-t", f"{total + end:.3f}",
+               "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", str(crf), "-pix_fmt", "yuv420p",
+               "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", str(out)]
+        subprocess.run(cmd, check=True)
+        if Path(out).stat().st_size <= MAX_BYTES:
+            break
+    return Path(out)
+
+
+HASHTAGS = {"en": "#Chanzo #KenyaElections2027 #FactCheck #KuraMaisha", "sw": "#Chanzo #Uchaguzi2027 #UkweliKwanza #KuraMaisha",
+            "sheng": "#Chanzo #Uchaguzi2027 #FactCheck #KuraMaisha"}
+AI_NOTE = {"en": "Chanzo? uses AI voices. Every verdict is checked and approved by the·lu·thi editors.",
+           "sw": "Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wa the·lu·thi.",
+           "sheng": "Chanzo? inatumia sauti za AI. Kila uamuzi umecheckiwa na ma-editor wa the·lu·thi."}
+ASK = {"en": "Heard a claim? Send it in the Chanzo? tab of KuraMaisha:", "sw": "Umesikia dai? Litume kwenye kichupo cha Chanzo? ndani ya KuraMaisha:",
+       "sheng": "Umeskia stori? Itume kwa Chanzo? tab ndani ya KuraMaisha:"}
+LANG_NAME = {"en": "English", "sw": "Kiswahili", "sheng": "Sheng"}
+
+
+def short(text, n):
+    text = " ".join(text.split())
+    return text if len(text) <= n else text[: n - 1].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+
+
+def post_texts(claim, verdict, evidence, evidence_url, lang, episode_no, sources=""):
+    """Captions for one clip, per platform. Every caption carries the AI note; the evidence link where it fits."""
+    v = VERDICT.get(verdict, VERDICT["UNVERIFIED"])
+    word = v.get(lang) or v["en"]
+    lk = "sw" if lang == "sheng" else lang
+    site = f"https://{SITE}"
+    ev = f"\n\nEvidence: {evidence_url}" if evidence_url and lk == "en" else (f"\n\nUshahidi: {evidence_url}" if evidence_url else "")
+    src = f"\n\n{sources}" if sources else ""
+    body = f"{word}: “{short(claim, 160)}”\n\n{short(evidence, 600)}{ev}\n\n{ASK[lang]} {site}{src}\n\n{AI_NOTE[lang]}"
+    tag = HASHTAGS[lang]
+    title = short(f"{word}: {claim}", 82) + " | Chanzo?"
+    return {
+        "youtube": {"title": title, "description": f"{body}\n\nChanzo? Episode {episode_no} · {LANG_NAME[lang]}\n{tag} #Shorts",
+                    "settings": "Shorts · Altered or synthetic content: Yes (AI voices) · Not made for kids · Category: News & Politics"},
+        "tiktok": {"caption": short(f"{word}: “{short(claim, 120)}” {ASK[lang]} {site} {AI_NOTE[lang]} {tag}", 2000),
+                   "settings": "Turn on: AI-generated content label"},
+        "instagram": {"caption": short(f"{word}: “{short(claim, 160)}”\n\n{short(evidence, 500)}\n\n{ASK[lang]} link in bio ({SITE})\n\n{AI_NOTE[lang]}\n\n{tag}", 2100),
+                      "settings": "Reel · Turn on: AI label (Advanced settings → AI info)"},
+        "x": {"text": short(f"{word}: “{short(claim, 110)}” {site} {AI_NOTE[lang].split('.')[0]}. #Chanzo", 270),
+              "settings": "Attach the video"},
+    }
+
+
+def have_ffmpeg():
+    return bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
+
+
+if __name__ == "__main__":   # quick local preview: python3 scripts/chanzo_video.py /tmp/out
+    import sys
+    out = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/chanzo-cards")
+    out.mkdir(parents=True, exist_ok=True)
+    card_claim(out / "claim.png", "Young people don't care about voting: they protest online and in the streets, but won't register.", "en", "Episode 1 · English")
+    card_verdict(out / "verdict.png", "MISLEADING", "In TIFA's June 2026 survey, half of unregistered 18 to 24-year-olds said their main reason was having no ID or other documents; fewer than one in five said they had no interest.", "en", "Episode 1 · English")
+    card_end(out / "end.png", "sw", "Kipindi 1 · Kiswahili")
+    print(textwrap.fill(str(list(out.iterdir())), 100))

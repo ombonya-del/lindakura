@@ -1,0 +1,93 @@
+"""Chanzo? social media: post texts, clip videos and the release pack."""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import chanzo_social  # noqa: E402
+import chanzo_video  # noqa: E402
+
+CLAIM = "Young people don't care about voting: they protest online and in the streets, but won't register."
+EVIDENCE = ("In TIFA's June 2026 survey, half of unregistered 18 to 24-year-olds said their main reason was having no ID "
+            "or other documents; fewer than one in five said they had no interest. " * 4)
+
+
+@pytest.mark.parametrize("lang", ["en", "sw", "sheng"])
+def test_post_texts_fit_and_disclose_ai(lang):
+    p = chanzo_video.post_texts(CLAIM, "MISLEADING", EVIDENCE, "https://www.tifaresearch.com/", lang, 1, "Source: TIFA Research")
+    assert set(p) == {"youtube", "tiktok", "instagram", "x"}
+    assert len(p["youtube"]["title"]) <= 100
+    assert len(p["youtube"]["description"]) <= 5000
+    assert len(p["tiktok"]["caption"]) <= 2200
+    assert len(p["instagram"]["caption"]) <= 2200
+    assert len(p["x"]["text"]) <= 280
+    for k in ("youtube", "tiktok", "instagram"):
+        assert p[k]["settings"], k                      # the AI-label reminder for whoever posts
+    for text in (p["youtube"]["description"], p["tiktok"]["caption"], p["instagram"]["caption"], p["x"]["text"]):
+        assert "AI" in text                             # every post says the voices are AI
+        assert "theluthi.org" in text
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
+def test_clip_video_is_vertical_and_small(tmp_path):
+    audio = tmp_path / "a.mp3"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=f=200:d=12", str(audio)], check=True)
+    out = chanzo_video.render_clip(audio, tmp_path / "v.mp4", CLAIM, "MISLEADING", EVIDENCE, "en", 5.0, "Episode 1 · English", tmp_path)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0", str(out)], capture_output=True, text=True, check=True).stdout.strip()
+    assert probe == "1080,1920"
+    assert Path(out).stat().st_size <= chanzo_video.MAX_BYTES
+
+
+class FakeSB:
+    def __init__(self, ep):
+        self.ep, self.calls = ep, []
+
+    def __call__(self, method, url, headers=None, data=None, timeout=0):
+        self.calls.append(url)
+        if "/rest/v1/chanzo_episodes" in url:
+            return json.dumps([self.ep]).encode()
+        if "/storage/v1/object/chanzo-episodes/" in url:
+            return b"\x00\x00\x00\x18ftypmp42"
+        raise AssertionError(url)
+
+
+def episode(status="published"):
+    post = chanzo_video.post_texts(CLAIM, "MISLEADING", EVIDENCE, None, "en", 1, "")
+    return {"id": "e1", "number": 1, "status": status, "kind": "episode", "title_en": "Why are young people not registering?",
+            "claims": [{"claim": CLAIM, "verdict": "MISLEADING"}],
+            "clips": [{"n": 1, "lang": "sw", "path": "e1/clip-1-sw.mp3", "video": "e1/video-1-sw.mp4", "post": post},
+                      {"n": 1, "lang": "en", "path": "e1/clip-1-en.mp3", "video": "e1/video-1-en.mp4", "post": post},
+                      {"n": 2, "lang": "en", "path": "e1/clip-2-en.mp3"}]}
+
+
+def test_pack_published_episode(tmp_path):
+    sb = FakeSB(episode())
+    pack = chanzo_social.Packer("https://x.supabase.co", "k", fetch=sb).release("e1", tmp_path)
+    assert [i["file"] for i in pack["items"]] == ["chanzo-ep1-claim1-en.mp4", "chanzo-ep1-claim1-sw.mp4"]   # no video, not packed
+    assert pack["items"][0]["verdict"] == "MISLEADING"
+    assert (tmp_path / "chanzo-ep1-claim1-en.mp4").exists()
+    saved = json.loads((tmp_path / "social.json").read_text())
+    assert saved["accounts"]["x"] == "https://x.com/Chanzo_KE"
+    md = (tmp_path / "posts.md").read_text()
+    assert "AI label" in md and "chanzo-ep1-claim1-sw.mp4" in md
+
+
+def test_unpublished_episode_is_never_packed(tmp_path):
+    with pytest.raises(SystemExit):
+        chanzo_social.Packer("https://x.supabase.co", "k", fetch=FakeSB(episode("voiced"))).release("e1", tmp_path)
+    assert not list(tmp_path.iterdir())
+
+
+def test_workflow_and_migration():
+    wf = (ROOT / ".github/workflows/chanzo-social.yml").read_text()
+    assert "contents: write" in wf and "chanzo_social.py release" in wf
+    assert "SUPABASE_SERVICE_KEY" in wf and "echo $SUPABASE" not in wf
+    mig = (ROOT / "supabase/migrations/20261222160000_chanzo_social.sql").read_text()
+    assert "'video/mp4'" in mig and "chanzo-social.yml" in mig and "is_editor()" in mig
+    assert "new.status = 'published'" in mig

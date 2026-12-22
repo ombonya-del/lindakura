@@ -38,6 +38,12 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    import chanzo_video  # noqa: E402  (clip videos; voicing goes on without them)
+except ImportError:
+    chanzo_video = None
+
 # Voices are set up exactly like the Imaarisha podcast's final builds; see supabase/functions/_shared/chanzo_voice.json
 # (shared with the chanzo-voice-sample Edge Function, so samples sound like the episode).
 VOICE_CFG = json.loads((Path(__file__).resolve().parent.parent / "supabase" / "functions" / "_shared" / "chanzo_voice.json").read_text())
@@ -520,6 +526,32 @@ class Studio:
                              capture_output=True, text=True, check=True).stdout.strip()
         return round(float(out or 0), 1)
 
+    def clip_video(self, eid, ep, audio, parts, buzzer, claim, lang, n, work):
+        """The 9:16 video and the social post texts for one clip. A failure here never stops the voicing."""
+        if chanzo_video is None or not chanzo_video.have_ffmpeg():
+            return {}
+        try:
+            idx = parts.index(buzzer) if buzzer in parts else max(1, len(parts) // 2)
+            reveal = sum(self.seconds(p) for p in parts[:idx]) + 0.35 * idx      # join() puts a 0.35 s gap between parts
+            sw = lang in ("sw", "sheng")
+            text = (claim.get("claim_sw") if sw else None) or claim.get("claim") or ""
+            evidence = (claim.get("evidence_sw") if sw else None) or claim.get("evidence") or ""
+            no = ep.get("number")
+            label = {"en": f"Episode {no} · English", "sw": f"Kipindi {no} · Kiswahili", "sheng": f"Kipindi {no} · Sheng"}[lang]
+            if ep.get("kind") == "bulletin":
+                label = {"en": "Election bulletin", "sw": "Taarifa ya uchaguzi", "sheng": "Taarifa ya uchaguzi"}[lang]
+            mp4 = work / f"video-{n}-{lang}.mp4"
+            chanzo_video.render_clip(audio, mp4, text, claim.get("verdict") or "UNVERIFIED", evidence, lang, reveal, label, work)
+            path = f"{eid}/video-{n}-{lang}.mp4"
+            self.upload(path, mp4.read_bytes(), "video/mp4")
+            names = source_names([claim], [])
+            src = ("Source: " if lang == "en" else "Chanzo: ") + ", ".join(names) if names else ""
+            return {"video": path, "post": chanzo_video.post_texts(text, claim.get("verdict"), evidence, claim.get("evidence_url"),
+                                                                    lang, no, src)}
+        except Exception as e:      # counts and error types only in this public log
+            print(f"Video {n}-{lang} failed: {type(e).__name__}", file=sys.stderr)
+            return {}
+
     def join(self, parts, out, work):
         """Join line files with short pauses, even out loudness, write one MP3."""
         lst = work / (out.stem + ".txt")
@@ -571,7 +603,9 @@ class Studio:
                     self.join(clip_open + files + [self.tag_audio(lang, work)], out, work)
                     path = f"{eid}/clip-{claim_no}-{lang}.mp3"
                     self.upload(path, out.read_bytes())
-                    clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": lang, "path": path, "seconds": self.seconds(out)})
+                    bz = verdict_sound(claim_no - 1) or work / "buzzer.mp3"
+                    clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": lang, "path": path, "seconds": self.seconds(out),
+                                  **self.clip_video(eid, ep, out, clip_open + files, bz, claim, lang, claim_no, work)})
             if "theme_outro" in kit and not bulletin:
                 whole.append(kit["theme_outro"])
             elif bulletin and "bumper" in kit:
@@ -595,7 +629,9 @@ class Studio:
                 self.join(clip_open + files + [self.tag_audio("sheng", work)], out, work)
                 path = f"{eid}/clip-{claim_no}-sheng.mp3"
                 self.upload(path, out.read_bytes())
-                clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": "sheng", "path": path, "seconds": self.seconds(out)})
+                bz = verdict_sound(claim_no - 1) or work / "buzzer.mp3"
+                clips.append({"claim_id": claim.get("id"), "n": claim_no, "lang": "sheng", "path": path, "seconds": self.seconds(out),
+                              **self.clip_video(eid, ep, out, clip_open + files, bz, claim, "sheng", claim_no, work)})
             print(f"Voiced Sheng: {claim_no} clips")
         values["clips"] = clips
         self.save(eid, values)
