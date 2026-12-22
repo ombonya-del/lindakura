@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "note": "Public figures compiled from official bodies, human-rights monitors, observer groups and news reports. Each figure links to where it was published. Figures from different monitors use different methods and are not always comparable.",
  "areas": [
   {
@@ -178,7 +178,7 @@
     "value": 28,
     "basis": "Estimated share of ID holders not on the register: about 25.0 million registered (22.1 million in 2022 plus 2.94 million new) against 34.9 million IDs issued. Removals of deceased voters are not counted, so this is approximate.",
     "src": "Estimated, 2026",
-    "short": "~25.0M on the register vs 34.9M ID holders; 520k IDs uncollected"
+    "short": "~25.0M on the register vs 34.9M ID holders; 558k IDs uncollected"
    },
    "then": [
     {
@@ -206,6 +206,18 @@
      "v": "520,000+",
      "d": "Department of Immigration, June 2026.",
      "u": "https://the-star.co.ke/news/2026-06-24-the-puzzle-of-520000-uncollected-ids"
+    },
+    {
+     "k": "Uncollected IDs, Nov 2026",
+     "v": "557,930",
+     "d": "PS Belio Kipsang to MPs; nearly 400,000 uncollected for over 10 years. Chiefs and e-Citizen SMS alerts to trace owners.",
+     "u": "https://nation.africa/kenya/news/state-turns-to-chiefs-e-citizen-to-trace-owners-of-uncollected-ids-5660290"
+    },
+    {
+     "k": "ID applications, 2025",
+     "v": "1,509,957",
+     "d": "KNBS: 1,225,299 cards produced and 1,147,395 collected (provisional). County by county, against youth registration: the ID gate on the·lu·thi pipeline.",
+     "u": "https://theluthi.org/#theluthi/pipeline"
     }
    ]
   },
