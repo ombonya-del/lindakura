@@ -512,6 +512,12 @@ body:not(.home-on) .foot{grid-template-columns:1fr}
 #ar-table td{vertical-align:top}#ar-table .ar-acts a{text-decoration:none;color:var(--fg)}#ar-table .ar-acts{display:flex;gap:6px;flex-wrap:wrap}
 @media (max-width:760px){.ar-filters{grid-template-columns:1fr 1fr}.ar-filters .field:first-child{grid-column:1/-1}}
 .wm-l{text-transform:none!important;letter-spacing:.04em}
+.credits{border:0;border-radius:16px;padding:0;width:min(760px,94vw);max-height:88vh;background:var(--bg);color:var(--fg);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.credits::backdrop{background:rgba(15,42,30,.55)}
+.cr-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:var(--bg);border-bottom:1px solid var(--line);z-index:1}
+.cr-top h2{margin:0;font-size:20px}.cr-x{border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:var(--fg);min-width:44px;min-height:44px}
+#cr-body{padding:4px 20px 20px}.cr-pol{margin:12px 0 4px;padding-left:18px;font-size:14px}.cr-g{margin-top:18px}.cr-g h3{font-size:15px;margin:0 0 6px}
+.cr-i{border-top:1px solid var(--line);padding:8px 0;font-size:14px}.cr-i b{display:block}.cr-i span{color:var(--grey);font-size:13px}
 </style>
 </head>
 <body>
@@ -924,12 +930,14 @@ body:not(.home-on) .foot{grid-template-columns:1fr}
     <span class="kicker">Contact</span>
     <a href="mailto:admin@theluthi.org">admin@theluthi.org</a>
     <a href="https://theluthi.org">theluthi.org</a>
+    <a href="#credits" data-credits>Credits and sources</a>
   </div>
   <div class="foot-fine">
     <span>Non-partisan: it measures institutions and processes, not candidates' politics.</span>
     <span>Privacy: reports are anonymous by default; the live service complies with Kenya's Data Protection Act 2019.</span>
   </div>
 </footer>
+<dialog id="credits" class="credits" aria-labelledby="cr-h"><div class="cr-top"><h2 id="cr-h">Credits and sources</h2><button type="button" class="cr-x" data-crclose aria-label="Close">×</button></div><div id="cr-body"><p class="muted">Loading…</p></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1070,7 +1078,7 @@ const STR={
   z_e_rec:"Record a voice note first.",z_e_text:"Write at least 10 characters.",z_e_consent:"Tick the box to agree before sending.",z_e_mic:"The microphone isn't available. Allow it in your browser, or write it instead.",z_e_net:"It didn't send. Check your connection and try again.",z_e_in:"Sign in again to send.",z_e_limit:"You have sent 10 claims today. Try again tomorrow.",
   z_sent:"Sent. Follow it under Your questions.",z_mine:"Your questions",z_none:"Nothing sent yet.",
   z_s_new:"Received",z_s_transcribed:"With the editors",z_s_failed:"With the editors",z_s_shortlisted:"Shortlisted for the show",z_s_used:"On the show",z_s_rejected:"Not taken up",
-  z_eps:"Episodes",z_ep:"Episode",z_play:"Listen",z_checked:"{n} claims checked",z_checked1:"1 claim checked",z_ev:"See the evidence",z_clip:"Clip",z_share:"Share this verdict",z_shared:"Image saved. Share it on WhatsApp.",z_card:"AI voices, checked by the·lu·thi editors",z_eps_none:"The first episode is coming in January 2027.",z_desk:"On the desk this week",z_debate:"Debate point",z_watch:"Watch or listen to the source",
+  z_eps:"Episodes",z_credits:"Credits and sources",z_ep:"Episode",z_play:"Listen",z_checked:"{n} claims checked",z_checked1:"1 claim checked",z_ev:"See the evidence",z_clip:"Clip",z_share:"Share this verdict",z_shared:"Image saved. Share it on WhatsApp.",z_card:"AI voices, checked by the·lu·thi editors",z_eps_none:"The first episode is coming in January 2027.",z_desk:"On the desk this week",z_debate:"Debate point",z_watch:"Watch or listen to the source",
   z_ai:"Chanzo? uses AI voices. Every verdict is checked and approved by our editors before it is voiced.",
   a_title:"Alerts",a_sub:"Debunks and prebunks for your area, drawn from what partners are seeing."},
  sw:{nav_home:"Nyumbani",nav_report:"Ripoti",nav_check:"Hakiki",nav_learn:"Jifunze",nav_alerts:"Arifa",s_label:"Jina la kituo au kituo cha kupigia kura",s_ph:"mf. Kariobangi North",s_go:"Tafuta",s_short:"Andika angalau herufi 3.",s_none:"Hakuna kinacholingana kwenye orodha ya 2022. Hakiki tahajia, au jaribu sehemu ya jina.",s_head:"Vituo vya kupigia kura vya 2022",s_streams:"Mikondo {n} · wapiga kura {v} waliosajiliwa mwaka 2022",s_note:"Hii ni orodha ya IEBC ya 2022. Vituo vya 2027 hutangazwa na IEBC kabla ya uchaguzi; thibitisha kituo chako kupitia huduma rasmi ya IEBC ya kuhakiki wapiga kura.",s_report:"Ripoti tatizo la kituo",
@@ -1093,7 +1101,7 @@ const STR={
   z_e_rec:"Rekodi ujumbe wa sauti kwanza.",z_e_text:"Andika angalau herufi 10.",z_e_consent:"Weka alama kwenye kisanduku kukubali kabla ya kutuma.",z_e_mic:"Kipaza sauti hakipatikani. Kiruhusu kwenye kivinjari chako, au liandike badala yake.",z_e_net:"Halikutumwa. Hakiki mtandao wako kisha ujaribu tena.",z_e_in:"Ingia tena ili kutuma.",z_e_limit:"Umetuma madai 10 leo. Jaribu tena kesho.",
   z_sent:"Limetumwa. Lifuatilie chini ya Maswali yako.",z_mine:"Maswali yako",z_none:"Bado hujatuma lolote.",
   z_s_new:"Limepokelewa",z_s_transcribed:"Liko kwa wahariri",z_s_failed:"Liko kwa wahariri",z_s_shortlisted:"Limechaguliwa kwa kipindi",z_s_used:"Limo kwenye kipindi",z_s_rejected:"Halikuchukuliwa",
-  z_eps:"Vipindi",z_ep:"Kipindi",z_play:"Sikiliza",z_checked:"Madai {n} yamehakikiwa",z_checked1:"Dai 1 limehakikiwa",z_ev:"Tazama ushahidi",z_clip:"Kipande",z_share:"Shiriki uamuzi huu",z_shared:"Picha imehifadhiwa. Ishiriki kwenye WhatsApp.",z_card:"Sauti za AI, zimehakikiwa na wahariri wa the·lu·thi",z_eps_none:"Kipindi cha kwanza kinakuja Januari 2027.",z_desk:"Mezani wiki hii",z_debate:"Hoja ya mjadala",z_watch:"Tazama au sikiliza chanzo",
+  z_eps:"Vipindi",z_credits:"Vyanzo na shukrani",z_ep:"Kipindi",z_play:"Sikiliza",z_checked:"Madai {n} yamehakikiwa",z_checked1:"Dai 1 limehakikiwa",z_ev:"Tazama ushahidi",z_clip:"Kipande",z_share:"Shiriki uamuzi huu",z_shared:"Picha imehifadhiwa. Ishiriki kwenye WhatsApp.",z_card:"Sauti za AI, zimehakikiwa na wahariri wa the·lu·thi",z_eps_none:"Kipindi cha kwanza kinakuja Januari 2027.",z_desk:"Mezani wiki hii",z_debate:"Hoja ya mjadala",z_watch:"Tazama au sikiliza chanzo",
   z_ai:"Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wetu kabla ya kusomwa.",
   a_title:"Arifa",a_sub:"Ufafanuzi na tahadhari za mapema kwa eneo lako, kutokana na kile washirika wanachokiona."}
 };
@@ -1212,7 +1220,7 @@ function chanzo(){
       return `<div style="border-top:1px solid var(--line);padding:8px 0"><div style="font-size:14px;font-weight:700">${esc(e["title_"+lang]||e.title_en||"")}</div><div class="muted" style="font-size:12px">${e.kind==="bulletin"?esc(t("z_bul")):esc(t("z_ep"))+" "+e.number} · ${esc(day(e.published_at))}</div>${e["audio_"+L]?chzPlayer(e["audio_"+L],t("z_play")):""}</div>`;}).join("")}</details>`:"";
   const desk=d.desk.length?`<details class="chz-fold"><summary>${esc(t("z_desk"))}</summary>${d.desk.map(x=>`<div style="border-top:1px solid var(--line);padding:8px 0"><span class="pill p-unv">${esc(t("z_debate"))}</span><div style="font-weight:800;margin-top:6px">${esc(x.title[lang]||x.title.en)}</div><div class="muted" style="font-size:12px;margin:2px 0 6px">${esc(x.source)}</div><div style="font-size:13px">${esc(x.why[lang]||x.why.en)}</div>${/^https:\/\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;color:var(--green);font-weight:800;font-size:13px">${esc(t("z_watch"))} →</a>`:""}</div>`).join("")}</details>`:"";
   return `<h2 style="font-size:21px;margin:6px 0 10px">${esc(t("z_title"))}</h2>${hero}${onAir}</div>${ask}<div style="margin-top:14px">${mine}${past}${desk}</div>
-  <p class="muted" style="font-size:12px;margin-top:12px">${esc(t("z_ai"))}</p>`;
+  <p class="muted" style="font-size:12px;margin-top:12px">${esc(t("z_ai"))} <a href="#credits" data-credits style="color:var(--green);font-weight:700">${esc(t("z_credits"))}</a></p>`;
 }
 function chzPlayer(path,label){return CHZ.audio[path]?`<audio controls${CHZ.playNow===path?" autoplay":""} src="${CHZ.audio[path]}" style="width:100%;margin:6px 0"></audio>`:`<button class="ghost" data-zplay="${esc(path)}" style="margin:6px 6px 0 0">▶ ${esc(label)}</button>`;}
 const chzT=(k,f)=>lang==="sw"&&k[f+"_sw"]?k[f+"_sw"]:k[f];
@@ -2031,7 +2039,23 @@ $("#install").onclick=async()=>{if(!deferredInstall)return;deferredInstall.promp
     document.cookie="tl_at=; Path=/; Max-Age=0";["tl_rt","tl_exp","tl_next","tl_google"].forEach(k=>localStorage.removeItem(k));location.href="/login.html";};
 })();
 /* ---------- routing ---------- */
-function route(){const [a,b]=location.hash.replace("#","").split("/");
+/* ---------- credits and sources (data/credits.json; tests/test_credits.py keeps it complete) ---------- */
+let CREDITS=null;
+async function openCredits(){
+  const dlg=$("#credits"),L=typeof lang!=="undefined"&&lang==="sw"?"sw":"en";
+  $("#cr-h").textContent=L==="sw"?"Vyanzo na shukrani":"Credits and sources";
+  if(!dlg.open){try{dlg.showModal();}catch(e){dlg.setAttribute("open","");}}
+  try{if(!CREDITS){const r=await fetch("data/credits.json",{cache:"no-store"});if(r.ok)CREDITS=await r.json();}}catch(e){}
+  if(!CREDITS){$("#cr-body").innerHTML=`<p class="muted">${L==="sw"?"Haikuweza kupakia. Jaribu tena.":"Couldn't load. Please try again."}</p>`;return;}
+  const lead=L==="sw"?"the·lu·thi, LindaKura Electoral Watch, KuraMaisha na Chanzo? hutegemea kazi ya mashirika, taasisi, vipindi na vyombo vya habari hivi. Asanteni.":"the·lu·thi, LindaKura Electoral Watch, KuraMaisha and Chanzo? rely on the work of these organisations, institutions, shows and newsrooms. Thank you.";
+  $("#cr-body").innerHTML=`<p style="margin:14px 0 4px">${esc(lead)}</p><ul class="cr-pol">${(CREDITS.policy[L]||CREDITS.policy.en).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`+
+    CREDITS.groups.map(g=>`<section class="cr-g"><h3>${esc(g.title[L]||g.title.en)}</h3>${g.items.map(i=>`<div class="cr-i"><b>${/^https:\/\//.test(i.url)?`<a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green)">${esc(i.name)}</a>`:esc(i.name)}</b><span>${esc(i.uses)}</span></div>`).join("")}</section>`).join("")+
+    `<p class="muted" style="font-size:12px;margin-top:16px">${L==="sw"?"Imesasishwa":"Updated"} ${esc(new Date(CREDITS.updated).toLocaleDateString(L==="sw"?"sw-KE":"en-GB",{day:"numeric",month:"long",year:"numeric"}))}.</p>`;
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-credits]");if(a){e.preventDefault();openCredits();}
+  if(e.target.closest("[data-crclose]")||e.target===$("#credits"))$("#credits").close();});
+function route(){if(location.hash==="#credits"){history.replaceState(null,"",location.pathname+location.search);openCredits();}
+  const [a,b]=location.hash.replace("#","").split("/");
   const v=(a==="app"||a==="kuramaisha")?"app":"dash";
   $("#view-app").hidden=v!=="app";$("#view-dash").hidden=v!=="dash";document.body.classList.toggle("dash-on",v==="dash");document.body.classList.toggle("app-on",v==="app");
   if(v==="dash"){const p=a==="watch"?"watch":"theluthi";if(p!==prod||!$("#mnav").children.length)setProduct(p);

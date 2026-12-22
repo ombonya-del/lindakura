@@ -67,6 +67,7 @@ FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February
 FACTCHEKA: Four. If you face a delay, note where, when, and what you were told, and send it to us. We will check it, wherever it happens.
 CHANZO: And bring a friend. Registration is a group project!
 ## OUTRO
+CHANZO: Today's sources: IEBC, KNBS, TIFA Research, Africa Uncensored, the State Department for Immigration, and reporting by the Nation, The Standard and The Star. Thank you to them. The links are in KuraMaisha.
 CHANZO: That's Chanzo?. 2027 starts at the registration desk.
 CHANZO: Heard something about IDs or registration? Don't just forward it. Ask: Chanzo? Who says so?
 CHANZO: Then send it to us, in the Chanzo? tab in KuraMaisha, as a voice note or in writing.
@@ -130,6 +131,7 @@ FACTCHEKA: Tatu. Kuanzia Jumatatu, tarehe kumi na moja Januari, hadi tarehe tisa
 FACTCHEKA: Nne. Ukikumbana na ucheleweshaji, andika wapi, lini, na uliambiwa nini, kisha ututumie. Tutalikagua, popote litakapotokea.
 CHANZO: Na mlete rafiki. Usajili ni kazi ya kikundi!
 ## OUTRO
+CHANZO: Vyanzo vya leo: IEBC, KNBS, TIFA Research, Africa Uncensored, Idara ya Uhamiaji, na habari za Nation, The Standard na The Star. Asanteni. Viungo viko KuraMaisha.
 CHANZO: Hiyo ndiyo Chanzo?. 2027 inaanzia kwenye meza ya usajili.
 CHANZO: Umesikia jambo kuhusu vitambulisho au usajili? Usilisambaze tu. Uliza: Chanzo? Nani anasema?
 CHANZO: Kisha tutumie, kwenye kichupo cha Chanzo? ndani ya KuraMaisha, kwa ujumbe wa sauti au kwa maandishi.
@@ -210,6 +212,7 @@ FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February
 FACTCHEKA: Four. If you face a delay, note where, when, and what you were told, and send it to us. We will check it, wherever it happens.
 CHANZO: And bring a friend. Registration is a group project!
 ## OUTRO
+CHANZO: Today's sources: IEBC, KNBS, TIFA Research, Africa Uncensored, the State Department for Immigration, and reporting by the Nation, The Standard and The Star. Thank you to them. The links are in KuraMaisha.
 CHANZO: That's Chanzo?. 2027 starts at the registration desk.
 CHANZO: Heard something about IDs or registration? Don't just forward it. Ask: Chanzo? Who says so?
 CHANZO: Then send it to us, in the Chanzo? tab in KuraMaisha, as a voice note or in writing.
@@ -272,6 +275,7 @@ FACTCHEKA: Tatu. Kuanzia Jumatatu, tarehe kumi na moja Januari, hadi tarehe tisa
 FACTCHEKA: Nne. Ukikumbana na ucheleweshaji, andika wapi, lini, na uliambiwa nini, kisha ututumie. Tutalikagua, popote litakapotokea.
 CHANZO: Na mlete rafiki. Usajili ni kazi ya kikundi!
 ## OUTRO
+CHANZO: Vyanzo vya leo: IEBC, KNBS, TIFA Research, Africa Uncensored, Idara ya Uhamiaji, na habari za Nation, The Standard na The Star. Asanteni. Viungo viko KuraMaisha.
 CHANZO: Hiyo ndiyo Chanzo?. 2027 inaanzia kwenye meza ya usajili.
 CHANZO: Umesikia jambo kuhusu vitambulisho au usajili? Usilisambaze tu. Uliza: Chanzo? Nani anasema?
 CHANZO: Kisha tutumie, kwenye kichupo cha Chanzo? ndani ya KuraMaisha, kwa ujumbe wa sauti au kwa maandishi.
@@ -348,6 +352,7 @@ FACTCHEKA: Three. From Monday, the eleventh of January, to the ninth of February
 FACTCHEKA: Four. If you face a delay, note where, when, and what you were told, and send it to us. We will check it, wherever it happens.
 CHANZO: And bring a friend. Registration is a group project!
 ## OUTRO
+CHANZO: Today's sources: IEBC, KNBS, TIFA Research, Africa Uncensored, the State Department for Immigration, and reporting by the Nation, The Standard and The Star. Thank you to them. The links are in KuraMaisha.
 CHANZO: That's Chanzo?. 2027 starts at the registration desk.
 CHANZO: Heard something about IDs or registration? Don't just forward it. Ask: Chanzo? Who says so?
 CHANZO: Then send it to us, in the Chanzo? tab in KuraMaisha, as a voice note or in writing.

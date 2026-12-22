@@ -134,6 +134,8 @@ Length: about {words} words of speech in total (about 8 minutes).
 
 Use ONLY the claims, verdicts and evidence given below. Do not add facts, figures, dates or names that are not given.
 Never say or imply which party or candidate to support. Rate claims, never people. Do not name private individuals.
+Name the organisation behind each finding where the evidence names it (for example "Africa Check found..."). A closing
+line crediting today's sources is added automatically; do not write one.
 Do not mention that the voices are AI; that line is added automatically.
 
 Structure, using exactly these headings and line prefixes, one spoken line per line:
@@ -211,6 +213,56 @@ def ensure_disclosure(script, lang):
     return f"## INTRO\nCHANZO: {DISCLOSURE[lang]}\n" + script
 
 
+CREDITS_FILE = Path(__file__).resolve().parent.parent / "data" / "credits.json"
+CREDIT_LINE = {
+    "en": "Today's sources: {names}. Thank you to them. The links are in KuraMaisha.",
+    "sw": "Vyanzo vya leo: {names}. Asanteni. Viungo viko KuraMaisha.",
+}
+AND = {"en": "and", "sw": "na"}
+
+
+def short_name(name):
+    """'Kenya National Bureau of Statistics (KNBS)' -> 'KNBS'; 'Politikali Konekted (hosted by ...)' -> 'Politikali Konekted'."""
+    m = re.search(r"\(([A-Z][A-Za-z-]{1,10})\)$", name)
+    return m.group(1) if m else re.sub(r"\s*\(.*\)$", "", name)
+
+
+def source_names(claims, debate, credits=None):
+    """The organisations behind an episode's evidence and debate point, from data/credits.json, in order of first use."""
+    try:
+        credits = credits or json.loads(CREDITS_FILE.read_text())
+    except Exception:
+        return []
+    by_domain = {d: i["name"] for g in credits["groups"] for i in g["items"] for d in i["domains"]}
+    names = [i["name"] for g in credits["groups"] for i in g["items"]]
+    out = []
+    for c in claims:
+        host = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", c.get("evidence_url") or ""))
+        hit = next((n for d, n in by_domain.items() if host == d or host.endswith("." + d)), None)
+        if hit and hit not in out:
+            out.append(hit)
+    for d in debate:
+        src = (d.get("source") or "").lower()
+        hit = next((n for n in names if src and (src in n.lower() or n.lower().startswith(src))), None)
+        if hit and hit not in out:
+            out.append(hit)
+    return [short_name(n) for n in out]
+
+
+def add_credits(script, names, lang):
+    """Open the OUTRO with a line crediting today's sources (once). No names, no line."""
+    if not names or CREDIT_LINE[lang].split(":")[0] in script:
+        return script
+    joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + f" {AND[lang]} " + names[-1]
+    line = "CHANZO: " + CREDIT_LINE[lang].format(names=joined)
+    lines = script.splitlines()
+    for i, l in enumerate(lines):
+        if l.strip().upper() == "## OUTRO":
+            lines.insert(i + 1, line)
+            return "\n".join(lines)
+    return script.rstrip() + "\n## OUTRO\n" + line
+
+
 def words(script):
     return sum(len(t.split()) for s in parse(script)["sections"] for _, t in s["lines"])
 
@@ -262,7 +314,7 @@ class Studio:
                          {"Authorization": "Bearer " + self.oa, "Content-Type": "application/json"}, json.dumps(body).encode(), timeout=240)
         text = json.loads(out)["choices"][0]["message"]["content"].strip()
         text = re.sub(r"^```\w*\n|\n```$", "", text)
-        script = ensure_disclosure(text, lang)
+        script = add_credits(ensure_disclosure(text, lang), source_names(claims, debate), lang)
         parsed = parse(script)
         n = sum(1 for s in parsed["sections"] if s["name"].startswith("CLAIM"))
         if n != len(claims):

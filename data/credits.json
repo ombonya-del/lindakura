@@ -1,0 +1,150 @@
+{
+ "updated": "2026-12-22",
+ "_note": "Every organisation, institution, show and newsroom whose work the·lu·thi, LindaKura Electoral Watch, KuraMaisha or Chanzo? relies on. tests/test_credits.py fails if a source cited anywhere in the site is missing here: add it before publishing. 'domains' lists the web addresses we link to for that source.",
+ "policy": {
+  "en": [
+   "We name the source of every figure, finding and fact-check we use, and link to the original.",
+   "We summarise in our own words. We do not re-upload other people's articles, videos, audio or graphics.",
+   "When we disagree with a source, or find an error in material that cites it, we say so plainly and show our evidence.",
+   "Being listed here does not mean an organisation endorses the·lu·thi, or that we endorse it.",
+   "Credits are wrong or missing? Write to admin@theluthi.org and we will correct them."
+  ],
+  "sw": [
+   "Tunataja chanzo cha kila takwimu, matokeo na ukaguzi wa ukweli tunaotumia, na tunaweka kiungo cha asili.",
+   "Tunafupisha kwa maneno yetu wenyewe. Hatupakii upya makala, video, sauti au picha za watu wengine.",
+   "Tunapotofautiana na chanzo, au tunapopata kosa katika maudhui yanayokitaja, tunasema wazi na kuonyesha ushahidi wetu.",
+   "Kuorodheshwa hapa hakumaanishi kwamba shirika linaiunga mkono the·lu·thi, wala sisi kuliunga mkono.",
+   "Shukrani si sahihi au zimekosekana? Tuandikie kwenye admin@theluthi.org nasi tutarekebisha."
+  ]
+ },
+ "groups": [
+  {
+   "id": "official",
+   "title": {"en": "Official data and public institutions", "sw": "Takwimu rasmi na taasisi za umma"},
+   "items": [
+    {"name": "Independent Electoral and Boundaries Commission (IEBC)", "url": "https://www.iebc.or.ke", "domains": ["iebc.or.ke"],
+     "uses": "The register of voters by county, constituency and age; registration drive results; 2022 election results; notices and press releases."},
+    {"name": "Kenya National Bureau of Statistics (KNBS)", "url": "https://www.knbs.or.ke", "domains": ["knbs.or.ke"],
+     "uses": "2019 census tables; the Statistical Abstract (ID applications, production and collection by county); the Economic Survey."},
+    {"name": "National Registration Bureau, State Department for Immigration and Citizen Services", "url": "", "domains": [],
+     "uses": "ID applications, production and collection (through KNBS), and statements on ID issuance and uncollected IDs."},
+    {"name": "Kenya National Commission on Human Rights (KNCHR)", "url": "https://www.knchr.org", "domains": ["knchr.org"],
+     "uses": "Deaths, injuries and disappearances during the 2024 protests, in the violence baseline."},
+    {"name": "National Cohesion and Integration Commission (NCIC)", "url": "https://cohesion.go.ke", "domains": ["cohesion.go.ke"],
+     "uses": "Hate speech and incitement cases validated during the 2022 election."},
+    {"name": "State Department for Gender and Affirmative Action", "url": "https://migecah.go.ke", "domains": ["migecah.go.ke"],
+     "uses": "The national GBV helpline 1195, listed in the resource library with Healthcare Assistance Kenya."}
+   ]
+  },
+  {
+   "id": "research",
+   "title": {"en": "Election observers, researchers and pollsters", "sw": "Waangalizi wa uchaguzi, watafiti na wapiga kura za maoni"},
+   "items": [
+    {"name": "Elections Observation Group (ELOG)", "url": "https://elog.or.ke/iebc-2026-ecvr-data/", "domains": ["elog.or.ke"],
+     "uses": "The Voter Registration Observatory, which publishes IEBC's county register figures; youth voter reports."},
+    {"name": "TIFA Research", "url": "https://www.tifaresearch.com", "domains": ["tifaresearch.com"],
+     "uses": "June 2026 national survey: who is registered, by age, and why the unregistered say they are not."},
+    {"name": "Infotrak Research", "url": "", "domains": [],
+     "uses": "Its poll verification tool, which flagged a fake poll checked in Chanzo? Episode 0."},
+    {"name": "FinAccess 2024 (Central Bank of Kenya, KNBS and FSD Kenya)", "url": "", "domains": [],
+     "uses": "Adults without a national ID, by age."},
+    {"name": "Africa Uncensored", "url": "", "domains": [],
+     "uses": "Its survey of young people in Mathare on voting intention and registration; its podcasts, watched for the Chanzo? desk."},
+    {"name": "Armed Conflict Location & Event Data (ACLED)", "url": "https://acleddata.com", "domains": ["acleddata.com"],
+     "uses": "Political violence events and fatalities around the 2022 election."},
+    {"name": "Amnesty International Kenya", "url": "https://www.amnestykenya.org", "domains": ["amnestykenya.org"],
+     "uses": "Protest deaths, disappearances and arrests; an archived fact-check of a fake results account."},
+    {"name": "Human Rights Watch", "url": "https://www.hrw.org", "domains": ["hrw.org"],
+     "uses": "Documentation of election-related violence, in the integrity baselines."},
+    {"name": "FIDA-Kenya", "url": "https://fidakenya.org", "domains": ["fidakenya.org"],
+     "uses": "Violence against women candidates and voters, in the integrity baselines."},
+    {"name": "Code for Africa", "url": "https://codeforafrica.org", "domains": ["codeforafrica.org"],
+     "uses": "Reporting of NCIC's 2022 hate speech figures."},
+    {"name": "Africa Center for Strategic Studies", "url": "https://africacenter.org", "domains": ["africacenter.org"],
+     "uses": "Publisher of the 2022 hate speech and disinformation analysis we cite."},
+    {"name": "Pollicy", "url": "https://pollicy.org", "domains": ["pollicy.org"],
+     "uses": "Online violence against women and men candidates in 2022."},
+    {"name": "Mozilla Foundation", "url": "https://www.mozillafoundation.org", "domains": ["mozillafoundation.org"],
+     "uses": "Research on election disinformation on Facebook, TikTok and Twitter in 2022."},
+    {"name": "National Democratic Institute (NDI) and IWMF", "url": "https://www.ndi.org", "domains": ["ndi.org", "iwmf.org"],
+     "uses": "Guides and research on women in politics and online abuse, in the resource library."},
+    {"name": "Inter-Parliamentary Union (IPU) and African Parliamentary Union (APU)", "url": "https://www.ipu.org", "domains": ["ipu.org"],
+     "uses": "Research on sexism, harassment and violence against women in African parliaments."},
+    {"name": "UN Women, UNFPA Kenya and the UN Special Rapporteur on freedom of expression", "url": "https://africa.unwomen.org", "domains": ["unwomen.org", "africa.unwomen.org", "unfpa.org", "kenya.unfpa.org", "ohchr.org"],
+     "uses": "Research on online harassment and gendered disinformation; 2022 figures on women elected."},
+    {"name": "IREX", "url": "https://irex.org", "domains": ["irex.org"],
+     "uses": "A review of recommendations on gendered manipulative information, in the resource library."},
+    {"name": "Centre for Information Resilience", "url": "https://info-res.org", "domains": ["info-res.org"],
+     "uses": "The Gender Disinformation Playbook, in the resource library."},
+    {"name": "KICTANet", "url": "https://www.kictanet.or.ke", "domains": ["kictanet.or.ke", "africaninternetrights.org", "apc.org", "old-www.apc.org"],
+     "uses": "Research on online violence against women in Kenyan politics, in the resource library."},
+    {"name": "#ShePersisted", "url": "https://she-persisted.org", "domains": ["she-persisted.org"],
+     "uses": "The Digital Resilience Toolkit and research on gendered disinformation, in the resource library."},
+    {"name": "PEN America", "url": "https://onlineharassmentfieldmanual.pen.org", "domains": ["pen.org", "onlineharassmentfieldmanual.pen.org"],
+     "uses": "The Online Harassment Field Manual, in the resource library."},
+    {"name": "The Round Table (journal)", "url": "", "domains": ["doi.org"],
+     "uses": "A peer-reviewed study of attacks on Kenyan women politicians, in the resource library."},
+    {"name": "Juliet Atellah (independent analysis)", "url": "https://atellahj.substack.com", "domains": ["atellahj.substack.com"],
+     "uses": "Analysis of IEBC's 2026 register by age."},
+    {"name": "rKenyaCensus (Shelmith Kariuki)", "url": "https://github.com/Shelmith-Kariuki/rKenyaCensus", "domains": [],
+     "uses": "Open-source package of the 2019 census tables, used to build the ID gate."}
+   ]
+  },
+  {
+   "id": "factcheckers",
+   "title": {"en": "Fact-checkers", "sw": "Wakaguzi wa ukweli"},
+   "items": [
+    {"name": "Africa Check", "url": "https://africacheck.org", "domains": ["africacheck.org"],
+     "uses": "Kenya election fact-checks, summarised and linked in the fact-check feed, KuraMaisha and Chanzo?."},
+    {"name": "PesaCheck", "url": "https://pesacheck.org", "domains": ["pesacheck.org"],
+     "uses": "Kenya election fact-checks, summarised and linked in the fact-check feed, KuraMaisha and Chanzo?."},
+    {"name": "AFP Fact Check", "url": "", "domains": [],
+     "uses": "Fact-checks of fake results accounts and coordinated hashtag campaigns."}
+   ]
+  },
+  {
+   "id": "shows",
+   "title": {"en": "Shows and podcasts", "sw": "Vipindi na podikasti"},
+   "items": [
+    {"name": "Under The Acacia", "url": "https://www.youtube.com/watch?v=qlJpdEjbklQ", "domains": [],
+     "uses": "Debate topics for the Chanzo? desk, linked, never re-uploaded."},
+    {"name": "Politikali Konekted (hosted by Diana Ngao)", "url": "https://podcasts.apple.com/us/podcast/id1791601256", "domains": [],
+     "uses": "Debate topics for the Chanzo? desk, linked, never re-uploaded."},
+    {"name": "NTV Kenya, Citizen TV and KTN News", "url": "", "domains": [],
+     "uses": "Public programmes watched for the Chanzo? desk, linked, never re-uploaded."}
+   ]
+  },
+  {
+   "id": "news",
+   "title": {"en": "Newsrooms", "sw": "Vyombo vya habari"},
+   "items": [
+    {"name": "Nation Media Group (Daily Nation, Business Daily, Nairobi News)", "url": "https://nation.africa", "domains": ["nation.africa", "nairobinews.nation.africa", "businessdailyafrica.com"], "uses": "Reporting and analysis cited across the hub and episodes."},
+    {"name": "The Standard", "url": "https://www.standardmedia.co.ke", "domains": ["standardmedia.co.ke", "thestandard.ke"], "uses": "Reporting cited across the hub and episodes."},
+    {"name": "The Star", "url": "https://www.the-star.co.ke", "domains": ["the-star.co.ke"], "uses": "Reporting cited across the hub and episodes."},
+    {"name": "Citizen Digital", "url": "https://www.citizen.digital", "domains": ["citizen.digital"], "uses": "Reporting cited across the hub and episodes."},
+    {"name": "Capital FM and AllAfrica", "url": "https://www.capitalfm.co.ke", "domains": ["capitalfm.co.ke", "capitalfm.africa", "allafrica.com"], "uses": "Reporting cited across the hub, often through AllAfrica."},
+    {"name": "Kenya News Agency", "url": "https://www.kenyanews.go.ke", "domains": ["kenyanews.go.ke"], "uses": "Reporting on registration and ID drives."},
+    {"name": "Kenyans.co.ke, People Daily, Business Today and Eastleigh Voice", "url": "", "domains": ["kenyans.co.ke", "peopledaily.digital", "businesstoday.co.ke", "eastleighvoice.co.ke"], "uses": "Reporting cited in the hub and fact-checks."},
+    {"name": "Al Jazeera, Rest of World and IBTimes", "url": "", "domains": ["aljazeera.com", "restofworld.org", "ibtimes.com"], "uses": "International reporting on Kenya's protests and online disinformation."}
+   ]
+  },
+  {
+   "id": "support",
+   "title": {"en": "Help and safety resources we point to", "sw": "Huduma za msaada na usalama tunazoelekeza"},
+   "items": [
+    {"name": "Access Now Digital Security Helpline", "url": "https://www.accessnow.org/help/", "domains": ["accessnow.org"], "uses": "Listed in the resource library."},
+    {"name": "DefendDefenders", "url": "https://defenddefenders.org", "domains": ["defenddefenders.org"], "uses": "Listed in the resource library."},
+    {"name": "Healthcare Assistance Kenya (HAK)", "url": "", "domains": [], "uses": "Runs the GBV helpline 1195 with the State Department for Gender."}
+   ]
+  },
+  {
+   "id": "tools",
+   "title": {"en": "Tools we use", "sw": "Zana tunazotumia"},
+   "items": [
+    {"name": "ElevenLabs", "url": "https://elevenlabs.io", "domains": [], "uses": "The AI voices of Chanzo? and its sound kit. Every script is checked by our editors."},
+    {"name": "OpenAI", "url": "https://openai.com", "domains": [], "uses": "First drafts of scripts and replies, and transcription of voice notes. Editors decide every word."},
+    {"name": "Google News and Bing News", "url": "", "domains": [], "uses": "Public news feeds that help the fact-check feed and radar find new articles."}
+   ]
+  }
+ ]
+}
