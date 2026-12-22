@@ -7,6 +7,9 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script>/* Public KuraMaisha (kuramaisha.theluthi.org): the same page, opening straight into KuraMaisha, with its own install name. */
+window.KM_PUBLIC=location.hostname==="kuramaisha.theluthi.org"||(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&/[?&]km=1/.test(location.search));
+if(window.KM_PUBLIC){document.documentElement.classList.add("km");document.querySelector('link[rel="manifest"]').href="/kuramaisha/app.webmanifest";document.querySelector('link[rel="icon"]').href="/kuramaisha/icons/favicon-32.png";document.querySelector('link[rel="apple-touch-icon"]').href="/kuramaisha/icons/apple-touch-icon.png";document.title="KuraMaisha · check a claim, hear the verdict";}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -349,6 +352,8 @@ body{font-size:14.5px;background:var(--bg)}
 }
 .two>*,.grid-ov>*,.dash-body,.panel{min-width:0}
 .switch .s{display:none}
+.km #signout{display:none!important}.chz-acts{align-items:center;flex-wrap:wrap}.chz-acts video{flex:1 1 100%}
+.switch a.sw-lock{display:inline-flex;align-items:center;gap:3px}.switch a.sw-lock svg{opacity:.7}@media (max-width:640px){.switch a.sw-lock svg{display:none}}
 .switch a.sw-chanzo{display:inline-flex;align-items:center;gap:3px}.switch a.sw-chanzo svg{opacity:.7}
 @media (max-width:640px){.shell-top .switch a{padding:6px 7px}.shell-top .switch a.sw-chanzo svg{display:none}.shell-top{gap:6px}}
 @media (max-width:380px){.shell-top .switch a{padding:5px 5px;font-size:11.5px}}
@@ -1065,7 +1070,7 @@ const VERDICT={en:{FALSE:"FALSE",MISLEADING:"MISLEADING",UNVERIFIED:"UNVERIFIED"
 const STR={
  en:{nav_home:"Home",nav_report:"Report",nav_check:"Check",nav_learn:"Learn",nav_alerts:"Alerts",s_label:"Centre or polling station name",s_ph:"e.g. Kariobangi North",s_go:"Search",s_short:"Type at least 3 letters.",s_none:"No match in the 2022 list. Check the spelling, or try part of the name.",s_head:"2022 polling stations",s_streams:"{n} streams · {v} registered voters in 2022",s_note:"This is IEBC's 2022 list. 2027 stations are gazetted by IEBC before the election; confirm yours through IEBC's official voter verification.",s_report:"Report a problem with a station",
   hello:"Habari! What would you like to do?",days:"days to polling day",
-  b_report:"Report an incident",b_report_s:"Anonymous by default",b_station:"Check my polling station",b_station_s:"Spot a forced transfer early",b_true:"Is this true?",b_true_s:"Search rumours we've checked",b_learn:"Today's 2-minute lesson",b_learn_s:"Learn to spot manipulation",latest:"Latest alert",
+  b_report:"Report an incident",b_report_s:"Anonymous by default",b_report_soon:"Opens with the 2027 election cycle",b_station:"Check my polling station",b_station_s:"Spot a forced transfer early",b_true:"Is this true?",b_true_s:"Search rumours we've checked",b_learn:"Today's 2-minute lesson",b_learn_s:"Learn to spot manipulation",latest:"Latest alert",
   r_title:"Report an incident",r_what:"What happened?",next:"Next",back:"Back",r_county:"County",r_choose:"Choose county",r_place:"Place or polling station (optional)",r_place_ph:"e.g. Kariobangi North Primary",r_when:"When?",r_when_o:["Just now","Earlier today","Yesterday","This week"],
   r_desc:"Describe what you saw",r_desc_ph:"Who, what, where. Don't include anyone's phone number.",r_file:"Photo, video or screenshot (optional)",r_note:"Anonymous by default. Location data is removed from photos before upload. Only verified partners see raw reports.",r_send:"Send report",
   rc_title:"Report received",rc_body:"Keep this code to follow your report. We'll show its status here as partners verify it. Your name and number are not stored.",rc_new:"Report something else",rc_dash:"See it arrive at the Electoral Watch desk →",t_sent:"Report {id} sent to the verification desk",
@@ -1081,14 +1086,14 @@ const STR={
   z_consent:"I agree that the·lu·thi keeps this for up to 30 days to transcribe it. My voice is never played on air: the show's AI voices read the question.",
   z_tip:"Don't include anyone's phone number or address.",z_send:"Send to the editors",z_sending:"Sending…",
   z_e_rec:"Record a voice note first.",z_e_text:"Write at least 10 characters.",z_e_consent:"Tick the box to agree before sending.",z_e_mic:"The microphone isn't available. Allow it in your browser, or write it instead.",z_e_net:"It didn't send. Check your connection and try again.",z_e_in:"Sign in again to send.",z_e_limit:"You have sent 10 claims today. Try again tomorrow.",
-  z_sent:"Sent. Follow it under Your questions.",z_mine:"Your questions",z_none:"Nothing sent yet.",
+  z_sent:"Sent. Follow it under Your questions.",z_sent_pub:"Sent to the Chanzo? desk. Thank you.",z_e_check:"The safety check didn't pass. Wait a moment and try again.",z_e_soon:"Sending claims opens very soon. Until then, tag @Chanzo_KE on X.",z_e_limit5:"You have sent 5 claims today. Try again tomorrow.",z_ts:"A quick check that you're not a robot.",rp_soon_t:"Reporting opens with the 2027 election cycle",rp_soon_b:"The public reporting service starts when the Electoral Watch desk is staffed to answer every report. Until then you can check a claim, learn how fakes spread, and send a claim to Chanzo?.",rp_soon_go:"Send a claim to Chanzo?",z_mine:"Your questions",z_none:"Nothing sent yet.",
   z_s_new:"Received",z_s_transcribed:"With the editors",z_s_failed:"With the editors",z_s_shortlisted:"Shortlisted for the show",z_s_used:"On the show",z_s_rejected:"Not taken up",
   z_eps:"Episodes",z_credits:"Credits and sources",z_ep:"Episode",z_play:"Listen",z_checked:"{n} claims checked",z_checked1:"1 claim checked",z_ev:"See the evidence",z_clip:"Clip",z_vid:"Video",z_share_vid:"Share video",z_share_ep:"Share episode",z_copied:"Link copied. Paste it anywhere.",z_app:"Open the Chanzo? app",z_app_sub:"Every episode, clip and video, free for anyone. Install it and share it.",z_vid_saved:"Video saved and link copied. Share them on WhatsApp.",z_e_load:"Couldn't load it. Check your connection and try again.",z_open_ep:"Open",z_share:"Share this verdict",z_shared:"Image saved. Share it on WhatsApp.",z_card:"AI voices, checked by the·lu·thi editors",z_eps_none:"The first episode is coming in January 2027.",z_desk:"On the desk this week",z_debate:"Debate point",z_watch:"Watch or listen to the source",
   z_ai:"Chanzo? uses AI voices. Every verdict is checked and approved by our editors before it is voiced.",
   a_title:"Alerts",a_sub:"Debunks and prebunks for your area, drawn from what partners are seeing."},
  sw:{nav_home:"Nyumbani",nav_report:"Ripoti",nav_check:"Hakiki",nav_learn:"Jifunze",nav_alerts:"Arifa",s_label:"Jina la kituo au kituo cha kupigia kura",s_ph:"mf. Kariobangi North",s_go:"Tafuta",s_short:"Andika angalau herufi 3.",s_none:"Hakuna kinacholingana kwenye orodha ya 2022. Hakiki tahajia, au jaribu sehemu ya jina.",s_head:"Vituo vya kupigia kura vya 2022",s_streams:"Mikondo {n} · wapiga kura {v} waliosajiliwa mwaka 2022",s_note:"Hii ni orodha ya IEBC ya 2022. Vituo vya 2027 hutangazwa na IEBC kabla ya uchaguzi; thibitisha kituo chako kupitia huduma rasmi ya IEBC ya kuhakiki wapiga kura.",s_report:"Ripoti tatizo la kituo",
   hello:"Habari! Ungependa kufanya nini?",days:"siku hadi siku ya kupiga kura",
-  b_report:"Ripoti tukio",b_report_s:"Bila kujitambulisha",b_station:"Hakiki kituo changu cha kupigia kura",b_station_s:"Gundua uhamisho usio halali mapema",b_true:"Je, hii ni kweli?",b_true_s:"Tafuta uvumi tuliokwisha hakiki",b_learn:"Somo la leo la dakika 2",b_learn_s:"Jifunze kutambua upotoshaji",latest:"Arifa ya hivi karibuni",
+  b_report:"Ripoti tukio",b_report_s:"Bila kujitambulisha",b_report_soon:"Itafunguliwa na msimu wa uchaguzi wa 2027",b_station:"Hakiki kituo changu cha kupigia kura",b_station_s:"Gundua uhamisho usio halali mapema",b_true:"Je, hii ni kweli?",b_true_s:"Tafuta uvumi tuliokwisha hakiki",b_learn:"Somo la leo la dakika 2",b_learn_s:"Jifunze kutambua upotoshaji",latest:"Arifa ya hivi karibuni",
   r_title:"Ripoti tukio",r_what:"Nini kilitokea?",next:"Endelea",back:"Rudi",r_county:"Kaunti",r_choose:"Chagua kaunti",r_place:"Mahali au kituo cha kupigia kura (si lazima)",r_place_ph:"mf. Shule ya Msingi ya Kariobangi North",r_when:"Lini?",r_when_o:["Sasa hivi","Mapema leo","Jana","Wiki hii"],
   r_desc:"Eleza ulichoona",r_desc_ph:"Nani, nini, wapi. Usiweke nambari ya simu ya mtu yeyote.",r_file:"Picha, video au picha ya skrini (si lazima)",r_note:"Ripoti yako haina jina lako. Taarifa za mahali huondolewa kwenye picha kabla ya kutumwa. Ni washirika walioidhinishwa pekee wanaoona ripoti kamili.",r_send:"Tuma ripoti",
   rc_title:"Ripoti imepokelewa",rc_body:"Hifadhi nambari hii ili kufuatilia ripoti yako. Tutaonyesha hali yake hapa washirika wanapoithibitisha. Jina na nambari yako ya simu hazihifadhiwi.",rc_new:"Ripoti jambo jingine",rc_dash:"Iangalie ikifika kwenye dawati la Electoral Watch →",t_sent:"Ripoti {id} imetumwa kwa dawati la uthibitishaji",
@@ -1104,7 +1109,7 @@ const STR={
   z_consent:"Nakubali the·lu·thi ihifadhi hili hadi siku 30 ili kulinakili. Sauti yangu haitachezwa hewani: sauti za AI za kipindi ndizo husoma swali.",
   z_tip:"Usiweke nambari ya simu au anwani ya mtu yeyote.",z_send:"Tuma kwa wahariri",z_sending:"Inatuma…",
   z_e_rec:"Rekodi ujumbe wa sauti kwanza.",z_e_text:"Andika angalau herufi 10.",z_e_consent:"Weka alama kwenye kisanduku kukubali kabla ya kutuma.",z_e_mic:"Kipaza sauti hakipatikani. Kiruhusu kwenye kivinjari chako, au liandike badala yake.",z_e_net:"Halikutumwa. Hakiki mtandao wako kisha ujaribu tena.",z_e_in:"Ingia tena ili kutuma.",z_e_limit:"Umetuma madai 10 leo. Jaribu tena kesho.",
-  z_sent:"Limetumwa. Lifuatilie chini ya Maswali yako.",z_mine:"Maswali yako",z_none:"Bado hujatuma lolote.",
+  z_sent:"Limetumwa. Lifuatilie chini ya Maswali yako.",z_sent_pub:"Limetumwa kwa dawati la Chanzo?. Asante.",z_e_check:"Ukaguzi wa usalama haukupita. Subiri kidogo kisha ujaribu tena.",z_e_soon:"Kutuma madai kutafunguliwa hivi karibuni. Hadi hapo, tutaje @Chanzo_KE kwenye X.",z_e_limit5:"Umetuma madai 5 leo. Jaribu tena kesho.",z_ts:"Ukaguzi mfupi kwamba wewe si roboti.",rp_soon_t:"Kuripoti kutaanza na msimu wa uchaguzi wa 2027",rp_soon_b:"Huduma ya kuripoti kwa umma itaanza dawati la Electoral Watch likiwa na watu wa kujibu kila ripoti. Hadi hapo unaweza kukagua dai, kujifunza jinsi habari za uongo zinavyoenea, na kutuma dai kwa Chanzo?.",rp_soon_go:"Tuma dai kwa Chanzo?",z_mine:"Maswali yako",z_none:"Bado hujatuma lolote.",
   z_s_new:"Limepokelewa",z_s_transcribed:"Liko kwa wahariri",z_s_failed:"Liko kwa wahariri",z_s_shortlisted:"Limechaguliwa kwa kipindi",z_s_used:"Limo kwenye kipindi",z_s_rejected:"Halikuchukuliwa",
   z_eps:"Vipindi",z_credits:"Vyanzo na shukrani",z_ep:"Kipindi",z_play:"Sikiliza",z_checked:"Madai {n} yamehakikiwa",z_checked1:"Dai 1 limehakikiwa",z_ev:"Tazama ushahidi",z_clip:"Kipande",z_vid:"Video",z_share_vid:"Shiriki video",z_share_ep:"Shiriki kipindi",z_copied:"Kiungo kimenakiliwa. Kibandike popote.",z_app:"Fungua programu ya Chanzo?",z_app_sub:"Kila kipindi, kipande na video, bure kwa kila mtu. Isakinishe na uishiriki.",z_vid_saved:"Video imehifadhiwa na kiungo kimenakiliwa. Vishiriki kwenye WhatsApp.",z_e_load:"Haikupakia. Hakiki mtandao wako kisha ujaribu tena.",z_open_ep:"Fungua",z_share:"Shiriki uamuzi huu",z_shared:"Picha imehifadhiwa. Ishiriki kwenye WhatsApp.",z_card:"Sauti za AI, zimehakikiwa na wahariri wa the·lu·thi",z_eps_none:"Kipindi cha kwanza kinakuja Januari 2027.",z_desk:"Mezani wiki hii",z_debate:"Hoja ya mjadala",z_watch:"Tazama au sikiliza chanzo",
   z_ai:"Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wetu kabla ya kusomwa.",
@@ -1131,7 +1136,7 @@ function home(){
   const a=ALERTS[0][lang];
   return `<p class="hello">${esc(t("hello"))}</p>
   <div class="count"><div><b>${daysLeft}</b> <span>${esc(t("days"))}</span></div><span>10.08.2027</span></div>
-  <button class="big-btn b-red" data-go="report">${ICON("intimidation")}<span>${esc(t("b_report"))}<small>${esc(t("b_report_s"))}</small></span></button>
+  <button class="big-btn b-red" data-go="report">${ICON("intimidation")}<span>${esc(t("b_report"))}<small>${esc(t(window.KM_PUBLIC?"b_report_soon":"b_report_s"))}</small></span></button>
   <button class="big-btn b-green" data-go="check" data-sub="station">${ICON("station")}<span>${esc(t("b_station"))}<small>${esc(t("b_station_s"))}</small></span></button>
   <button class="big-btn b-teal" data-go="check">${ICON("disinfo")}<span>${esc(t("b_true"))}<small>${esc(t("b_true_s"))}</small></span></button>
   <button class="big-btn b-lime" data-go="learn">${ICON("registration")}<span>${esc(t("b_learn"))}<small>${esc(t("b_learn_s"))}</small></span></button>
@@ -1140,6 +1145,7 @@ function home(){
   <div class="card" style="margin-top:6px">${vpill(ALERTS[0].v)}<div style="font-weight:800;margin-top:6px">${esc(a.t)}</div><div class="muted" style="font-size:13px">${esc(a.d)}</div></div>`;
 }
 function report(){
+  if(window.KM_PUBLIC) return `<div class="card" style="margin-top:8px"><span class="kicker" style="color:var(--red)">${esc(t("nav_report"))}</span><h2 style="margin:6px 0 8px">${esc(t("rp_soon_t"))}</h2><p class="muted" style="font-size:14px">${esc(t("rp_soon_b"))}</p><button class="primary" data-go="chanzo">${esc(t("rp_soon_go"))}</button></div>`;
   if(draft.done) return `<div class="receipt"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E8A57" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M7 12l3 3 7-7"/></svg>
     <h2 style="margin-top:8px">${esc(t("rc_title"))}</h2><div class="code">${esc(draft.done)}</div>
     <p class="muted" style="font-size:14px">${esc(t("rc_body"))}</p>
@@ -1218,6 +1224,7 @@ function chanzo(){
         <div class="field"><label for="z-county">${esc(t("z_county"))}</label><select id="z-county"><option value="">${esc(t("z_any"))}</option>${[...COUNTIES].sort().map(x=>`<option ${c.county===x?"selected":""}>${esc(x)}</option>`).join("")}</select></div></details>
       <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:4px 0 8px"><input type="checkbox" id="z-consent" ${c.consent?"checked":""} style="margin-top:3px;width:18px;height:18px;flex:none"><span>${esc(t("z_consent"))} ${esc(t("z_tip"))}</span></label>
       <div class="chz-err" id="z-err" aria-live="polite" aria-atomic="true">${esc(c.err)}</div>
+      ${window.KM_PUBLIC&&!userTok()?`<div id="z-ts" aria-label="${esc(t("z_ts"))}" style="margin:4px 0 8px;min-height:0"></div>`:""}
       <button class="primary" id="z-send">${esc(t(c.sending?"z_sending":"z_send"))}</button>
       <button class="linkish" data-zcancel="1" style="display:block;margin:8px auto 0">${esc(t("z_cancel"))}</button></div>`
       :c.err||c.ok?`<div class="chz-err" id="z-err" aria-live="polite" aria-atomic="true" style="margin:10px 0 0;${c.ok?"color:var(--green)":""}">${esc(c.err||c.ok)}</div>`:""}</div>`;
@@ -1247,7 +1254,7 @@ function chzEp(e){
       ${k.evidence?`<div class="muted" style="font-size:12px;margin-top:4px">${esc(chzT(k,"evidence"))}${/^https:\/\//.test(k.evidence_url||"")?` · <a href="${esc(k.evidence_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">${esc(t("z_ev"))}</a>`:""}</div>`:""}
       ${chzClipActs(e,i,L)}</div>`;}).join("")}</div>`;
 }
-async function chzBlob(path){const conf=await sbConf(),tok=userTok();
+async function chzBlob(path){const conf=await sbConf(),tok=userTok()||conf.supabaseAnonKey;
   const r=await fetch(`${conf.supabaseUrl}/storage/v1/object/chanzo-episodes/${path.split("/").map(encodeURIComponent).join("/")}`,{headers:{apikey:conf.supabaseAnonKey,Authorization:"Bearer "+tok}});
   if(!r.ok)throw new Error(r.status);return r.blob();}
 async function chzShareVideo(path,key){const [n,i]=key.split(":"),e=CHZ.eps.find(x=>x.number===+n),k=e&&e.claims[+i];
@@ -1259,7 +1266,7 @@ async function chzShareVideo(path,key){const [n,i]=key.split(":"),e=CHZ.eps.find
 async function chzShareEp(n){const e=CHZ.eps.find(x=>x.number===+n),url=chzEpUrl(n),title="Chanzo? "+t("z_ep")+" "+n+(e?": "+(e["title_"+lang]||e.title_en||""):"");
   try{if(navigator.share){await navigator.share({title:"Chanzo?",text:title,url});return;}}catch(err){if(err&&err.name==="AbortError")return;}
   try{await navigator.clipboard.writeText(title+" "+url);toast(t("z_copied"));}catch(e){prompt(t("z_share_ep"),url);}}
-async function chzAudio(path){const conf=await sbConf(),tok=userTok();
+async function chzAudio(path){const conf=await sbConf(),tok=userTok()||conf.supabaseAnonKey;
   const r=await fetch(`${conf.supabaseUrl}/storage/v1/object/chanzo-episodes/${path.split("/").map(encodeURIComponent).join("/")}`,{headers:{apikey:conf.supabaseAnonKey,Authorization:"Bearer "+tok}});
   if(!r.ok)throw new Error(r.status);CHZ.audio[path]=URL.createObjectURL(await r.blob());CHZ.playNow=path;renderApp();CHZ.playNow=null;}
 // One player at a time in KuraMaisha: starting one pauses the others.
@@ -1287,10 +1294,11 @@ async function chzShare(epNo,i){
 const chzUid=()=>{try{return JSON.parse(atob(userTok().split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub;}catch(e){return null;}};
 async function chzLoad(){
   if(!CHZ.data)CHZ.data=await fetch("data/chanzo/episodes.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)||{episodes:[],desk:[]};
-  try{CHZ.mine=await (await sbUser("/rest/v1/chanzo_submissions?select=id,kind,text,duration_s,status,created_at&order=created_at.desc&limit=10")).json();}catch(e){CHZ.mine=[];}
-  try{CHZ.eps=await (await sbUser("/rest/v1/chanzo_episodes?select=id,number,kind,title_en,title_sw,claims,audio_en,audio_sw,duration_en,duration_sw,clips,published_at&status=eq.published&order=published_at.desc&limit=20")).json();}catch(e){CHZ.eps=[];}
+  if(!userTok())CHZ.mine=chzLocal();  // public KuraMaisha: what you sent from this phone
+  else try{CHZ.mine=await (await sbUser("/rest/v1/chanzo_submissions?select=id,kind,text,duration_s,status,created_at&order=created_at.desc&limit=10")).json();}catch(e){CHZ.mine=[];}
+  try{CHZ.eps=await (await sbRead("/rest/v1/chanzo_public_episodes?select=id,number,kind,title_en,title_sw,claims,audio_en,audio_sw,duration_en,duration_sw,clips,published_at&order=published_at.desc&limit=20")).json();}catch(e){CHZ.eps=[];}
   // What editors put on the desk (content watcher → admin). The file is only the fallback.
-  try{const r=await sbUser("/rest/v1/chanzo_desk?select=id,url,source,title,question_en,question_sw,why_en,why_sw,published_on&status=eq.picked&order=picked_at.asc&limit=5");
+  try{const r=await sbRead("/rest/v1/chanzo_public_desk?select=id,url,source,title,question_en,question_sw,why_en,why_sw,published_on&order=picked_at.asc&limit=5");
     const rows=r.ok?await r.json():[];
     if(r.ok&&Array.isArray(rows))CHZ.data.desk=rows.map(x=>({url:x.url,source:x.source+(x.published_on?" · "+x.published_on:""),title:{en:x.question_en||x.title,sw:x.question_sw||x.question_en||x.title},why:{en:x.why_en||"",sw:x.why_sw||x.why_en||""}}));}catch(e){}
   if(appTab==="chanzo"&&!CHZ.rec)renderApp();
@@ -1335,6 +1343,7 @@ async function chzSend(){
   else if(!c.consent)c.err=t("z_e_consent");
   if(c.err)return renderApp();
   const conf=await sbConf(),tok=userTok(),uid=chzUid();
+  if(conf&&conf.supabaseUrl&&!tok&&window.KM_PUBLIC)return chzSendPublic(conf);
   if(!conf||!conf.supabaseUrl||!tok||!uid){c.err=t("z_e_in");return renderApp();}
   c.sending=true;renderApp();
   try{
@@ -1356,6 +1365,36 @@ async function chzSend(){
   }catch(e){c.err=/^(401|403)|not signed in/.test(e.message)?t("z_e_in"):/10 claims/.test(e.message)?t("z_e_limit"):t("z_e_net");}
   c.sending=false;renderApp();
 }
+// Public KuraMaisha: a claim goes to the chanzo-submit function with a Cloudflare Turnstile token. No account.
+const chzLocal=()=>{try{return JSON.parse(localStorage.getItem("km_sent")||"[]");}catch(e){return [];}};
+function chzTurnstile(){const c=CHZ,box=$("#z-ts");if(!box||!window.KM_PUBLIC||userTok())return;
+  sbConf().then(conf=>{const key=conf&&conf.turnstileSiteKey;if(!key){box.textContent=t("z_e_soon");box.className="muted";return;}
+    const draw=()=>{if(!document.body.contains(box)||box.dataset.done)return;box.dataset.done="1";
+      window.turnstile.render(box,{sitekey:key,appearance:"interaction-only",language:lang==="sw"?"sw":"en",callback:tk=>{c.ts=tk;},"expired-callback":()=>{c.ts=null;},"error-callback":()=>{c.ts=null;}});};
+    if(window.turnstile)return draw();
+    if(!document.getElementById("cf-ts")){const sc=document.createElement("script");sc.id="cf-ts";sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";sc.async=true;sc.onload=draw;document.head.append(sc);}
+    else document.getElementById("cf-ts").addEventListener("load",draw);});}
+async function chzSendPublic(conf){
+  const c=CHZ;
+  if(!conf.turnstileSiteKey){c.err=t("z_e_soon");return renderApp();}
+  if(!c.ts){c.err=t("z_e_check");return renderApp();}
+  c.sending=true;renderApp();
+  try{
+    const f=new FormData();f.set("turnstile",c.ts);f.set("kind",c.mode==="voice"?"voice":"text");f.set("lang",lang);f.set("consent","true");
+    if(c.spoken)f.set("spoken",c.spoken);if(c.topic)f.set("topic",c.topic);if(c.county)f.set("county",c.county);
+    if(c.mode==="voice"){const mime=(c.blob.type||"audio/webm").split(";")[0];f.set("audio",new File([c.blob],"note",{type:mime}));f.set("duration_s",String(Math.min(75,Math.round(c.secs*10)/10)));}
+    else f.set("text",c.text.trim());
+    const r=await fetch(`${conf.supabaseUrl}/functions/v1/chanzo-submit`,{method:"POST",headers:{apikey:conf.supabaseAnonKey,Authorization:"Bearer "+conf.supabaseAnonKey},body:f});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||String(r.status));
+    const mine=chzLocal();mine.unshift({id:j.id,kind:c.mode==="voice"?"voice":"text",text:c.mode==="voice"?"":c.text.trim().slice(0,200),duration_s:c.mode==="voice"?Math.round(c.secs):null,status:"new",created_at:new Date().toISOString()});
+    try{localStorage.setItem("km_sent",JSON.stringify(mine.slice(0,20)));}catch(e){}
+    if(c.url)URL.revokeObjectURL(c.url);
+    Object.assign(c,{blob:null,url:null,secs:0,text:"",topic:"",county:"",consent:false,ask:false,mode:"voice",ts:null,ok:t("z_sent_pub"),mine:chzLocal()});
+    toast(t("z_sent_pub"));
+  }catch(e){c.ts=null;c.err=e.message==="check"?t("z_e_check"):e.message==="limit"?t("z_e_limit5"):e.message==="closed"?t("z_e_soon"):t("z_e_net");}
+  c.sending=false;renderApp();
+}
 function bindChanzo(){
   const c=CHZ;if(c.mine===null&&!bindChanzo.busy){bindChanzo.busy=true;chzLoad().finally(()=>bindChanzo.busy=false);}
   $$("[data-zm]",body).forEach(b=>b.onclick=()=>{if(c.rec)return;c.mode=b.dataset.zm;c.ask=true;c.err="";c.ok="";renderApp();});
@@ -1368,6 +1407,7 @@ function bindChanzo(){
   const co=$("#z-county");if(co)co.onchange=()=>c.county=co.value;
   const k=$("#z-consent");if(k)k.onchange=()=>{c.consent=k.checked;if(c.err){c.err="";$("#z-err").textContent="";}};
   const s=$("#z-send");if(s){s.disabled=c.sending||!!c.rec;s.onclick=chzSend;}
+  chzTurnstile();
   $$("[data-zplay]",body).forEach(b=>b.onclick=()=>{b.disabled=true;chzAudio(b.dataset.zplay).catch(()=>{b.disabled=false;toast(t("z_e_net"));});});
   $$("[data-zcard]",body).forEach(b=>b.onclick=()=>{const [n,i]=b.dataset.zcard.split(":");chzShare(n,i);});
   $$("[data-zvid]",body).forEach(b=>b.onclick=()=>{b.disabled=true;chzBlob(b.dataset.zvid).then(bl=>{CHZ.audio[b.dataset.zvid]=URL.createObjectURL(bl);const y=scrollY;renderApp();scrollTo(0,y);}).catch(()=>{b.disabled=false;toast(t("z_e_load"));});});
@@ -1836,6 +1876,9 @@ $$(".dtabs button").forEach(b=>b.onclick=()=>{dTab=b.dataset.d;$$(".dtabs button
 let SBC=null,EDITOR=false;
 const sbConf=async()=>SBC||(SBC=await fetch("config.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null));
 const userTok=()=>{const m=document.cookie.match(/(?:^|; )tl_at=([^;]+)/);return m?decodeURIComponent(m[1]):null;};
+// Public reads (published episodes, desk) work with or without a session.
+async function sbRead(path){const c=await sbConf();const t=userTok()||c.supabaseAnonKey;
+  const r=await fetch(c.supabaseUrl+path,{headers:{apikey:c.supabaseAnonKey,Authorization:"Bearer "+t}});if(!r.ok)throw new Error(r.status);return r;}
 async function sbUser(path,opt={}){const c=await sbConf(),t=userTok();if(!c||!t)throw new Error("not signed in");
   const r=await fetch(c.supabaseUrl+path,Object.assign({},opt,{headers:Object.assign({apikey:c.supabaseAnonKey,Authorization:"Bearer "+t,"Content-Type":"application/json"},opt.headers||{})}));
   if(!r.ok)throw new Error(r.status+" "+(await r.text()).slice(0,120));return r;}
@@ -2085,7 +2128,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-credits]")
 function route(){if(location.hash==="#credits"){history.replaceState(null,"",location.pathname+location.search);openCredits();}
   const [a,b,cn]=location.hash.replace("#","").split("/");
   if((a==="app"||a==="kuramaisha")&&b==="chanzo"){if(appTab!=="chanzo")appTab="chanzo";CHZ.focus=+cn||null;CHZ.scrolled=false;}
-  const v=(a==="app"||a==="kuramaisha")?"app":"dash";
+  const v=(window.KM_PUBLIC||a==="app"||a==="kuramaisha")?"app":"dash";
   $("#view-app").hidden=v!=="app";$("#view-dash").hidden=v!=="dash";document.body.classList.toggle("dash-on",v==="dash");document.body.classList.toggle("app-on",v==="app");
   if(v==="dash"){const p=a==="watch"?"watch":"theluthi";if(p!==prod||!$("#mnav").children.length)setProduct(p);
     const t=(b&&TABP[b]===p)?b:(TABP[dTab]===p?dTab:PROD[p].def);
@@ -2096,6 +2139,11 @@ function route(){if(location.hash==="#credits"){history.replaceState(null,"",loc
 function setHome(){document.body.classList.toggle("home-on",!$("#view-dash").hidden&&prod==="theluthi"&&dTab==="pipeline");}
 $$(".dtabs button").forEach(b=>b.addEventListener("click",setHome));
 window.addEventListener("hashchange",route);
+// Public KuraMaisha: the·lu·thi and Electoral Watch are for invited partners, so their links go to theluthi.org (sign-in).
+if(window.KM_PUBLIC){const lock='<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
+  [["theluthi","https://theluthi.org/#theluthi"],["watch","https://theluthi.org/#watch"]].forEach(([v,u])=>{const a=$(`.switch a[data-view="${v}"]`);if(a){a.href=u;a.classList.add("sw-lock");a.title="For invited partners: sign in at theluthi.org";a.insertAdjacentHTML("beforeend",lock);}});
+  const cta=$('.side-copy .cta');if(cta){cta.href="https://theluthi.org/#watch/verify";cta.textContent="Electoral Watch, for partners →";}
+  $$('a.brand').forEach(a=>a.setAttribute("href","/"));}
 const chrome=()=>document.documentElement.style.setProperty("--chrome",$(".topbar").offsetHeight+"px");
 window.addEventListener("resize",chrome);chrome();
 /* ---------- live fact-checks (fact-check feed: Africa Check, PesaCheck) ---------- */

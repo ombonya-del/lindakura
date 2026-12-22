@@ -98,3 +98,5 @@ video { display: block; width: 100%; max-width: 320px; aspect-ratio: 9/16; borde
 body.page { padding-bottom: 0; }
 [hidden] { display: none !important; }
 @media (prefers-color-scheme: dark) { .hero { background: #17382A; border: 1px solid #2B5240; } }
+.acts { align-items: center; }
+.acts video { flex: 1 1 100%; }

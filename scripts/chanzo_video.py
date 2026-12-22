@@ -16,7 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
-ICON = ROOT / "icons" / "icon-512.png"
+ICON = ROOT / "chanzo" / "icons" / "icon-512.png"
 W, H = 1080, 1920
 INK, CREAM, RED, GREEN, AMBER, STEEL = "#0F2A1E", "#F4EFE6", "#C8102E", "#00663C", "#E8A317", "#5B6F7A"
 VERDICT = {
@@ -27,12 +27,12 @@ VERDICT = {
 }
 TXT = {
     "en": {"claim": "THE CLAIM", "ask": "Chanzo? Who says so?", "evidence": "THE EVIDENCE", "end1": "Heard a claim?",
-           "end2": "Tag @Chanzo_KE, and hear every episode at", "ai": "AI voices · every verdict checked by the·lu·thi editors"},
+           "end2": "Send it in KuraMaisha: kuramaisha.theluthi.org. Every episode at", "ai": "AI voices · every verdict checked by the·lu·thi editors"},
     "sw": {"claim": "DAI", "ask": "Chanzo? Nani anasema?", "evidence": "USHAHIDI", "end1": "Umesikia dai?",
-           "end2": "Tutaje @Chanzo_KE, na usikilize kila kipindi kwenye", "ai": "Sauti za AI · kila uamuzi umehakikiwa na wahariri wa the·lu·thi"},
+           "end2": "Litume kwenye KuraMaisha: kuramaisha.theluthi.org. Kila kipindi kwenye", "ai": "Sauti za AI · kila uamuzi umehakikiwa na wahariri wa the·lu·thi"},
 }
 TXT["sheng"] = {**TXT["sw"], "claim": "STORI", "ask": "Chanzo? Nani amesema?", "evidence": "UKWELI NI HUU",
-                "end1": "Umeskia stori?", "end2": "Tag @Chanzo_KE, na skiza kila episode kwa"}
+                "end1": "Umeskia stori?", "end2": "Itume kwa KuraMaisha: kuramaisha.theluthi.org. Kila episode kwa"}
 SITE = "chanzo.theluthi.org"
 MAX_BYTES = 3_800_000
 
@@ -181,8 +181,9 @@ HASHTAGS = {"en": "#Chanzo #KenyaElections2027 #FactCheck #KuraMaisha", "sw": "#
 AI_NOTE = {"en": "Chanzo? uses AI voices. Every verdict is checked and approved by the·lu·thi editors.",
            "sw": "Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wa the·lu·thi.",
            "sheng": "Chanzo? inatumia sauti za AI. Kila uamuzi umecheckiwa na ma-editor wa the·lu·thi."}
-ASK = {"en": "Heard a claim? Tag @Chanzo_KE. Every episode:", "sw": "Umesikia dai? Tutaje @Chanzo_KE. Kila kipindi:",
-       "sheng": "Umeskia stori? Tag @Chanzo_KE. Kila episode:"}
+ASK = {"en": "Heard a claim? Send it in KuraMaisha: https://kuramaisha.theluthi.org · Every episode:",
+       "sw": "Umesikia dai? Litume kwenye KuraMaisha: https://kuramaisha.theluthi.org · Kila kipindi:",
+       "sheng": "Umeskia stori? Itume kwa KuraMaisha: https://kuramaisha.theluthi.org · Kila episode:"}
 LANG_NAME = {"en": "English", "sw": "Kiswahili", "sheng": "Sheng"}
 
 

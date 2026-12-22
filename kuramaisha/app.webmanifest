@@ -1,0 +1,20 @@
+{
+  "name": "KuraMaisha · the·lu·thi",
+  "short_name": "KuraMaisha",
+  "description": "Check a rumour, learn to spot fakes, send a claim to Chanzo? and hear the verdicts. Kenya 2027, non-partisan.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F0",
+  "theme_color": "#0F2A1E",
+  "lang": "en-KE",
+  "categories": ["news", "education"],
+  "icons": [
+    {"src": "/kuramaisha/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/kuramaisha/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/kuramaisha/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/kuramaisha/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

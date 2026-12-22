@@ -10,7 +10,7 @@ CREDITS = json.loads((ROOT / "data" / "credits.json").read_text())
 SCANNED = ["index.html", "data/baseline.json", "data/narratives.json", "data/chanzo/desk_sources.json"] + \
     [str(p.relative_to(ROOT)) for p in sorted((ROOT / "supabase" / "seed").glob("*.sql"))]
 NOT_SOURCES = {"theluthi.org", "admin.theluthi.org", "fonts.googleapis.com", "fonts.gstatic.com", "w3.org",
-               "sb.test", "supabase.co", "github.com", "youtube.com", "podcasts.apple.com", "x.com", "twitter.com"}
+               "sb.test", "supabase.co", "challenges.cloudflare.com", "github.com", "youtube.com", "podcasts.apple.com", "x.com", "twitter.com"}
 
 
 def credited_domains():

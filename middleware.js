@@ -18,6 +18,14 @@ const isAdminFile = p => p === '/admin-sw.js' || p.startsWith('/admin/');
 const CHANZO_HOST = 'chanzo.theluthi.org';
 const CHANZO_FILES = ['/chanzo/', '/icons/', '/assets/fonts/'];
 const CHANZO_EXACT = new Set(['/chanzo-sw.js', '/config.json', '/data/credits.json', '/favicon.ico', '/robots.txt']);
+// KuraMaisha (kuramaisha.theluthi.org) is public too: the same page as theluthi.org, which opens straight into
+// KuraMaisha on this host. The·lu·thi and Electoral Watch stay behind the invite-only gate on theluthi.org.
+const KM_HOST = 'kuramaisha.theluthi.org';
+const KM_FILES = ['/kuramaisha/', '/icons/', '/assets/', '/data/', '/chanzo/icons/'];
+const KM_EXACT = new Set(['/', '/index.html', '/config.json', '/sw.js', '/favicon.ico', '/robots.txt']);
+export function kmRoute(pathname) {
+  return KM_EXACT.has(pathname) || KM_FILES.some(f => pathname.startsWith(f)) ? 'file' : 'home';
+}
 export function chanzoRoute(pathname) {
   if (CHANZO_EXACT.has(pathname) || CHANZO_FILES.some(f => pathname.startsWith(f))) return 'file';
   if (pathname === '/privacy') return '/chanzo/privacy.html';
@@ -45,7 +53,9 @@ export async function hasSession(request, fetchImpl = fetch) {
     const r = await fetchImpl(SB_URL + '/auth/v1/user', {
       headers: { apikey: SB_ANON, Authorization: 'Bearer ' + token },
     });
-    return r.ok;
+    if (!r.ok) return false;
+    const u = await r.json().catch(() => null);
+    return !!u && !u.is_anonymous;          // an anonymous session is not an invitation
   } catch {
     return false;
   }
@@ -54,6 +64,7 @@ export async function hasSession(request, fetchImpl = fetch) {
 export default async function middleware(request) {
   const url = new URL(request.url);
   if (PASS_HOSTS.has(url.hostname)) return next();
+  if (url.hostname === KM_HOST) return kmRoute(url.pathname) === 'file' ? next() : Response.redirect(new URL('/', url), 302);
   if (url.hostname === CHANZO_HOST) {
     const to = chanzoRoute(url.pathname);
     if (to === 'file') return next();
