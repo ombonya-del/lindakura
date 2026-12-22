@@ -188,8 +188,8 @@ function epCard(e) {
       <p class="muted" style="margin:10px 0 4px">Clips for WhatsApp and social media</p><div class="acts">${(e.clips || []).map(c => listen(c.path, `Claim ${c.n} · ${{ sw: "SW", sheng: "Sheng" }[c.lang] || "EN"} · ${Math.round(c.seconds)}s`)).join("")}</div>` : "";
   const acts = { ready: `<button class="go" data-epa="approve">Approve script</button><button data-epa="redraft">Redraft</button>`,
     approved: `<button class="go" data-epa="voice">Voice it</button><button data-epa="redraft">Redraft</button>`,
-    voiced: `<button class="go" data-epa="publish">Publish in KuraMaisha</button><button data-epa="voice" title="Uses the lines already recorded: no voice credits for unchanged lines">Voice again (re-mix)</button><button data-epa="revoice" title="Records every line again: same credits as the first voicing">Re-record voices</button>`,
-    published: `<button data-epa="unpublish">Unpublish</button>`, failed: `<button class="go" data-epa="redraft">Try drafting again</button>` }[e.status] || "";
+    voiced: `<button class="go" data-epa="publish">Publish in KuraMaisha</button><button data-epa="voice" title="Uses the lines already recorded: no voice credits for unchanged lines">Voice again (re-mix)</button><button data-epa="revoice" title="Records every line again: same credits as the first voicing">Re-record voices</button>${(e.clips || []).length && !(e.clips || []).some(c => c.video) ? `<button data-epa="videos" title="Clip videos only, from the lines already recorded">Make videos</button>` : ""}`,
+    published: `<button data-epa="videos" title="Clip videos for social media and KuraMaisha, from the lines already recorded. The episode stays up.">${(e.clips || []).some(c => c.video) ? "Remake videos" : "Make videos"}</button><button data-epa="unpublish">Unpublish</button>`, failed: `<button class="go" data-epa="redraft">Try drafting again</button>` }[e.status] || "";
   return `<article class="card" data-ep="${esc(e.id)}"><div class="meta"><b>${e.kind === "bulletin" ? "Election-week bulletin" : "Episode " + e.number}</b><span class="${e.status === "failed" ? "bad" : e.status === "published" ? "ok" : ""}">${esc(EP_ST[e.status] || e.status)}</span><span>${(e.claims || []).length} claim${(e.claims || []).length === 1 ? "" : "s"}</span><span>${when(e.created_at)}</span>${e.approved_by ? `<span>Approved by ${esc(e.approved_by)}</span>` : ""}${e.publish_not_before && e.status !== "published" ? `<span class="ok">Goes out ${day(e.publish_not_before)}, 07:00</span>` : ""}</div>
     <p class="sum">${esc(e.title_en || (busyNow ? "Working on it. This page updates by itself." : "Untitled"))}${e.title_sw ? `<br><span class="muted">${esc(e.title_sw)}</span>` : ""}</p>
     ${e.error ? `<p class="err">${esc(e.error)}</p>` : ""}${scripts}${cards}${samples(e)}${audio}${social(e)}<div class="acts" style="margin-top:12px">${acts}</div></article>`;
@@ -494,12 +494,15 @@ main.addEventListener("click", e => {
   else if (d.copy !== undefined) navigator.clipboard.writeText(d.copy).then(() => toast("Copied. Paste it into the post."), () => toast("Couldn't copy. Select the text by hand."));
   else if (d.eplisten) busy(b, async () => { chz.audio[d.eplisten] = URL.createObjectURL(await api("/storage/v1/object/chanzo-episodes/" + d.eplisten.split("/").map(encodeURIComponent).join("/"), { blob: true })); chz.vsNew = d.eplisten; const y = scrollY; drawChanzo(); chz.vsNew = null; scrollTo(0, y); });
   else if (d.epa) busy(b, async () => { const id = b.closest("[data-ep]")?.dataset.ep;
+    const ep = chz.eps.find(x => x.id === id);
+    if (d.epa === "publish" && ep?.publish_not_before && ep.publish_not_before > new Date().toISOString().slice(0, 10)
+        && !confirm(`This episode is set to go out by itself on ${day(ep.publish_not_before)} at 07:00. Publish it now instead?`)) return;
     if (d.epa === "revoice" && !confirm("Record every line again? This uses the same ElevenLabs credits as the first voicing.")) return;
-    if (["new", "redraft", "voice", "revoice"].includes(d.epa)) await rpc("chanzo_episode_run", { p_action: d.epa === "voice" || d.epa === "revoice" ? d.epa : "draft", p_id: id || null });
+    if (["new", "redraft", "voice", "revoice", "videos"].includes(d.epa)) await rpc("chanzo_episode_run", { p_action: ["voice", "revoice", "videos"].includes(d.epa) ? d.epa : "draft", p_id: id || null });
     else { const out = await api("/rest/v1/chanzo_episodes?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: { approve: "approved", publish: "published", unpublish: "voiced" }[d.epa] }, prefer: "return=representation" });
       if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); }
     await loadChanzo(); const y = scrollY; drawChanzo(); scrollTo(0, y);
-    toast({ new: "Drafting started", redraft: "Redrafting started", voice: "Voicing started: lines already recorded are reused", revoice: "Re-recording every line", approve: "Approved", publish: "Published in KuraMaisha", unpublish: "Taken down" }[d.epa]); });
+    toast({ new: "Drafting started", redraft: "Redrafting started", voice: "Voicing started: lines already recorded are reused", revoice: "Re-recording every line", videos: "Making the clip videos: about five minutes", approve: "Approved", publish: "Published in KuraMaisha", unpublish: "Taken down" }[d.epa]); });
   else if (d.zdraft || d.zfix) busy(b, async () => { const f = b.closest("form"), id = f.dataset.zv, r = chz.rows.find(x => x.id === id), v = Object.fromEntries(new FormData(f));
     chzW.said[id] = v.said; chzW.text[id] = v.evidence; const said = (v.said || "").trim();
     if (said.length < 5) { toast("There's nothing to draft from yet."); return; }

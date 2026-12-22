@@ -565,7 +565,7 @@ class Studio:
         self._ff("-f", "concat", "-safe", "0", "-i", str(lst), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                  "-ar", "44100", "-ac", "1", "-b:a", "96k", str(out))
 
-    def voice(self, eid):
+    def voice(self, eid, videos_only=False):
         ep = self.episode(eid)
         self.setup = setup_of(ep.get("voice_setup"))
         print(f"Voice setup: {self.setup['label']}")
@@ -576,7 +576,7 @@ class Studio:
         # The buzzer: two short falling tones, like a quiz-show "wrong answer".
         self._ff("-f", "lavfi", "-i", "sine=f=220:d=0.28", "-f", "lavfi", "-i", "sine=f=165:d=0.42",
                  "-filter_complex", "[0][1]concat=n=2:v=0:a=1,volume=0.5", "-ar", "44100", "-ac", "1", "-b:a", "128k", str(work / "buzzer.mp3"))
-        values, clips = {"status": "voiced", "error": None}, []
+        values, clips = ({"error": None} if videos_only else {"status": "voiced", "error": None}), []
         kit = self.load_kit(work)
         bulletin = ep.get("kind") == "bulletin"
 
@@ -634,23 +634,34 @@ class Studio:
                               **self.clip_video(eid, ep, out, clip_open + files, bz, claim, "sheng", claim_no, work)})
             print(f"Voiced Sheng: {claim_no} clips")
         values["clips"] = clips
+        if videos_only:     # the clips and their videos only; the published episode audio stays as it is
+            values = {"clips": clips, "error": None}
         self.save(eid, values)
+        made = sum(1 for c in clips if c.get("video"))
+        print(f"Clip videos: {made} of {len(clips)}")
+        out = os.environ.get("GITHUB_OUTPUT")
+        if out:
+            with open(out, "a") as f:
+                f.write(f"published={'true' if ep.get('status') == 'published' else 'false'}\n")
         print(f"Voice requests: {self.tts_calls} recorded, {self.reused} reused")
 
 
 def main(argv):
-    if len(argv) != 3 or argv[1] not in ("draft", "voice", "revoice") or not re.fullmatch(r"[0-9a-f-]{36}", argv[2]):
+    if len(argv) != 3 or argv[1] not in ("draft", "voice", "revoice", "videos") or not re.fullmatch(r"[0-9a-f-]{36}", argv[2]):
         raise SystemExit(__doc__)
     action, eid = argv[1], argv[2]
     st = Studio(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"],
                 os.environ.get("OPENAI_API_KEY", ""), os.environ.get("ELEVENLABS_API_KEY", ""))
+    videos_only = action == "videos"
     if action == "revoice":
         st.fresh, action = True, "voice"
+    elif videos_only:
+        action = "voice"
     need = "OPENAI_API_KEY" if action == "draft" else "ELEVENLABS_API_KEY"
     try:
         if not os.environ.get(need):
             raise RuntimeError(f"{need} is not set in GitHub secrets")
-        st.draft(eid) if action == "draft" else st.voice(eid)
+        st.draft(eid) if action == "draft" else st.voice(eid, videos_only)
     except Exception as e:
         # Editors see this message in the admin app; keep it plain and free of script text.
         msg = f"{'Drafting' if action == 'draft' else 'Voicing'} failed: {type(e).__name__}"
@@ -658,7 +669,7 @@ def main(argv):
             msg += f": {e}"
         elif isinstance(e, urllib.error.HTTPError):
             msg += f" {e.code} from {urllib.parse.urlparse(e.url).hostname}"
-        st.save(eid, {"status": "failed" if action == "draft" else "approved", "error": msg[:300]})
+        st.save(eid, {"error": msg[:300]} if videos_only else {"status": "failed" if action == "draft" else "approved", "error": msg[:300]})
         print(msg, file=sys.stderr)
         sys.exit(1)
 

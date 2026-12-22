@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       action:
-        description: "draft, voice (reuses recorded lines) or revoice (records every line again)"
+        description: "draft, voice (reuses recorded lines), revoice (records every line again) or videos (clip videos only)"
         required: true
       id:
         description: "Episode id"
@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  actions: write   # to start the social pack after "videos" on a published episode
 
 concurrency:
   group: chanzo-episode-${{ github.event.inputs.id }}
@@ -31,6 +32,7 @@ jobs:
       - name: Pillow for the clip videos
         run: python3 -m pip install -q --user pillow || true
       - name: ${{ github.event.inputs.action }}
+        id: studio
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
@@ -39,3 +41,8 @@ jobs:
           ACTION: ${{ github.event.inputs.action }}
           EPISODE: ${{ github.event.inputs.id }}
         run: python3 -u scripts/chanzo_episode.py "$ACTION" "$EPISODE"
+      - name: Fresh social pack
+        if: github.event.inputs.action == 'videos' && steps.studio.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run chanzo-social.yml -f id="${{ github.event.inputs.id }}"

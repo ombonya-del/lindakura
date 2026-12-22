@@ -91,3 +91,14 @@ def test_workflow_and_migration():
     mig = (ROOT / "supabase/migrations/20261222160000_chanzo_social.sql").read_text()
     assert "'video/mp4'" in mig and "chanzo-social.yml" in mig and "is_editor()" in mig
     assert "new.status = 'published'" in mig
+
+
+def test_videos_action_and_public_sharing():
+    src = (ROOT / "scripts/chanzo_episode.py").read_text()
+    assert '"videos")' in src and "videos_only" in src
+    mig = (ROOT / "supabase/migrations/20261222190000_chanzo_videos.sql").read_text()
+    assert "p_action = 'videos'" in mig and "status in ('voiced', 'published')" in mig
+    page = (ROOT / "index.html").read_text()
+    for hook in ("data-zvid", "data-zsv", "data-zep", "#kuramaisha/chanzo/"):
+        assert hook in page, hook
+    assert "<video controls playsinline" in page and "<video controls autoplay" not in page

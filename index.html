@@ -1078,7 +1078,7 @@ const STR={
   z_e_rec:"Record a voice note first.",z_e_text:"Write at least 10 characters.",z_e_consent:"Tick the box to agree before sending.",z_e_mic:"The microphone isn't available. Allow it in your browser, or write it instead.",z_e_net:"It didn't send. Check your connection and try again.",z_e_in:"Sign in again to send.",z_e_limit:"You have sent 10 claims today. Try again tomorrow.",
   z_sent:"Sent. Follow it under Your questions.",z_mine:"Your questions",z_none:"Nothing sent yet.",
   z_s_new:"Received",z_s_transcribed:"With the editors",z_s_failed:"With the editors",z_s_shortlisted:"Shortlisted for the show",z_s_used:"On the show",z_s_rejected:"Not taken up",
-  z_eps:"Episodes",z_credits:"Credits and sources",z_ep:"Episode",z_play:"Listen",z_checked:"{n} claims checked",z_checked1:"1 claim checked",z_ev:"See the evidence",z_clip:"Clip",z_share:"Share this verdict",z_shared:"Image saved. Share it on WhatsApp.",z_card:"AI voices, checked by the·lu·thi editors",z_eps_none:"The first episode is coming in January 2027.",z_desk:"On the desk this week",z_debate:"Debate point",z_watch:"Watch or listen to the source",
+  z_eps:"Episodes",z_credits:"Credits and sources",z_ep:"Episode",z_play:"Listen",z_checked:"{n} claims checked",z_checked1:"1 claim checked",z_ev:"See the evidence",z_clip:"Clip",z_vid:"Video",z_share_vid:"Share video",z_share_ep:"Share episode",z_copied:"Link copied. Paste it anywhere.",z_vid_saved:"Video saved and link copied. Share them on WhatsApp.",z_e_load:"Couldn't load it. Check your connection and try again.",z_open_ep:"Open",z_share:"Share this verdict",z_shared:"Image saved. Share it on WhatsApp.",z_card:"AI voices, checked by the·lu·thi editors",z_eps_none:"The first episode is coming in January 2027.",z_desk:"On the desk this week",z_debate:"Debate point",z_watch:"Watch or listen to the source",
   z_ai:"Chanzo? uses AI voices. Every verdict is checked and approved by our editors before it is voiced.",
   a_title:"Alerts",a_sub:"Debunks and prebunks for your area, drawn from what partners are seeing."},
  sw:{nav_home:"Nyumbani",nav_report:"Ripoti",nav_check:"Hakiki",nav_learn:"Jifunze",nav_alerts:"Arifa",s_label:"Jina la kituo au kituo cha kupigia kura",s_ph:"mf. Kariobangi North",s_go:"Tafuta",s_short:"Andika angalau herufi 3.",s_none:"Hakuna kinacholingana kwenye orodha ya 2022. Hakiki tahajia, au jaribu sehemu ya jina.",s_head:"Vituo vya kupigia kura vya 2022",s_streams:"Mikondo {n} · wapiga kura {v} waliosajiliwa mwaka 2022",s_note:"Hii ni orodha ya IEBC ya 2022. Vituo vya 2027 hutangazwa na IEBC kabla ya uchaguzi; thibitisha kituo chako kupitia huduma rasmi ya IEBC ya kuhakiki wapiga kura.",s_report:"Ripoti tatizo la kituo",
@@ -1101,7 +1101,7 @@ const STR={
   z_e_rec:"Rekodi ujumbe wa sauti kwanza.",z_e_text:"Andika angalau herufi 10.",z_e_consent:"Weka alama kwenye kisanduku kukubali kabla ya kutuma.",z_e_mic:"Kipaza sauti hakipatikani. Kiruhusu kwenye kivinjari chako, au liandike badala yake.",z_e_net:"Halikutumwa. Hakiki mtandao wako kisha ujaribu tena.",z_e_in:"Ingia tena ili kutuma.",z_e_limit:"Umetuma madai 10 leo. Jaribu tena kesho.",
   z_sent:"Limetumwa. Lifuatilie chini ya Maswali yako.",z_mine:"Maswali yako",z_none:"Bado hujatuma lolote.",
   z_s_new:"Limepokelewa",z_s_transcribed:"Liko kwa wahariri",z_s_failed:"Liko kwa wahariri",z_s_shortlisted:"Limechaguliwa kwa kipindi",z_s_used:"Limo kwenye kipindi",z_s_rejected:"Halikuchukuliwa",
-  z_eps:"Vipindi",z_credits:"Vyanzo na shukrani",z_ep:"Kipindi",z_play:"Sikiliza",z_checked:"Madai {n} yamehakikiwa",z_checked1:"Dai 1 limehakikiwa",z_ev:"Tazama ushahidi",z_clip:"Kipande",z_share:"Shiriki uamuzi huu",z_shared:"Picha imehifadhiwa. Ishiriki kwenye WhatsApp.",z_card:"Sauti za AI, zimehakikiwa na wahariri wa the·lu·thi",z_eps_none:"Kipindi cha kwanza kinakuja Januari 2027.",z_desk:"Mezani wiki hii",z_debate:"Hoja ya mjadala",z_watch:"Tazama au sikiliza chanzo",
+  z_eps:"Vipindi",z_credits:"Vyanzo na shukrani",z_ep:"Kipindi",z_play:"Sikiliza",z_checked:"Madai {n} yamehakikiwa",z_checked1:"Dai 1 limehakikiwa",z_ev:"Tazama ushahidi",z_clip:"Kipande",z_vid:"Video",z_share_vid:"Shiriki video",z_share_ep:"Shiriki kipindi",z_copied:"Kiungo kimenakiliwa. Kibandike popote.",z_vid_saved:"Video imehifadhiwa na kiungo kimenakiliwa. Vishiriki kwenye WhatsApp.",z_e_load:"Haikupakia. Hakiki mtandao wako kisha ujaribu tena.",z_open_ep:"Fungua",z_share:"Shiriki uamuzi huu",z_shared:"Picha imehifadhiwa. Ishiriki kwenye WhatsApp.",z_card:"Sauti za AI, zimehakikiwa na wahariri wa the·lu·thi",z_eps_none:"Kipindi cha kwanza kinakuja Januari 2027.",z_desk:"Mezani wiki hii",z_debate:"Hoja ya mjadala",z_watch:"Tazama au sikiliza chanzo",
   z_ai:"Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wetu kabla ya kusomwa.",
   a_title:"Arifa",a_sub:"Ufafanuzi na tahadhari za mapema kwa eneo lako, kutokana na kile washirika wanachokiona."}
 };
@@ -1191,13 +1191,14 @@ function chanzo(){
       <div class="chz-hero-t">${esc(latest["title_"+lang]||latest.title_en||"")}</div>
       <div class="muted" style="font-size:12px">${dur?mmss(dur)+" · ":""}${esc(n===1?t("z_checked1"):t("z_checked",{n}))}</div>
       ${latest["audio_"+L]?(CHZ.audio[latest["audio_"+L]]?chzPlayer(latest["audio_"+L],""):`<button class="primary" data-zplay="${esc(latest["audio_"+L])}" style="margin-top:10px">▶ ${esc(t("z_listen_ep"))}</button>`):""}
+      <button class="ghost" data-zep="${latest.number}" style="margin-top:8px">${esc(t("z_share_ep"))}</button>
       <div class="muted" style="font-size:12px;margin-top:8px">${esc(t("z_next"))}</div>`;})()
     :`<div class="card chz-hero"><div class="chz-hero-t">${esc(t("z_title"))}</div><div class="muted" style="font-size:13px">${esc(t("z_eps_none"))}</div>`;
   const onAir=latest&&(latest.claims||[]).length?`<span class="kicker" style="display:block;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)">${esc(t("z_onair"))}</span>`+latest.claims.map((k,i)=>{
-      const L=latest["audio_"+lang]?lang:"en",clip=(latest.clips||[]).find(x=>x.n===i+1&&x.lang===L),sheng=(latest.clips||[]).find(x=>x.n===i+1&&x.lang==="sheng");
+      const L=latest["audio_"+lang]?lang:"en";
       return `<div style="margin-top:10px;${i?"padding-top:10px;border-top:1px dashed var(--line)":""}">${vpill(k.verdict)}<div style="font-size:14px;font-weight:700;margin-top:6px">“${esc(chzT(k,"claim"))}”</div>
         ${k.evidence?`<details style="margin-top:4px"><summary class="muted" style="font-size:12px;cursor:pointer">${esc(t("z_why"))}</summary><div class="muted" style="font-size:12px;margin-top:4px">${esc(chzT(k,"evidence"))}${/^https:\/\//.test(k.evidence_url||"")?` · <a href="${esc(k.evidence_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">${esc(t("z_ev"))}</a>`:""}</div></details>`:""}
-        <div class="chz-acts">${clip?chzPlayer(clip.path,t("z_clip")):""}${sheng?chzPlayer(sheng.path,"Sheng"):""}<button class="ghost" data-zcard="${latest.number}:${i}">${esc(t("z_share"))}</button></div></div>`;}).join(""):"";
+        ${chzClipActs(latest,i,L)}</div>`;}).join(""):"";
   const ask=`<div class="card chz-ask" style="margin-top:14px"><div style="display:flex;gap:12px;align-items:center">
       <button class="chz-mic" id="z-mic" aria-pressed="${!!c.rec}" aria-label="${esc(t(c.rec?"z_stop":"z_rec"))}">${c.rec?'<svg viewBox="0 0 24 24" fill="#fff"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>'}</button>
       <div style="flex:1;min-width:0"><div style="font-weight:800;font-size:16px">${esc(t("z_ask"))}</div>
@@ -1216,12 +1217,18 @@ function chanzo(){
       <button class="linkish" data-zcancel="1" style="display:block;margin:8px auto 0">${esc(t("z_cancel"))}</button></div>`
       :c.err||c.ok?`<div class="chz-err" id="z-err" aria-live="polite" aria-atomic="true" style="margin:10px 0 0;${c.ok?"color:var(--green)":""}">${esc(c.err||c.ok)}</div>`:""}</div>`;
   const mine=c.mine&&c.mine.length?`<details class="chz-fold"><summary>${esc(t("z_mine_n",{n:c.mine.length}))}</summary>${c.mine.map(m=>`<div style="border-top:1px solid var(--line);padding:8px 0"><span class="chz-st">${esc(t("z_s_"+m.status)||m.status)}</span><div style="font-size:13px;margin-top:2px">${esc(m.kind==="voice"?t("z_voice")+" · "+mmss(+m.duration_s||0):(m.text||"").slice(0,120))} <span class="muted">· ${esc(day(m.created_at))}</span></div></div>`).join("")}</details>`:"";
-  const past=older.length?`<details class="chz-fold"><summary>${esc(t("z_older",{n:older.length}))}</summary>${older.map(e=>{const L=e["audio_"+lang]?lang:"en";
-      return `<div style="border-top:1px solid var(--line);padding:8px 0"><div style="font-size:14px;font-weight:700">${esc(e["title_"+lang]||e.title_en||"")}</div><div class="muted" style="font-size:12px">${e.kind==="bulletin"?esc(t("z_bul")):esc(t("z_ep"))+" "+e.number} · ${esc(day(e.published_at))}</div>${e["audio_"+L]?chzPlayer(e["audio_"+L],t("z_play")):""}</div>`;}).join("")}</details>`:"";
+  const past=older.length?`<details class="chz-fold"${older.some(e=>e.number===c.focus)?" open":""}><summary>${esc(t("z_older",{n:older.length}))}</summary>${older.map(e=>
+      `<details id="chz-ep-${e.number}" style="border-top:1px solid var(--line);padding:8px 0"${e.number===c.focus?" open":""}><summary style="cursor:pointer;list-style:revert"><span style="font-size:14px;font-weight:700">${esc(e["title_"+lang]||e.title_en||"")}</span><span class="muted" style="font-size:12px;display:block">${e.kind==="bulletin"?esc(t("z_bul")):esc(t("z_ep"))+" "+e.number} · ${esc(day(e.published_at))}</span></summary><div style="margin-top:8px">${chzEp(e)}</div></details>`).join("")}</details>`:"";
   const desk=d.desk.length?`<details class="chz-fold"><summary>${esc(t("z_desk"))}</summary>${d.desk.map(x=>`<div style="border-top:1px solid var(--line);padding:8px 0"><span class="pill p-unv">${esc(t("z_debate"))}</span><div style="font-weight:800;margin-top:6px">${esc(x.title[lang]||x.title.en)}</div><div class="muted" style="font-size:12px;margin:2px 0 6px">${esc(x.source)}</div><div style="font-size:13px">${esc(x.why[lang]||x.why.en)}</div>${/^https:\/\//.test(x.url)?`<a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:8px;color:var(--green);font-weight:800;font-size:13px">${esc(t("z_watch"))} →</a>`:""}</div>`).join("")}</details>`:"";
   return `<h2 style="font-size:21px;margin:6px 0 10px">${esc(t("z_title"))}</h2>${hero}${onAir}</div>${ask}<div style="margin-top:14px">${mine}${past}${desk}</div>
   <p class="muted" style="font-size:12px;margin-top:12px">${esc(t("z_ai"))} <a href="#credits" data-credits style="color:var(--green);font-weight:700">${esc(t("z_credits"))}</a></p>`;
 }
+// One claim's buttons: listen, watch the 9:16 video, share the video (WhatsApp, TikTok...), share the verdict card.
+function chzClipActs(e,i,L){const f=g=>(e.clips||[]).find(x=>x.n===i+1&&x.lang===g),clip=f(L),sheng=f("sheng"),vid=clip&&clip.video?clip:(f("en")||{}).video?f("en"):sheng&&sheng.video?sheng:null;
+  return `<div class="chz-acts">${clip?chzPlayer(clip.path,t("z_clip")+(clip.seconds?" · "+Math.round(clip.seconds)+"s":"")):""}${sheng?chzPlayer(sheng.path,"Sheng"):""}${vid?chzVideo(vid.video):""}
+    ${vid?`<button class="ghost" data-zsv="${esc(vid.video)}" data-zsn="${e.number}:${i}" style="margin:6px 6px 0 0">${esc(t("z_share_vid"))}</button>`:""}<button class="ghost" data-zcard="${e.number}:${i}" style="margin:6px 6px 0 0">${esc(t("z_share"))}</button></div>`;}
+function chzVideo(path){return CHZ.audio[path]?`<video controls playsinline preload="metadata" src="${CHZ.audio[path]}" style="width:100%;max-width:300px;aspect-ratio:9/16;border-radius:12px;background:#0F2A1E;margin:6px 0;display:block"></video>`:`<button class="ghost" data-zvid="${esc(path)}" style="margin:6px 6px 0 0">▶ ${esc(t("z_vid"))}</button>`;}
+const chzEpUrl=n=>`${location.origin}/#kuramaisha/chanzo/${n}`;
 function chzPlayer(path,label){return CHZ.audio[path]?`<audio controls${CHZ.playNow===path?" autoplay":""} src="${CHZ.audio[path]}" style="width:100%;margin:6px 0"></audio>`:`<button class="ghost" data-zplay="${esc(path)}" style="margin:6px 6px 0 0">▶ ${esc(label)}</button>`;}
 const chzT=(k,f)=>lang==="sw"&&k[f+"_sw"]?k[f+"_sw"]:k[f];
 function chzEp(e){
@@ -1229,12 +1236,24 @@ function chzEp(e){
   return `<div class="card" style="border-color:var(--red)"><span class="kicker" style="color:var(--red)">${e.kind==="bulletin"?esc(t("z_bul")):esc(t("z_ep"))+" "+e.number} · ${esc(new Date(e.published_at).toLocaleDateString(lang==="sw"?"sw-KE":"en-GB",{day:"numeric",month:"short"}))}</span>
     <div style="font-weight:800;font-size:17px;margin:4px 0">${esc(e["title_"+lang]||e.title_en||"")}</div>
     <div class="muted" style="font-size:12px">${dur?mmss(dur)+" · ":""}${esc(n===1?t("z_checked1"):t("z_checked",{n}))}</div>
-    ${e["audio_"+L]?chzPlayer(e["audio_"+L],t("z_play")):""}
-    ${(e.claims||[]).map((k,i)=>{const clip=(e.clips||[]).find(x=>x.n===i+1&&x.lang===L),sheng=(e.clips||[]).find(x=>x.n===i+1&&x.lang==="sheng");
+    ${e["audio_"+L]?chzPlayer(e["audio_"+L],t("z_play")):""}<button class="ghost" data-zep="${e.number}" style="margin:6px 0 0">${esc(t("z_share_ep"))}</button>
+    ${(e.claims||[]).map((k,i)=>{
       return `<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">${vpill(k.verdict)}<div style="font-size:14px;margin-top:6px">“${esc(chzT(k,"claim"))}”</div>
       ${k.evidence?`<div class="muted" style="font-size:12px;margin-top:4px">${esc(chzT(k,"evidence"))}${/^https:\/\//.test(k.evidence_url||"")?` · <a href="${esc(k.evidence_url)}" target="_blank" rel="noopener noreferrer" style="color:var(--green);font-weight:700">${esc(t("z_ev"))}</a>`:""}</div>`:""}
-      <div>${clip?chzPlayer(clip.path,t("z_clip")+" · "+Math.round(clip.seconds)+"s"):""}${sheng?chzPlayer(sheng.path,t("z_clip_sh")+" · "+Math.round(sheng.seconds)+"s"):""}<button class="ghost" data-zcard="${e.number}:${i}" style="margin-top:6px">${esc(t("z_share"))}</button></div></div>`;}).join("")}</div>`;
+      ${chzClipActs(e,i,L)}</div>`;}).join("")}</div>`;
 }
+async function chzBlob(path){const conf=await sbConf(),tok=userTok();
+  const r=await fetch(`${conf.supabaseUrl}/storage/v1/object/chanzo-episodes/${path.split("/").map(encodeURIComponent).join("/")}`,{headers:{apikey:conf.supabaseAnonKey,Authorization:"Bearer "+tok}});
+  if(!r.ok)throw new Error(r.status);return r.blob();}
+async function chzShareVideo(path,key){const [n,i]=key.split(":"),e=CHZ.eps.find(x=>x.number===+n),k=e&&e.claims[+i];
+  const blob=await chzBlob(path),file=new File([blob],`chanzo-ep${n}-claim${+i+1}.mp4`,{type:"video/mp4"}),url=chzEpUrl(n);
+  const text=k?`Chanzo? ${VERDICT[lang][k.verdict]||k.verdict}: “${chzT(k,"claim")}”`:"Chanzo?";
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:"Chanzo?",text:text+" "+url});return;}}catch(err){if(err&&err.name==="AbortError")return;}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  try{await navigator.clipboard.writeText(text+" "+url);}catch(e){}toast(t("z_vid_saved"));}
+async function chzShareEp(n){const e=CHZ.eps.find(x=>x.number===+n),url=chzEpUrl(n),title="Chanzo? "+t("z_ep")+" "+n+(e?": "+(e["title_"+lang]||e.title_en||""):"");
+  try{if(navigator.share){await navigator.share({title:"Chanzo?",text:title,url});return;}}catch(err){if(err&&err.name==="AbortError")return;}
+  try{await navigator.clipboard.writeText(title+" "+url);toast(t("z_copied"));}catch(e){prompt(t("z_share_ep"),url);}}
 async function chzAudio(path){const conf=await sbConf(),tok=userTok();
   const r=await fetch(`${conf.supabaseUrl}/storage/v1/object/chanzo-episodes/${path.split("/").map(encodeURIComponent).join("/")}`,{headers:{apikey:conf.supabaseAnonKey,Authorization:"Bearer "+tok}});
   if(!r.ok)throw new Error(r.status);CHZ.audio[path]=URL.createObjectURL(await r.blob());CHZ.playNow=path;renderApp();CHZ.playNow=null;}
@@ -1264,7 +1283,7 @@ const chzUid=()=>{try{return JSON.parse(atob(userTok().split(".")[1].replace(/-/
 async function chzLoad(){
   if(!CHZ.data)CHZ.data=await fetch("data/chanzo/episodes.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)||{episodes:[],desk:[]};
   try{CHZ.mine=await (await sbUser("/rest/v1/chanzo_submissions?select=id,kind,text,duration_s,status,created_at&order=created_at.desc&limit=10")).json();}catch(e){CHZ.mine=[];}
-  try{CHZ.eps=await (await sbUser("/rest/v1/chanzo_episodes?select=id,number,kind,title_en,title_sw,claims,audio_en,audio_sw,duration_en,duration_sw,clips,published_at&status=eq.published&order=published_at.desc&limit=6")).json();}catch(e){CHZ.eps=[];}
+  try{CHZ.eps=await (await sbUser("/rest/v1/chanzo_episodes?select=id,number,kind,title_en,title_sw,claims,audio_en,audio_sw,duration_en,duration_sw,clips,published_at&status=eq.published&order=published_at.desc&limit=20")).json();}catch(e){CHZ.eps=[];}
   // What editors put on the desk (content watcher → admin). The file is only the fallback.
   try{const r=await sbUser("/rest/v1/chanzo_desk?select=id,url,source,title,question_en,question_sw,why_en,why_sw,published_on&status=eq.picked&order=picked_at.asc&limit=5");
     const rows=r.ok?await r.json():[];
@@ -1346,6 +1365,10 @@ function bindChanzo(){
   const s=$("#z-send");if(s){s.disabled=c.sending||!!c.rec;s.onclick=chzSend;}
   $$("[data-zplay]",body).forEach(b=>b.onclick=()=>{b.disabled=true;chzAudio(b.dataset.zplay).catch(()=>{b.disabled=false;toast(t("z_e_net"));});});
   $$("[data-zcard]",body).forEach(b=>b.onclick=()=>{const [n,i]=b.dataset.zcard.split(":");chzShare(n,i);});
+  $$("[data-zvid]",body).forEach(b=>b.onclick=()=>{b.disabled=true;chzBlob(b.dataset.zvid).then(bl=>{CHZ.audio[b.dataset.zvid]=URL.createObjectURL(bl);const y=scrollY;renderApp();scrollTo(0,y);}).catch(()=>{b.disabled=false;toast(t("z_e_load"));});});
+  $$("[data-zsv]",body).forEach(b=>b.onclick=()=>{b.disabled=true;chzShareVideo(b.dataset.zsv,b.dataset.zsn).catch(()=>toast(t("z_e_load"))).finally(()=>{b.disabled=false;});});
+  $$("[data-zep]",body).forEach(b=>b.onclick=()=>chzShareEp(b.dataset.zep));
+  if(CHZ.focus&&!CHZ.scrolled&&CHZ.eps.length){const el=document.getElementById("chz-ep-"+CHZ.focus);if(el){CHZ.scrolled=true;el.scrollIntoView({block:"start"});}}
 }
 function bindApp(){
   $$("[data-go]",body).forEach(b=>b.onclick=()=>{appTab=b.dataset.go;renderApp();if(b.dataset.sub)$("#station-h")?.scrollIntoView();});
@@ -2055,7 +2078,8 @@ async function openCredits(){
 document.addEventListener("click",e=>{const a=e.target.closest("[data-credits]");if(a){e.preventDefault();openCredits();}
   if(e.target.closest("[data-crclose]")||e.target===$("#credits"))$("#credits").close();});
 function route(){if(location.hash==="#credits"){history.replaceState(null,"",location.pathname+location.search);openCredits();}
-  const [a,b]=location.hash.replace("#","").split("/");
+  const [a,b,cn]=location.hash.replace("#","").split("/");
+  if((a==="app"||a==="kuramaisha")&&b==="chanzo"){if(appTab!=="chanzo")appTab="chanzo";CHZ.focus=+cn||null;CHZ.scrolled=false;}
   const v=(a==="app"||a==="kuramaisha")?"app":"dash";
   $("#view-app").hidden=v!=="app";$("#view-dash").hidden=v!=="dash";document.body.classList.toggle("dash-on",v==="dash");document.body.classList.toggle("app-on",v==="app");
   if(v==="dash"){const p=a==="watch"?"watch":"theluthi";if(p!==prod||!$("#mnav").children.length)setProduct(p);
