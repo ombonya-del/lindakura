@@ -24,7 +24,7 @@ const STR = {
     tag: "Who says so?", latest: "Latest", ep: "Episode", bul: "Election-week bulletin", listen: "Listen to the episode", watch: "Watch the episode", listen_s: "Listen", watch_s: "Watch",
     checked: "{n} claims checked", checked1: "1 claim checked", next: "A new episode every Friday morning.",
     onair: "Claims on air", why: "Why?", ev: "See the evidence", clip: "Clip", sheng: "Sheng", video: "Video",
-    share_vid: "Share video", share_card: "Share verdict", share_ep: "Share episode",
+    share_vid: "Share video", share_card: "Share verdict", share_ep: "Share episode", share_epv: "Share video", share_link: "Share link", preparing: "Getting the video ready to share…",
     desk: "On the desk this week", debate: "Debate point", watch: "Watch or listen to the source",
     eps_h: "All episodes", none: "The first episode is coming soon. Follow us to hear it first.",
     follow_h: "Follow Chanzo?", follow_p: "Short checks of the claims going round, every week until the 2027 election.",
@@ -40,7 +40,7 @@ const STR = {
     tag: "Nani kasema?", latest: "Kipya", ep: "Kipindi", bul: "Taarifa fupi ya wiki ya uchaguzi", listen: "Sikiliza kipindi", watch: "Tazama kipindi", listen_s: "Sikiliza", watch_s: "Tazama",
     checked: "Madai {n} yamehakikiwa", checked1: "Dai 1 limehakikiwa", next: "Kipindi kipya kila Ijumaa asubuhi.",
     onair: "Madai hewani", why: "Kwa nini?", ev: "Tazama ushahidi", clip: "Kipande", sheng: "Sheng", video: "Video",
-    share_vid: "Shiriki video", share_card: "Shiriki uamuzi", share_ep: "Shiriki kipindi",
+    share_vid: "Shiriki video", share_card: "Shiriki uamuzi", share_ep: "Shiriki kipindi", share_epv: "Shiriki video", share_link: "Shiriki kiungo", preparing: "Inaandaa video ili uishiriki…",
     desk: "Mezani wiki hii", debate: "Hoja ya mjadala", watch: "Tazama au sikiliza chanzo",
     eps_h: "Vipindi vyote", none: "Kipindi cha kwanza kinakuja hivi karibuni. Tufuate ukisikie kwanza.",
     follow_h: "Fuata Chanzo?", follow_p: "Ukaguzi mfupi wa madai yanayozunguka, kila wiki hadi uchaguzi wa 2027.",
@@ -139,7 +139,7 @@ function epMedia(e, hero) {
 }
 function epBody(e, hero) {
   return `${epMedia(e, hero)}
-    <div class="acts"><button type="button" class="btn" data-shareep="${e.number}">${esc(t("share_ep"))}</button></div>
+    <div class="acts">${epVideo(e) ? `<button type="button" class="btn" data-shareepv="${e.number}">${esc(t("share_epv"))}</button><button type="button" class="btn" data-shareep="${e.number}">${esc(t("share_link"))}</button>` : `<button type="button" class="btn" data-shareep="${e.number}">${esc(t("share_ep"))}</button>`}</div>
     ${hero ? "" : (e.claims || []).map((k, i) => claimBlock(e, k, i)).join("")}`;
 }
 
@@ -237,6 +237,16 @@ async function shareCard(key) {
   const text = `Chanzo? ${vt}: “${claimT(k, "claim")}” ${epUrl(n)}`;
   if (!(await share({ files: [file], title: "Chanzo?", text }, text))) { download(b, file.name); toast(t("saved")); }
 }
+// The whole episode as a video file, so it plays right inside WhatsApp, Telegram or Instagram, like the claim clips.
+const epVideo = e => e && (e["video_" + lang] || e.video_en);
+async function shareEpVideo(n) {
+  const e = S.eps.find(x => x.number === +n), path = epVideo(e); if (!path) return shareEp(n);
+  toast(t("preparing"));
+  const b = await blob(path), lng = e["video_" + lang] ? lang : "en";
+  const file = new File([b], `Chanzo-Episode-${n}-${lng === "sw" ? "Kiswahili" : "English"}.mp4`, { type: "video/mp4" });
+  const text = `Chanzo? ${t("ep")} ${n}: ${local(e, "title")} ${epUrl(n)}`;
+  if (!(await share({ files: [file], title: "Chanzo?", text }, text))) { download(b, file.name); toast(t("saved")); }
+}
 async function shareEp(n) {
   const e = S.eps.find(x => x.number === +n), url = epUrl(n), title = `Chanzo? ${t("ep")} ${n}${e ? ": " + local(e, "title") : ""}`;
   if (!(await share({ title: "Chanzo?", text: title, url }, `${title} ${url}`))) toast(t("copied"));
@@ -251,6 +261,7 @@ document.addEventListener("click", ev => {
   else if (d.play) { b.disabled = true; blob(d.play).then(x => { S.media[d.play] = URL.createObjectURL(x); redraw(); }).catch(() => { b.disabled = false; toast(t("e_load")); }); }
   else if (d.sharevid) { b.disabled = true; shareVideo(d.sharevid, d.claim).catch(() => toast(t("e_load"))).finally(() => { b.disabled = false; }); }
   else if (d.card) shareCard(d.card).catch(() => toast(t("e_load")));
+  else if (d.shareepv) { b.disabled = true; shareEpVideo(d.shareepv).catch(() => toast(t("e_load"))).finally(() => { b.disabled = false; }); }
   else if (d.shareep) shareEp(d.shareep);
   else if (b.id === "install" || b.id === "install2") install();
 });

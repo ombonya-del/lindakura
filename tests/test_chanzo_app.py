@@ -95,3 +95,10 @@ def test_back_and_forth_between_the_apps():
     page = (ROOT / "index.html").read_text()
     assert "CHZ_APP_KM" in page and "KM_FROM_CHANZO" in page and "z_back_chz" in page and "z_onair_fri" in page
     assert "'/kuramaisha/icons/'" in (ROOT / "middleware.js").read_text()
+
+
+def test_whole_episode_shares_as_a_video_file():
+    js = (APP / "app.js").read_text()
+    assert "data-shareepv" in js and 'type: "video/mp4"' in js and "shareEpVideo" in js
+    page = (ROOT / "index.html").read_text()
+    assert "data-zepv" in page and "chzShareEpVideo" in page
