@@ -353,7 +353,7 @@ body{font-size:14.5px;background:var(--bg)}
 }
 .two>*,.grid-ov>*,.dash-body,.panel{min-width:0}
 .switch .s{display:none}
-.km #signout{display:none!important}.chz-acts{align-items:center;flex-wrap:wrap}.chz-acts video{flex:1 1 100%}
+.km #signout,.km .switch a[data-view="theluthi"],.km .switch a[data-view="watch"],.km .foot-contact a[href="https://theluthi.org"]{display:none!important}.chz-acts{align-items:center;flex-wrap:wrap}.chz-acts video{flex:1 1 100%}
 .switch a.sw-lock{display:inline-flex;align-items:center;gap:3px}.switch a.sw-lock svg{opacity:.7}@media (max-width:640px){.switch a.sw-lock svg{display:none}}
 .switch a.sw-chanzo{display:inline-flex;align-items:center;gap:3px}.switch a.sw-chanzo svg{opacity:.7}
 @media (max-width:640px){.shell-top .switch a{padding:6px 7px}.shell-top .switch a.sw-chanzo svg{display:none}.shell-top{gap:6px}}
@@ -2156,11 +2156,11 @@ function route(){if(location.hash==="#credits"){history.replaceState(null,"",loc
 function setHome(){document.body.classList.toggle("home-on",!$("#view-dash").hidden&&prod==="theluthi"&&dTab==="pipeline");}
 $$(".dtabs button").forEach(b=>b.addEventListener("click",setHome));
 window.addEventListener("hashchange",route);
-// Public KuraMaisha: the·lu·thi and Electoral Watch are for invited partners, so their links go to theluthi.org (sign-in).
-if(window.KM_PUBLIC){const lock='<svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>';
-  [["theluthi","https://theluthi.org/#theluthi"],["watch","https://theluthi.org/#watch"]].forEach(([v,u])=>{const a=$(`.switch a[data-view="${v}"]`);if(a){a.href=u;a.classList.add("sw-lock");a.title="For invited partners: sign in at theluthi.org";a.insertAdjacentHTML("beforeend",lock);}});
-  const cta=$('.side-copy .cta');if(cta){cta.href="https://theluthi.org/#watch/verify";cta.textContent="Electoral Watch, for partners →";}
-  $$('a.brand').forEach(a=>a.setAttribute("href","/"));}
+// Public KuraMaisha stands on its own: its own name and icon, no partner dashboards in sight (they live on theluthi.org).
+if(window.KM_PUBLIC){
+  const br=$(".brand");if(br)br.innerHTML='<img src="/kuramaisha/icons/icon-192.png" width="28" height="28" alt="" style="border-radius:6px"><div>KuraMaisha<small>Check a claim · hear the verdict – Kenya 2027</small></div>';
+  const cta=$('.side-copy .cta');if(cta){cta.href="https://chanzo.theluthi.org";cta.target="_blank";cta.rel="noopener";cta.textContent="Open the Chanzo? app →";}
+  const ins=$("#install");if(ins)ins.setAttribute("aria-label","Install KuraMaisha");}
 const chrome=()=>document.documentElement.style.setProperty("--chrome",$(".topbar").offsetHeight+"px");
 window.addEventListener("resize",chrome);chrome();
 /* ---------- live fact-checks (fact-check feed: Africa Check, PesaCheck) ---------- */

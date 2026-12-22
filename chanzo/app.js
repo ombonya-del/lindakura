@@ -30,7 +30,7 @@ const STR = {
     ask_h: "Heard a claim?", ask_p: "Send it to us in KuraMaisha, by voice note or in writing. No account needed. We check claims, not people.", ask_go: "Leave a voice note in KuraMaisha", vn_h: "Heard something about the election?", vn_p: "Leave Chanzo? a voice note, up to a minute, or write it down. It opens KuraMaisha. No account needed.", vn_go: "Leave a voice note", nav_ask: "Ask",
     about_h: "About", about_p: "Chanzo? is the fact-check show of the·lu·thi, a non-partisan project of Community Media Trust that watches the 2027 Kenyan election. We rate claims, not candidates, and link every source.",
     ai: "Chanzo? uses AI voices. Every verdict is checked and approved by our editors before it is voiced.",
-    credits: "Credits and sources", privacy: "Privacy", theluthi: "the·lu·thi",
+    credits: "Credits and sources", privacy: "Privacy", theluthi: "A the·lu·thi project",
     install_ios: "To install: tap Share, then “Add to Home Screen”.", installed: "Chanzo? is on your home screen.",
     copied: "Link copied. Paste it anywhere.", saved: "Saved, and the link copied. Share it on WhatsApp.",
     e_load: "Couldn't load it. Check your connection and try again.", e_eps: "Couldn't load the episodes. Check your connection.",
@@ -46,7 +46,7 @@ const STR = {
     ask_h: "Umesikia dai?", ask_p: "Tutumie kwenye KuraMaisha, kwa ujumbe wa sauti au kwa maandishi. Hakuna haja ya akaunti. Tunakagua madai, si watu.", ask_go: "Acha ujumbe wa sauti kwenye KuraMaisha", vn_h: "Umesikia jambo kuhusu uchaguzi?", vn_p: "Mwachie Chanzo? ujumbe wa sauti, hadi dakika moja, au liandike. Linafunguka kwenye KuraMaisha. Hakuna haja ya akaunti.", vn_go: "Acha ujumbe wa sauti", nav_ask: "Uliza",
     about_h: "Kuhusu", about_p: "Chanzo? ni kipindi cha ukaguzi wa ukweli cha the·lu·thi, mradi usioegemea upande wowote wa Community Media Trust unaofuatilia uchaguzi wa Kenya wa 2027. Tunapima madai, si wagombea, na tunaunganisha kila chanzo.",
     ai: "Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wetu kabla ya kusomwa.",
-    credits: "Vyanzo na shukrani", privacy: "Faragha", theluthi: "the·lu·thi",
+    credits: "Vyanzo na shukrani", privacy: "Faragha", theluthi: "Mradi wa the·lu·thi",
     install_ios: "Kusakinisha: gusa Share, kisha “Add to Home Screen”.", installed: "Chanzo? iko kwenye skrini yako.",
     copied: "Kiungo kimenakiliwa. Kibandike popote.", saved: "Imehifadhiwa, na kiungo kimenakiliwa. Kishiriki kwenye WhatsApp.",
     e_load: "Haikupakia. Hakiki mtandao wako kisha ujaribu tena.", e_eps: "Vipindi havikupakia. Hakiki mtandao wako.",
@@ -172,7 +172,7 @@ function followView() {
     <h2>${esc(t("about_h"))}</h2><p>${esc(t("about_p"))}</p>
     <div class="acts"><button type="button" class="btn" id="install2"${S.canInstall || isIOS() ? "" : " hidden"}>${esc(t("install"))}</button></div>${foot()}`;
 }
-const foot = () => `<p class="foot">${esc(t("ai"))}<br><a href="https://theluthi.org/#credits" target="_blank" rel="noopener">${esc(t("credits"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a> · <a href="https://kuramaisha.theluthi.org" target="_blank" rel="noopener">KuraMaisha</a> · <a href="https://theluthi.org" target="_blank" rel="noopener">${esc(t("theluthi"))}</a></p>`;
+const foot = () => `<p class="foot">${esc(t("ai"))}<br><a href="https://kuramaisha.theluthi.org/#credits" target="_blank" rel="noopener">${esc(t("credits"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a> · <a href="https://kuramaisha.theluthi.org" target="_blank" rel="noopener">KuraMaisha</a> · ${esc(t("theluthi"))}</p>`;
 
 function draw() {
   document.documentElement.lang = lang === "sw" ? "sw" : "en";

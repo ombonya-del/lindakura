@@ -350,3 +350,36 @@ if __name__ == "__main__":   # quick local preview: python3 scripts/chanzo_video
     card_verdict(out / "verdict.png", "MISLEADING", "In TIFA's June 2026 survey, half of unregistered 18 to 24-year-olds said their main reason was having no ID or other documents; fewer than one in five said they had no interest.", "en", "Episode 1 · English")
     card_end(out / "end.png", "sw", "Kipindi 1 · Kiswahili")
     print(textwrap.fill(str(list(out.iterdir())), 100))
+
+
+EP_YT = {"en": {"ep": "Episode", "claims": "Claims checked in this episode:", "ask": "Heard a claim? Leave Chanzo? a voice note in KuraMaisha:",
+                "all": "Every episode, clip and video:", "credits": "Credits and sources:", "playlist": "Chanzo? · English", "language": "English"},
+         "sw": {"ep": "Kipindi", "claims": "Madai yaliyokaguliwa katika kipindi hiki:", "ask": "Umesikia dai? Mwachie Chanzo? ujumbe wa sauti kwenye KuraMaisha:",
+                "all": "Kila kipindi, kipande na video:", "credits": "Vyanzo na shukrani:", "playlist": "Chanzo? · Kiswahili", "language": "Swahili"}}
+
+
+def episode_youtube(ep, lang):
+    """Title, description and settings for the whole episode on YouTube (long form), as UkweliSRHR's *_youtube.txt."""
+    y, no = EP_YT[lang], ep.get("number")
+    title = (ep.get(f"title_{lang}") or ep.get("title_en") or "Chanzo?").strip()
+    head = f"{title} | Chanzo? {y['ep']} {no}"
+    if len(head) > 100:
+        head = short(title, 100 - len(f" | Chanzo? {y['ep']} {no}")) + f" | Chanzo? {y['ep']} {no}"
+    lines = []
+    for c in ep.get("claims") or []:
+        claim = (c.get("claim_sw") if lang == "sw" and c.get("claim_sw") else c.get("claim")) or ""
+        v = VERDICT.get(c.get("verdict"), VERDICT["UNVERIFIED"])
+        lines.append(f"• {v.get(lang) or v['en']}: “{short(claim, 160)}”")
+    desc = "\n".join([
+        TXT[lang]["ask"] + "\n",
+        y["claims"], *lines, "",
+        f"{y['ask']} https://kuramaisha.theluthi.org/#kuramaisha/chanzo/ask",
+        f"{y['all']} https://chanzo.theluthi.org/{no}",
+        f"{y['credits']} https://kuramaisha.theluthi.org/#credits", "",
+        AI_NOTE[lang], "",
+        HASHTAGS[lang],
+    ])[:4900]
+    settings = (f"Visibility: Public · Audience: No, it's not made for kids · Altered or synthetic content: Yes (AI voices) · "
+                f"Category: News & Politics · Language: {y['language']} · Playlist: {y['playlist']}")
+    return {"title": head, "description": desc, "settings": settings, "playlist": y["playlist"]}
+

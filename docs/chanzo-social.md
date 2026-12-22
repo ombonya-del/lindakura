@@ -38,3 +38,11 @@ We post through each platform's normal website, the same way as UkweliSRHR. Ther
 - Rate claims, not people. Never name private accounts.
 - Each video stays under 3.8 MB, so the browser can upload it.
 - The full episode stays on KuraMaisha. A long YouTube version is posted by hand if we want one.
+
+## Whole episodes on YouTube (long form)
+This is the same method UkweliSRHR used: a text block per video (title, description, settings), uploaded through YouTube Studio's normal website, into a playlist per language.
+- **Where the texts come from.** `chanzo_video.episode_youtube()` writes them. The release's `social.json` lists each episode video (`episode_videos`) and `posts.md` shows the texts.
+- **How the file gets in.** The videos are 15 to 30 MB, too big for the browser upload tool. So inside YouTube Studio the posting run fetches the file from Supabase storage, using a signed link and the public anon key, and hands it to Studio's own file input. Only published episodes can be signed.
+- **Settings.** Every video goes in "Chanzo? · English" or "Chanzo? · Kiswahili", marked "Yes, AI was used" (the AI voices) and "No, it's not made for kids", under News & Politics, in its language, as Public.
+- **The log.** The run records each link in admin (`chanzo_social_posts`, item `episode-en` / `episode-sw`, platform `youtube`).
+- **First upload:** Episode 1 in English, https://youtu.be/kRUrSXfJyas (22 Dec 2026).

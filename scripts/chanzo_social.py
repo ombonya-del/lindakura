@@ -14,6 +14,9 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chanzo_video  # noqa: E402
+
 PLATFORMS = ("youtube", "tiktok", "instagram", "x")
 LANG_ORDER = {"en": 0, "sw": 1, "sheng": 2}
 
@@ -53,7 +56,11 @@ class Packer:
             claim = (ep.get("claims") or [])[c["n"] - 1] if c["n"] - 1 < len(ep.get("claims") or []) else {}
             items.append({"item": f"clip-{c['n']}-{c['lang']}", "file": name, "n": c["n"], "lang": c["lang"],
                           "verdict": claim.get("verdict"), "bytes": len(blob), "post": c.get("post") or {}})
-        pack = {"episode": eid, "number": no, "kind": ep.get("kind") or "episode", "published_at": ep.get("published_at"),
+        # The whole episode (16:9) goes to YouTube as a long video. It is too big for the release, so the posting run
+        # fetches it from storage inside YouTube Studio. Only the path and the texts travel here.
+        full = [{"item": f"episode-{l}", "lang": l, "path": ep.get(f"video_{l}"), "youtube": chanzo_video.episode_youtube(ep, l)}
+                for l in ("en", "sw") if ep.get(f"video_{l}")]
+        pack = {"episode": eid, "episode_videos": full, "storage": {"bucket": "chanzo-episodes", "url": self.sb}, "number": no, "kind": ep.get("kind") or "episode", "published_at": ep.get("published_at"),
                 "title": {"en": ep.get("title_en"), "sw": ep.get("title_sw")}, "platforms": list(PLATFORMS),
                 "accounts": {"youtube": "https://www.youtube.com/@ChanzoKE", "instagram": "https://www.instagram.com/chanzoke/",
                              "tiktok": "https://www.tiktok.com/@chanzoke", "x": "https://x.com/Chanzo_KE"},
@@ -78,6 +85,10 @@ def posts_md(pack):
                 lines += [f"**{label} caption:**", "", p[k]["caption"], "", f"_Settings: {p[k]['settings']}_", ""]
         if p.get("x"):
             lines += ["**X post:**", "", p["x"]["text"], ""]
+    for v in pack.get("episode_videos", []):
+        y = v["youtube"]
+        lines += [f"## Whole episode, {v['lang']} (YouTube, long form): {v['path']}", "", "TITLE", y["title"], "", "DESCRIPTION",
+                  y["description"], "", "SETTINGS", y["settings"], ""]
     return "\n".join(lines)
 
 

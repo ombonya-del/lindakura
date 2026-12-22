@@ -75,3 +75,18 @@ def test_page_has_public_mode():
     man = json.loads((ROOT / "kuramaisha/app.webmanifest").read_text())
     assert man["short_name"] == "KuraMaisha" and man["start_url"] == "/"
     assert json.loads((ROOT / "config.json").read_text())["turnstileSiteKey"].startswith("0x4")
+
+
+def test_public_pages_never_send_people_to_the_gated_site():
+    page = (ROOT / "index.html").read_text()
+    assert '.km .switch a[data-view="theluthi"],.km .switch a[data-view="watch"]' in page
+    app = (ROOT / "chanzo/app.js").read_text()
+    import re
+    gated = [u for u in re.findall(r'https://theluthi\.org[^"\s`]*', app)]
+    assert not gated, gated
+    sys_path = str(ROOT / "scripts")
+    import sys
+    sys.path.insert(0, sys_path)
+    import chanzo_video
+    y = chanzo_video.episode_youtube({"number": 1, "title_en": "T", "claims": []}, "en")
+    assert "https://theluthi.org" not in y["description"] and "Altered or synthetic content: Yes" in y["settings"]
