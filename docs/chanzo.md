@@ -216,3 +216,14 @@ appear in the admin app under **Chanzo → Desk**. Editors edit the question, th
 debate segment takes the first item on the desk (fairly, no verdict); KuraMaisha shows what's on the desk; publishing the
 episode moves the item off the desk. Links only: nothing is downloaded or re-uploaded. Health warns if the watcher hasn't
 run for 30 hours. To follow another show, add it to `desk_sources.json` (aim for a balance of outlets and viewpoints).
+
+## Specials and release dates
+
+An episode can carry `publish_not_before` (a date). The scheduled publish run skips it until that day, so a special
+can be approved and voiced early, checked in the admin app, and still go out on its day. The admin card shows
+"Goes out <date>, 07:00". Pressing "Publish in KuraMaisha" by hand ignores the date.
+
+Episode 1 is a special, "Why are young people not registering?" (supabase/seed/chanzo_episode_1.sql; scripts in
+data/chanzo/episode-1-*.txt): one question followed through the ID gate data, two claims (MISLEADING, UNVERIFIED), a
+fair debate section and a practical "what you can do" before ward registration opens on 11 January 2027. It is set to
+go out on Friday 8 January 2027.
