@@ -16,7 +16,7 @@ const isAdminFile = p => p === '/admin-sw.js' || p.startsWith('/admin/');
 
 // Chanzo? (chanzo.theluthi.org) is public: its own app shell, plus only the files it needs. Nothing else on that host.
 const CHANZO_HOST = 'chanzo.theluthi.org';
-const CHANZO_FILES = ['/chanzo/', '/icons/', '/assets/fonts/'];
+const CHANZO_FILES = ['/chanzo/', '/icons/', '/assets/fonts/', '/kuramaisha/icons/'];
 const CHANZO_EXACT = new Set(['/chanzo-sw.js', '/config.json', '/data/credits.json', '/favicon.ico', '/robots.txt']);
 // KuraMaisha (kuramaisha.theluthi.org) is public too: the same page as theluthi.org, which opens straight into
 // KuraMaisha on this host. The·lu·thi and Electoral Watch stay behind the invite-only gate on theluthi.org.

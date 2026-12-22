@@ -113,3 +113,18 @@ body.page { padding-bottom: 0; }
 .bnav .bask { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 4px 8px; font-size: 12px; font-weight: 800; color: var(--red); text-decoration: none; min-height: var(--nav-h); }
 .bask-mic { width: 40px; height: 40px; margin-top: -14px; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 0 0 0 4px var(--card); }
 .bask-mic svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.back { display: inline-block; margin: 0 0 10px; padding: 8px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-size: 14px; }
+.ask.km { border-color: var(--green); }
+.ask.km .ask-go { color: var(--green); }
+.km-ic { flex: none; border-radius: 12px; }
+/* The two public apps, side by side: tap to move between them (same tab) */
+.apps { display: flex; background: rgba(255,255,255,.12); border-radius: 999px; padding: 3px; margin-left: auto; }
+.apps a { color: #E4EADF; text-decoration: none; padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.apps a[aria-current="page"] { background: #fff; color: var(--ink); }
+@media (max-width: 480px) {
+  .top { gap: 8px; padding-left: 12px; padding-right: 12px; }
+  .brand span { display: none; }
+  .apps a { padding: 6px 9px; font-size: 12px; }
+  .install { padding: 6px 10px; font-size: 12px; }
+  .lang button { padding: 5px 8px; font-size: 12px; }
+}

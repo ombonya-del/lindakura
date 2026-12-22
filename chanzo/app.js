@@ -6,9 +6,10 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const https = u => /^https:\/\//.test(u || "");
 
-const ASK_URL = "https://kuramaisha.theluthi.org/#kuramaisha/chanzo/ask";   // KuraMaisha opens with the recorder ready
+const KM = "https://kuramaisha.theluthi.org";
+const ASK_URL = KM + "/?from=chanzo#kuramaisha/chanzo/ask";   // KuraMaisha opens with the recorder ready
 const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>';
-const askCard = () => `<a class="card ask" href="${ASK_URL}" target="_blank" rel="noopener"><span class="ask-mic">${MIC}</span>
+const askCard = () => `<a class="card ask" href="${ASK_URL}"><span class="ask-mic">${MIC}</span>
   <span><b>${esc(t("vn_h"))}</b><span class="muted meta">${esc(t("vn_p"))}</span><span class="ask-go">${esc(t("vn_go"))} →</span></span></a>`;
 const ACCOUNTS = [
   ["YouTube", "@ChanzoKE", "https://www.youtube.com/@ChanzoKE"],
@@ -27,7 +28,7 @@ const STR = {
     desk: "On the desk this week", debate: "Debate point", watch: "Watch or listen to the source",
     eps_h: "All episodes", none: "The first episode is coming soon. Follow us to hear it first.",
     follow_h: "Follow Chanzo?", follow_p: "Short checks of the claims going round, every week until the 2027 election.",
-    ask_h: "Heard a claim?", ask_p: "Send it to us in KuraMaisha, by voice note or in writing. No account needed. We check claims, not people.", ask_go: "Leave a voice note in KuraMaisha", vn_h: "Heard something about the election?", vn_p: "Leave Chanzo? a voice note, up to a minute, or write it down. It opens KuraMaisha. No account needed.", vn_go: "Leave a voice note", nav_ask: "Ask",
+    ask_h: "Heard a claim?", ask_p: "Send it to us in KuraMaisha, by voice note or in writing. No account needed. We check claims, not people.", ask_go: "Leave a voice note in KuraMaisha", back_km: "Back to KuraMaisha", km_h: "KuraMaisha", km_p: "Check a rumour against claims already checked, take a two-minute lesson on spotting fakes, or send Chanzo? a claim. Free, no account.", km_go: "Open KuraMaisha", vn_h: "Heard something about the election?", vn_p: "Leave Chanzo? a voice note, up to a minute, or write it down. It opens KuraMaisha. No account needed.", vn_go: "Leave a voice note", nav_ask: "Ask",
     about_h: "About", about_p: "Chanzo? is the fact-check show of the·lu·thi, a non-partisan project of Community Media Trust that watches the 2027 Kenyan election. We rate claims, not candidates, and link every source.",
     ai: "Chanzo? uses AI voices. Every verdict is checked and approved by our editors before it is voiced.",
     credits: "Credits and sources", privacy: "Privacy", theluthi: "A the·lu·thi project",
@@ -43,7 +44,7 @@ const STR = {
     desk: "Mezani wiki hii", debate: "Hoja ya mjadala", watch: "Tazama au sikiliza chanzo",
     eps_h: "Vipindi vyote", none: "Kipindi cha kwanza kinakuja hivi karibuni. Tufuate ukisikie kwanza.",
     follow_h: "Fuata Chanzo?", follow_p: "Ukaguzi mfupi wa madai yanayozunguka, kila wiki hadi uchaguzi wa 2027.",
-    ask_h: "Umesikia dai?", ask_p: "Tutumie kwenye KuraMaisha, kwa ujumbe wa sauti au kwa maandishi. Hakuna haja ya akaunti. Tunakagua madai, si watu.", ask_go: "Acha ujumbe wa sauti kwenye KuraMaisha", vn_h: "Umesikia jambo kuhusu uchaguzi?", vn_p: "Mwachie Chanzo? ujumbe wa sauti, hadi dakika moja, au liandike. Linafunguka kwenye KuraMaisha. Hakuna haja ya akaunti.", vn_go: "Acha ujumbe wa sauti", nav_ask: "Uliza",
+    ask_h: "Umesikia dai?", ask_p: "Tutumie kwenye KuraMaisha, kwa ujumbe wa sauti au kwa maandishi. Hakuna haja ya akaunti. Tunakagua madai, si watu.", ask_go: "Acha ujumbe wa sauti kwenye KuraMaisha", back_km: "Rudi KuraMaisha", km_h: "KuraMaisha", km_p: "Kagua uvumi dhidi ya madai yaliyokwisha kukaguliwa, chukua somo la dakika mbili la kutambua uongo, au mtumie Chanzo? dai. Bure, bila akaunti.", km_go: "Fungua KuraMaisha", vn_h: "Umesikia jambo kuhusu uchaguzi?", vn_p: "Mwachie Chanzo? ujumbe wa sauti, hadi dakika moja, au liandike. Linafunguka kwenye KuraMaisha. Hakuna haja ya akaunti.", vn_go: "Acha ujumbe wa sauti", nav_ask: "Uliza",
     about_h: "Kuhusu", about_p: "Chanzo? ni kipindi cha ukaguzi wa ukweli cha the·lu·thi, mradi usioegemea upande wowote wa Community Media Trust unaofuatilia uchaguzi wa Kenya wa 2027. Tunapima madai, si wagombea, na tunaunganisha kila chanzo.",
     ai: "Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wetu kabla ya kusomwa.",
     credits: "Vyanzo na shukrani", privacy: "Faragha", theluthi: "Mradi wa the·lu·thi",
@@ -56,6 +57,9 @@ let lang = (() => { let l = null; try { l = localStorage.getItem("chz_lang"); } 
 const t = (k, v = {}) => (STR[lang][k] || STR.en[k] || k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
 const S = { view: "latest", eps: [], desk: [], media: {}, focus: null, err: "", cfg: null, loaded: false };
 
+// Arrived from KuraMaisha (?from=km): keep a "Back to KuraMaisha" bar for this visit.
+const fromKM = (() => { try { if (/[?&]from=km\b/.test(location.search)) sessionStorage.setItem("chz_from", "km"); return sessionStorage.getItem("chz_from") === "km"; } catch { return false; } })();
+const backBar = () => fromKM ? `<a class="back" href="${KM}/#kuramaisha">← ${esc(t("back_km"))}</a>` : "";
 const focusFromPath = () => { const m = location.pathname.match(/^\/(\d{1,4})\/?$/); return m ? +m[1] : null; };
 S.focus = focusFromPath();
 if (S.focus) S.view = "episodes";
@@ -168,11 +172,12 @@ const followBits = () => `<h2>${esc(t("follow_h"))}</h2><p class="muted">${esc(t
   <div class="follow">${ACCOUNTS.map(([p, h, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer"><b>${p}</b><span>${h}</span></a>`).join("")}</div>`;
 function followView() {
   return `${followBits()}
-    <h2>${esc(t("ask_h"))}</h2><p>${esc(t("ask_p"))}</p><a class="btn" href="${ASK_URL}" target="_blank" rel="noopener">${esc(t("ask_go"))} →</a>
+    <h2>${esc(t("ask_h"))}</h2><p>${esc(t("ask_p"))}</p><a class="btn" href="${ASK_URL}">${esc(t("ask_go"))} →</a>
+    <a class="card ask km" href="${KM}/?from=chanzo#kuramaisha"><img src="/kuramaisha/icons/icon-192.png" width="52" height="52" alt="" class="km-ic"><span><b>${esc(t("km_h"))}</b><span class="muted meta">${esc(t("km_p"))}</span><span class="ask-go">${esc(t("km_go"))} →</span></span></a>
     <h2>${esc(t("about_h"))}</h2><p>${esc(t("about_p"))}</p>
     <div class="acts"><button type="button" class="btn" id="install2"${S.canInstall || isIOS() ? "" : " hidden"}>${esc(t("install"))}</button></div>${foot()}`;
 }
-const foot = () => `<p class="foot">${esc(t("ai"))}<br><a href="https://kuramaisha.theluthi.org/#credits" target="_blank" rel="noopener">${esc(t("credits"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a> · <a href="https://kuramaisha.theluthi.org" target="_blank" rel="noopener">KuraMaisha</a> · ${esc(t("theluthi"))}</p>`;
+const foot = () => `<p class="foot">${esc(t("ai"))}<br><a href="${KM}/?from=chanzo#credits">${esc(t("credits"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a> · <a href="${KM}/?from=chanzo">KuraMaisha</a> · ${esc(t("theluthi"))}</p>`;
 
 function draw() {
   document.documentElement.lang = lang === "sw" ? "sw" : "en";

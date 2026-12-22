@@ -82,6 +82,16 @@ def test_public_media_rule_uses_the_view():
 def test_chanzo_and_kuramaisha_point_to_each_other():
     html = (APP / "index.html").read_text()
     js = (APP / "app.js").read_text()
-    assert "kuramaisha.theluthi.org/#kuramaisha/chanzo/ask" in html and "ASK_URL" in js and "askCard()" in js
+    assert "kuramaisha.theluthi.org/?from=chanzo#kuramaisha/chanzo/ask" in html and "ASK_URL" in js and "askCard()" in js
     page = (ROOT / "index.html").read_text()
     assert 'cn==="ask"' in page and 'id="z-ask"' in page and "Open the Chanzo? app" in page
+
+
+def test_back_and_forth_between_the_apps():
+    js = (APP / "app.js").read_text()
+    assert "from=chanzo" in js and "km_go" in js
+    html = (APP / "index.html").read_text()
+    assert '<nav class="apps"' in html and 'aria-current="page">Chanzo?</a>' in html and 'target="_blank"' not in html.split('<nav class="apps"')[1].split("</nav>")[0]
+    page = (ROOT / "index.html").read_text()
+    assert "CHZ_APP_KM" in page and "KM_FROM_CHANZO" in page and "z_back_chz" in page and "z_onair_fri" in page
+    assert "'/kuramaisha/icons/'" in (ROOT / "middleware.js").read_text()
