@@ -28,16 +28,18 @@ CHANZO: Basi kwa nini vijana wengi bado wanasema: sina kitambulisho?
 FACTCHEKA: Sababu moja: kadi nyingi huchapishwa na hazichukuliwi kamwe. Mwezi Novemba, vitambulisho laki tano hamsini na saba elfu, mia tisa thelathini vilikuwa vinasubiri katika ofisi za usajili. Karibu laki nne kati yake vilikuwa vimesubiri kwa zaidi ya miaka kumi.
 FACTCHEKA: Huko Kisumu, upungufu wa usajili wa kaunti mwaka huu ulilaumiwa kwa vitambulisho visivyochukuliwa miongoni mwa vijana wa miaka kumi na minane hadi ishirini na miwili.
 CHANZO: Wasee, kitambulisho chako kinaweza kuwa kimelala kwenye droo na jina lako juu yake!
-FACTCHEKA: Na kaskazini, kukomeshwa kwa uhakiki bado hakujaonekana kwenye daftari. Katika kaunti kama Garissa, Wajir, Mandera na Turkana, watu wazima wa kila umri wana uwezekano mdogo zaidi wa kusajiliwa kuliko kwingineko. Pengo hilo lilijengwa kwa miaka mingi, na mabadiliko ya sheria mara moja hayatalifunga kwa usiku mmoja.
+FACTCHEKA: Na kaskazini? Vitambulisho vingi zaidi vinaombwa huko. Kati ya 2022 na 2024, maombi yaliongezeka zaidi ya mara mbili Wajir na karibu mara mbili Garissa, huku yakipungua kote nchini.
+FACTCHEKA: Lakini uchukuaji uko nyuma. Garissa ilichukua chini ya nusu ya vitambulisho vilivyotengenezwa kwa ajili yake katika miaka hiyo minne. Na watu wazima wa kila umri kaskazini bado wana uwezekano mdogo zaidi wa kusajiliwa kuliko kwingineko. Pengo hilo lilijengwa kwa miaka mingi, na mabadiliko ya sheria mara moja hayatalifunga kwa usiku mmoja.
 ## CLAIM 2
 CHANZO: Sasa lile kubwa. Viongozi wa upinzani wanasema serikali inachelewesha vitambulisho vya vijana Mlima Kenya, Magharibi, Kisii, Ukambani na Nairobi, huku sehemu za Bonde la Ufa zikivipata kwa siku chache. Wanaita hili ukandamizaji wa wapiga kura. Chanzo?
 [BUZZER]
 FACTCHEKA: Haijathibitishwa. Takwimu za umma haziyathibitishi madai haya, wala haziyakanushi.
 FACTCHEKA: Serikali inasema hakuna ucheleweshaji. Chama tawala kinasema tofauti hizo zinaonyesha ni watu wangapi katika kila kaunti walikuwa tayari wamesajiliwa.
-FACTCHEKA: Hiki ndicho tulichoweza kukagua. Mwaka 2025, kaunti zilizotajwa ziliwasilisha maombi ya vitambulisho kwa kila kijana sawa na kaunti za nyumbani za Rais katika Bonde la Ufa. Hakuna upungufu hapo.
+FACTCHEKA: Hiki ndicho takwimu rasmi za KNBS zinaonyesha, hadi 2024. Katika kaunti zilizotajwa, vijana waliomba vitambulisho angalau mara nyingi kama katika kaunti za nyumbani za Rais katika Bonde la Ufa. Maombi yao yaligeuzwa kuwa kadi kwa kiwango sawa, na nyingi zaidi kati ya kadi hizo zilichukuliwa.
+FACTCHEKA: Lakini takwimu hizo zinaishia 2024, na malalamiko yanahusu mwaka huu.
 FACTCHEKA: Usajili wa wapiga kura ni tofauti. Tangu 2022, kiini cha Bonde la Ufa kimesajili takriban watu wazima arobaini na wawili kati ya kila mia moja waliokuwa hawajasajiliwa. Katika kaunti zilizotajwa, takriban ishirini na wanane.
 FACTCHEKA: Lakini Nyanza ilifanya vizuri sawa na Bonde la Ufa. Nyeri, Kirinyaga, Murang'a na Kisii zilikaribia, na Uasin Gishu iko nyuma yao. Kwa hivyo pengo hili halifuati mistari ya kisiasa moja kwa moja.
-FACTCHEKA: Kinachoweza kumaliza swali hili ni muda ambao vitambulisho huchukua katika kila kaunti, mwezi kwa mwezi. Takwimu hizo si za umma. The·lu·thi inaziomba kutoka Idara ya Uhamiaji chini ya Sheria ya Kupata Habari, na tutakuletea jibu.
+FACTCHEKA: Kinachoweza kumaliza swali hili ni takwimu za mwaka huu: muda ambao vitambulisho huchukua katika kila kaunti, mwezi kwa mwezi. Takwimu hizo si za umma. The·lu·thi inaziomba kutoka Idara ya Uhamiaji chini ya Sheria ya Kupata Habari, na tutakuletea jibu.
 CHANZO: Pengo la kweli. Sababu ambayo haijathibitishwa. Tumesikia, na tunafuatilia.
 ## DEBATE
 CHANZO: Basi nini kinaeleza pengo hili? Tuweke wazi hoja za pande tofauti. Hakuna uamuzi.

@@ -26,12 +26,15 @@ Then copy the county rows into the inline `IDX` constant in index.html (search `
   sturdiest county measure (the 2019 count in Mandera, Wajir and Garissa is disputed in court).
 - **Youth share** = registered 18–35 ÷ all registered (the figure ELOG and most infographics show). It mirrors age
   structure, not coverage: Mandera has the youngest register and one of the lowest coverage rates.
-- **ID applications 2025** per young person (census) and per 1,000 registered voters (no census). They point in
-  opposite directions against registration, so the hub makes no causal claim about IDs and registration.
+- **IDs** (KNBS 2025 Statistical Abstract, Table 17.13, all 47 counties, 2020–2024, in
+  data/knbs_id_county_2020_2024.csv): applications 2024 per young person, change 2022→2024, production rate (produced ÷
+  applications, 2021–24) and collection rate (collected ÷ produced, 2021–24). The two rates use KNBS figures only.
+- **Take-up since 2022** = new voters since the 2022 election ÷ adults not registered in 2022.
 
-2025 is the first full year after the presidential proclamation of 5 February 2025 ended extra vetting in border
-counties. Applications there rose (the government reports 600,000+ since), but registration lags at every age in
-the north.
+Findings that hold up: collection tracks youth registration (0.40) and the youth gap (0.37); applications per young
+person barely do (0.20); the production rate not at all. Northern applications rose sharply in 2022–2024 (Wajir +120%,
+Garissa +88%, Marsabit +72%, Mandera +62%) while national applications fell 16%, before vetting ended on 5 February
+2025. County press figures for 2025 (The Star, May 2026) are not used: they conflict with KNBS's 2024 series.
 
 ## The selective-issuance claim
 
@@ -39,28 +42,28 @@ Opposition leaders allege that IDs are delayed in Mt Kenya, Western, Kisii, Ukam
 the Rift Valley; the government denies it. `scripts/id_index.py` tests what public data allows, with groups that
 follow the regions the claim names (`NAMED`, `RIFT_CORE`, `NYANZA`):
 
-- 2025 ID applications per young person: no shortfall in the named counties (median 0.99 against 0.92).
+- KNBS 2021–2024: no shortfall in the named counties. Applications per young person 0.87 against 0.77 (2024);
+  production rate 100% against 98%; collection rate 93% against 89%. The allegations concern 2026, after this data.
 - Take-up since 2022 (new voters ÷ adults unregistered in 2022): 28% named against 42% Rift core, but Nyanza 39–51%
   and several named counties close to the Rift. Registration at rural homes flatters home counties.
-- Not testable with public data: waiting times and cards produced or collected by county. The ATI request asks for
+- Not testable with public data: 2025–2026 county figures and waiting times. The ATI request asks for
   both (items 2, 3 and 5). Until it is answered, present the claim and the denial side by side, with no verdict.
 
 ## Sources
 
-- KNBS Economic Survey 2026, via The Star (6 May 2026): 2025 ID applications for 38 counties.
-- KNBS Facts and Figures, Table 55: national applications, cards produced and collected, 2021–2025 (2025 provisional).
-- IEBC register, December 2026; KNBS 2019 Census (rKenyaCensus).
+- KNBS 2025 Statistical Abstract, Table 17.13 (National Registration Bureau): IDs by county, 2020–2024.
+- KNBS Facts and Figures 2026, Table 55: national applications, produced and collected, 2021–2025 (2025 provisional).
+- IEBC register, December 2026, and 2022 register by constituency; KNBS 2019 Census (rKenyaCensus).
 
 ## Limits (say these on air and in print)
 
-- The 38 published counties add up to about 77% of the national total, so county figures are a relative index.
-- Nine counties have no published 2025 figure: Mandera, Narok, Kajiado, Kericho, Bomet, Vihiga, Busia, Siaya, Migori.
-- One year of data; applications are not cards issued; migration since 2019 shifts the base.
-- Correlations across counties are links, not proof of cause; the ID-application link flips sign with the denominator.
+- County ID figures end in 2024 (2024 provisional); one card can be applied for, produced and collected in different years.
+- Registration rates use the 2019 census as a base; migration since 2019 and registering at a rural home shift them.
+- Correlations across counties are links, not proof of cause.
 
 ## To complete
 
-- KNBS Economic Survey Chapter 17 (xlsx): produced and collected by county, and the nine missing counties.
+- KNBS county ID figures for 2025, when the next Statistical Abstract is published.
 - The Access to Information request to the State Department for Immigration and Citizen Services: monthly figures by
   age, sex and county. Once sent, change "is requesting" to "has requested" in index.html; once answered, add the data.
 - The Chanzo desk carries a suggested debate segment on these findings (migration 20261222140000).
