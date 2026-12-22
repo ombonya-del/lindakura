@@ -57,6 +57,10 @@ def test_public_claims_go_through_turnstile_and_limits():
     assert "siteverify" in fn and "TURNSTILE_SECRET" in fn
     assert 'if (!TURNSTILE_SECRET) return json({ error: "closed" }, 503)' in fn      # fails closed
     assert "ip_hash" in fn and "console.log(text" not in fn
+    assert 'j.action === ACTION' in fn and 'HOSTS = ["kuramaisha.theluthi.org"]' in fn and "localhost" not in fn.split("HOSTS =")[1].split("\n")[0].replace("never localhost", "")
+    assert "token.length > 2048" in fn and "AbortSignal.timeout" in fn and '"23505"' in fn
+    page = (ROOT / "index.html").read_text()
+    assert 'action:"chanzo_claim"' in page and "turnstile.reset" in page
     sql = (ROOT / "supabase/migrations/20261222220000_kuramaisha_public.sql").read_text()
     assert ">= 5 then" in sql and ">= 300 then" in sql and ">= 10 then" in sql
     assert "channel = 'signed_in' and ip_hash is null" in sql
@@ -70,4 +74,4 @@ def test_page_has_public_mode():
     assert "chanzo_public_episodes" in page and "rp_soon_t" in page
     man = json.loads((ROOT / "kuramaisha/app.webmanifest").read_text())
     assert man["short_name"] == "KuraMaisha" and man["start_url"] == "/"
-    assert "turnstileSiteKey" in json.loads((ROOT / "config.json").read_text())
+    assert json.loads((ROOT / "config.json").read_text())["turnstileSiteKey"].startswith("0x4")

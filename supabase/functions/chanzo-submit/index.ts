@@ -15,7 +15,8 @@ const TURNSTILE_SECRET = Deno.env.get("TURNSTILE_SECRET") ?? ""
 const sb = createClient(SUPABASE_URL, SERVICE, { auth: { persistSession: false } })
 
 const ORIGINS = ["https://kuramaisha.theluthi.org", "https://theluthi.org"]
-const HOSTS = ["kuramaisha.theluthi.org", "theluthi.org"]
+const HOSTS = ["kuramaisha.theluthi.org"]          // production only: never localhost
+const ACTION = "chanzo_claim"                         // set on the widget in index.html
 const AUDIO = new Map([["audio/webm", "webm"], ["audio/ogg", "ogg"], ["audio/mp4", "m4a"], ["audio/mpeg", "mp3"],
   ["audio/aac", "aac"], ["audio/x-m4a", "m4a"], ["audio/wav", "wav"]])
 const TOPICS = ["disinfo", "bribery", "intimidation", "registration", "station", "results", "other"]
@@ -36,14 +37,22 @@ async function sha256(s: string) {
   return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("")
 }
 
-async function human(token: string, ip: string) {
+// Siteverify: the token must be fresh (each is single-use), made for this action, on our own host.
+async function human(token: string, ip: string, key: string) {
+  if (!token || token.length > 2048) return false
   const body = new FormData()
   body.set("secret", TURNSTILE_SECRET)
   body.set("response", token)
+  body.set("idempotency_key", key)              // a retry of the same claim may re-check the same token
   if (ip) body.set("remoteip", ip)
-  const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body })
-  const j = await r.json().catch(() => ({}))
-  return j.success === true && HOSTS.includes(String(j.hostname || ""))
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      { method: "POST", body, signal: AbortSignal.timeout(8000) })
+    const j = await r.json().catch(() => ({}))
+    return j.success === true && j.action === ACTION && HOSTS.includes(String(j.hostname || ""))
+  } catch {
+    return false                                // Cloudflare unreachable: refuse rather than let it through
+  }
 }
 
 Deno.serve(async (req) => {
@@ -57,7 +66,9 @@ Deno.serve(async (req) => {
   let f: FormData
   try { f = await req.formData() } catch { return json({ error: "bad form" }, 400) }
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim()
-  if (!(await human(String(f.get("turnstile") ?? ""), ip))) return json({ error: "check" }, 403)
+  // The phone picks the claim's id, so pressing Send twice never makes two claims.
+  const id = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(f.get("id"))) ? String(f.get("id")).toLowerCase() : crypto.randomUUID()
+  if (!(await human(String(f.get("turnstile") ?? ""), ip, id))) return json({ error: "check" }, 403)
 
   const kind = f.get("kind") === "voice" ? "voice" : "text"
   const lang = f.get("lang") === "sw" ? "sw" : "en"
@@ -66,7 +77,6 @@ Deno.serve(async (req) => {
   const county = String(f.get("county") ?? "").slice(0, 40) || null
   if (f.get("consent") !== "true") return json({ error: "consent" }, 400)
 
-  const id = crypto.randomUUID()
   const day = new Date().toISOString().slice(0, 10)
   const row: Record<string, unknown> = { id, kind, lang, spoken, topic, county, consent: true, status: "new",
     user_id: null, channel: "public", ip_hash: await sha256(`${ip}|${day}|${TURNSTILE_SECRET}`) }
@@ -90,6 +100,10 @@ Deno.serve(async (req) => {
   }
 
   const { error } = await sb.from("chanzo_submissions").insert(row)
+  if (error && error.code === "23505") {        // already saved: the same claim sent twice
+    if (uploaded) await sb.storage.from("chanzo").remove([uploaded]).catch(() => {})
+    return json({ ok: true, id })
+  }
   if (error) {
     if (uploaded) await sb.storage.from("chanzo").remove([uploaded])
     const limit = /claims today|a lot of claims/.test(error.message)

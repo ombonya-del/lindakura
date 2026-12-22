@@ -10,7 +10,12 @@ KuraMaisha is open to everyone at kuramaisha.theluthi.org. The·lu·thi and Elec
 
 ## Sending a claim without an account
 The phone sends the claim to the `chanzo-submit` edge function along with a Cloudflare Turnstile token. The function:
-1. checks the token with Cloudflare, and refuses everything if `TURNSTILE_SECRET` isn't set;
+1. checks the token with Cloudflare Siteverify, and refuses everything if `TURNSTILE_SECRET` isn't set. A token counts only if:
+   - Cloudflare answers `success`, within 8 seconds;
+   - its action is `chanzo_claim`;
+   - its hostname is `kuramaisha.theluthi.org`.
+
+   Tokens are single-use, so after any failure the phone gets a fresh one. The phone also picks the claim's id, so pressing Send twice never makes two claims;
 2. stores the claim as `channel = 'public'`, with no user. Instead of the sender's IP address, it keeps a hash that changes every day and is wiped after two days;
 3. lets the `chanzo_limit` trigger refuse more than 5 claims a day per sender and 300 a day in total. Signed-in partners keep their 10 a day.
 
@@ -21,7 +26,7 @@ The claim is transcribed within 20 minutes by `chanzo.yml`. The phone remembers 
 2. **Supabase SQL:** run `supabase/migrations/20261222220000_kuramaisha_public.sql`.
 3. **Cloudflare Turnstile** (free):
    - At dash.cloudflare.com → Turnstile, add a widget for `kuramaisha.theluthi.org` and `theluthi.org`, in Managed mode.
-   - The **site key** is public: it goes in `config.json` as `turnstileSiteKey`.
+   - The **site key** is public. It is in `config.json` as `turnstileSiteKey` (0x4AAAAAADumRx6DdoO40I8b).
    - The **secret key** goes in Supabase → Edge Functions → Secrets, as `TURNSTILE_SECRET`.
 4. **Deploy the function:** `supabase functions deploy chanzo-submit --project-ref ctwekfmjkxatixpfbour`
 
