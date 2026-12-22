@@ -72,3 +72,8 @@ def test_service_worker_skips_supabase_and_privacy():
     sw = (ROOT / "chanzo-sw.js").read_text()
     assert "u.origin !== location.origin" in sw and '"/privacy"' in sw
     assert re.search(r'const V = "chanzo-v\d+"', sw)
+
+
+def test_public_media_rule_uses_the_view():
+    sql = (ROOT / "supabase/migrations/20261222210000_chanzo_public_media_fix.sql").read_text()
+    assert "to anon" in sql and "public.chanzo_public_episodes" in sql
