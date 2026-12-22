@@ -1,0 +1,74 @@
+"""Chanzo? public app (chanzo.theluthi.org): routing, public data only, offline shell, privacy."""
+import json
+import re
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+APP = ROOT / "chanzo"
+
+
+def test_app_files_and_csp():
+    html = (APP / "index.html").read_text()
+    assert "script-src 'self'" in html and "unsafe-inline" not in html
+    assert 'src="/chanzo/app.js"' in html and 'href="/chanzo/app.webmanifest"' in html
+    js = (APP / "app.js").read_text()
+    assert 'style="' not in js                      # the CSP blocks inline styles
+    assert "chanzo_public_episodes" in js and "chanzo_episodes?" not in js
+    assert "service_role" not in js and "autoplay" not in js
+    for h in ("@ChanzoKE", "@chanzoke", "@Chanzo_KE"):
+        assert h in js
+    man = json.loads((APP / "app.webmanifest").read_text())
+    assert man["start_url"] == "/" and man["short_name"] == "Chanzo?"
+
+
+def test_privacy_page_names_controller():
+    p = (APP / "privacy.html").read_text()
+    assert "Community Media Trust" in p and "P.O. Box 9190" in p and "Data Protection Act 2019" in p
+    assert "/privacy" in (APP / "app.js").read_text()
+
+
+def test_public_views_carry_public_columns_only():
+    sql = (ROOT / "supabase/migrations/20261222200000_chanzo_public.sql").read_text()
+    view = sql.split("create or replace view public.chanzo_public_episodes")[1].split(";")[0]
+    for private in ("script_en", "script_sw", "approved_by", "error", "voice_setup"):
+        assert private not in view, private
+    assert "status = 'published'" in view
+    assert "grant select on public.chanzo_public_episodes, public.chanzo_public_desk to anon" in sql
+    assert "to anon" in sql and "e.status = 'published'" in sql
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_middleware_routes_chanzo_host():
+    src = (ROOT / "middleware.js").read_text()
+    src = src.replace("import { next, rewrite } from '@vercel/functions';",
+                      "const next = () => ({ next: true }); const rewrite = u => ({ rewrite: u.pathname });")
+    d = Path(tempfile.mkdtemp())
+    (d / "mw.mjs").write_text(src)
+    (d / "run.mjs").write_text("""
+import mw from './mw.mjs';
+const out = {};
+for (const p of ['/', '/1', '/12/', '/privacy', '/chanzo/app.js', '/chanzo-sw.js', '/icons/icon-192.png', '/config.json',
+                 '/index.html', '/admin/app.js', '/data/baseline.json', '/1/2']) {
+  const r = await mw(new Request('https://chanzo.theluthi.org' + p));
+  out[p] = r.next ? 'next' : r.rewrite ? 'rewrite ' + r.rewrite : r.status + ' ' + r.headers.get('location');
+}
+console.log(JSON.stringify(out));
+""")
+    res = json.loads(subprocess.run(["node", str(d / "run.mjs")], capture_output=True, text=True, check=True).stdout)
+    assert res["/"] == res["/1"] == res["/12/"] == "rewrite /chanzo/index.html"
+    assert res["/privacy"] == "rewrite /chanzo/privacy.html"
+    for f in ("/chanzo/app.js", "/chanzo-sw.js", "/icons/icon-192.png", "/config.json"):
+        assert res[f] == "next", f
+    for gated in ("/index.html", "/admin/app.js", "/data/baseline.json", "/1/2"):   # nothing else of the·lu·thi on this host
+        assert res[gated].startswith("302 https://chanzo.theluthi.org/"), gated
+
+
+def test_service_worker_skips_supabase_and_privacy():
+    sw = (ROOT / "chanzo-sw.js").read_text()
+    assert "u.origin !== location.origin" in sw and '"/privacy"' in sw
+    assert re.search(r'const V = "chanzo-v\d+"', sw)

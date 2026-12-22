@@ -2,7 +2,7 @@
 """Chanzo? clip videos and social post texts.
 
 Each claim clip becomes a 1080x1920 (9:16) MP4 for TikTok, Instagram Reels, YouTube Shorts and X: the claim card while
-Chanzo reads it, the verdict card from the buzzer, an end card pointing to KuraMaisha, and a live waveform throughout.
+Chanzo reads it, the verdict card from the buzzer, an end card pointing to chanzo.theluthi.org, and a live waveform throughout.
 Files stay under 3.8 MB so they can be uploaded through the browser. post_texts() writes the caption for each platform,
 always with the AI-voices disclosure. Used by scripts/chanzo_episode.py (voicing) and scripts/chanzo_social.py
 (release pack).
@@ -27,13 +27,13 @@ VERDICT = {
 }
 TXT = {
     "en": {"claim": "THE CLAIM", "ask": "Chanzo? Who says so?", "evidence": "THE EVIDENCE", "end1": "Heard a claim?",
-           "end2": "Send it to us in the Chanzo? tab of KuraMaisha", "ai": "AI voices · every verdict checked by the·lu·thi editors"},
+           "end2": "Tag @Chanzo_KE, and hear every episode at", "ai": "AI voices · every verdict checked by the·lu·thi editors"},
     "sw": {"claim": "DAI", "ask": "Chanzo? Nani anasema?", "evidence": "USHAHIDI", "end1": "Umesikia dai?",
-           "end2": "Tutumie kwenye kichupo cha Chanzo? ndani ya KuraMaisha", "ai": "Sauti za AI · kila uamuzi umehakikiwa na wahariri wa the·lu·thi"},
+           "end2": "Tutaje @Chanzo_KE, na usikilize kila kipindi kwenye", "ai": "Sauti za AI · kila uamuzi umehakikiwa na wahariri wa the·lu·thi"},
 }
 TXT["sheng"] = {**TXT["sw"], "claim": "STORI", "ask": "Chanzo? Nani amesema?", "evidence": "UKWELI NI HUU",
-                "end1": "Umeskia stori?", "end2": "Itume kwa Chanzo? tab ndani ya KuraMaisha"}
-SITE = "theluthi.org"
+                "end1": "Umeskia stori?", "end2": "Tag @Chanzo_KE, na skiza kila episode kwa"}
+SITE = "chanzo.theluthi.org"
 MAX_BYTES = 3_800_000
 
 
@@ -181,8 +181,8 @@ HASHTAGS = {"en": "#Chanzo #KenyaElections2027 #FactCheck #KuraMaisha", "sw": "#
 AI_NOTE = {"en": "Chanzo? uses AI voices. Every verdict is checked and approved by the·lu·thi editors.",
            "sw": "Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wa the·lu·thi.",
            "sheng": "Chanzo? inatumia sauti za AI. Kila uamuzi umecheckiwa na ma-editor wa the·lu·thi."}
-ASK = {"en": "Heard a claim? Send it in the Chanzo? tab of KuraMaisha:", "sw": "Umesikia dai? Litume kwenye kichupo cha Chanzo? ndani ya KuraMaisha:",
-       "sheng": "Umeskia stori? Itume kwa Chanzo? tab ndani ya KuraMaisha:"}
+ASK = {"en": "Heard a claim? Tag @Chanzo_KE. Every episode:", "sw": "Umesikia dai? Tutaje @Chanzo_KE. Kila kipindi:",
+       "sheng": "Umeskia stori? Tag @Chanzo_KE. Kila episode:"}
 LANG_NAME = {"en": "English", "sw": "Kiswahili", "sheng": "Sheng"}
 
 

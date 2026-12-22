@@ -1,0 +1,20 @@
+{
+  "name": "Chanzo? · Who says so?",
+  "short_name": "Chanzo?",
+  "description": "Election claims, checked. Short audio and video fact-checks in English, Kiswahili and Sheng, every Friday until Kenya's 2027 election.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F2A1E",
+  "theme_color": "#0F2A1E",
+  "lang": "en-KE",
+  "categories": ["news", "education"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

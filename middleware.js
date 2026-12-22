@@ -14,6 +14,17 @@ const PASS_HOSTS = new Set(['lindakura.org', 'www.lindakura.org', 'lindakura.the
 const ADMIN_HOST = 'admin.theluthi.org';
 const isAdminFile = p => p === '/admin-sw.js' || p.startsWith('/admin/');
 
+// Chanzo? (chanzo.theluthi.org) is public: its own app shell, plus only the files it needs. Nothing else on that host.
+const CHANZO_HOST = 'chanzo.theluthi.org';
+const CHANZO_FILES = ['/chanzo/', '/icons/', '/assets/fonts/'];
+const CHANZO_EXACT = new Set(['/chanzo-sw.js', '/config.json', '/data/credits.json', '/favicon.ico', '/robots.txt']);
+export function chanzoRoute(pathname) {
+  if (CHANZO_EXACT.has(pathname) || CHANZO_FILES.some(f => pathname.startsWith(f))) return 'file';
+  if (pathname === '/privacy') return '/chanzo/privacy.html';
+  if (pathname === '/' || /^\/\d{1,4}\/?$/.test(pathname)) return '/chanzo/index.html';   // an episode link, e.g. /1
+  return 'home';
+}
+
 export const config = {
   matcher: ['/((?!login\\.html|config\\.json|favicon\\.ico|robots\\.txt|manifest\\.webmanifest|sw\\.js|icons/).*)'],
 };
@@ -43,6 +54,11 @@ export async function hasSession(request, fetchImpl = fetch) {
 export default async function middleware(request) {
   const url = new URL(request.url);
   if (PASS_HOSTS.has(url.hostname)) return next();
+  if (url.hostname === CHANZO_HOST) {
+    const to = chanzoRoute(url.pathname);
+    if (to === 'file') return next();
+    return to === 'home' ? Response.redirect(new URL('/', url), 302) : rewrite(new URL(to, url));
+  }
   if (isAdminFile(url.pathname)) return next();
   if (url.hostname === ADMIN_HOST) {
     if (url.pathname === '/data/reports/index.json') return next();  // titles and totals only; the repository is public

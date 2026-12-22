@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://ctwekfmjkxatixpfbour.supabase.co; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0F2A1E">
+<title>Chanzo? · Who says so?</title>
+<meta name="description" content="Chanzo? checks the claims Kenyans hear about the 2027 election. Short audio and video fact-checks in English, Kiswahili and Sheng, every Friday.">
+<meta property="og:title" content="Chanzo? · Who says so?">
+<meta property="og:description" content="Election claims, checked. Every Friday, in English, Kiswahili and Sheng.">
+<meta property="og:image" content="https://chanzo.theluthi.org/icons/icon-512.png">
+<meta property="og:url" content="https://chanzo.theluthi.org/">
+<link rel="manifest" href="/chanzo/app.webmanifest">
+<link rel="icon" type="image/png" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Chanzo?">
+<link rel="stylesheet" href="/chanzo/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Chanzo? home"><svg width="24" height="24" viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="6" width="3.5" height="14" fill="#C8102E"/><rect x="11.25" y="6" width="3.5" height="14" fill="#fff"/><rect x="17.5" y="6" width="3.5" height="14" fill="#fff"/></svg><span>Chanzo?</span></a>
+  <div class="top-r">
+    <button class="install" id="install" type="button" hidden data-t="install">Install</button>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="sw" aria-pressed="false">SW</button></div>
+  </div>
+</header>
+<main id="main" tabindex="-1"><p class="muted pad" data-t="loading">Loading…</p></main>
+<nav class="bnav" aria-label="Sections">
+  <button type="button" data-view="latest" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg><span data-t="nav_latest">This week</span></button>
+  <button type="button" data-view="episodes"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-t="nav_eps">Episodes</span></button>
+  <button type="button" data-view="follow"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span data-t="nav_follow">Follow</span></button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/chanzo/app.js"></script>
+</body>
+</html>

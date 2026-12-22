@@ -1,0 +1,247 @@
+// Chanzo? · chanzo.theluthi.org — the public app for the·lu·thi's audio fact-check show.
+// Read-only and open to everyone: published episodes and desk items come from public views (no sign-in, anon key only).
+// Nothing plays until it is tapped. Media is fetched with the anon key and played from memory.
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const https = u => /^https:\/\//.test(u || "");
+
+const ACCOUNTS = [
+  ["YouTube", "@ChanzoKE", "https://www.youtube.com/@ChanzoKE"],
+  ["TikTok", "@chanzoke", "https://www.tiktok.com/@chanzoke"],
+  ["Instagram", "@chanzoke", "https://www.instagram.com/chanzoke/"],
+  ["X", "@Chanzo_KE", "https://x.com/Chanzo_KE"],
+];
+const VERDICT = { en: { FALSE: "FALSE", MISLEADING: "MISLEADING", UNVERIFIED: "UNVERIFIED", PREBUNK: "PREBUNK", TRUE: "TRUE" },
+  sw: { FALSE: "SI KWELI", MISLEADING: "INAPOTOSHA", UNVERIFIED: "HAIJATHIBITISHWA", PREBUNK: "TAHADHARI", TRUE: "KWELI" } };
+const STR = {
+  en: { loading: "Loading…", install: "Install", nav_latest: "This week", nav_eps: "Episodes", nav_follow: "Follow",
+    tag: "Who says so?", latest: "Latest", ep: "Episode", bul: "Election-week bulletin", listen: "Listen to the episode",
+    checked: "{n} claims checked", checked1: "1 claim checked", next: "A new episode every Friday morning.",
+    onair: "Claims on air", why: "Why?", ev: "See the evidence", clip: "Clip", sheng: "Sheng", video: "Video",
+    share_vid: "Share video", share_card: "Share verdict", share_ep: "Share episode",
+    desk: "On the desk this week", debate: "Debate point", watch: "Watch or listen to the source",
+    eps_h: "All episodes", none: "The first episode is coming soon. Follow us to hear it first.",
+    follow_h: "Follow Chanzo?", follow_p: "Short checks of the claims going round, every week until the 2027 election.",
+    ask_h: "Heard a claim?", ask_p: "Tag @Chanzo_KE on X or message @chanzoke on Instagram or TikTok. We check claims, not people.",
+    about_h: "About", about_p: "Chanzo? is the fact-check show of the·lu·thi, a non-partisan project of Community Media Trust that watches the 2027 Kenyan election. We rate claims, not candidates, and link every source.",
+    ai: "Chanzo? uses AI voices. Every verdict is checked and approved by our editors before it is voiced.",
+    credits: "Credits and sources", privacy: "Privacy", theluthi: "the·lu·thi",
+    install_ios: "To install: tap Share, then “Add to Home Screen”.", installed: "Chanzo? is on your home screen.",
+    copied: "Link copied. Paste it anywhere.", saved: "Saved, and the link copied. Share it on WhatsApp.",
+    e_load: "Couldn't load it. Check your connection and try again.", e_eps: "Couldn't load the episodes. Check your connection.",
+    card: "AI voices, checked by the·lu·thi editors" },
+  sw: { loading: "Inapakia…", install: "Sakinisha", nav_latest: "Wiki hii", nav_eps: "Vipindi", nav_follow: "Tufuate",
+    tag: "Nani kasema?", latest: "Kipya", ep: "Kipindi", bul: "Taarifa fupi ya wiki ya uchaguzi", listen: "Sikiliza kipindi",
+    checked: "Madai {n} yamehakikiwa", checked1: "Dai 1 limehakikiwa", next: "Kipindi kipya kila Ijumaa asubuhi.",
+    onair: "Madai hewani", why: "Kwa nini?", ev: "Tazama ushahidi", clip: "Kipande", sheng: "Sheng", video: "Video",
+    share_vid: "Shiriki video", share_card: "Shiriki uamuzi", share_ep: "Shiriki kipindi",
+    desk: "Mezani wiki hii", debate: "Hoja ya mjadala", watch: "Tazama au sikiliza chanzo",
+    eps_h: "Vipindi vyote", none: "Kipindi cha kwanza kinakuja hivi karibuni. Tufuate ukisikie kwanza.",
+    follow_h: "Fuata Chanzo?", follow_p: "Ukaguzi mfupi wa madai yanayozunguka, kila wiki hadi uchaguzi wa 2027.",
+    ask_h: "Umesikia dai?", ask_p: "Tutaje @Chanzo_KE kwenye X au tutumie ujumbe @chanzoke kwenye Instagram au TikTok. Tunakagua madai, si watu.",
+    about_h: "Kuhusu", about_p: "Chanzo? ni kipindi cha ukaguzi wa ukweli cha the·lu·thi, mradi usioegemea upande wowote wa Community Media Trust unaofuatilia uchaguzi wa Kenya wa 2027. Tunapima madai, si wagombea, na tunaunganisha kila chanzo.",
+    ai: "Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wetu kabla ya kusomwa.",
+    credits: "Vyanzo na shukrani", privacy: "Faragha", theluthi: "the·lu·thi",
+    install_ios: "Kusakinisha: gusa Share, kisha “Add to Home Screen”.", installed: "Chanzo? iko kwenye skrini yako.",
+    copied: "Kiungo kimenakiliwa. Kibandike popote.", saved: "Imehifadhiwa, na kiungo kimenakiliwa. Kishiriki kwenye WhatsApp.",
+    e_load: "Haikupakia. Hakiki mtandao wako kisha ujaribu tena.", e_eps: "Vipindi havikupakia. Hakiki mtandao wako.",
+    card: "Sauti za AI, zimehakikiwa na wahariri wa the·lu·thi" },
+};
+let lang = (() => { let l = null; try { l = localStorage.getItem("chz_lang"); } catch {} return l === "sw" || l === "en" ? l : (navigator.language || "").toLowerCase().startsWith("sw") ? "sw" : "en"; })();
+const t = (k, v = {}) => (STR[lang][k] || STR.en[k] || k).replace(/\{(\w+)\}/g, (_, x) => v[x]);
+const S = { view: "latest", eps: [], desk: [], media: {}, focus: null, err: "", cfg: null, loaded: false };
+
+const focusFromPath = () => { const m = location.pathname.match(/^\/(\d{1,4})\/?$/); return m ? +m[1] : null; };
+S.focus = focusFromPath();
+if (S.focus) S.view = "episodes";
+const epUrl = n => `${location.origin}/${n}`;
+const local = (e, f) => (lang === "sw" && e[f + "_sw"]) || e[f + "_en"] || e[f] || "";
+const claimT = (k, f) => (lang === "sw" && k[f + "_sw"]) || k[f] || "";
+const day = d => new Date(d).toLocaleDateString(lang === "sw" ? "sw-KE" : "en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Africa/Nairobi" });
+const mmss = s => s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : "";
+let toastT;
+function toast(msg) { const el = $("#toast"); el.textContent = msg; el.className = "on"; clearTimeout(toastT); toastT = setTimeout(() => { el.className = ""; }, 4500); }
+
+// ---------- data ----------
+async function cfg() { return S.cfg || (S.cfg = await fetch("/config.json", { cache: "no-store" }).then(r => r.json())); }
+async function rest(path) {
+  const c = await cfg();
+  const r = await fetch(c.supabaseUrl + "/rest/v1/" + path, { headers: { apikey: c.supabaseAnonKey, Authorization: "Bearer " + c.supabaseAnonKey } });
+  if (!r.ok) throw new Error(r.status);
+  return r.json();
+}
+async function blob(path) {
+  const c = await cfg();
+  const r = await fetch(`${c.supabaseUrl}/storage/v1/object/chanzo-episodes/${path.split("/").map(encodeURIComponent).join("/")}`,
+    { headers: { apikey: c.supabaseAnonKey, Authorization: "Bearer " + c.supabaseAnonKey } });
+  if (!r.ok) throw new Error(r.status);
+  return r.blob();
+}
+async function load() {
+  try {
+    const [eps, desk] = await Promise.all([
+      rest("chanzo_public_episodes?select=*&order=published_at.desc&limit=60"),
+      rest("chanzo_public_desk?select=*&order=picked_at.asc&limit=5").catch(() => []),
+    ]);
+    S.eps = Array.isArray(eps) ? eps : []; S.desk = Array.isArray(desk) ? desk : []; S.err = "";
+  } catch { S.err = t("e_eps"); }
+  S.loaded = true; draw();
+}
+
+// ---------- pieces ----------
+const pill = v => `<span class="pill v-${esc(v)}">${esc(VERDICT[lang][v] || v)}</span>`;
+const epLabel = e => e.kind === "bulletin" ? t("bul") : `${t("ep")} ${e.number}`;
+const checked = e => { const n = (e.claims || []).length; return n === 1 ? t("checked1") : t("checked", { n }); };
+function player(path, label, primary) {
+  if (S.media[path]) return `<audio controls preload="metadata" src="${S.media[path]}"></audio>`;
+  return `<button type="button" class="btn${primary ? " primary" : ""}" data-play="${esc(path)}">▶ ${esc(label)}</button>`;
+}
+function videoBox(path) {
+  if (S.media[path]) return `<video controls playsinline preload="metadata" src="${S.media[path]}"></video>`;
+  return `<button type="button" class="btn" data-play="${esc(path)}">▶ ${esc(t("video"))}</button>`;
+}
+function claimBlock(e, k, i) {
+  const L = e["audio_" + lang] ? lang : "en", find = g => (e.clips || []).find(c => +c.n === i + 1 && c.lang === g);
+  const clip = find(L), sheng = find("sheng"), vid = [find(L), find("en"), sheng].find(c => c && c.video);
+  return `<div class="claim">${pill(k.verdict)}<q>${esc(claimT(k, "claim"))}</q>
+    ${k.evidence ? `<details class="why"><summary>${esc(t("why"))}</summary>${esc(claimT(k, "evidence"))}${https(k.evidence_url) ? ` · <a href="${esc(k.evidence_url)}" target="_blank" rel="noopener noreferrer">${esc(t("ev"))}</a>` : ""}</details>` : ""}
+    <div class="acts">${clip ? player(clip.path, `${t("clip")}${clip.seconds ? " · " + Math.round(clip.seconds) + "s" : ""}`) : ""}${sheng ? player(sheng.path, t("sheng")) : ""}${vid ? videoBox(vid.video) : ""}
+      ${vid ? `<button type="button" class="btn" data-sharevid="${esc(vid.video)}" data-claim="${e.number}:${i}">${esc(t("share_vid"))}</button>` : ""}
+      <button type="button" class="btn" data-card="${e.number}:${i}">${esc(t("share_card"))}</button></div></div>`;
+}
+function epBody(e, hero) {
+  const L = e["audio_" + lang] ? lang : "en", audio = e["audio_" + L];
+  return `${audio ? player(audio, t("listen"), hero) : ""}
+    <div class="acts"><button type="button" class="btn" data-shareep="${e.number}">${esc(t("share_ep"))}</button></div>
+    ${hero ? "" : (e.claims || []).map((k, i) => claimBlock(e, k, i)).join("")}`;
+}
+
+// ---------- views ----------
+function latestView() {
+  const e = S.eps[0];
+  if (!e) return `<div class="card hero"><span class="kicker">${esc(t("tag"))}</span><h1>Chanzo?</h1><p class="muted">${esc(S.err || t("none"))}</p></div>${followBits()}`;
+  const L = e["audio_" + lang] ? lang : "en", dur = e["duration_" + L];
+  return `<section class="card hero" aria-labelledby="ep-h"><span class="kicker">${esc(t("latest"))} · ${esc(epLabel(e))} · ${esc(day(e.published_at))}</span>
+      <h1 id="ep-h">${esc(local(e, "title"))}</h1><p class="muted meta">${dur ? mmss(dur) + " · " : ""}${esc(checked(e))}</p>
+      ${epBody(e, true)}<p class="muted meta next">${esc(t("next"))}</p></section>
+    ${(e.claims || []).length ? `<h2>${esc(t("onair"))}</h2><div class="card">${e.claims.map((k, i) => claimBlock(e, k, i)).join("")}</div>` : ""}
+    ${S.desk.length ? `<h2>${esc(t("desk"))}</h2>${S.desk.map(d => `<div class="desk"><span class="pill v-UNVERIFIED">${esc(t("debate"))}</span>
+      <p class="desk-q">${esc((lang === "sw" && d.question_sw) || d.question_en || d.title)}</p>
+      <p class="muted meta desk-s">${esc(d.source)}${d.published_on ? " · " + esc(d.published_on) : ""}</p>
+      <p class="meta desk-w">${esc((lang === "sw" && d.why_sw) || d.why_en || "")}</p>
+      ${https(d.url) ? `<a class="meta" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(t("watch"))} →</a>` : ""}</div>`).join("")}` : ""}
+    ${foot()}`;
+}
+function episodesView() {
+  if (!S.eps.length) return `<h2>${esc(t("eps_h"))}</h2><p class="muted">${esc(S.err || t("none"))}</p>${foot()}`;
+  return `<h2>${esc(t("eps_h"))}</h2>${S.eps.map(e => {
+      const L = e["audio_" + lang] ? lang : "en", dur = e["duration_" + L], open = S.focus === e.number;
+      return `<details class="card ep" id="ep-${e.number}"${open ? " open" : ""}><summary><span><span class="kicker">${esc(epLabel(e))} · ${esc(day(e.published_at))}</span>
+        <span class="ep-t">${esc(local(e, "title"))}</span><span class="muted meta">${dur ? mmss(dur) + " · " : ""}${esc(checked(e))}</span></span></summary>
+        <div class="ep-b">${epBody(e, false)}</div></details>`; }).join("")}${foot()}`;
+}
+const followBits = () => `<h2>${esc(t("follow_h"))}</h2><p class="muted">${esc(t("follow_p"))}</p>
+  <div class="follow">${ACCOUNTS.map(([p, h, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer"><b>${p}</b><span>${h}</span></a>`).join("")}</div>`;
+function followView() {
+  return `${followBits()}
+    <h2>${esc(t("ask_h"))}</h2><p>${esc(t("ask_p"))}</p>
+    <h2>${esc(t("about_h"))}</h2><p>${esc(t("about_p"))}</p>
+    <div class="acts"><button type="button" class="btn" id="install2"${S.canInstall || isIOS() ? "" : " hidden"}>${esc(t("install"))}</button></div>${foot()}`;
+}
+const foot = () => `<p class="foot">${esc(t("ai"))}<br><a href="https://theluthi.org/#credits" target="_blank" rel="noopener">${esc(t("credits"))}</a> · <a href="/privacy">${esc(t("privacy"))}</a> · <a href="https://theluthi.org" target="_blank" rel="noopener">${esc(t("theluthi"))}</a></p>`;
+
+function draw() {
+  document.documentElement.lang = lang === "sw" ? "sw" : "en";
+  $$("[data-t]").forEach(el => { el.textContent = t(el.dataset.t); });
+  $$(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $$(".bnav button").forEach(b => b.setAttribute("aria-current", b.dataset.view === S.view ? "page" : "false"));
+  if (!S.loaded) return;
+  $("#main").innerHTML = { latest: latestView, episodes: episodesView, follow: followView }[S.view]();
+  if (S.focus && S.view === "episodes" && !S.scrolled) { const el = $("#ep-" + S.focus); if (el) { S.scrolled = true; el.scrollIntoView({ block: "start" }); } }
+}
+// Redraw without losing the reader's place or which episodes are open.
+function redraw() {
+  const y = scrollY, open = $$("details[open]").map(d => d.id || d.querySelector("summary")?.textContent).filter(Boolean);
+  draw();
+  $$("details").forEach(d => { if (open.includes(d.id || d.querySelector("summary")?.textContent)) d.open = true; });
+  scrollTo(0, y);
+}
+
+// ---------- sharing ----------
+function wrap(ctx, text, x, y, w, lh, max) {
+  const words = String(text).split(/\s+/); let line = "", n = 0;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + " " + words[i] : words[i];
+    if (ctx.measureText(test).width > w && line) { if (n === max - 1) { line += "…"; break; } ctx.fillText(line, x, y + n * lh); n++; line = words[i]; } else line = test;
+  }
+  if (line) { ctx.fillText(line, x, y + n * lh); n++; }
+  return n;
+}
+async function share(data, fallbackText) {
+  try { if (navigator.share && (!data.files || (navigator.canShare && navigator.canShare({ files: data.files })))) { await navigator.share(data); return true; } }
+  catch (e) { if (e && e.name === "AbortError") return true; }
+  try { await navigator.clipboard.writeText(fallbackText); } catch {}
+  return false;
+}
+function download(b, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+function claimOf(key) { const [n, i] = key.split(":"), e = S.eps.find(x => x.number === +n); return [e, e && e.claims[+i], +n, +i]; }
+async function shareVideo(path, key) {
+  const [e, k, n, i] = claimOf(key), b = await blob(path), file = new File([b], `chanzo-ep${n}-claim${i + 1}.mp4`, { type: "video/mp4" });
+  const text = k ? `Chanzo? ${VERDICT[lang][k.verdict] || k.verdict}: “${claimT(k, "claim")}” ${epUrl(n)}` : epUrl(n);
+  if (!(await share({ files: [file], title: "Chanzo?", text }, text))) { download(b, file.name); toast(t("saved")); }
+}
+async function shareCard(key) {
+  const [e, k, n, i] = claimOf(key); if (!k) return;
+  await document.fonts.ready.catch(() => {});
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1080; const x = cv.getContext("2d");
+  x.fillStyle = "#0F2A1E"; x.fillRect(0, 0, 1080, 1080);
+  [["#000", 0], ["#C8102E", 360], ["#00663C", 720]].forEach(([c, o]) => { x.fillStyle = c; x.fillRect(o, 0, 360, 14); });
+  x.fillStyle = "#fff"; x.font = "64px 'DM Serif Display', Georgia, serif"; x.fillText("Chanzo?", 80, 150);
+  const col = { FALSE: "#C8102E", MISLEADING: "#E8A317", TRUE: "#1E8A57", UNVERIFIED: "#5B6F7A" }[k.verdict] || "#5B6F7A";
+  const vt = VERDICT[lang][k.verdict] || k.verdict; x.font = "800 40px 'DM Sans', sans-serif"; const vw = x.measureText(vt).width + 60;
+  x.fillStyle = col; x.beginPath(); x.roundRect(80, 210, vw, 70, 35); x.fill(); x.fillStyle = k.verdict === "MISLEADING" ? "#1C1B17" : "#fff"; x.fillText(vt, 110, 258);
+  x.fillStyle = "#fff"; x.font = "52px 'DM Serif Display', Georgia, serif"; const rows = wrap(x, "“" + claimT(k, "claim") + "”", 80, 380, 920, 66, 6);
+  if (k.evidence) { x.fillStyle = "#B7C8B5"; x.font = "400 32px 'DM Sans', sans-serif"; wrap(x, claimT(k, "evidence"), 80, 380 + rows * 66 + 40, 920, 44, 5); }
+  x.fillStyle = "#FAF7F0"; x.font = "700 30px 'DM Sans', sans-serif"; x.fillText("chanzo.theluthi.org/" + n, 80, 990);
+  x.fillStyle = "#B7C8B5"; x.font = "400 24px 'DM Sans', sans-serif"; x.fillText(t("card"), 80, 1030);
+  const b = await new Promise(r => cv.toBlob(r, "image/png")), file = new File([b], `chanzo-${n}-${i + 1}.png`, { type: "image/png" });
+  const text = `Chanzo? ${vt}: “${claimT(k, "claim")}” ${epUrl(n)}`;
+  if (!(await share({ files: [file], title: "Chanzo?", text }, text))) { download(b, file.name); toast(t("saved")); }
+}
+async function shareEp(n) {
+  const e = S.eps.find(x => x.number === +n), url = epUrl(n), title = `Chanzo? ${t("ep")} ${n}${e ? ": " + local(e, "title") : ""}`;
+  if (!(await share({ title: "Chanzo?", text: title, url }, `${title} ${url}`))) toast(t("copied"));
+}
+
+// ---------- events ----------
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.view) { S.view = d.view; S.focus = null; if (location.pathname !== "/") history.replaceState(null, "", "/"); draw(); scrollTo(0, 0); $("#main").focus({ preventScroll: true }); }
+  else if (d.lang) { lang = d.lang; try { localStorage.setItem("chz_lang", lang); } catch {} redraw(); }
+  else if (d.play) { b.disabled = true; blob(d.play).then(x => { S.media[d.play] = URL.createObjectURL(x); redraw(); }).catch(() => { b.disabled = false; toast(t("e_load")); }); }
+  else if (d.sharevid) { b.disabled = true; shareVideo(d.sharevid, d.claim).catch(() => toast(t("e_load"))).finally(() => { b.disabled = false; }); }
+  else if (d.card) shareCard(d.card).catch(() => toast(t("e_load")));
+  else if (d.shareep) shareEp(d.shareep);
+  else if (b.id === "install" || b.id === "install2") install();
+});
+// One player at a time.
+document.addEventListener("play", e => { $$("audio,video").forEach(m => { if (m !== e.target) m.pause(); }); }, true);
+window.addEventListener("popstate", () => { S.focus = focusFromPath(); S.scrolled = false; if (S.focus) S.view = "episodes"; draw(); });
+
+// ---------- install ----------
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !(window.navigator.standalone || matchMedia("(display-mode: standalone)").matches);
+let deferred = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; S.canInstall = true; $("#install").hidden = false; const b = $("#install2"); if (b) b.hidden = false; });
+window.addEventListener("appinstalled", () => { deferred = null; S.canInstall = false; $("#install").hidden = true; toast(t("installed")); });
+async function install() { if (deferred) { deferred.prompt(); await deferred.userChoice; deferred = null; $("#install").hidden = true; } else if (isIOS()) toast(t("install_ios")); }
+
+// ---------- offline shell ----------
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/chanzo-sw.js", { scope: "/" }).catch(() => {}));
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloaded) { reloaded = true; location.reload(); } });
+}
+
+draw();
+load();

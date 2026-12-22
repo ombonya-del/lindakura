@@ -99,6 +99,6 @@ def test_videos_action_and_public_sharing():
     mig = (ROOT / "supabase/migrations/20261222190000_chanzo_videos.sql").read_text()
     assert "p_action = 'videos'" in mig and "status in ('voiced', 'published')" in mig
     page = (ROOT / "index.html").read_text()
-    for hook in ("data-zvid", "data-zsv", "data-zep", "#kuramaisha/chanzo/"):
+    for hook in ("data-zvid", "data-zsv", "data-zep", "https://chanzo.theluthi.org"):
         assert hook in page, hook
     assert "<video controls playsinline" in page and "<video controls autoplay" not in page
