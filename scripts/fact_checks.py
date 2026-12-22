@@ -15,6 +15,7 @@ Rules: only fact-checks published by the fact-checkers themselves; our own summa
 The GitHub log is public, so this prints counts only.
 """
 import datetime as dt
+import email.utils
 import hashlib
 import html
 import json
@@ -31,12 +32,51 @@ UA = "Mozilla/5.0 (compatible; theluthi-factcheck/1.0; +https://theluthi.org)"
 MAX_NEW = int(os.environ.get("FACT_CHECK_MAX_NEW", "12"))   # articles read per run, to bound cost
 MAX_AGE_DAYS = 180                                            # ignore fact-checks older than this
 
+AC_LINK = re.compile(r'href="(/fact-checks/(?:meta-programme-fact-checks|fbchecks|reports|spotchecks|blog)/[^"#?]+)"[^>]*>(.*?)</a>', re.S)
+SEARCH = "Kenya (election OR IEBC OR fake OR poll OR candidate OR aspirant OR party)"
+
+
+def bing(site):
+    return "https://www.bing.com/news/search?format=rss&count=50&q=" + urllib.parse.quote(f"site:{site} {SEARCH}")
+
+
+def google(site):
+    return "https://news.google.com/rss/search?hl=en-KE&gl=KE&ceid=KE:en&q=" + urllib.parse.quote(f"site:{site} {SEARCH} when:60d")
+
+
+# Each fact-checker: public routes tried in order until one gives items. The sites' own pages can turn away
+# requests from cloud servers; the publishers' syndication feeds and news search feeds are the fallbacks.
 SOURCES = [
-    {"name": "Africa Check", "kind": "listing", "urls": ["https://africacheck.org/fact-checks", "https://africacheck.org/fact-checks?page=1"],
-     "link": re.compile(r'href="(/fact-checks/(?:meta-programme-fact-checks|fbchecks|reports|spotchecks|blog)/[^"#?]+)"[^>]*>(.*?)</a>', re.S),
-     "base": "https://africacheck.org"},
-    {"name": "PesaCheck", "kind": "rss", "urls": ["https://pesacheck.org/feed"]},
+    {"name": "Africa Check", "site": "africacheck.org", "routes": [
+        ("listing", "https://africacheck.org/fact-checks"), ("search", bing("africacheck.org")), ("search", google("africacheck.org"))],
+     "link": AC_LINK, "base": "https://africacheck.org"},
+    {"name": "PesaCheck", "site": "pesacheck.org", "routes": [
+        ("rss", "https://pesacheck.org/feed"), ("rss", "https://medium.com/feed/pesacheck"),
+        ("search", bing("pesacheck.org")), ("search", google("pesacheck.org"))]},
 ]
+
+
+def search_items(src, body):
+    """Bing or Google News RSS -> items. Bing wraps the real link in url=; Google's links redirect in a browser."""
+    out = []
+    for it in ET.fromstring(body).iter("item"):
+        link = (it.findtext("link") or "").strip()
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(link).query)
+        if "bing.com" in link and q.get("url"):
+            link = q["url"][0]
+        title = re.sub(r"\s+[-|]\s+(Africa Check|PesaCheck|Medium)\s*$", "", (it.findtext("title") or "").strip())
+        if not link.startswith("https://") or len(title) < 15:
+            continue
+        if "news.google.com" not in link and src["site"] not in urllib.parse.urlparse(link).netloc:
+            continue
+        pub = it.findtext("pubDate") or ""
+        try:
+            pub = email.utils.parsedate_to_datetime(pub).date().isoformat()
+        except (TypeError, ValueError, IndexError):
+            pub = ""
+        out.append({"source": src["name"], "url": link if "news.google.com" in link else link.split("?")[0], "title": title, "published": pub})
+    return out
+
 
 TRIAGE = ("You help a non-partisan Kenyan election-monitoring desk. Below are fact-check headlines, numbered. "
           "Reply with JSON {\"keep\":[numbers]} listing ONLY those about Kenya's politics or elections: the IEBC, voter "
@@ -150,14 +190,27 @@ class Feed:
         return json.loads(out["choices"][0]["message"]["content"])
 
     def collect(self):
-        items, failed = [], 0
+        """Each fact-checker's routes in order; the first that gives items is used. self.routes records what happened."""
+        items, failed, self.routes = [], 0, {}
         for src in SOURCES:
-            for url in src["urls"]:
+            got, notes = [], []
+            for kind, url in src["routes"]:
                 try:
                     body = self.fetch("GET", url)
-                    items += listing_items(src, body.decode("utf-8", "replace")) if src["kind"] == "listing" else rss_items(src, body)
-                except Exception:  # one source being down must not stop the others
-                    failed += 1
+                    found = (listing_items(src, body.decode("utf-8", "replace")) if kind == "listing"
+                             else rss_items(src, body) if kind == "rss" else search_items(src, body))
+                    notes.append(f"{kind}:{len(found)}")
+                    got += found
+                    if got:
+                        break
+                except urllib.error.HTTPError as e:
+                    notes.append(f"{kind}:HTTP {e.code}")
+                except Exception as e:  # one route being down must not stop the others
+                    notes.append(f"{kind}:{type(e).__name__}")
+            self.routes[src["name"]] = notes
+            if not got:
+                failed += 1
+            items += got
         uniq = {}
         for it in items:
             it["id"] = hashlib.sha256(it["url"].encode()).hexdigest()[:24]
@@ -191,8 +244,14 @@ class Feed:
     def write(self, i):
         text, published = i.get("text", ""), i.get("published", "")
         if len(text) < 300:
-            page = self.fetch("GET", i["url"]).decode("utf-8", "replace")
-            text, published = text_of(page), published or meta_date(page)
+            try:
+                page = self.fetch("GET", i["url"]).decode("utf-8", "replace")
+                text, published = text_of(page), published or meta_date(page)
+            except Exception:
+                text = ""   # the article page turns us away: write from the headline only
+        if len(text) < 300:
+            text = ("ONLY THE HEADLINE IS AVAILABLE. Write the claim from the headline, and a debunk that says only what the "
+                    f"headline says {i['source']} found. Do not add any detail that is not in the headline.")
         a = self.ai(WRITE.format(source=i["source"]), f"Headline: {i['title']}\nURL: {i['url']}\n\n{text[:9000]}")
         published = published or (a.get("published") or "")
         try:
@@ -216,9 +275,11 @@ def main():
     for k in ("SUPABASE_URL", "SUPABASE_SERVICE_KEY", "OPENAI_API_KEY"):
         if not os.environ.get(k):
             sys.exit(f"{k} is not set")
-    stats = Feed(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"], os.environ["OPENAI_API_KEY"]).run()
+    feed = Feed(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_KEY"], os.environ["OPENAI_API_KEY"])
+    stats = feed.run()
     print(json.dumps(stats))
-    if stats["sources_failed"] >= sum(len(s["urls"]) for s in SOURCES):
+    print("Routes: " + json.dumps(feed.routes))
+    if stats["sources_failed"] >= len(SOURCES):
         sys.exit("Every source failed: the fact-checkers' sites may have changed. Ask Claude to read this log.")
 
 

@@ -142,7 +142,9 @@ Episode 0 (the introduction and timetable) is in `supabase/seed/chanzo_episode_0
 ## Fact-check feed (automatic)
 
 `fact-checks.yml` runs every 3 hours (pg_cron `theluthi-fact-checks`). It reads Africa Check's fact-check listing and
-PesaCheck's feed, keeps Kenya election fact-checks, writes our own summary, alert and Kiswahili, and publishes them to
+PesaCheck's feed; when a site turns away requests from GitHub's servers it falls back to PesaCheck's Medium feed and to
+Bing and Google News search feeds limited to the fact-checker's site (the log's "Routes" line shows which worked). If an
+article page can't be read, the summary is written from the fact-checker's headline only. It keeps Kenya election fact-checks, writes our own summary, alert and Kiswahili, and publishes them to
 KuraMaisha's Alerts and "Is this true?", the hub's fact-check list and the bulletins. Editors can take any item down
 under Chanzo → Fact-checks. The Health screen warns if it hasn't run for 12 hours.
 
