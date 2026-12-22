@@ -301,13 +301,25 @@ class Studio:
                            "evidence_sw": (t.get("evidence") or "").strip()[:1000] or None})
         return result
 
+    def desk_item(self):
+        """The debate point: the desk item an editor put on the desk first (content watcher → admin app → Desk).
+        Falls back to data/chanzo/episodes.json before the desk table exists."""
+        try:
+            rows = json.loads(self.fetch("GET", f"{self.sb}/rest/v1/chanzo_desk?select=id,url,source,title,published_on,question_en,question_sw,why_en,why_sw"
+                                                "&status=eq.picked&order=picked_at.asc&limit=1", self._h()) or b"[]")
+            return [{"id": r["id"], "url": r["url"], "source": r["source"], "date": r.get("published_on"),
+                     "title": {"en": r["question_en"] or r["title"], "sw": r["question_sw"] or r["question_en"] or r["title"]},
+                     "why": {"en": r.get("why_en") or "", "sw": r.get("why_sw") or r.get("why_en") or ""}} for r in rows]
+        except Exception:
+            try:
+                return json.loads(DESK.read_text())["desk"][:1]
+            except Exception:
+                return []
+
     def draft(self, eid):
         ep = self.episode(eid)
         claims = ep["claims"]
-        try:
-            debate = json.loads(DESK.read_text())["desk"][:1]
-        except Exception:
-            debate = []
+        debate = self.desk_item()
         kind = ep.get("kind") or "episode"
         if kind == "bulletin":
             debate = []

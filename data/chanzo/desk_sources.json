@@ -1,0 +1,11 @@
+{
+ "_note": "Public sources the Chanzo? content watcher follows daily. Types: youtube_video (finds the channel of a video), youtube_handle (a channel's @handle), apple_podcast (Apple Podcasts id), itunes_search (finds a podcast by name), rss (a feed URL). A source that can't be reached is skipped and named in the log. Add balance: shows from different outlets and viewpoints.",
+ "sources": [
+  {"name": "Under The Acacia", "type": "youtube_video", "id": "qlJpdEjbklQ"},
+  {"name": "Politikali Konekted", "type": "apple_podcast", "id": "1791601256"},
+  {"name": "Africa Uncensored Podcasts", "type": "itunes_search", "term": "Africa Uncensored Podcasts"},
+  {"name": "NTV Kenya", "type": "youtube_handle", "id": "@ntvkenya"},
+  {"name": "Citizen TV Kenya", "type": "youtube_handle", "id": "@citizentvkenya"},
+  {"name": "KTN News Kenya", "type": "youtube_handle", "id": "@KTNNewsKE"}
+ ]
+}

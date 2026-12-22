@@ -203,3 +203,14 @@ to ElevenLabs (voice, text, cue, model, setup). So on a voiced episode:
 - **Re-record voices** records every line again (same credits as the first voicing), for a fresh delivery.
 
 The weekly schedule's Thursday voicing reuses lines too. The log shows "N recorded, M reused".
+
+## The desk: content watcher (automatic) and debate points
+
+Every morning at 06:41 `chanzo-desk.yml` reads the sources in `data/chanzo/desk_sources.json` (YouTube channels found
+from a video or @handle, podcasts found through Apple Podcasts, or plain feeds), keeps items from the last 45 days, and
+asks the AI, from titles and the publishers' own descriptions only, to score each 0–10 for the show, flag one-sided
+content, and write a neutral debate question and a line on why it matters in English and Kiswahili. Items scoring 6+
+appear in the admin app under **Chanzo → Desk**. Editors edit the question, then **Put on the desk**. The next episode's
+debate segment takes the first item on the desk (fairly, no verdict); KuraMaisha shows what's on the desk; publishing the
+episode moves the item off the desk. Links only: nothing is downloaded or re-uploaded. Health warns if the watcher hasn't
+run for 30 hours. To follow another show, add it to `desk_sources.json` (aim for a balance of outlets and viewpoints).

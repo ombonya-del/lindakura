@@ -1,0 +1,34 @@
+name: Chanzo content watcher
+
+# Finds new public shows, podcasts and videos about the election for the Chanzo? desk (editors choose what is used).
+# Started by Supabase daily at 06:41 Nairobi (pg_cron theluthi-chanzo-desk); can also be run by hand.
+# This log is public: the script prints counts only.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chanzo-desk
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Look for new content
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 -u scripts/chanzo_desk.py
+      - name: Report to Health
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python3 scripts/heartbeat.py chanzo-desk ${{ job.status }}
