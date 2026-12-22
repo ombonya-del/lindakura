@@ -108,6 +108,8 @@ class Desk:
         t = s["type"]
         if t == "rss":
             return s["url"]
+        if t == "youtube_channel":      # a fixed channel id: the public feed, no page lookup (YouTube blocks those from servers)
+            return f"https://www.youtube.com/feeds/videos.xml?channel_id={s['id']}"
         if t in ("youtube_video", "youtube_handle"):
             page = self.fetch("GET", f"https://www.youtube.com/watch?v={s['id']}" if t == "youtube_video" else f"https://www.youtube.com/{s['id']}").decode("utf-8", "replace")
             m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', page) or re.search(r"channel/(UC[\w-]{22})", page)
@@ -129,7 +131,12 @@ class Desk:
         items, failed = [], []
         for s in json.loads(SOURCES.read_text())["sources"]:
             try:
-                items += parse_feed(self.fetch("GET", self.feed_url(s)), s["name"])
+                url = self.feed_url(s)
+                try:
+                    body = self.fetch("GET", url)
+                except Exception:       # YouTube's feed sometimes fails once; try a second time
+                    body = self.fetch("GET", url)
+                items += parse_feed(body, s["name"])
             except Exception:
                 failed.append(s["name"])
         fresh = {}

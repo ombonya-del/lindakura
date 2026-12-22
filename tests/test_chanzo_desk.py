@@ -20,7 +20,8 @@ def make(answers, fail=()):
         if any(f in url for f in fail): raise OSError("down")
         if url.startswith("https://www.youtube.com/watch?v=qlJp"): return YT_PAGE.encode()
         if url.startswith("https://www.youtube.com/@"): raise OSError("blocked")
-        if "videos.xml?channel_id=UCabcdefghijklmnopqrstuv" in url: return YT_FEED.encode()
+        if "videos.xml?channel_id=UClgPEuknSxU03bqBnH10nPg" in url: return YT_FEED.encode()     # Under The Acacia
+        if "videos.xml?channel_id=" in url: raise OSError("down")
         if "itunes.apple.com/lookup" in url: return json.dumps({"results": [{"feedUrl": "https://pod.test/feed"}]}).encode()
         if "itunes.apple.com/search" in url: return json.dumps({"results": []}).encode()
         if url == "https://pod.test/feed": return POD_FEED.encode()
@@ -48,3 +49,10 @@ def test_scores_decide_suggested_or_skipped():
     assert stats["suggested"] == 2 and stats["skipped"] == 1
     assert [r["status"] for r in saved].count("skipped") == 1
     assert all(r["question_sw"] == "Swali?" for r in saved if r["status"] == "suggested")
+
+
+def test_youtube_sources_use_fixed_channel_ids():
+    src = json.loads((pathlib.Path(__file__).resolve().parents[1] / "data/chanzo/desk_sources.json").read_text())["sources"]
+    yt = {s["name"]: s for s in src if s["type"].startswith("youtube")}
+    assert all(s["type"] == "youtube_channel" and s["id"].startswith("UC") and len(s["id"]) == 24 for s in yt.values())
+    assert yt["Under The Acacia"]["id"] == "UClgPEuknSxU03bqBnH10nPg"

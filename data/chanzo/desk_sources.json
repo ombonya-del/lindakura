@@ -1,11 +1,39 @@
 {
- "_note": "Public sources the Chanzo? content watcher follows daily. Types: youtube_video (finds the channel of a video), youtube_handle (a channel's @handle), apple_podcast (Apple Podcasts id), itunes_search (finds a podcast by name), rss (a feed URL). A source that can't be reached is skipped and named in the log. Add balance: shows from different outlets and viewpoints.",
+ "_note": "Public sources the Chanzo? content watcher follows daily. Types: youtube_channel (a channel id: the most reliable for YouTube), youtube_video (finds the channel of a video), youtube_handle (a channel's @handle), apple_podcast (Apple Podcasts id), itunes_search (finds a podcast by name), rss (a feed URL). A source that can't be reached is skipped and named in the log. Add balance: shows from different outlets and viewpoints.",
  "sources": [
-  {"name": "Under The Acacia", "type": "youtube_video", "id": "qlJpdEjbklQ"},
-  {"name": "Politikali Konekted", "type": "apple_podcast", "id": "1791601256"},
-  {"name": "Africa Uncensored Podcasts", "type": "itunes_search", "term": "Africa Uncensored Podcasts"},
-  {"name": "NTV Kenya", "type": "youtube_handle", "id": "@ntvkenya"},
-  {"name": "Citizen TV Kenya", "type": "youtube_handle", "id": "@citizentvkenya"},
-  {"name": "KTN News Kenya", "type": "youtube_handle", "id": "@KTNNewsKE"}
+  {
+   "name": "Under The Acacia",
+   "type": "youtube_channel",
+   "id": "UClgPEuknSxU03bqBnH10nPg",
+   "channel": "Naboisho Leadership Institute, @Naboisho_Leadership_Institute"
+  },
+  {
+   "name": "Politikali Konekted",
+   "type": "apple_podcast",
+   "id": "1791601256"
+  },
+  {
+   "name": "Africa Uncensored Podcasts",
+   "type": "itunes_search",
+   "term": "Africa Uncensored Podcasts"
+  },
+  {
+   "name": "NTV Kenya",
+   "type": "youtube_channel",
+   "id": "UCqBJ47FjJcl61fmSbcadAVg",
+   "channel": "@ntvkenyaonline"
+  },
+  {
+   "name": "Citizen TV Kenya",
+   "type": "youtube_channel",
+   "id": "UChBQgieUidXV1CmDxSdRm3g",
+   "channel": "@kenyacitizentv"
+  },
+  {
+   "name": "KTN News Kenya",
+   "type": "youtube_channel",
+   "id": "UCKVsdeoHExltrWMuK0hOWmg",
+   "channel": "@ktnnews_kenya"
+  }
  ]
 }
