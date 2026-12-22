@@ -19,7 +19,7 @@ The phone sends the claim to the `chanzo-submit` edge function along with a Clou
 2. stores the claim as `channel = 'public'`, with no user. Instead of the sender's IP address, it keeps a hash that changes every day and is wiped after two days;
 3. lets the `chanzo_limit` trigger refuse more than 5 claims a day per sender and 300 a day in total. Signed-in partners keep their 10 a day.
 
-The claim is transcribed within 20 minutes by `chanzo.yml`. The phone remembers what it sent, under "Your questions".
+The claim is transcribed within seconds: `chanzo-submit` starts `chanzo-transcribe` straight away, and `chanzo.yml` (every 20 minutes) is the backup. The phone remembers what it sent, under "Your questions".
 
 ## Setting it up (once)
 1. **Vercel:** add the domain `kuramaisha.theluthi.org` to the theluthi project, plus its DNS record (a CNAME to `cname.vercel-dns.com`).

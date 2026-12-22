@@ -3,6 +3,7 @@
 // Called two ways:
 //   • by KuraMaisha, the moment a person sends a claim (they may only process their own, while it is new)
 //   • by an editor in the admin app ("Transcribe again")
+//   • by chanzo-submit, the moment a member of the public sends a claim from KuraMaisha (server to server)
 // Body: { id: <chanzo_submissions.id> }. Reads the audio from the PRIVATE chanzo bucket, sends it to OpenAI's
 // transcription API, writes a neutral one-sentence summary, and marks the claim "transcribed" (or "failed").
 // The audio leaves Supabase only for that one call. The chanzo.yml workflow stays as a backup for anything missed.
@@ -76,10 +77,11 @@ async function summarise(text: string): Promise<string> {
   return String(body.choices?.[0]?.message?.content ?? "").trim().slice(0, 300)
 }
 
-// Who is calling: the person who sent the claim, or an editor.
-async function caller(req: Request): Promise<{ uid: string; editor: boolean } | null> {
+// Who is calling: the person who sent the claim, an editor, or chanzo-submit (with the service key, server side only).
+async function caller(req: Request): Promise<{ uid: string; editor: boolean; system?: boolean } | null> {
   const jwt = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim()
   if (!jwt) return null
+  if (SERVICE && jwt === SERVICE) return { uid: "", editor: false, system: true }
   const { data } = await sb.auth.getUser(jwt)
   const uid = data?.user?.id
   if (!uid) return null
@@ -112,7 +114,7 @@ Deno.serve(async (req) => {
     .select("id, user_id, kind, lang, spoken, text, audio_path, status").eq("id", id).single()
   if (error || !c) return json({ error: "Claim not found" }, 404)
   // A sender may only start their own new claim; editors may redo a new or failed one.
-  const mine = c.user_id === who.uid && c.status === "new"
+  const mine = (who.system ? c.user_id === null : c.user_id === who.uid) && c.status === "new"
   const redo = who.editor && ["new", "failed", "transcribed"].includes(c.status)
   if (!mine && !redo) return json({ error: "Not allowed" }, 403)
 

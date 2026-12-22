@@ -1,7 +1,7 @@
 // chanzo-submit: a claim sent to Chanzo? from public KuraMaisha (kuramaisha.theluthi.org), with no account.
 //
 // Checks a Cloudflare Turnstile token first, then the limits (5 a day per sender, 300 a day in all; see the
-// chanzo_limit trigger). Writes the claim with status 'new'; the chanzo.yml job transcribes it within 20 minutes.
+// chanzo_limit trigger). Writes the claim with status 'new' and starts chanzo-transcribe at once (chanzo.yml stays the 20-minute backup).
 // The sender's IP address is never stored: only a hash that changes every day, wiped after two days.
 // This function logs counts and error types only, never a claim.
 //
@@ -111,5 +111,12 @@ Deno.serve(async (req) => {
     return json({ error: limit ? "limit" : "save", message: limit ? error.message : undefined }, limit ? 429 : 500)
   }
   console.log("public claim saved")
+  // Transcribe straight away, as signed-in claims are; the chanzo.yml job stays as the backup.
+  const transcribe = fetch(`${SUPABASE_URL}/functions/v1/chanzo-transcribe`, {
+    method: "POST", headers: { Authorization: `Bearer ${SERVICE}`, apikey: SERVICE, "Content-Type": "application/json" },
+    body: JSON.stringify({ id }),
+  }).then(r => { if (!r.ok) console.error("transcribe " + r.status) }).catch(() => console.error("transcribe failed"))
+  // @ts-ignore EdgeRuntime is provided by Supabase Edge Functions: keep working after the reply
+  if (typeof EdgeRuntime !== "undefined") EdgeRuntime.waitUntil(transcribe); else await transcribe
   return json({ ok: true, id })
 })

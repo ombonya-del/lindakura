@@ -90,3 +90,10 @@ def test_public_pages_never_send_people_to_the_gated_site():
     import chanzo_video
     y = chanzo_video.episode_youtube({"number": 1, "title_en": "T", "claims": []}, "en")
     assert "https://theluthi.org" not in y["description"] and "Altered or synthetic content: Yes" in y["settings"]
+
+
+def test_public_claims_are_transcribed_at_once():
+    fn = (ROOT / "supabase/functions/chanzo-submit/index.ts").read_text()
+    assert "functions/v1/chanzo-transcribe" in fn and "EdgeRuntime.waitUntil" in fn
+    tr = (ROOT / "supabase/functions/chanzo-transcribe/index.ts").read_text()
+    assert "jwt === SERVICE" in tr and "c.user_id === null" in tr
