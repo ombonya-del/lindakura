@@ -161,7 +161,9 @@ function social(e) {
   if (!vids.length || !["voiced", "published"].includes(e.status)) return "";
   const done = (c, k) => chz.posts.find(x => x.episode === e.id && x.item === `clip-${c.n}-${c.lang}` && x.platform === k);
   const total = vids.length * SOC.length, posted = vids.reduce((n, c) => n + SOC.filter(([k]) => done(c, k)).length, 0);
+  const full = ["en", "sw"].filter(l => e["video_" + l]).map(l => `<button type="button" data-epvideo="${esc(e["video_" + l])}">Download full episode video (${l === "sw" ? "Kiswahili" : "English"}, 16:9)</button>`).join("");
   return `<details data-keep="so-${esc(e.id)}"><summary>Social media videos · ${posted} of ${total} posted</summary>
+    ${full ? `<p class="muted" style="margin:8px 0 4px">The whole episode, for a YouTube upload (too big for the posting run):</p><div class="acts">${full}</div>` : ""}
     <p class="muted">${e.status === "published" ? "The posting run puts these up each morning (GitHub release chanzo-episode-" + esc(e.number) + "). You can also post by hand: download, copy the text, paste the link back." : "These go to social media only after you publish in KuraMaisha."} Always switch on the platform's AI label.</p>
     ${vids.map(c => `<div class="card" style="background:var(--bg)"><b>Claim ${c.n} · ${{ sw: "Kiswahili", sheng: "Sheng" }[c.lang] || "English"}</b>
       <div class="acts"><button type="button" data-epvideo="${esc(c.video)}">Download video</button>${SOC.map(([k, l]) => c.post?.[k] ? `<button type="button" data-copy="${esc(socText(c.post, k))}">Copy ${l} text</button>` : "").join("")}</div>

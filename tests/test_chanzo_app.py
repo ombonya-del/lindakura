@@ -77,3 +77,11 @@ def test_service_worker_skips_supabase_and_privacy():
 def test_public_media_rule_uses_the_view():
     sql = (ROOT / "supabase/migrations/20261222210000_chanzo_public_media_fix.sql").read_text()
     assert "to anon" in sql and "public.chanzo_public_episodes" in sql
+
+
+def test_chanzo_and_kuramaisha_point_to_each_other():
+    html = (APP / "index.html").read_text()
+    js = (APP / "app.js").read_text()
+    assert "kuramaisha.theluthi.org/#kuramaisha/chanzo/ask" in html and "ASK_URL" in js and "askCard()" in js
+    page = (ROOT / "index.html").read_text()
+    assert 'cn==="ask"' in page and 'id="z-ask"' in page and "Open the Chanzo? app" in page

@@ -1,6 +1,6 @@
 // Chanzo? (chanzo.theluthi.org) offline shell. Pages come from the network first, so a new episode shows at once;
 // the shell is kept for when the phone is offline. Supabase data and media are never cached here.
-const V = "chanzo-v3";
+const V = "chanzo-v5";
 const SHELL = ["/", "/chanzo/app.css", "/chanzo/app.js", "/chanzo/app.webmanifest", "/config.json",
   "/assets/fonts/DMSans-Variable.ttf", "/assets/fonts/DMSerifDisplay-Regular.ttf", "/chanzo/icons/icon-192.png", "/chanzo/icons/favicon-32.png"];
 

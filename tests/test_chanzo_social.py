@@ -102,3 +102,27 @@ def test_videos_action_and_public_sharing():
     for hook in ("data-zvid", "data-zsv", "data-zep", "https://chanzo.theluthi.org"):
         assert hook in page, hook
     assert "<video controls playsinline" in page and "<video controls autoplay" not in page
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
+def test_episode_video_is_16_9_and_follows_the_script(tmp_path):
+    audio = tmp_path / "ep.mp3"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=f=200:d=20", str(audio)], check=True)
+    claims = [{"claim": CLAIM, "verdict": "MISLEADING", "evidence": EVIDENCE}]
+    marks = [(0, "intro", None), (4, "claim", 0), (9, "verdict", 0), (15, "outro", None)]
+    out = chanzo_video.render_episode(audio, tmp_path / "ep.mp4", "Why are young people not registering?", "EPISODE 1",
+                                      "en", "Episode 1 · English", marks, claims, tmp_path)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0", str(out)], capture_output=True, text=True, check=True).stdout.strip()
+    assert probe == "1280,720"
+    assert Path(out).stat().st_size <= chanzo_video.MAX_EPISODE_BYTES
+    assert len(list(tmp_path.glob("ep-en-*.png"))) == 4
+
+
+def test_listen_or_watch_in_both_apps():
+    app = (ROOT / "chanzo/app.js").read_text()
+    assert "data-watch" in app and "/object/sign/chanzo-episodes/" in app and "autoplay" not in app
+    page = (ROOT / "index.html").read_text()
+    assert "data-zwatch" in page and "video_en,video_sw" in page
+    sql = (ROOT / "supabase/migrations/20261222230000_chanzo_episode_video.sql").read_text()
+    assert "video_en, video_sw" in sql and "status = 'published'" in sql

@@ -176,6 +176,129 @@ def render_clip(audio, out, claim, verdict, evidence, lang, reveal, label, work)
     return Path(out)
 
 
+# ---------- the whole episode, 16:9 (1280x720): for the apps' "Watch" and for YouTube ----------
+LW, LH = 1280, 720
+MAX_EPISODE_BYTES = 45_000_000            # the chanzo-episodes bucket takes up to 50 MB a file
+EP_TXT = {"en": {"ep": "EPISODE", "bul": "ELECTION BULLETIN", "of": "of"}, "sw": {"ep": "KIPINDI", "bul": "TAARIFA YA UCHAGUZI", "of": "kati ya"}}
+
+
+def base_land(label):
+    im = Image.new("RGB", (LW, LH), INK)
+    d = ImageDraw.Draw(im)
+    try:
+        icon = Image.open(ICON).convert("RGBA").resize((72, 72))
+        im.paste(icon, (56, 44), icon)
+    except Exception:
+        pass
+    d.text((144, 46), "Chanzo?", font=font(40, serif=True), fill=CREAM)
+    d.text((146, 92), label, font=font(20), fill="#9FB5A8")
+    d.rectangle([56, 590, LW - 56, 591], fill="#2B4A3B")    # the waveform sits below this line
+    return im, d
+
+
+def land_title(path, title, kicker, lang, label):
+    im, d = base_land(label)
+    d.text((56, 190), kicker, font=font(24, bold=True), fill=RED)
+    f, lines = fit(d, title, LW - 112, 3, 66, 40, serif=True)
+    y = 232
+    for ln in lines:
+        d.text((56, y), ln, font=f, fill=CREAM)
+        y += int(f.size * 1.18)
+    d.text((56, min(y + 30, 540)), TXT[lang]["ask"], font=font(30, bold=True), fill=AMBER)
+    im.save(path)
+
+
+def land_claim(path, claim, n, total, lang, label):
+    im, d = base_land(label)
+    t = TXT[lang]
+    d.text((56, 170), f"{t['claim']} · {n} {EP_TXT[lang]['of']} {total}", font=font(24, bold=True), fill=RED)
+    f, lines = fit(d, f"“{claim}”", LW - 112, 5, 54, 32, serif=True)
+    y = 214
+    for ln in lines:
+        d.text((56, y), ln, font=f, fill=CREAM)
+        y += int(f.size * 1.2)
+    im.save(path)
+
+
+def land_verdict(path, verdict, evidence, lang, label):
+    im, d = base_land(label)
+    t, v = TXT[lang], VERDICT.get(verdict, VERDICT["UNVERIFIED"])
+    word = v.get(lang) or v["en"]
+    f = font(60 if len(word) <= 10 else 48, bold=True)
+    tw = d.textlength(word, font=f)
+    d.rounded_rectangle([56, 160, 56 + tw + 56, 160 + f.size + 40], radius=20, fill=v["colour"])
+    d.text((84, 176), word, font=f, fill=CREAM)
+    y = 160 + f.size + 76
+    d.text((56, y), t["evidence"], font=font(22, bold=True), fill="#9FB5A8")
+    fe, lines = fit(d, evidence or "", LW - 112, 6, 34, 24)
+    y += 40
+    for ln in lines:
+        d.text((56, y), ln, font=fe, fill=CREAM)
+        y += int(fe.size * 1.35)
+    im.save(path)
+
+
+def land_end(path, lang, label):
+    im, d = base_land(label)
+    t = TXT[lang]
+    d.text((56, 190), t["end1"], font=font(56, serif=True), fill=CREAM)
+    fe, lines = fit(d, t["end2"], LW - 112, 2, 34, 26)
+    y = 280
+    for ln in lines:
+        d.text((56, y), ln, font=fe, fill=CREAM)
+        y += int(fe.size * 1.3)
+    d.text((56, y + 20), SITE, font=font(48, bold=True), fill=AMBER)
+    d.text((56, 540), t["ai"], font=font(22), fill="#9FB5A8")
+    im.save(path)
+
+
+def render_episode(audio, out, title, kicker, lang, label, marks, claims, work):
+    """The whole episode as one 16:9 video. marks: [(seconds, kind, claim index)], kind in intro/claim/verdict/outro,
+    in time order, built while voicing. claims: the episode's claims (claim, verdict, evidence)."""
+    work = Path(work)
+    total = ffprobe_seconds(audio)
+    cards, starts = [], []
+    for i, (at, kind, n) in enumerate(marks):
+        if at >= total - 0.5:
+            continue
+        path = work / f"ep-{lang}-{i}.png"
+        c = claims[n] if n is not None and n < len(claims) else {}
+        if kind == "claim":
+            land_claim(path, c.get("claim_sw") if lang == "sw" and c.get("claim_sw") else c.get("claim", ""), n + 1, len(claims), lang, label)
+        elif kind == "verdict":
+            land_verdict(path, c.get("verdict"), c.get("evidence_sw") if lang == "sw" and c.get("evidence_sw") else c.get("evidence", ""), lang, label)
+        elif kind == "outro":
+            land_end(path, lang, label)
+        else:
+            land_title(path, title, kicker, lang, label)
+        if starts and abs(at - starts[-1]) < 0.5:       # two marks at the same moment: keep the later card
+            cards[-1] = path
+            continue
+        cards.append(path)
+        starts.append(max(0.0, at))
+    if not cards:
+        land_title(work / f"ep-{lang}-t.png", title, kicker, lang, label)
+        cards, starts = [work / f"ep-{lang}-t.png"], [0.0]
+    starts[0] = 0.0
+    durs = [b - a for a, b in zip(starts, starts[1:] + [total])]
+    for crf in (32, 36, 40):
+        cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+        for c, dsec in zip(cards, durs):
+            cmd += ["-loop", "1", "-framerate", "12", "-t", f"{max(dsec, 0.1):.3f}", "-i", str(c)]
+        k = len(cards)
+        cmd += ["-i", str(audio), "-filter_complex",
+                "".join(f"[{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0,format=yuv420p[bg];"
+                f"[{k}]aformat=channel_layouts=mono,showwaves=s=1168x110:mode=cline:rate=12:colors=0xF4EFE6,format=rgba,"
+                "colorkey=0x000000:0.1:0.0[w];[bg][w]overlay=56:600[v]",
+                "-map", "[v]", "-map", f"{k}:a", "-t", f"{total:.3f}",
+                "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", str(crf), "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "96k", "-ac", "1", "-movflags", "+faststart", str(out)]
+        subprocess.run(cmd, check=True)
+        if Path(out).stat().st_size <= MAX_EPISODE_BYTES:
+            break
+    return Path(out)
+
+
 HASHTAGS = {"en": "#Chanzo #KenyaElections2027 #FactCheck #KuraMaisha", "sw": "#Chanzo #Uchaguzi2027 #UkweliKwanza #KuraMaisha",
             "sheng": "#Chanzo #Uchaguzi2027 #FactCheck #KuraMaisha"}
 AI_NOTE = {"en": "Chanzo? uses AI voices. Every verdict is checked and approved by the·lu·thi editors.",

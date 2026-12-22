@@ -27,3 +27,13 @@ It is served from the same Vercel project as theluthi.org, in the same way as ad
 Ask Chanzo? (sending a voice note) still happens in KuraMaisha. A public version needs:
 - anonymous sign-in in Supabase;
 - a CAPTCHA (Cloudflare Turnstile), to keep the inbox free of spam.
+
+## Listen or watch
+Voicing also makes the whole episode as a 16:9 video, in English and Kiswahili (`<episode>/episode-<lang>.mp4`, columns `video_en` and `video_sw`). The cards follow the script:
+- the title;
+- each claim as it is discussed;
+- the verdict from the buzzer;
+- the end card;
+- a moving sound wave throughout.
+
+The top of every episode, in the Chanzo? app and in KuraMaisha's Chanzo? tab, offers **Listen** or **Watch**. The video streams from a signed link that lasts two hours, and nothing plays until it is tapped. Full episodes are about 15 MB, too big for the browser posting run, so admin offers a download for posting them to YouTube by hand.

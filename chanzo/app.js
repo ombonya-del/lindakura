@@ -6,6 +6,10 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const https = u => /^https:\/\//.test(u || "");
 
+const ASK_URL = "https://kuramaisha.theluthi.org/#kuramaisha/chanzo/ask";   // KuraMaisha opens with the recorder ready
+const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>';
+const askCard = () => `<a class="card ask" href="${ASK_URL}" target="_blank" rel="noopener"><span class="ask-mic">${MIC}</span>
+  <span><b>${esc(t("vn_h"))}</b><span class="muted meta">${esc(t("vn_p"))}</span><span class="ask-go">${esc(t("vn_go"))} →</span></span></a>`;
 const ACCOUNTS = [
   ["YouTube", "@ChanzoKE", "https://www.youtube.com/@ChanzoKE"],
   ["TikTok", "@chanzoke", "https://www.tiktok.com/@chanzoke"],
@@ -16,14 +20,14 @@ const VERDICT = { en: { FALSE: "FALSE", MISLEADING: "MISLEADING", UNVERIFIED: "U
   sw: { FALSE: "SI KWELI", MISLEADING: "INAPOTOSHA", UNVERIFIED: "HAIJATHIBITISHWA", PREBUNK: "TAHADHARI", TRUE: "KWELI" } };
 const STR = {
   en: { loading: "Loading…", install: "Install", nav_latest: "This week", nav_eps: "Episodes", nav_follow: "Follow",
-    tag: "Who says so?", latest: "Latest", ep: "Episode", bul: "Election-week bulletin", listen: "Listen to the episode",
+    tag: "Who says so?", latest: "Latest", ep: "Episode", bul: "Election-week bulletin", listen: "Listen to the episode", watch: "Watch the episode", listen_s: "Listen", watch_s: "Watch",
     checked: "{n} claims checked", checked1: "1 claim checked", next: "A new episode every Friday morning.",
     onair: "Claims on air", why: "Why?", ev: "See the evidence", clip: "Clip", sheng: "Sheng", video: "Video",
     share_vid: "Share video", share_card: "Share verdict", share_ep: "Share episode",
     desk: "On the desk this week", debate: "Debate point", watch: "Watch or listen to the source",
     eps_h: "All episodes", none: "The first episode is coming soon. Follow us to hear it first.",
     follow_h: "Follow Chanzo?", follow_p: "Short checks of the claims going round, every week until the 2027 election.",
-    ask_h: "Heard a claim?", ask_p: "Send it to us in KuraMaisha, by voice note or in writing. No account needed. We check claims, not people.", ask_go: "Send a claim in KuraMaisha",
+    ask_h: "Heard a claim?", ask_p: "Send it to us in KuraMaisha, by voice note or in writing. No account needed. We check claims, not people.", ask_go: "Leave a voice note in KuraMaisha", vn_h: "Heard something about the election?", vn_p: "Leave Chanzo? a voice note, up to a minute, or write it down. It opens KuraMaisha. No account needed.", vn_go: "Leave a voice note", nav_ask: "Ask",
     about_h: "About", about_p: "Chanzo? is the fact-check show of the·lu·thi, a non-partisan project of Community Media Trust that watches the 2027 Kenyan election. We rate claims, not candidates, and link every source.",
     ai: "Chanzo? uses AI voices. Every verdict is checked and approved by our editors before it is voiced.",
     credits: "Credits and sources", privacy: "Privacy", theluthi: "the·lu·thi",
@@ -32,14 +36,14 @@ const STR = {
     e_load: "Couldn't load it. Check your connection and try again.", e_eps: "Couldn't load the episodes. Check your connection.",
     card: "AI voices, checked by the·lu·thi editors" },
   sw: { loading: "Inapakia…", install: "Sakinisha", nav_latest: "Wiki hii", nav_eps: "Vipindi", nav_follow: "Tufuate",
-    tag: "Nani kasema?", latest: "Kipya", ep: "Kipindi", bul: "Taarifa fupi ya wiki ya uchaguzi", listen: "Sikiliza kipindi",
+    tag: "Nani kasema?", latest: "Kipya", ep: "Kipindi", bul: "Taarifa fupi ya wiki ya uchaguzi", listen: "Sikiliza kipindi", watch: "Tazama kipindi", listen_s: "Sikiliza", watch_s: "Tazama",
     checked: "Madai {n} yamehakikiwa", checked1: "Dai 1 limehakikiwa", next: "Kipindi kipya kila Ijumaa asubuhi.",
     onair: "Madai hewani", why: "Kwa nini?", ev: "Tazama ushahidi", clip: "Kipande", sheng: "Sheng", video: "Video",
     share_vid: "Shiriki video", share_card: "Shiriki uamuzi", share_ep: "Shiriki kipindi",
     desk: "Mezani wiki hii", debate: "Hoja ya mjadala", watch: "Tazama au sikiliza chanzo",
     eps_h: "Vipindi vyote", none: "Kipindi cha kwanza kinakuja hivi karibuni. Tufuate ukisikie kwanza.",
     follow_h: "Fuata Chanzo?", follow_p: "Ukaguzi mfupi wa madai yanayozunguka, kila wiki hadi uchaguzi wa 2027.",
-    ask_h: "Umesikia dai?", ask_p: "Tutumie kwenye KuraMaisha, kwa ujumbe wa sauti au kwa maandishi. Hakuna haja ya akaunti. Tunakagua madai, si watu.", ask_go: "Tuma dai kwenye KuraMaisha",
+    ask_h: "Umesikia dai?", ask_p: "Tutumie kwenye KuraMaisha, kwa ujumbe wa sauti au kwa maandishi. Hakuna haja ya akaunti. Tunakagua madai, si watu.", ask_go: "Acha ujumbe wa sauti kwenye KuraMaisha", vn_h: "Umesikia jambo kuhusu uchaguzi?", vn_p: "Mwachie Chanzo? ujumbe wa sauti, hadi dakika moja, au liandike. Linafunguka kwenye KuraMaisha. Hakuna haja ya akaunti.", vn_go: "Acha ujumbe wa sauti", nav_ask: "Uliza",
     about_h: "Kuhusu", about_p: "Chanzo? ni kipindi cha ukaguzi wa ukweli cha the·lu·thi, mradi usioegemea upande wowote wa Community Media Trust unaofuatilia uchaguzi wa Kenya wa 2027. Tunapima madai, si wagombea, na tunaunganisha kila chanzo.",
     ai: "Chanzo? hutumia sauti za AI. Kila uamuzi huhakikiwa na kuidhinishwa na wahariri wetu kabla ya kusomwa.",
     credits: "Vyanzo na shukrani", privacy: "Faragha", theluthi: "the·lu·thi",
@@ -78,6 +82,15 @@ async function blob(path) {
   if (!r.ok) throw new Error(r.status);
   return r.blob();
 }
+// The episode video streams from a short-lived signed link, so it starts at once instead of downloading first.
+async function signed(path) {
+  const c = await cfg();
+  const r = await fetch(`${c.supabaseUrl}/storage/v1/object/sign/chanzo-episodes/${path.split("/").map(encodeURIComponent).join("/")}`,
+    { method: "POST", headers: { apikey: c.supabaseAnonKey, Authorization: "Bearer " + c.supabaseAnonKey, "Content-Type": "application/json" }, body: JSON.stringify({ expiresIn: 7200 }) });
+  if (!r.ok) throw new Error(r.status);
+  const j = await r.json();
+  return c.supabaseUrl + "/storage/v1" + (j.signedURL || j.signedUrl);
+}
 async function load() {
   try {
     const [eps, desk] = await Promise.all([
@@ -110,9 +123,18 @@ function claimBlock(e, k, i) {
       ${vid ? `<button type="button" class="btn" data-sharevid="${esc(vid.video)}" data-claim="${e.number}:${i}">${esc(t("share_vid"))}</button>` : ""}
       <button type="button" class="btn" data-card="${e.number}:${i}">${esc(t("share_card"))}</button></div></div>`;
 }
+const ICON_EAR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>';
+// Listen or watch: two choices side by side at the top of an episode. Nothing plays until it is tapped.
+function epMedia(e, hero) {
+  const L = e["audio_" + lang] ? lang : "en", audio = e["audio_" + L], video = e["video_" + lang] || e.video_en;
+  if (video && S.media["v:" + video]) return `<video class="ep-video" controls playsinline preload="metadata" src="${S.media["v:" + video]}"></video>`;
+  if (audio && S.media[audio]) return `<audio controls preload="metadata" src="${S.media[audio]}"></audio>${video ? `<div class="acts"><button type="button" class="btn" data-watch="${esc(video)}">▶ ${esc(t("watch_s"))}</button></div>` : ""}`;
+  if (!video) return audio ? player(audio, t("listen"), hero) : "";
+  return `<div class="lw">${audio ? `<button type="button" class="btn${hero ? " primary" : ""}" data-play="${esc(audio)}">${ICON_EAR}${esc(t("listen_s"))}</button>` : ""}<button type="button" class="btn${hero ? " primary" : ""}" data-watch="${esc(video)}">${ICON_PLAY}${esc(t("watch_s"))}</button></div>`;
+}
 function epBody(e, hero) {
-  const L = e["audio_" + lang] ? lang : "en", audio = e["audio_" + L];
-  return `${audio ? player(audio, t("listen"), hero) : ""}
+  return `${epMedia(e, hero)}
     <div class="acts"><button type="button" class="btn" data-shareep="${e.number}">${esc(t("share_ep"))}</button></div>
     ${hero ? "" : (e.claims || []).map((k, i) => claimBlock(e, k, i)).join("")}`;
 }
@@ -120,12 +142,13 @@ function epBody(e, hero) {
 // ---------- views ----------
 function latestView() {
   const e = S.eps[0];
-  if (!e) return `<div class="card hero"><span class="kicker">${esc(t("tag"))}</span><h1>Chanzo?</h1><p class="muted">${esc(S.err || t("none"))}</p></div>${followBits()}`;
+  if (!e) return `<div class="card hero"><span class="kicker">${esc(t("tag"))}</span><h1>Chanzo?</h1><p class="muted">${esc(S.err || t("none"))}</p></div>${askCard()}${followBits()}`;
   const L = e["audio_" + lang] ? lang : "en", dur = e["duration_" + L];
   return `<section class="card hero" aria-labelledby="ep-h"><span class="kicker">${esc(t("latest"))} · ${esc(epLabel(e))} · ${esc(day(e.published_at))}</span>
       <h1 id="ep-h">${esc(local(e, "title"))}</h1><p class="muted meta">${dur ? mmss(dur) + " · " : ""}${esc(checked(e))}</p>
       ${epBody(e, true)}<p class="muted meta next">${esc(t("next"))}</p></section>
     ${(e.claims || []).length ? `<h2>${esc(t("onair"))}</h2><div class="card">${e.claims.map((k, i) => claimBlock(e, k, i)).join("")}</div>` : ""}
+    ${askCard()}
     ${S.desk.length ? `<h2>${esc(t("desk"))}</h2>${S.desk.map(d => `<div class="desk"><span class="pill v-UNVERIFIED">${esc(t("debate"))}</span>
       <p class="desk-q">${esc((lang === "sw" && d.question_sw) || d.question_en || d.title)}</p>
       <p class="muted meta desk-s">${esc(d.source)}${d.published_on ? " · " + esc(d.published_on) : ""}</p>
@@ -145,7 +168,7 @@ const followBits = () => `<h2>${esc(t("follow_h"))}</h2><p class="muted">${esc(t
   <div class="follow">${ACCOUNTS.map(([p, h, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer"><b>${p}</b><span>${h}</span></a>`).join("")}</div>`;
 function followView() {
   return `${followBits()}
-    <h2>${esc(t("ask_h"))}</h2><p>${esc(t("ask_p"))}</p><a class="btn" href="https://kuramaisha.theluthi.org/#kuramaisha/chanzo" target="_blank" rel="noopener">${esc(t("ask_go"))} →</a>
+    <h2>${esc(t("ask_h"))}</h2><p>${esc(t("ask_p"))}</p><a class="btn" href="${ASK_URL}" target="_blank" rel="noopener">${esc(t("ask_go"))} →</a>
     <h2>${esc(t("about_h"))}</h2><p>${esc(t("about_p"))}</p>
     <div class="acts"><button type="button" class="btn" id="install2"${S.canInstall || isIOS() ? "" : " hidden"}>${esc(t("install"))}</button></div>${foot()}`;
 }
@@ -219,6 +242,7 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.view) { S.view = d.view; S.focus = null; if (location.pathname !== "/") history.replaceState(null, "", "/"); draw(); scrollTo(0, 0); $("#main").focus({ preventScroll: true }); }
   else if (d.lang) { lang = d.lang; try { localStorage.setItem("chz_lang", lang); } catch {} redraw(); }
+  else if (d.watch) { b.disabled = true; signed(d.watch).then(u => { S.media["v:" + d.watch] = u; redraw(); }).catch(() => { b.disabled = false; toast(t("e_load")); }); }
   else if (d.play) { b.disabled = true; blob(d.play).then(x => { S.media[d.play] = URL.createObjectURL(x); redraw(); }).catch(() => { b.disabled = false; toast(t("e_load")); }); }
   else if (d.sharevid) { b.disabled = true; shareVideo(d.sharevid, d.claim).catch(() => toast(t("e_load"))).finally(() => { b.disabled = false; }); }
   else if (d.card) shareCard(d.card).catch(() => toast(t("e_load")));

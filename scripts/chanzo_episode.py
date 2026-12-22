@@ -552,6 +552,33 @@ class Studio:
             print(f"Video {n}-{lang} failed: {type(e).__name__}", file=sys.stderr)
             return {}
 
+    def episode_video(self, eid, ep, audio, whole, marks, lang, work):
+        """The whole episode as a 16:9 video, cards timed to the script. A failure here never stops the voicing."""
+        if chanzo_video is None or not chanzo_video.have_ffmpeg():
+            return {}
+        try:
+            secs, at, starts = {}, 0.0, []
+            for j, f in enumerate(whole):           # join() puts a 0.35 s gap between parts
+                starts.append(at)
+                secs[f] = secs.get(f) or self.seconds(f)
+                at += secs[f] + 0.35
+            timed = [(starts[k] if k < len(starts) else at, kind, n) for k, kind, n in marks]
+            no = ep.get("number")
+            bulletin = ep.get("kind") == "bulletin"
+            t = chanzo_video.EP_TXT[lang]
+            kicker = t["bul"] if bulletin else f"{t['ep']} {no}"
+            label = {"en": f"Episode {no} · English", "sw": f"Kipindi {no} · Kiswahili"}[lang]
+            title = ep.get(f"title_{lang}") or ep.get("title_en") or "Chanzo?"
+            mp4 = work / f"episode-{lang}.mp4"
+            chanzo_video.render_episode(audio, mp4, title, kicker, lang, label, timed, ep.get("claims") or [], work)
+            path = f"{eid}/episode-{lang}.mp4"
+            self.upload(path, mp4.read_bytes(), "video/mp4")
+            print(f"Episode video {lang}: {mp4.stat().st_size // 1_000_000} MB")
+            return {f"video_{lang}": path}
+        except Exception as e:      # error type only in this public log
+            print(f"Episode video {lang} failed: {type(e).__name__}", file=sys.stderr)
+            return {}
+
     def join(self, parts, out, work):
         """Join line files with short pauses, even out loudness, write one MP3."""
         lst = work / (out.stem + ".txt")
@@ -588,13 +615,23 @@ class Studio:
         for lang in ("en", "sw"):
             script = ensure_disclosure(ep[f"script_{lang}"] or "", lang)
             whole, claim_no = list(opener), 0
+            marks = [(0, "intro", None)]          # (position in whole, card, claim) for the episode video
             for i, sec in enumerate(parse(script)["sections"]):
                 is_claim = sec["name"].startswith("CLAIM")
                 if i and is_claim and ("reveal" in kit or "bumper" in kit):
                     whole.append(kit.get("reveal") or kit["bumper"])
                 elif i and "bumper" in kit and sec["name"] != "OUTRO":
                     whole.append(kit["bumper"])
+                bz = (verdict_sound(claim_no) or work / "buzzer.mp3") if is_claim else None
                 files = self.section_audio(sec["lines"], lang, work, verdict_sound(claim_no) if is_claim else None)
+                if is_claim:
+                    marks.append((len(whole), "claim", claim_no))
+                    if bz in files:
+                        marks.append((len(whole) + files.index(bz), "verdict", claim_no))
+                elif sec["name"] == "OUTRO":
+                    marks.append((len(whole), "outro", None))
+                elif i:
+                    marks.append((len(whole), "intro", None))
                 whole += files
                 if is_claim and files:
                     claim = ep["claims"][claim_no] if claim_no < len(ep["claims"]) else {}
@@ -615,6 +652,7 @@ class Studio:
             path = f"{eid}/episode-{lang}.mp3"
             self.upload(path, out.read_bytes())
             values[f"audio_{lang}"], values[f"duration_{lang}"] = path, self.seconds(out)
+            values.update(self.episode_video(eid, ep, out, whole, marks, lang, work))
             print(f"Voiced {lang}: {values[f'duration_{lang}']} s, {claim_no} clips")
         # Sheng: clips only, one per claim, from the approved Sheng script.
         if (ep.get("script_sheng") or "").strip():
@@ -634,8 +672,8 @@ class Studio:
                               **self.clip_video(eid, ep, out, clip_open + files, bz, claim, "sheng", claim_no, work)})
             print(f"Voiced Sheng: {claim_no} clips")
         values["clips"] = clips
-        if videos_only:     # the clips and their videos only; the published episode audio stays as it is
-            values = {"clips": clips, "error": None}
+        if videos_only:     # the clips and the videos only; the published episode audio stays as it is
+            values = {"clips": clips, "error": None, **{k: v for k, v in values.items() if k.startswith("video_")}}
         self.save(eid, values)
         made = sum(1 for c in clips if c.get("video"))
         print(f"Clip videos: {made} of {len(clips)}")
