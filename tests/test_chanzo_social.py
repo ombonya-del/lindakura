@@ -163,3 +163,18 @@ def test_episode_video_has_a_card_per_line(tmp_path):
 def test_paper_style_is_the_default():
     import chanzo_scenes as S
     assert S.THEME is S.THEMES["paper"] and S.palette(0)[0] == "#FFFFFF" and S.wave_colour() != "0xF4EFE6"
+
+
+def test_verdict_card_stays_long_enough_to_read():
+    import chanzo_episode as CE
+    st = object.__new__(CE.Studio)
+    tl = [(0.0, "intro", None), (10.0, "line", ("CHANZO", "a", "CLAIM 1", 1)), (20.0, "verdict", 0),
+          (21.0, "line", ("FACTCHEKA", "That is misleading.", "CLAIM 1", 1)),
+          (24.0, "line", ("FACTCHEKA", "The survey found...", "CLAIM 1", 1)),
+          (30.0, "line", ("FACTCHEKA", "So check the source.", "CLAIM 1", 1)), (40.0, "outro", None)]
+    out = st.hold_verdicts(tl)
+    assert [(t, k) for t, k, _ in out] == [(0.0, "intro"), (10.0, "line"), (20.0, "verdict"), (27.0, "line"),
+                                           (30.0, "line"), (40.0, "outro")]
+    assert out[3][2][1] == "The survey found..."             # the line being spoken when the hold ends
+    seg = st.hold_verdicts([(5.0, "verdict", 0), (6.0, "line", ("F", "x", "C", 1)), (8.0, "section", ("NEXT", 2))])
+    assert [k for _, k, _ in seg] == ["verdict", "section"]  # a new segment still comes in on time

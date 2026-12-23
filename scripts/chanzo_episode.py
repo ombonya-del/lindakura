@@ -588,7 +588,33 @@ class Studio:
                 tl.append((t0, "section", nxt))
             elif j and not nxt:                             # closing music: the end card
                 tl.append((t0, "outro", None))
-        return tl
+        return self.hold_verdicts(tl)
+
+    VERDICT_HOLD = 7.0      # seconds the verdict card stays up: the buzzer alone is about one second, too quick to read
+
+    def hold_verdicts(self, tl, hold=None):
+        """Keep each verdict card on screen while FACTCHEKA says the verdict: line cards that would replace it within
+        the hold are dropped (the card already shows that verdict), and the line being spoken when the hold ends comes in then.
+        A new segment or the end card still comes in on time."""
+        hold = self.VERDICT_HOLD if hold is None else hold
+        out, until, waiting = [], None, None
+        for ev in tl:
+            t, kind, n = ev
+            if until is not None and t >= until:
+                if waiting:
+                    out.append((until, "line", waiting))
+                until, waiting = None, None
+            if until is not None:
+                if kind == "line":
+                    waiting = n
+                    continue
+                until, waiting = None, None          # a segment card, the end card or another verdict ends the hold
+            out.append(ev)
+            if kind == "verdict":
+                until = t + hold
+        if until is not None and waiting:
+            out.append((until, "line", waiting))
+        return out
 
     def episode_video(self, eid, ep, audio, whole, marks, lang, work):
         """The whole episode as a 16:9 video, cards timed to the script. A failure here never stops the voicing."""
