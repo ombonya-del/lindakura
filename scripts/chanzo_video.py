@@ -299,6 +299,29 @@ def render_episode(audio, out, title, kicker, lang, label, marks, claims, work):
     return Path(out)
 
 
+def render_scenes(audio, out, scenes, work, wave="0xF4EFE6"):
+    """Cards [(start seconds, png)] over the episode audio, with the moving sound wave, as one 16:9 video."""
+    work = Path(work)
+    total = ffprobe_seconds(audio)
+    scenes = [(t, p) for t, p in scenes if t < total - 0.3] or scenes[:1]
+    lst = work / "scenes.txt"
+    with open(lst, "w") as f:
+        for (t, p), nxt in zip(scenes, [s[0] for s in scenes[1:]] + [total]):
+            f.write(f"file '{Path(p).resolve()}'\nduration {max(nxt - t, 0.1):.3f}\n")
+        f.write(f"file '{Path(scenes[-1][1]).resolve()}'\n")
+    for crf in (32, 36, 40):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio),
+                        "-filter_complex",
+                        "[0]fps=12,format=yuv420p[bg];[1]aformat=channel_layouts=mono,showwaves=s=1168x110:mode=cline:rate=12:"
+                        f"colors={wave},format=rgba,colorkey=0x000000:0.1:0.0[w];[bg][w]overlay=56:600[v]",
+                        "-map", "[v]", "-map", "1:a", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "veryfast",
+                        "-tune", "stillimage", "-crf", str(crf), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-ac", "1",
+                        "-movflags", "+faststart", str(out)], check=True)
+        if Path(out).stat().st_size <= MAX_EPISODE_BYTES:
+            break
+    return Path(out)
+
+
 HASHTAGS = {"en": "#Chanzo #KenyaElections2027 #FactCheck #KuraMaisha", "sw": "#Chanzo #Uchaguzi2027 #UkweliKwanza #KuraMaisha",
             "sheng": "#Chanzo #Uchaguzi2027 #FactCheck #KuraMaisha"}
 AI_NOTE = {"en": "Chanzo? uses AI voices. Every verdict is checked and approved by the·lu·thi editors.",

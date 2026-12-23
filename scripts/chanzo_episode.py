@@ -41,8 +41,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 try:
     import chanzo_video  # noqa: E402  (clip videos; voicing goes on without them)
+    import chanzo_scenes  # noqa: E402  (the episode video's cards)
 except ImportError:
-    chanzo_video = None
+    chanzo_video = chanzo_scenes = None
 
 # Voices are set up exactly like the Imaarisha podcast's final builds; see supabase/functions/_shared/chanzo_voice.json
 # (shared with the chanzo-voice-sample Edge Function, so samples sound like the episode).
@@ -422,17 +423,22 @@ class Studio:
                 text = voiced_line(sp, t, lang, st)
                 out.append(self.kept({"m": "speech", "model": st["model"], "voice": VOICES[sp], "text": text, "sim": st["similarity"].get(lang)},
                                      lambda sp=sp, text=text: self._speech(sp, text, lang)))
+            self._groups = [[ln] for ln in lines]           # which script lines each part holds (for the episode video)
             return out
         inputs = [{"text": voiced_line(sp, t, lang, st), "voice_id": VOICES[sp]} for sp, t in lines]
-        chunks, cur, n = [], [], 0
-        for i in inputs:
+        chunks, cur, n, groups, g = [], [], 0, [], []
+        for i, ln in zip(inputs, lines):
             if cur and n + len(i["text"]) > VOICE_CFG["max_chars"]:
                 chunks.append(cur)
-                cur, n = [], 0
+                groups.append(g)
+                cur, n, g = [], 0, []
             cur.append(i)
+            g.append(ln)
             n += len(i["text"])
         if cur:
             chunks.append(cur)
+            groups.append(g)
+        self._groups = groups
         return [self.kept({"m": "dialogue", "model": st["model"], "inputs": c}, lambda c=c: self._dialogue(c)) for c in chunks]
 
     def _speech(self, speaker, text, lang):
@@ -474,10 +480,14 @@ class Studio:
         def flush():
             if run:
                 k = hashlib.sha256(json.dumps([lang, self.setup["method"], run]).encode()).hexdigest()[:16]
-                for i, part in enumerate(self.dialogue(run, lang)):
+                parts = self.dialogue(run, lang)
+                groups = getattr(self, "_groups", None)
+                for i, part in enumerate(parts):
                     f = work / f"{k}-{i}.mp3"
                     f.write_bytes(part)
                     files.append(f)
+                    if groups and len(groups) == len(parts):
+                        self.__dict__.setdefault("file_lines", {})[f] = groups[i]
                 run.clear()
         for speaker, text in lines:
             if speaker == "BUZZER":
@@ -552,6 +562,34 @@ class Studio:
             print(f"Video {n}-{lang} failed: {type(e).__name__}", file=sys.stderr)
             return {}
 
+    def scene_timeline(self, whole, starts, secs, marks):
+        """Events for the episode video: a card per spoken line (time shared out by length within each voiced part),
+        the segment's name over the music before it, the verdict at the buzzer, the title first and the end card last."""
+        lines_of = getattr(self, "file_lines", {})
+        sec_of = getattr(self, "file_section", {})
+        verdict_at = {k: n for k, kind, n in marks if kind == "verdict"}
+        tl, last_sec = [(0.0, "intro", None)], None
+        for j, f in enumerate(whole):
+            t0 = starts[j]
+            if j in verdict_at:
+                tl.append((t0, "verdict", verdict_at[j]))
+                continue
+            if f in lines_of:
+                name, idx = sec_of.get(f, ("", 0))
+                last_sec = idx
+                group = lines_of[f]
+                total = sum(len(t) for _, t in group) or 1
+                for sp, text in group:
+                    tl.append((t0, "line", (sp, text, name, idx)))
+                    t0 += secs[f] * len(text) / total
+                continue
+            nxt = next((sec_of.get(g) for g in whole[j + 1:] if g in lines_of), None)
+            if j and nxt and nxt[1] != last_sec:           # music before a new segment: show its name
+                tl.append((t0, "section", nxt))
+            elif j and not nxt:                             # closing music: the end card
+                tl.append((t0, "outro", None))
+        return tl
+
     def episode_video(self, eid, ep, audio, whole, marks, lang, work):
         """The whole episode as a 16:9 video, cards timed to the script. A failure here never stops the voicing."""
         if chanzo_video is None or not chanzo_video.have_ffmpeg():
@@ -563,6 +601,7 @@ class Studio:
                 secs[f] = secs.get(f) or self.seconds(f)
                 at += secs[f] + 0.35
             timed = [(starts[k] if k < len(starts) else at, kind, n) for k, kind, n in marks]
+            timeline = self.scene_timeline(whole, starts, secs, marks)
             no = ep.get("number")
             bulletin = ep.get("kind") == "bulletin"
             t = chanzo_video.EP_TXT[lang]
@@ -570,7 +609,11 @@ class Studio:
             label = {"en": f"Episode {no} · English", "sw": f"Kipindi {no} · Kiswahili"}[lang]
             title = ep.get(f"title_{lang}") or ep.get("title_en") or "Chanzo?"
             mp4 = work / f"episode-{lang}.mp4"
-            chanzo_video.render_episode(audio, mp4, title, kicker, lang, label, timed, ep.get("claims") or [], work)
+            if chanzo_scenes and timeline:
+                scenes = chanzo_scenes.build(timeline, title, kicker, lang, label, ep.get("claims") or [], work)
+                chanzo_video.render_scenes(audio, mp4, scenes, work, chanzo_scenes.wave_colour())
+            else:
+                chanzo_video.render_episode(audio, mp4, title, kicker, lang, label, timed, ep.get("claims") or [], work)
             path = f"{eid}/episode-{lang}.mp4"
             self.upload(path, mp4.read_bytes(), "video/mp4")
             print(f"Episode video {lang}: {mp4.stat().st_size // 1_000_000} MB")
@@ -624,6 +667,8 @@ class Studio:
                     whole.append(kit["bumper"])
                 bz = (verdict_sound(claim_no) or work / "buzzer.mp3") if is_claim else None
                 files = self.section_audio(sec["lines"], lang, work, verdict_sound(claim_no) if is_claim else None)
+                for f in files:
+                    self.__dict__.setdefault("file_section", {})[f] = (sec["name"], i)
                 if is_claim:
                     marks.append((len(whole), "claim", claim_no))
                     if bz in files:

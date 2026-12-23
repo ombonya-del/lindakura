@@ -126,3 +126,40 @@ def test_listen_or_watch_in_both_apps():
     assert "data-zwatch" in page and "video_en,video_sw" in page
     sql = (ROOT / "supabase/migrations/20261222230000_chanzo_episode_video.sql").read_text()
     assert "video_en, video_sw" in sql and "status = 'published'" in sql
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
+def test_episode_video_has_a_card_per_line(tmp_path):
+    import chanzo_episode as CE
+    import chanzo_scenes as S
+    st = object.__new__(CE.Studio)
+    mk = lambda name, d: (subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", f"sine=f=220:d={d}",
+                                          str(tmp_path / name)], check=True), tmp_path / name)[1]
+    music, a, buzz, b, close = mk("m.mp3", 3), mk("a.mp3", 8), mk("z.mp3", 1), mk("b.mp3", 6), mk("c.mp3", 3)
+    st.file_lines = {a: [("CHANZO", "Is it true that IDs are delayed in Wajir and Garissa?"),
+                         ("FACTCHEKA", "Only about fifty-five in every hundred young Kenyans are registered.")],
+                     b: [("FACTCHEKA", "Register at the IEBC office before the deadline.")]}
+    st.file_section = {a: ("CLAIM 1", 1), b: ("WHAT YOU CAN DO", 2)}
+    whole = [music, a, buzz, b, close]
+    secs = {f: CE.Studio.seconds(f) for f in whole}
+    starts, at = [], 0.0
+    for f in whole:
+        starts.append(at)
+        at += secs[f] + 0.35
+    tl = st.scene_timeline(whole, starts, secs, [(2, "verdict", 0)])
+    kinds = [k for _, k, _ in tl]
+    assert kinds == ["intro", "line", "line", "verdict", "line", "outro"]      # the title over the opening music
+    assert S.visual(tl[1][2][1])[0] == "map" and S.visual(tl[2][2][1]) == ("number", ("55%", "young Kenyans are registered"))
+    audio = tmp_path / "ep.mp3"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", f"sine=f=200:d={at:.1f}", str(audio)], check=True)
+    scenes = S.build(tl, "Title", "EPISODE 1", "en", "Episode 1 · English",
+                     [{"claim": "c", "verdict": "FALSE", "evidence": "e"}], tmp_path)
+    out = chanzo_video.render_scenes(audio, tmp_path / "ep.mp4", scenes, tmp_path)
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                            "-of", "csv=p=0", str(out)], capture_output=True, text=True, check=True).stdout.strip()
+    assert probe == "1280,720" and len(scenes) == 6
+
+
+def test_paper_style_is_the_default():
+    import chanzo_scenes as S
+    assert S.THEME is S.THEMES["paper"] and S.palette(0)[0] == "#FFFFFF" and S.wave_colour() != "0xF4EFE6"

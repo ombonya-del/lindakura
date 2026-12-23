@@ -37,3 +37,14 @@ Voicing also makes the whole episode as a 16:9 video, in English and Kiswahili (
 - a moving sound wave throughout.
 
 The top of every episode, in the Chanzo? app and in KuraMaisha's Chanzo? tab, offers **Listen** or **Watch**. The video streams from a signed link that lasts two hours, and nothing plays until it is tapped. Full episodes are about 15 MB, too big for the browser posting run, so admin offers a download for posting them to YouTube by hand.
+
+### What the episode video shows
+`scripts/chanzo_scenes.py` makes one card per spoken line, timed from the voiced audio. Each card has:
+- the speaker (CHANZO in red, FACTCHEKA in green), the words being said, and the segment's name;
+- the Paper style (chosen 23 Dec 2026): white backgrounds, with the colour in the figures, icons, map and labels, a different accent for each segment;
+- one visual, picked from the line itself:
+  - a big number, for a figure such as "55%" or "1 in 5" (figures written out in words, "fifty-five in every hundred", count too);
+  - a map of Kenya with the named counties or regions lit up (Mt Kenya, Western, Nyanza, Ukambani, Rift Valley, the north, the Coast);
+  - an icon: ID card, ballot box, chart, phone, protest, calendar or question.
+
+Between segments, the music carries the next segment's name. The verdict card comes at the buzzer, and the end card over the closing music. County shapes come from geoBoundaries (CC BY 4.0), in `assets/maps/kenya_counties.json`, and are listed in Credits.
