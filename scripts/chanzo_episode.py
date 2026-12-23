@@ -108,7 +108,7 @@ for young people to share on WhatsApp and TikTok. Two AI characters speak:
 {rules}
 
 Write ONE clip per claim below, about 130 words each (60 to 90 seconds), each making sense on its own.
-Use ONLY the claims, verdicts and evidence given. Do not add facts, figures, dates or names. Rate claims, never people.
+Use ONLY the claims, verdicts and evidence given. Do not add facts, figures, dates or names. Rate claims, never people. Say the year with every date from 2027 on ("Monday, the eleventh of January 2027"; Kiswahili "tarehe kumi na moja Januari 2027"), so a listener never has to guess which year.
 Never say or imply which party or candidate to support. Do not mention that the voices are AI; that line is added.
 
 Format, exactly, one spoken line per line:
@@ -139,7 +139,7 @@ Two AI characters speak:
 Write the episode in {language}. {lang_note}
 Length: about {words} words of speech in total (about 8 minutes).
 
-Use ONLY the claims, verdicts and evidence given below. Do not add facts, figures, dates or names that are not given.
+Use ONLY the claims, verdicts and evidence given below. Do not add facts, figures, dates or names that are not given. Say the year with every date from 2027 on ("Monday, the eleventh of January 2027"; Kiswahili "tarehe kumi na moja Januari 2027"), so a listener never has to guess which year.
 Never say or imply which party or candidate to support. Rate claims, never people. Do not name private individuals.
 Name the organisation behind each finding where the evidence names it (for example "Africa Check found..."). A closing
 line crediting today's sources is added automatically; do not write one.
