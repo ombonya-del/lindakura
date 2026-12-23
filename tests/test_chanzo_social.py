@@ -178,3 +178,34 @@ def test_verdict_card_stays_long_enough_to_read():
     assert out[3][2][1] == "The survey found..."             # the line being spoken when the hold ends
     seg = st.hold_verdicts([(5.0, "verdict", 0), (6.0, "line", ("F", "x", "C", 1)), (8.0, "section", ("NEXT", 2))])
     assert [k for _, k, _ in seg] == ["verdict", "section"]  # a new segment still comes in on time
+
+
+def test_dates_numbers_and_hurdles_get_their_own_pictures():
+    import chanzo_scenes as S
+    v = S.visuals("From Monday, the eleventh of January, to the ninth of February twenty twenty-seven, IEBC teams move ward to ward.")
+    assert v[0] == ("date", {"from": (11, 1), "to": (9, 2), "year": 2027, "weekday": "Monday"})
+    sw = S.visuals("Kuanzia Jumatatu, tarehe kumi na moja Januari, hadi tarehe tisa Februari elfu mbili ishirini na saba, timu za IEBC")
+    assert sw[0][0] == "date" and sw[0][1]["to"] == (9, 2) and sw[0][1]["year"] == 2027
+    assert not any(k == "number" for k, _ in sw)                                  # the year is not a count
+    assert S.big_count("In November, five hundred and fifty-seven thousand, nine hundred and thirty IDs were waiting")[0] == "557,930"
+    assert S.big_count("vitambulisho laki tano hamsini na saba elfu, mia tisa thelathini vilikuwa vinasubiri")[0] == "557,930"
+    assert S.big_count("Nearly four hundred thousand of them had waited")[0] == "~400,000"
+    assert S.visuals("about forty-two in every hundred adults")[0] == ("number", ("42%", "adults"))
+    assert S.visuals("young people talk about distance, fares, offices that close before work ends")[0] == ("challenges", ["distance", "fare", "clock"])
+    assert S.visuals("under the Access to Information Act")[0] == ("icon", "ati")
+    assert ("icon", "ballot") not in S.visuals("IEBC registration teams move from ward to ward")   # registering is not voting
+    assert ("icon", "youth") in S.visuals("why are young people not registering?")
+
+
+def test_no_picture_comes_back_too_soon(tmp_path):
+    import chanzo_scenes as S
+    tl = [(0.0, "intro", None)] + [(float(i + 1), "line", ("CHANZO", "Register with IEBC before the deadline.", "INTRO", 0)) for i in range(8)]
+    picks = []
+    orig = S.scene_line
+    S.scene_line = lambda p, sp, t, sec, pal, lang, label, step=0, vis=None: picks.append(vis)
+    try:
+        S.build(tl, "T", "EPISODE 1", "en", "Episode 1 · English", [], tmp_path)
+    finally:
+        S.scene_line = orig
+    icons = [v[1] for v in picks if v and v[0] == "icon"]
+    assert all(icons.count(k) <= 3 for k in set(icons)) and all(a != b for a, b in zip(picks, picks[1:]))

@@ -3,7 +3,10 @@
 Each card shows who is speaking, the words being said, and one visual picked from the line itself:
   - a big number, when the line quotes a figure ("55%", "1.2 million", "asilimia 40");
   - a map of Kenya with the counties or regions it names lit up;
-  - an icon for what the line is about (ID card, ballot box, chart, phone, protest, calendar, question).
+  - a calendar page for a date to remember (two pages for a range, the year under them);
+  - the registration hurdles a line names (distance, fares, office hours, not knowing when) side by side;
+  - an icon for what the line is about (young people, ID card, register, office, ATI request, distance, fare, ballot box,
+    chart, phone, protest, calendar, question). No picture comes back within four cards, and no icon more than three times.
 Every segment of the script gets its own colours, so the episode does not sit on one background.
 The map is geoBoundaries KEN ADM1 (CC BY 4.0), simplified in assets/maps/kenya_counties.json.
 """
@@ -60,13 +63,19 @@ NUM = re.compile(r"(?i)(?:asilimia\s+(\d+(?:[.,]\d+)?)|(\d+(?:[.,]\d+)?)\s?(%|pe
                  r"\b(\d+|one|two|three|four|five|moja|mbili|tatu|nne|tano)\s+(?:in|kati ya)\s+(\d+|five|ten|tano|kumi)\b)")
 WORDNUM = {"one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "ten": "10", "moja": "1", "mbili": "2", "tatu": "3",
            "nne": "4", "tano": "5", "kumi": "10"}
-ICONS = [
+ICONS = [   # the most specific first; the ballot box only for voting itself
+    ("ati", r"(?i)Access to Information|\bATI\b|not public|hadharani|Upatikanaji wa Habari"),
+    ("fare", r"(?i)\bfares?\b|\bnauli\b|\bmatatus?\b"),
+    ("distance", r"(?i)distance|far away|kilomet|\bkm\b|umbali"),
+    ("youth", r"(?i)young (?:people|voters|Kenyans)|youth|Gen ?Z|vijana|eighteen to|first-time|wasee"),
     ("id", r"(?i)\bIDs?\b|kitambulisho|vitambulisho|identity card|huduma"),
-    ("ballot", r"(?i)regist|\bvot|IEBC|\bkura\b|kujiandikisha|kupiga kura|ballot|polling|uchaguzi|election"),
-    ("chart", r"(?i)survey|\bdata\b|KNBS|statistic|takwimu|utafiti|figures|numbers|idadi"),
+    ("register", r"(?i)regist|kujiandikisha|kusajili|usajili|wajisajili|voter's card|kadi ya mpiga kura"),
+    ("office", r"(?i)\boffices?\b|ofisi|\bchief|chifu|State Department|Idara ya"),
+    ("ballot", r"(?i)\bvot(?:e|es|ing)\b|ballot|polling|kupiga kura|uchaguzi|election day"),
+    ("chart", r"(?i)survey|\bdata\b|KNBS|statistic|takwimu|utafiti|figures|idadi"),
     ("phone", r"(?i)WhatsApp|TikTok|\bX\b|social media|online|mtandao|Facebook|Instagram|video|post"),
-    ("protest", r"(?i)protest|maandamano|Gen ?Z|pledge|ahadi|streets|mitaa"),
-    ("calendar", r"(?i)deadline|\bdate\b|tarehe|Friday|Ijumaa|\bweek|wiki|month|mwezi|2027"),
+    ("protest", r"(?i)protest|maandamano|pledge|ahadi|streets|mitaa"),
+    ("calendar", r"(?i)deadline|\bdate\b|Friday|Ijumaa|\bweek|wiki|month|mwezi"),
 ]
 REGIONS = {
     r"(?i)mt\.? kenya|mount kenya|mlima kenya": ["Nyeri", "Kirinyaga", "Murang'a", "Kiambu", "Nyandarua", "Laikipia", "Meru", "Tharaka", "Embu"],
@@ -179,19 +188,201 @@ def number(text):
     return big, context(text, m.end())
 
 
-def visuals(text):
-    """Every visual that fits a line, best first: ("map", [counties]) / ("number", (big, context)) / ("icon", name)."""
+
+# ---------- dates ----------
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+MONTHS_SW = ["Januari", "Februari", "Machi", "Aprili", "Mei", "Juni", "Julai", "Agosti", "Septemba", "Oktoba", "Novemba", "Desemba"]
+ABBR = {"en": ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"],
+        "sw": ["JAN", "FEB", "MAC", "APR", "MEI", "JUN", "JUL", "AGO", "SEP", "OKT", "NOV", "DES"]}
+ORD_UNITS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8, "ninth": 9,
+             "tenth": 10, "eleventh": 11, "twelfth": 12, "thirteenth": 13, "fourteenth": 14, "fifteenth": 15, "sixteenth": 16,
+             "seventeenth": 17, "eighteenth": 18, "nineteenth": 19, "twentieth": 20, "thirtieth": 30}
+ORD = r"(?:(?:twenty|thirty)[- ])?(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth)|tenth|eleventh|twelfth|thirteenth|fourteenth|fifteenth|sixteenth|seventeenth|eighteenth|nineteenth|twentieth|thirtieth|\d{1,2}(?:st|nd|rd|th)?"
+MON_EN = "|".join(MONTHS_EN)
+MON_SW = "|".join(MONTHS_SW)
+YEAR_EN = r"(?:,?\s+(twenty (?:twenty|nineteen)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?|20\d\d))?"
+YEAR_SW = r"(?:,?\s+(?:mwaka\s+)?(elfu mbili(?: na)? (?:ishirini)(?: na (?:moja|mbili|tatu|nne|tano|sita|saba|nane|tisa))?|20\d\d))?"
+DATE_EN = re.compile(r"(?i)\b(?:(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+)?(?:the\s+)?(" + ORD + r")\s+of\s+(" + MON_EN + r")" + YEAR_EN)
+DATE_SW = re.compile(r"(?i)\b(?:(Jumatatu|Jumanne|Jumatano|Alhamisi|Ijumaa|Jumamosi|Jumapili),?\s+)?tarehe\s+(" + SW_N + r"|\d{1,2})\s+(" + MON_SW + r")" + YEAR_SW)
+MONTH_YEAR = re.compile(r"(?i)\b(?:in\s+|mwezi\s+)?(" + MON_EN + "|" + MON_SW + r")\s+(20\d\d)\b")
+DAYS_SW = {"jumatatu": "JUMATATU", "jumanne": "JUMANNE", "jumatano": "JUMATANO", "alhamisi": "ALHAMISI", "ijumaa": "IJUMAA",
+           "jumamosi": "JUMAMOSI", "jumapili": "JUMAPILI"}
+
+
+def ord_int(w):
+    w = w.lower().replace("-", " ")
+    m = re.match(r"(\d+)", w)
+    if m:
+        return int(m.group(1))
+    parts = w.split()
+    return sum(TENS.get(p, ORD_UNITS.get(p, 0)) for p in parts)
+
+
+def year_int(w):
+    if not w:
+        return None
+    w = w.lower()
+    if w.isdigit():
+        return int(w)
+    if w.startswith("elfu"):
+        return 2000 + sw_int(w.replace("elfu mbili", "").replace(" na ", " ", 1))
+    p = w.replace("-", " ").split()     # "twenty twenty seven"
+    return 2000 + sum(TENS.get(x, UNITS.get(x, 0)) for x in p[1:]) if p[0] == "twenty" else None
+
+
+def dates(text):
+    """Dates a line says, in order: [(day, month 1-12, year or None, weekday or None)]."""
     out = []
+    for m in DATE_EN.finditer(text):
+        out.append((m.start(), ord_int(m.group(2)), MONTHS_EN.index(m.group(3).capitalize()) + 1, year_int(m.group(4)), m.group(1)))
+    for m in DATE_SW.finditer(text):
+        d = int(m.group(2)) if m.group(2).isdigit() else sw_int(m.group(2))
+        out.append((m.start(), d, MONTHS_SW.index(m.group(3).capitalize()) + 1, year_int(m.group(4)), m.group(1)))
+    out.sort()
+    return [o[1:] for o in out if 1 <= o[1] <= 31]
+
+
+def date_visual(text):
+    """("date", {...}) for a line that names a day, or a range of days; the year carries across a range."""
+    ds = dates(text)
+    if not ds:
+        m = MONTH_YEAR.search(text)
+        if m:
+            mon = m.group(1).capitalize()
+            n = (MONTHS_EN.index(mon) if mon in MONTHS_EN else MONTHS_SW.index(mon)) + 1
+            return {"from": (None, n), "to": None, "year": int(m.group(2)), "weekday": None}
+        return None
+    year = next((d[2] for d in ds if d[2]), None)
+    first = ds[0]
+    to = ds[1] if len(ds) > 1 and re.search(r"(?i)\b(to|until|hadi|mpaka)\b", text) else None
+    return {"from": (first[0], first[1]), "to": (to[0], to[1]) if to else None, "year": year, "weekday": first[3]}
+
+
+# ---------- big counts said in words ----------
+EN_BIG = re.compile(r"(?i)\b((?:(?:" + SPOKEN_N + r"|hundred|thousand|and)[\s,-]+)*(?:" + SPOKEN_N + r")?\s*(?:hundred|thousand)(?:[\s,-]+(?:and\s+)?(?:" + SPOKEN_N + r"|hundred|thousand))*)\b")
+
+
+def en_count(phrase):
+    """'five hundred and fifty-seven thousand, nine hundred and thirty' -> 557930."""
+    total, cur = 0, 0
+    for w in re.split(r"[\s,-]+", phrase.lower()):
+        if w in UNITS:
+            cur += UNITS[w]
+        elif w in TENS:
+            cur += TENS[w]
+        elif w == "hundred":
+            cur = (cur or 1) * 100
+        elif w == "thousand":
+            total += (cur or 1) * 1000
+            cur = 0
+    return total + cur
+
+
+SW_BIGWORDS = re.compile(r"(?i)\b((?:(?:laki|elfu|mia|na|" + "|".join(list(SW_TENS) + list(SW_UNITS)) + r")[\s,]+)*(?:laki|elfu)(?:[\s,]+(?:laki|elfu|mia|na|" + "|".join(list(SW_TENS) + list(SW_UNITS)) + r"))*)\b")
+SW_MULT = {"laki": 100_000, "elfu": 1000, "mia": 100}
+
+
+def sw_count(phrase):
+    """'laki tano hamsini na saba elfu, mia tisa thelathini' -> 557930 (prefix and suffix multipliers)."""
+    total, cur, pending, last = 0, 0, None, None
+    for w in re.split(r"[\s,]+", phrase.lower()):
+        if w == "na" or not w:
+            continue
+        if w in SW_MULT:
+            if pending is None and cur:          # suffix use: "hamsini na saba elfu"
+                total += cur * SW_MULT[w]
+                cur = 0
+            else:
+                if pending is not None:
+                    total += cur * pending
+                    cur = 0
+                pending = SW_MULT[w]
+            last = "m"
+            continue
+        v = SW_TENS.get(w, SW_UNITS.get(w))
+        if v is None:
+            continue
+        if pending is not None and last == "u" and w in SW_TENS:   # a ten after a unit starts a new group
+            total += cur * pending
+            cur, pending = 0, None
+        cur += v
+        last = "t" if w in SW_TENS else "u"
+    return total + cur * (pending or 1)
+
+
+def big_count(text):
+    """A large count said in words (thousands), as digits with commas, plus context."""
+    text = re.sub(r"(?i)(?:mwaka\s+)?elfu mbili(?: na)? ishirini(?: na (?:moja|mbili|tatu|nne|tano|sita|saba|nane|tisa))?", "", text)
+    for rx, fn in ((EN_BIG, en_count), (SW_BIGWORDS, sw_count)):
+        for m in rx.finditer(text):
+            n = fn(m.group(1))
+            if n >= 1000:
+                lead = re.search(r"(?i)(nearly|almost|about|over|more than|fewer than|karibu|zaidi ya)\s*$", text[:m.start()])
+                big = f"{n:,}"
+                return (("~" if lead else "") + big), context(text, m.end())
+    return None
+
+
+EVERY = re.compile(r"(?i)\b(" + SPOKEN_N + r")\s+in\s+every\s+(" + SPOKEN_N + r"|hundred)\b")
+UNIT_N = re.compile(r"(?i)\b(\d+|" + SPOKEN_N + r")\s+(days|siku|km|kilomet(?:re|er)s|shillings|shilingi|years|miaka)\b")
+
+
+# ---------- the problems people face getting registered ----------
+CHALLENGES = [
+    ("distance", r"(?i)distance|far away|kilomet|\bkm\b|umbali|mbali"),
+    ("fare", r"(?i)\bfares?\b|\bnauli\b|\bmatatus?\b"),
+    ("clock", r"(?i)close before|office hours|work ends|saa za kazi|zinafungwa"),
+    ("info", r"(?i)not knowing|don't know when|hawajui|kutojua"),
+]
+CH_LABEL = {"en": {"distance": "Distance", "fare": "Fares", "clock": "Office hours", "info": "Not knowing when"},
+            "sw": {"distance": "Umbali", "fare": "Nauli", "clock": "Saa za ofisi", "info": "Kutojua lini"}}
+
+
+def challenges(text):
+    return [k for k, pat in CHALLENGES if re.search(pat, text)]
+
+
+def visuals(text):
+    """Every visual that fits a line, best first: ("date", {...}) / ("challenges", [...]) / ("number", (big, context)) /
+    ("map", [counties]) / ("icon", name). A date in 2027 or a range of days comes first: those are the dates to remember."""
+    out = []
+    dv = date_visual(text)
+    if dv and (dv["to"] or (dv["year"] or 0) >= 2027):
+        out.append(("date", dv))
+    ch = challenges(text)
+    if len(ch) >= 2:
+        out.append(("challenges", ch))
+    n = big_count(text) or number(text) or every(text) or unit_number(text)
+    if n:
+        out.append(("number", n))
     p = places(text)
     if p:
         out.append(("map", p))
-    n = number(text)
-    if n:
-        out.append(("number", n))
+    if dv and ("date", dv) not in out:
+        out.append(("date", dv))
     out += [("icon", name) for name, pat in ICONS if re.search(pat, text)]
     if "?" in text:
         out.append(("icon", "question"))
     return out
+
+
+def every(text):
+    m = EVERY.search(text)
+    if not m:
+        return None
+    a, b = words_to_int(m.group(1)), 100 if m.group(2).lower() == "hundred" else words_to_int(m.group(2))
+    return (f"{a}%" if b == 100 else f"{a} in {b}"), context(text, m.end())
+
+
+def unit_number(text):
+    m = UNIT_N.search(text)
+    if not m:
+        return None
+    n = m.group(1) if m.group(1).isdigit() else str(words_to_int(m.group(1)))
+    unit = m.group(2).lower()
+    unit = {"kilometres": "km", "kilometers": "km", "shillings": "KSh", "shilingi": "KSh"}.get(unit, unit)
+    big = f"KSh {n}" if unit == "KSh" else f"{n} {unit}"
+    return big, context(text, m.end())
 
 
 def visual(text):
@@ -247,6 +438,71 @@ def icon(d, kind, cx, cy, r, colour, bg):
         d.arc([cx - s * 0.6, cy - s * 0.5, cx + s * 0.6, cy + s * 0.55], 20, 160, fill=ink, width=w)
         d.line([cx, cy + s * 0.55, cx, cy + s * 0.9], fill=ink, width=w)
         d.line([cx - s * 0.35, cy + s * 0.9, cx + s * 0.35, cy + s * 0.9], fill=ink, width=w)
+    elif kind == "youth":
+        # three Gen Z friends as solid silhouettes: headphones, a backwards cap in front, a hair puff with a phone up
+        e = max(3, int(r / 30))                                            # the gap that separates the shapes
+
+        def bust(hx, hy, hr, bw):
+            d.chord([hx - bw, hy + hr * 1.1, hx + bw, hy + hr * 1.1 + bw * 2], 180, 360, fill=ink, outline=colour, width=e)
+            d.ellipse([hx - hr, hy - hr, hx + hr, hy + hr], fill=ink, outline=colour, width=e)
+
+        lx, rx, sy, shr = cx - r * 0.47, cx + r * 0.47, cy + r * 0.06, r * 0.165
+        bust(lx, sy, shr, r * 0.3)                                         # left: big headphones
+        d.arc([lx - shr * 1.3, sy - shr * 1.45, lx + shr * 1.3, sy + shr * 1.1], 180, 360, fill=ink, width=e + 3)
+        for sx in (-1, 1):
+            d.rounded_rectangle([lx + sx * shr * 1.12 - shr * 0.3, sy - shr * 0.3, lx + sx * shr * 1.12 + shr * 0.3, sy + shr * 0.6],
+                                radius=int(shr * 0.18), fill=ink, outline=colour, width=e)
+        bust(rx, sy, shr, r * 0.3)                                         # right: hair puff, phone held up
+        d.ellipse([rx - shr * 0.7, sy - shr * 1.95, rx + shr * 0.7, sy - shr * 0.55], fill=ink, outline=colour, width=e)
+        px, py = rx + shr * 1.55, sy - shr * 0.6
+        d.line([rx + shr * 1.1, sy + shr * 1.9, rx + shr * 1.8, sy + shr * 1.0, px, py + shr * 0.55], fill=ink, width=e * 3, joint="curve")
+        d.rounded_rectangle([px - shr * 0.42, py - shr * 0.75, px + shr * 0.42, py + shr * 0.65], radius=int(shr * 0.14), fill=ink)
+        d.ellipse([px - shr * 0.09, py + shr * 0.38, px + shr * 0.09, py + shr * 0.56], fill=colour)
+        mx, my, mhr = cx, cy - r * 0.04, r * 0.21                          # middle, in front: a backwards cap
+        bust(mx, my, mhr, r * 0.4)
+        d.chord([mx - mhr * 1.08, my - mhr * 1.12, mx + mhr * 1.08, my + mhr * 0.5], 180, 360, fill=ink, outline=colour, width=e)
+        d.rounded_rectangle([mx - mhr * 1.5, my - mhr * 0.42, mx - mhr * 0.75, my - mhr * 0.12], radius=int(mhr * 0.14), fill=ink, outline=colour, width=e)
+    elif kind == "register":
+        d.rounded_rectangle([cx - s * 0.65, cy - s * 0.75, cx + s * 0.65, cy + s * 0.9], radius=int(s * 0.1), outline=ink, width=w)
+        d.rectangle([cx - s * 0.28, cy - s * 0.92, cx + s * 0.28, cy - s * 0.62], fill=ink)
+        for yy in (-0.3, 0.1, 0.5):
+            d.line([cx - s * 0.4, cy + s * yy, cx - s * 0.25, cy + s * (yy + 0.13), cx - s * 0.02, cy + s * (yy - 0.15)], fill=ink, width=w)
+            d.line([cx + s * 0.1, cy + s * yy, cx + s * 0.45, cy + s * yy], fill=ink, width=w)
+    elif kind == "office":
+        d.polygon([(cx - s * 0.95, cy - s * 0.4), (cx, cy - s * 0.95), (cx + s * 0.95, cy - s * 0.4)], outline=ink, width=w)
+        for x in (-0.6, -0.2, 0.2, 0.6):
+            d.line([cx + s * x, cy - s * 0.3, cx + s * x, cy + s * 0.6], fill=ink, width=w + 2)
+        d.line([cx - s * 0.95, cy + s * 0.75, cx + s * 0.95, cy + s * 0.75], fill=ink, width=w + 2)
+    elif kind == "distance":
+        d.line([cx - s * 0.9, cy + s * 0.75, cx - s * 0.2, cy - s * 0.05], fill=ink, width=w)
+        d.line([cx + s * 0.9, cy + s * 0.75, cx + s * 0.2, cy - s * 0.05], fill=ink, width=w)
+        for i in range(3):
+            yy = cy + s * (0.65 - i * 0.28)
+            d.line([cx, yy, cx, yy - s * 0.12], fill=ink, width=w)
+        d.ellipse([cx - s * 0.3, cy - s * 0.95, cx + s * 0.3, cy - s * 0.35], outline=ink, width=w)
+        d.polygon([(cx - s * 0.22, cy - s * 0.48), (cx + s * 0.22, cy - s * 0.48), (cx, cy - s * 0.15)], fill=ink)
+        d.ellipse([cx - s * 0.1, cy - s * 0.75, cx + s * 0.1, cy - s * 0.55], fill=ink)
+    elif kind == "fare":
+        d.rounded_rectangle([cx - s * 0.95, cy - s * 0.55, cx + s * 0.75, cy + s * 0.35], radius=int(s * 0.2), outline=ink, width=w)
+        for x in (-0.7, -0.3, 0.1):
+            d.rectangle([cx + s * x, cy - s * 0.4, cx + s * (x + 0.3), cy - s * 0.1], outline=ink, width=max(3, w - 2))
+        for x in (-0.55, 0.45):
+            d.ellipse([cx + s * x - s * 0.17, cy + s * 0.25, cx + s * x + s * 0.17, cy + s * 0.59], fill=ink)
+        d.ellipse([cx + s * 0.35, cy + s * 0.1, cx + s * 1.0, cy + s * 0.75], fill=ink)
+        d.text((cx + s * 0.675, cy + s * 0.43), "KSh", font=V.font(max(12, int(s * 0.24)), bold=True), fill=colour, anchor="mm")
+    elif kind == "clock":
+        d.ellipse([cx - s * 0.85, cy - s * 0.85, cx + s * 0.85, cy + s * 0.85], outline=ink, width=w)
+        d.line([cx, cy, cx, cy - s * 0.55], fill=ink, width=w)
+        d.line([cx, cy, cx + s * 0.4, cy + s * 0.2], fill=ink, width=w)
+    elif kind == "info":
+        d.ellipse([cx - s * 0.85, cy - s * 0.85, cx + s * 0.85, cy + s * 0.85], outline=ink, width=w)
+        d.text((cx, cy + s * 0.05), "?", font=V.font(int(s * 1.1), bold=True), fill=ink, anchor="mm")
+    elif kind == "ati":
+        d.polygon([(cx - s * 0.7, cy - s * 0.9), (cx + s * 0.3, cy - s * 0.9), (cx + s * 0.6, cy - s * 0.6), (cx + s * 0.6, cy + s * 0.5),
+                   (cx - s * 0.7, cy + s * 0.5)], outline=ink, width=w)
+        d.text((cx - s * 0.05, cy - s * 0.25), "ATI", font=V.font(int(s * 0.42), bold=True), fill=ink, anchor="mm")
+        d.ellipse([cx + s * 0.05, cy + s * 0.05, cx + s * 0.65, cy + s * 0.65], fill=colour, outline=ink, width=w)
+        d.line([cx + s * 0.58, cy + s * 0.58, cx + s * 0.95, cy + s * 0.95], fill=ink, width=w + 3)
     else:  # question
         f = V.font(int(r * 1.3), bold=True)
         d.text((cx, cy + r * 0.05), "?", font=f, fill=ink, anchor="mm")
@@ -321,10 +577,54 @@ def scene_line(path, speaker, text, section, pal, lang, label, step=0, vis=None)
             for ln in cl:
                 d.text((990, yy), ln, font=fc, fill=THEME["text"], anchor="ma")
                 yy += int(fc.size * 1.3)
+    elif kind == "date":
+        calendar_card(d, data, lang, accent, on_accent)
+    elif kind == "challenges":
+        ink = on_accent if THEME is not THEMES["dark"] else bg
+        spots = [(870, 225), (1110, 225), (870, 445), (1110, 445)][:len(data)] if len(data) > 2 else [(870, 320), (1110, 320)]
+        for (cx, cy), k in zip(spots, data):
+            icon(d, k, cx, cy, 78, accent, ink)
+            d.text((cx, cy + 92), CH_LABEL["sw" if lang == "sw" else "en"][k], font=V.font(22, bold=True), fill=THEME["text"], anchor="ma")
     elif kind == "icon":
         icon(d, data, 990, 330, 140, accent, on_accent if THEME is not THEMES["dark"] else bg)
     d.rectangle([48, 590, W - 48, 591], fill=THEME["rule"])
     im.save(path)
+
+
+def sheet(d, x, y, w, day, month, lang, accent, on_accent):
+    """One tear-off calendar page: the month on a coloured band, the day big below it."""
+    h = int(w * 1.1)
+    d.rounded_rectangle([x + 6, y + 8, x + w + 6, y + h + 8], radius=int(w * 0.09), fill=THEME["rule"])
+    d.rounded_rectangle([x, y, x + w, y + h], radius=int(w * 0.09), fill="#FFFFFF", outline=THEME["rule"], width=2)
+    band = int(h * 0.27)
+    d.rounded_rectangle([x, y, x + w, y + band], radius=int(w * 0.09), fill=accent)
+    d.rectangle([x, y + band - int(w * 0.09), x + w, y + band], fill=accent)
+    mon = ABBR["sw" if lang == "sw" else "en"][month - 1]
+    d.text((x + w / 2, y + band / 2), mon, font=V.font(int(band * 0.55), bold=True), fill=on_accent, anchor="mm")
+    big = str(day) if day else mon
+    d.text((x + w / 2, y + band + (h - band) / 2), big, font=V.font(int((h - band) * (0.62 if day else 0.4)), bold=True),
+           fill="#1A1A1A", anchor="mm")
+    for rx in (0.3, 0.7):                                   # the two rings at the top
+        d.rounded_rectangle([x + w * rx - 6, y - 14, x + w * rx + 6, y + 16], radius=6, fill=THEME["text"])
+    return h
+
+
+def calendar_card(d, dv, lang, accent, on_accent):
+    """A date to remember beside the words: one page, or two with an arrow for a range, and the year under them."""
+    (d1, m1), to, year = dv["from"], dv["to"], dv["year"]
+    if dv.get("weekday") and not to:
+        wd = dv["weekday"]
+        d.text((990, 150), (DAYS_SW.get(wd.lower(), wd.upper())), font=V.font(24, bold=True), fill=accent, anchor="mm")
+    if to:
+        h = sheet(d, 790, 215, 170, d1, m1, lang, accent, on_accent)
+        sheet(d, 1020, 215, 170, to[0], to[1], lang, accent, on_accent)
+        d.text((990, 215 + h / 2 + 10), "→", font=V.font(54, bold=True), fill=accent, anchor="mm")
+        y = 215 + h + 44
+    else:
+        h = sheet(d, 880, 180, 220, d1, m1, lang, accent, on_accent)
+        y = 180 + h + 40
+    if year:
+        d.text((990, y), str(year), font=V.font(52, bold=True), fill=THEME["text"], anchor="mm")
 
 
 def scene_section(path, section, pal, label):
@@ -459,16 +759,23 @@ def build(timeline, title, kicker, lang, label, claims, work):
          (t, "verdict", claim index) · (t, "outro", None)
     Returns [(start seconds, card path)] for render_scenes()."""
     work = Path(work)
-    out, last = [], None
+    out, recent, used = [], [], {}
     for i, (t, kind, data) in enumerate(timeline):
         p = work / f"sc-{lang}-{i:03d}.png"
         if kind == "line":
             sp, text, sec, idx = data
             options = visuals(text)
-            vis = next((v for v in options if v != last), None)        # never the same picture twice in a row
-            if vis is None:
-                vis = ("icon", "mic") if last != ("icon", "mic") else (None, None)
-            last = vis
+            key = lambda v: (v[0], json.dumps(v[1], sort_keys=True, default=str))
+            seen = [key(v) for v in recent]
+            # a picture shown in the last four cards waits its turn; an icon already used three times gives way too
+            spent = lambda v: v[0] == "icon" and used.get(v[1], 0) >= 3
+            vis = next((v for v in options if key(v) not in seen and not spent(v)), None) \
+                or next((v for v in options if key(v) not in seen[-1:] and (v[0] != "icon" or not spent(v))), None)
+            if vis is None:                       # nothing fresh left: the mic, or the words alone
+                vis = ("icon", "mic") if ("icon", "mic") not in recent[-1:] and not spent(("icon", "mic")) else (None, None)
+            recent = (recent + [vis])[-4:]
+            if vis[0] == "icon":
+                used[vis[1]] = used.get(vis[1], 0) + 1
             scene_line(p, sp, text, sec, palette(idx), lang, label, step=i, vis=vis)
         elif kind == "section":
             name, idx = data
