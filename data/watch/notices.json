@@ -2767,5 +2767,14 @@
   "sha256": "ca9e1edb5ec2f76184e1a7a6937eb403f1be9e602f9ea328194f1fe9cc4058e1",
   "type": "other",
   "title": "Independent Electoral and Boundaries Commission"
+ },
+ {
+  "url": "https://www.iebc.or.ke/uploads/resources/015f5cff7aee058f.pdf",
+  "label": "View / Download",
+  "source": "IEBC press releases",
+  "found": "2026-12-25T04:17:26+00:00",
+  "sha256": "b2727c1e61a12a14bd55b2d4970d45b17ca64fa8b43081a687acd8108e5853b2",
+  "type": "register",
+  "title": "Hon. Dr. David Maraga, EGH"
  }
 ]
