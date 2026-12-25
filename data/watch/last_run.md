@@ -1,8 +1,7 @@
-# Gazette watch: 2026-12-25 04:17 UTC
+# Gazette watch: 2026-12-25 11:35 UTC
 
-New documents checked: 1. Election-related: 1. Polling-station rows parsed: 0.
+New documents checked: 0. Election-related: 0. Polling-station rows parsed: 0.
 
-- **register**: [Hon. Dr. David Maraga, EGH](https://www.iebc.or.ke/uploads/resources/015f5cff7aee058f.pdf)
 
 Gazetted 2027 stations on file: **61** across 20 counties.
 
