@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """One-time X sign-ins for the·lu·thi's X jobs.
 
-Run from GitHub → Actions → "X sign-in" (x-sign-in.yml), in two steps:
+From a Terminal, in one go (opens the approval page, then asks for the code):
+
+    python3 scripts/x_auth.py login [account]
+
+Or from GitHub → Actions → "X sign-in" (x-sign-in.yml), in two steps:
 
     python3 scripts/x_auth.py start [account]           # writes the X approval link to the run summary
     python3 scripts/x_auth.py finish <code> [account]   # <code>: the code shown on the page X sends you back to
@@ -115,7 +119,21 @@ def main(argv):
         if not os.environ.get(k):
             sys.exit(f"{k} is not set")
     step = argv[:1]
-    if step == ["start"]:
+    if step == ["login"]:
+        account = (argv[1:2] or ["electionwatch"])[0] or "electionwatch"
+        if account not in ACCOUNTS:
+            sys.exit("Unknown account: " + account)
+        url = start(os.environ, account=account)
+        try:
+            import webbrowser
+            webbrowser.open(url)
+        except Exception:  # noqa: BLE001
+            pass
+        print(f"\nYour browser should open X. If it opens the wrong account, copy the link above into a private window "
+              f"signed in as @{ACCOUNTS[account]['user']}.")
+        code = input("\nPaste the code from the the·lu·thi page, then press Enter: ").strip()
+        finish(os.environ, code, account=account)
+    elif step == ["start"]:
         account = (argv[1:2] or ["electionwatch"])[0] or "electionwatch"
         if account not in ACCOUNTS:
             sys.exit("Unknown account: " + account)
@@ -126,7 +144,7 @@ def main(argv):
             sys.exit("Unknown account: " + account)
         finish(os.environ, argv[1], account=account)
     else:
-        sys.exit("Use: x_auth.py start [account] | x_auth.py finish <code> [account]")
+        sys.exit("Use: x_auth.py login [account] | x_auth.py start [account] | x_auth.py finish <code> [account]")
 
 
 if __name__ == "__main__":
