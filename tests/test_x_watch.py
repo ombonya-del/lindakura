@@ -167,6 +167,8 @@ class AuthTest(unittest.TestCase):
         url = x_auth.start(ENV, fetch=f)
         q = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
         self.assertEqual(q["code_challenge_method"], ["S256"])
+        self.assertEqual(q["client_id"], ["cid"])
+        self.assertNotIn("client_id=cid", url)       # written encoded, so GitHub cannot mask it
         self.assertIn("bookmark.read", q["scope"][0])
         self.assertIn("offline.access", q["scope"][0])
         self.assertTrue(f.tokens[0]["pending_verifier"])

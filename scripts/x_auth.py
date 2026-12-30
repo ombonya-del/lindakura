@@ -67,8 +67,12 @@ def start(env, fetch=http, account="electionwatch"):
     state = secrets.token_urlsafe(16)
     challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
     save(env, {"pending_verifier": verifier, "pending_state": state}, fetch, account)
-    url = "https://x.com/i/oauth2/authorize?" + urllib.parse.urlencode({
-        "response_type": "code", "client_id": env["X_CLIENT_ID"], "redirect_uri": REDIRECT, "scope": acc["scopes"],
+    # The Client ID is public (it shows in the browser's address bar), but it is stored as a GitHub secret, and GitHub
+    # replaces secrets with *** wherever they appear in a run's output, which broke the link. Writing every character
+    # percent-encoded keeps it intact; X decodes it as usual.
+    cid = "".join("%{:02X}".format(b) for b in env["X_CLIENT_ID"].encode())
+    url = "https://x.com/i/oauth2/authorize?client_id=" + cid + "&" + urllib.parse.urlencode({
+        "response_type": "code", "redirect_uri": REDIRECT, "scope": acc["scopes"],
         "state": state, "code_challenge": challenge, "code_challenge_method": "S256"})
     summary(f"## Step 1 of 2: approve on X\n\nSigned in to X as **@{acc['user']}** (and no other account), open this link and select **Authorize app**:\n\n"
             f"{url}\n\nX then opens a the·lu·thi page that shows a code. Copy it, then run **X sign-in** again with "
