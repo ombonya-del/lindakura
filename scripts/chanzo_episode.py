@@ -148,7 +148,7 @@ Do not mention that the voices are AI; that line is added automatically.
 Structure, using exactly these headings and line prefixes, one spoken line per line:
 TITLE: <a short, catchy episode title>
 ## INTRO
-(CHANZO welcomes listeners and previews the claims; under 120 words)
+(CHANZO welcomes listeners{intro_number} and previews the claims; under 120 words)
 ## CLAIM 1
 (CHANZO reads the claim and asks "Chanzo?"; then a line with only [BUZZER];
  FACTCHEKA gives the verdict in the first sentence, explains the evidence simply, and says what listeners can do;
@@ -336,13 +336,18 @@ class Studio:
                    self._h({"Content-Type": mime, "x-upsert": "true"}), blob, timeout=300)
 
     # ---------- drafting ----------
-    def write(self, lang, claims, debate, kind="episode"):
+    def write(self, lang, claims, debate, kind="episode", number=None):
         lines = [claim_brief(i, c) for i, c in enumerate(claims, 1)]
         deb = "\n".join(f"- {d['title'].get(lang) or d['title']['en']} (from: {d['source']}). Context: {d['why'].get(lang) or d['why']['en']}"
                         for d in debate) or "(none)"
         name, note = LANG[lang]
         bulletin = kind == "bulletin"
-        prompt = PROMPT.format(language=name, lang_note=note, words=BULLETIN_WORDS if bulletin else WORDS_TARGET,
+        intro_number = ""
+        if number and not bulletin:          # the hosts name the episode, as the titles, cards and captions do
+            intro_number = (f' to Episode {number} ("Welcome to Chanzo?, episode {number}")' if lang == "en" else
+                            f' to kipindi namba {number}, said in Kiswahili words (for example "Karibu Chanzo?, kipindi cha pili" '
+                            f'for 2, "kipindi cha tatu" for 3)')
+        prompt = PROMPT.format(intro_number=intro_number, language=name, lang_note=note, words=BULLETIN_WORDS if bulletin else WORDS_TARGET,
                                claims="\n".join(lines), debate="(none)" if bulletin else deb)
         if bulletin:
             prompt += BULLETIN_NOTE.format(words=BULLETIN_WORDS)
@@ -414,7 +419,7 @@ class Studio:
             debate = []
         values = {"status": "ready", "error": None, "debate": debate}
         for lang in ("en", "sw"):
-            title, script = self.write(lang, claims, debate, kind)
+            title, script = self.write(lang, claims, debate, kind, ep.get("number"))
             values[f"title_{lang}"], values[f"script_{lang}"] = title, script
             print(f"Drafted {lang}: {words(script)} words, {len(claims)} claims")
         values["script_sheng"] = self.write_sheng(claims)

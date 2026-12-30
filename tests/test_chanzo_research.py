@@ -109,3 +109,22 @@ class ResearchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class IntroNumberTest(unittest.TestCase):
+    def test_hosts_name_the_episode(self):
+        sent = []
+        def fetch(method, url, headers=None, data=None, timeout=60):
+            sent.append(json.loads(data)["messages"][0]["content"])
+            script = "TITLE: T\n## INTRO\nCHANZO: Karibu.\n## CLAIM 1\nCHANZO: Chanzo?\n[BUZZER]\nFACTCHEKA: False.\n## OUTRO\nCHANZO: Kwaheri."
+            return json.dumps({"choices": [{"message": {"content": script}}]}).encode()
+        st = chanzo_episode.Studio("https://sb", "k", "oa", fetch=fetch) if hasattr(chanzo_episode, "Studio") else None
+        if st is None:
+            self.skipTest("no Studio class")
+        claims = [{"claim": "X", "verdict": "FALSE", "evidence": "E"}]
+        st.write("en", claims, [], "episode", 3)
+        st.write("sw", claims, [], "episode", 3)
+        st.write("en", claims, [], "bulletin", 3)
+        self.assertIn("to Episode 3", sent[0])
+        self.assertIn("kipindi namba 3", sent[1])
+        self.assertNotIn("Episode 3", sent[2])
