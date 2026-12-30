@@ -28,6 +28,7 @@ from x_watch import XError, http  # noqa: E402
 API = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("CHANZO_RESEARCH_MODEL", "claude-sonnet-5-6")
 PER_RUN = 8
+VERSION = 2              # raise when the instructions change: claims researched under an older version are redone
 VERDICTS = ("FALSE", "MISLEADING", "TRUE", "UNVERIFIED")
 TOOLS = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 8},
          {"type": "web_fetch_20250910", "name": "web_fetch", "max_uses": 6}]
@@ -44,6 +45,11 @@ How to research:
 - Check dates carefully: 2022 is not 2027. A rule, number or event from a past election does not settle a claim about
   the next one unless a source says it still applies.
 - If the evidence cannot settle the claim, the verdict is UNVERIFIED. Never guess.
+
+What to rate: the substance of the claim, not whether someone said it. "X says IEBC will close registration in
+January" is checked by asking whether IEBC will close registration in January, not whether X said so. That X said it is
+only where the claim comes from. If the claim is a prediction or opinion that no evidence can settle yet, say so and use
+UNVERIFIED.
 
 Verdicts: FALSE (the evidence shows it is wrong); MISLEADING (partly true, missing context, or true facts used to give a
 wrong impression); TRUE (the evidence shows it is right); UNVERIFIED (no reliable evidence either way yet).
@@ -128,7 +134,7 @@ class Researcher:
         if one:
             return self.get(f"chanzo_submissions?select={cols}&id=eq.{one}")
         return self.get(f"chanzo_submissions?select={cols}&status=eq.transcribed&channel=neq.factcheck"
-                        "&or=(research_status.is.null,research_status.in.(queued,researching))&order=claim_score.desc.nullslast,created_at.asc"
+                        f"&or=(research_status.is.null,research_status.in.(queued,researching),research->>version.is.null,research->>version.neq.{VERSION})&order=claim_score.desc.nullslast,created_at.asc"
                         f"&limit={PER_RUN}")
 
     # ---------- Claude ----------
@@ -200,7 +206,7 @@ class Researcher:
                 self.patch(r["id"], {"research_status": "failed", "research": {"error": str(e)[:300]}})
                 stats["failed"] += 1
                 continue
-            res.update({"model": MODEL, "researched_at": dt.datetime.now(dt.timezone.utc).isoformat()})
+            res.update({"model": MODEL, "version": VERSION, "researched_at": dt.datetime.now(dt.timezone.utc).isoformat()})
             self.patch(r["id"], {"research_status": "done", "research": res, "research_note": None})
             stats["researched"] += 1
             stats["verdicts"][res["verdict"]] = stats["verdicts"].get(res["verdict"], 0) + 1
