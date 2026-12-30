@@ -348,15 +348,18 @@ def post_texts(claim, verdict, evidence, evidence_url, lang, episode_no, sources
     src = f"\n\n{sources}" if sources else ""
     body = f"{word}: “{short(claim, 160)}”\n\n{short(evidence, 600)}{ev}\n\n{ASK[lang]} {site}{src}\n\n{AI_NOTE[lang]}"
     tag = HASHTAGS[lang]
-    title = short(f"{word}: {claim}", 82) + " | Chanzo?"
+    # The hosts don't say the episode number, so every caption carries it: "Chanzo? Episode 2" / "Chanzo? Kipindi 2".
+    ep = f"Chanzo? {'Episode' if lang == 'en' else 'Kipindi'} {episode_no}" if str(episode_no or "").isdigit() else "Chanzo?"
+    short_ep = f"Chanzo? Ep {episode_no}" if str(episode_no or "").isdigit() else "Chanzo?"
+    title = short(f"{word}: {claim}", 78) + f" | {short_ep}"
     return {
         "youtube": {"title": title, "description": f"{body}\n\nChanzo? Episode {episode_no} · {LANG_NAME[lang]}\n{tag} #Shorts",
                     "settings": "Shorts · Altered or synthetic content: Yes (AI voices) · Not made for kids · Category: News & Politics"},
-        "tiktok": {"caption": short(f"{word}: “{short(claim, 120)}” {ASK[lang]} {site} {AI_NOTE[lang]} {tag}", 2000),
+        "tiktok": {"caption": short(f"{ep} · {word}: “{short(claim, 120)}” {ASK[lang]} {site} {AI_NOTE[lang]} {tag}", 2000),
                    "settings": "Turn on: AI-generated content label"},
-        "instagram": {"caption": short(f"{word}: “{short(claim, 160)}”\n\n{short(evidence, 500)}\n\n{ASK[lang]} link in bio ({SITE})\n\n{AI_NOTE[lang]}\n\n{tag}", 2100),
+        "instagram": {"caption": short(f"{ep} · {LANG_NAME[lang]}\n\n{word}: “{short(claim, 160)}”\n\n{short(evidence, 500)}\n\n{ASK[lang]} link in bio ({SITE})\n\n{AI_NOTE[lang]}\n\n{tag}", 2100),
                       "settings": "Reel · Turn on: AI label (Advanced settings → AI info)"},
-        "x": {"text": short(f"{word}: “{short(claim, 110)}” {site} {AI_NOTE[lang].split('.')[0]}. #Chanzo", 270),
+        "x": {"text": short(f"{word}: “{short(claim, 100)}” · {short_ep} {site} {AI_NOTE[lang].split('.')[0]}. #Chanzo", 270),
               "settings": "Attach the video"},
     }
 
