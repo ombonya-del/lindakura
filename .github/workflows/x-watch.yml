@@ -1,0 +1,41 @@
+name: X watch
+
+# Reads the ElectionWatch bookmark folder on X through the X API, labels new posts with the rulebook in
+# docs/x-watch.md and stores them for the "Flagged on X" panels (scripts/x_watch.py). Supabase pg_cron
+# ('theluthi-x-watch') starts it at 07:43, 11:43, 15:43, 19:43 and 23:43 Nairobi time; GitHub's schedule is a backup.
+# Read only on X. The log shows counts only.
+
+on:
+  schedule:
+    - cron: "53 4,8,12,16,20 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Read and label, but store nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: x-watch          # one run at a time: each run replaces the X refresh token
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Read, label and store
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+        run: python3 scripts/x_watch.py ${{ inputs.dry_run && '--dry-run' || '' }}
