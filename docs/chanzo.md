@@ -145,8 +145,14 @@ Every shortlisted claim with a verdict goes into Wednesday's draft, whichever wa
 | Source | How it gets to the editors | Marked in admin |
 |---|---|---|
 | The public | KuraMaisha's Chanzo? tab, voice note or writing | Voice note / Written |
-| The Desk | The content watcher (`chanzo-desk.yml`, daily 06:41) finds checkable claims in the titles and descriptions of public shows and podcasts and adds them to **To read** | From the Desk, with a link to the show |
+| The claim finder | `chanzo-claims.yml`, daily 06:55: reads the last 7 days of flagged X posts (labels that are claims), news radar headlines and the Desk's shows; writes each checkable claim neutrally and credited; merges repeats; scores 0-100; sends the **5 best a day** to **To read** | From the radar · score, with every place it was seen |
 | Fact-checkers | Fact-checks → **Use in next episode** shortlists an Africa Check or PesaCheck fact-check with its verdict, our summary and the link (`chanzo_claim_from_fact_check`) | From a fact-checker |
+
+**Claim score (0-100):** reach (X views up to 30, outlets up to 15) + spread across kinds of source (up to 20) +
+heading (violence 20, results 18, registration/ID 16, stations/disinfo 14, IEBC 12, nominations/gender 10, other 6) +
+checkability (up to 15) + freshness (up to 10). Only claims scoring 30 or more, with checkability 5 or more, are sent;
+the rest wait in `chanzo_claim_pool` for 14 days and gain score if seen again. On Mondays, if more than 60% of the
+week's claims concern one party or person, editors get an email to check the balance.
 
 The episode also discusses up to two debate questions put on the Desk. If nothing has a verdict by Tuesday 18:00, the
 editors get an email (`theluthi-chanzo-nothing-ready`), because Wednesday's draft needs at least one claim. An episode

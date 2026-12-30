@@ -58,36 +58,32 @@ def test_youtube_sources_use_fixed_channel_ids():
     assert yt["Under The Acacia"]["id"] == "UClgPEuknSxU03bqBnH10nPg"
 
 
+
 def make_api(answers):
-    """The YouTube Data API path: every YouTube source answers; one handle source resolves through forHandle."""
-    saved, claims, calls = [], [], []
+    """The YouTube Data API path: every YouTube source answers through the API, never the public feed."""
+    saved, calls = [], []
     def fetch(method, url, headers=None, data=None, timeout=60):
         calls.append(url)
         if url.startswith(cd.YT_API + "/playlistItems"):
             assert "key=ytk" in url and "playlistId=UU" in url
             vid = "VID" + url.split("playlistId=UU")[1][:4]
-            return json.dumps({"items": [{"snippet": {"title": "Gachagua says IEBC will close registration early", "description": "News.",
+            return json.dumps({"items": [{"snippet": {"title": "Debate on registration", "description": "News.",
                                                       "publishedAt": "2026-12-21T10:00:00Z", "resourceId": {"videoId": vid}}},
                                          {"snippet": {"title": "Private video", "resourceId": {"videoId": "x"}}}]}).encode()
         if "itunes.apple.com" in url: return json.dumps({"results": []}).encode()
         if "/rest/v1/chanzo_desk?select=id" in url: return b"[]"
         if "/rest/v1/chanzo_desk?on_conflict" in url: saved.extend(json.loads(data)); return b""
-        if "/rest/v1/chanzo_submissions?on_conflict=source_id" in url: claims.extend(json.loads(data)); return b""
         if "openai.com" in url:
-            assert '"claims"' in json.loads(data)["messages"][0]["content"]
             return json.dumps({"choices": [{"message": {"content": json.dumps({"items": answers})}}]}).encode()
         raise AssertionError(url)
-    return cd.Desk("https://sb.test", "k", "o", fetch=fetch, today=dt.date(2026, 12, 22), yt_key="ytk"), saved, claims, calls
+    return cd.Desk("https://sb.test", "k", "o", fetch=fetch, today=dt.date(2026, 12, 22), yt_key="ytk"), saved, calls
 
 
-def test_youtube_through_the_api_and_desk_claims():
-    a = lambda n, s, cl: {"n": n, "score": s, "question_en": "Q?", "question_sw": "S?", "why_en": "W", "why_sw": "K", "claims": cl}
-    claim = [{"claim_en": "A former Deputy President says IEBC will close voter registration early", "said_by": "former DP"}]
-    d, saved, claims, calls = make_api([a(1, 9, claim), a(2, 4, claim), a(3, 7, [{"claim_en": "short"}]), a(4, 7, [])])
+def test_youtube_through_the_api():
+    a = lambda n, s: {"n": n, "score": s, "question_en": "Q?", "question_sw": "S?", "why_en": "W", "why_sw": "K"}
+    d, saved, calls = make_api([a(1, 9), a(2, 4), a(3, 7), a(4, 7)])
     stats = d.run()
     assert stats["sources_failed"] == ["Politikali Konekted", "Africa Uncensored Podcasts"]   # podcasts: empty lookups in this fake
-    assert not any("videos.xml" in c for c in calls)                                          # no public feeds
-    assert stats["found"] == 4 and stats["claims"] == 1                                       # low score and too-short claims dropped
-    c = claims[0]
-    assert c["channel"] == "desk" and c["status"] == "transcribed" and c["kind"] == "text" and c["consent"] is True
-    assert c["source_url"].startswith("https://www.youtube.com/watch?v=") and c["source_id"].startswith("desk:")
+    assert not any("videos.xml" in c for c in calls)
+    assert stats["found"] == 4 and stats["suggested"] == 3
+    assert all(r["url"].startswith("https://www.youtube.com/watch?v=VID") for r in saved)

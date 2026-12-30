@@ -1,0 +1,38 @@
+name: Chanzo claims
+
+# The claim finder (scripts/chanzo_claims.py): checkable claims from flagged X posts, news radar headlines and the
+# Desk's shows, merged, scored 0-100, and the 5 best a day sent to Chanzo → To read. Supabase pg_cron
+# ('theluthi-chanzo-claims') starts it at 06:55 Nairobi time; GitHub's schedule is a backup. Counts only in this log.
+
+on:
+  schedule:
+    - cron: "5 4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Find and score, but store nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chanzo-claims
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Find claims
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 scripts/chanzo_claims.py ${{ inputs.dry_run && '--dry-run' || '' }}
