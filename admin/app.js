@@ -303,8 +303,10 @@ function soundKit() {
 }
 function drawEpisodes() {
   const ready = chz.rows.filter(r => r.status === "shortlisted").reduce((n, r) => n + chzReady(r), 0);
+  // One episode at a time: while one is being prepared, new claims go in with Redraft on that episode.
+  const busyEp = chz.eps.find(e => (e.kind || "episode") === "episode" && ["drafting", "ready", "approved", "voicing", "voiced"].includes(e.status));
   return `<div class="card" style="background:var(--mist)"><p style="margin:0 0 10px">${ready ? `${ready} shortlisted claim${ready > 1 ? "s have" : " has"} a verdict.` : "Shortlist claims and give them a verdict first."} A draft takes about a minute; voicing both languages takes a few minutes.</p>
-    <button class="go" type="button" data-epa="new"${ready ? "" : " disabled"}>Draft an episode</button></div>${voiceLab()}${soundKit()}
+    ${busyEp ? `<p class="muted" style="margin:0">Episode ${busyEp.number} is being prepared. To add claims to it, shortlist them, then select <b>Redraft</b> on Episode ${busyEp.number} (before it is voiced).</p>` : `<button class="go" type="button" data-epa="new"${ready ? "" : " disabled"}>Draft an episode</button>`}</div>${voiceLab()}${soundKit()}
     ${chz.eps.length ? chz.eps.map(epCard).join("") : `<p class="muted">No episodes yet.</p>`}`;
 }
 function watchEpisodes() {
