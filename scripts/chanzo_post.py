@@ -36,6 +36,9 @@ BUCKET = "chanzo-episodes"
 LANG_ORDER = {"en": 0, "sw": 1, "sheng": 2}
 PER_RUN = 6
 DAYS = 14
+# Episodes published before this job went live were posted by the Chrome run; their links aren't all recorded, so
+# this job leaves them alone rather than risk posting them twice.
+START = dt.datetime(2026, 12, 30, 12, 0, tzinfo=dt.timezone.utc)
 CHUNK = 4 * 1024 * 1024
 IG_REFRESH_AFTER = dt.timedelta(days=20)   # long-lived Instagram tokens last 60 days
 
@@ -91,7 +94,7 @@ class Poster:
 
     # ---------- what to post ----------
     def todo(self):
-        since = (self.now - dt.timedelta(days=DAYS)).isoformat()
+        since = max(self.now - dt.timedelta(days=DAYS), START).isoformat()
         eps = self.sb_get(f"chanzo_episodes?status=eq.published&published_at=gte.{urllib.parse.quote(since)}"
                           "&select=id,number,clips,published_at&order=published_at.asc")
         if not eps:

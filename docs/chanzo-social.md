@@ -54,6 +54,7 @@ first, then Kiswahili, then Sheng, at most 6 per platform per run. Each link is 
 nothing is posted twice. A failed post shows on the Health screen ("Chanzo? on X and Instagram") and emails the
 editors. **Run now** there, or Actions → Chanzo post → Run workflow (tick **dry run** to see what it would post).
 
+- **Start:** only episodes published from 30 December 2026 (15:00 Nairobi) on. Earlier ones were posted by the Chrome run.
 - **Captions** are the clip's own `post.x.text` and `post.instagram.caption`, which always carry the AI-voices line.
   Instagram's "AI info" switch is not available through the API, so API posts rely on that line.
 - **Cost:** X charges per post; a post with a link is $0.20, so an episode's nine clips cost about $1.80. Instagram is free.

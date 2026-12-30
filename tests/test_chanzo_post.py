@@ -8,6 +8,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import chanzo_post  # noqa: E402
 
+chanzo_post.START = dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc)   # the fixtures predate the real start
+
 NOW = dt.datetime(2026, 12, 30, 6, 0, tzinfo=dt.timezone.utc)
 ENV = {"SUPABASE_URL": "https://sb.example", "SUPABASE_SERVICE_KEY": "svc", "X_CLIENT_ID": "cid", "X_CLIENT_SECRET": "sec",
        "IG_ACCESS_TOKEN": "igseed"}
@@ -92,6 +94,17 @@ def poster(fake, **kw):
 
 
 class PostTest(unittest.TestCase):
+    def test_only_episodes_published_after_the_start(self):
+        f = Fake()
+        old = chanzo_post.START
+        chanzo_post.START = dt.datetime(2026, 12, 30, 12, 0, tzinfo=dt.timezone.utc)
+        try:
+            poster(f, dry_run=True).todo()
+        finally:
+            chanzo_post.START = old
+        q = next(c[1] for c in f.calls if "chanzo_episodes" in c[1])
+        self.assertIn("published_at=gte.2026-12-30T12%3A00%3A00%2B00%3A00", q)
+
     def test_posts_to_both_in_language_order_and_records(self):
         f = Fake(done=[("clip-1-en", "instagram")])
         stats = poster(f).run()
