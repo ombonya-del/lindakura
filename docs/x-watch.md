@@ -19,7 +19,7 @@ Folder URL: https://x.com/i/history/bookmarks/2126923578222182825
 ## One-time setup
 1. Apply the migrations: `supabase db push` (adds `x_api_tokens`, `x_watch_seen` and the clock).
 2. X developer console → your app (owned by @vombonya) → **User authentication settings**: OAuth 2.0 on, type
-   **Web App** (confidential), permissions **Read**, callback URL
+   **Web App** (confidential), permissions **Read and write** (Chanzo? posting uses the same app), callback URL
    `https://admin.theluthi.org/admin/x-callback.html`. Copy the OAuth 2.0 **Client ID** and **Client Secret**.
 3. GitHub → Settings → Secrets and variables → Actions: add `X_CLIENT_ID` and `X_CLIENT_SECRET`.
    (`SUPABASE_URL`, `SUPABASE_SERVICE_KEY` and `OPENAI_API_KEY` are already there.)

@@ -1,9 +1,10 @@
 name: X sign-in
 
-# One-time sign-in for the X watch, in two steps (scripts/x_auth.py, guide in docs/x-watch.md):
-#   1. Run with step "start", open the link in the run summary while signed in to X as @vombonya, approve.
-#   2. Run with step "finish" and paste the code the·lu·thi's page shows. Do it within a few minutes.
-# Run it again only if the X watch reports that the sign-in is missing or was refused.
+# One-time X sign-ins, in two steps (scripts/x_auth.py; guides in docs/x-watch.md and docs/chanzo-social.md):
+#   1. Run with step "start" and the account, open the link in the run summary while signed in to that X account, approve.
+#   2. Run with step "finish", the same account, and paste the code the·lu·thi's page shows. Within a few minutes.
+# Accounts: electionwatch (@vombonya, reads the ElectionWatch folder), chanzo (@Chanzo_KE, posts Chanzo? clips).
+# Run it again only if a job reports that its sign-in is missing or was refused.
 
 on:
   workflow_dispatch:
@@ -13,6 +14,11 @@ on:
         type: choice
         options: [start, finish]
         default: start
+      account:
+        description: "Which X job"
+        type: choice
+        options: [electionwatch, chanzo]
+        default: electionwatch
       code:
         description: "For finish: the code from the the·lu·thi page"
         required: false
@@ -42,5 +48,6 @@ jobs:
           X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
           STEP: ${{ inputs.step }}
           CODE: ${{ inputs.code }}
+          ACCOUNT: ${{ inputs.account }}
         run: |
-          if [ "$STEP" = "finish" ]; then python3 scripts/x_auth.py finish "$CODE"; else python3 scripts/x_auth.py start; fi
+          if [ "$STEP" = "finish" ]; then python3 scripts/x_auth.py finish "$CODE" "$ACCOUNT"; else python3 scripts/x_auth.py start "$ACCOUNT"; fi

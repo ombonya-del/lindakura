@@ -1,0 +1,40 @@
+name: Chanzo post
+
+# Posts new Chanzo? clips to X (@Chanzo_KE) and Instagram (@chanzoke) through their APIs (scripts/chanzo_post.py) and
+# records each link in chanzo_social_posts. Supabase pg_cron ('theluthi-chanzo-post') starts it at 08:47 and 17:47
+# Nairobi time; GitHub's schedule is a backup. YouTube and TikTok stay with the Chrome run. Counts only in this log.
+
+on:
+  schedule:
+    - cron: "57 5,14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "List what would be posted, post nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chanzo-post      # one run at a time: each run replaces the X refresh token
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Post
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python3 scripts/chanzo_post.py ${{ inputs.dry_run && '--dry-run' || '' }}
