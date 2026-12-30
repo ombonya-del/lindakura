@@ -139,6 +139,25 @@ Bulletins show as "Election-week bulletin" in KuraMaisha and the admin app.
 Episode 0 (the introduction and timetable) is in `supabase/seed/chanzo_episode_0.sql`, with the scripts in
 `data/chanzo/episode-0-en.txt` and `episode-0-sw.txt`.
 
+## Where an episode's claims come from
+Every shortlisted claim with a verdict goes into Wednesday's draft, whichever way it arrived:
+
+| Source | How it gets to the editors | Marked in admin |
+|---|---|---|
+| The public | KuraMaisha's Chanzo? tab, voice note or writing | Voice note / Written |
+| The Desk | The content watcher (`chanzo-desk.yml`, daily 06:41) finds checkable claims in the titles and descriptions of public shows and podcasts and adds them to **To read** | From the Desk, with a link to the show |
+| Fact-checkers | Fact-checks → **Use in next episode** shortlists an Africa Check or PesaCheck fact-check with its verdict, our summary and the link (`chanzo_claim_from_fact_check`) | From a fact-checker |
+
+The episode also discusses up to two debate questions put on the Desk. If nothing has a verdict by Tuesday 18:00, the
+editors get an email (`theluthi-chanzo-nothing-ready`), because Wednesday's draft needs at least one claim. An episode
+of debate questions alone isn't possible yet: the clips and videos are built claim by claim.
+
+**YouTube sources** are read through the YouTube Data API, because YouTube turns away its public feeds from GitHub's
+servers. One-time setup: Google Cloud console → create a project → APIs & Services → enable **YouTube Data API v3** →
+Credentials → **Create credentials → API key** → restrict it to the YouTube Data API v3. Then add it as the GitHub
+secret `YOUTUBE_API_KEY`. A day's run uses about 20 of the 10,000 free daily quota units. Without the key, the watcher
+falls back to the public feeds.
+
 ## Fact-check feed (automatic)
 
 `fact-checks.yml` runs every 3 hours (pg_cron `theluthi-fact-checks`). It reads Africa Check's fact-check listing and

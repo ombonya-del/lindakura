@@ -361,11 +361,11 @@ class Studio:
         return result
 
     def desk_item(self):
-        """The debate point: the desk item an editor put on the desk first (content watcher → admin app → Desk).
-        Falls back to data/chanzo/episodes.json before the desk table exists."""
+        """The debate points: up to two desk items editors put on the desk, oldest first (content watcher → admin app →
+        Desk). Falls back to data/chanzo/episodes.json before the desk table exists."""
         try:
             rows = json.loads(self.fetch("GET", f"{self.sb}/rest/v1/chanzo_desk?select=id,url,source,title,published_on,question_en,question_sw,why_en,why_sw"
-                                                "&status=eq.picked&order=picked_at.asc&limit=1", self._h()) or b"[]")
+                                                "&status=eq.picked&order=picked_at.asc&limit=2", self._h()) or b"[]")
             return [{"id": r["id"], "url": r["url"], "source": r["source"], "date": r.get("published_on"),
                      "title": {"en": r["question_en"] or r["title"], "sw": r["question_sw"] or r["question_en"] or r["title"]},
                      "why": {"en": r.get("why_en") or "", "sw": r.get("why_sw") or r.get("why_en") or ""}} for r in rows]
