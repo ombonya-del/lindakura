@@ -119,7 +119,8 @@ Deploy: `supabase functions deploy chanzo-draft --project-ref ctwekfmjkxatixpfbo
 | When (Nairobi) | What happens | Who |
 |---|---|---|
 | Saturday–Tuesday | Claims come in from KuraMaisha | Public |
-| Any time | AI draft, edit, verdict, **Save and shortlist** | Editors |
+| Within the hour | Claude researches each claim in To read and proposes a sourced verdict (`theluthi-chanzo-research`) | Automatic |
+| Any time | Read Claude's fact-check: **Approve and shortlist**, edit it, or **Ask Claude to dig further** | Editors |
 | Wednesday 06:00 | The episode drafts itself from every shortlisted claim with a verdict (pg_cron `theluthi-chanzo-draft`) | Automatic |
 | Wednesday–Thursday | Read the scripts and **Approve** (editing an approved script sends it back for approval) | Editor |
 | Thursday 10:00 | Approved episodes are voiced (`theluthi-chanzo-voice`); an editor can also press **Voice it** earlier | Automatic |
@@ -138,6 +139,28 @@ Bulletins show as "Election-week bulletin" in KuraMaisha and the admin app.
 
 Episode 0 (the introduction and timetable) is in `supabase/seed/chanzo_episode_0.sql`, with the scripts in
 `data/chanzo/episode-0-en.txt` and `episode-0-sw.txt`.
+
+## Claude's research (automatic)
+Every claim that reaches **To read** (the public's and the claim finder's) is researched by Claude through the Anthropic
+API with live web search (`scripts/chanzo_research.py`, workflow `chanzo-research.yml`, started hourly 07:15-22:15 by
+`theluthi-chanzo-research` only when a claim is waiting). Claude reads IEBC notices, the Kenya Gazette, Kenya Law,
+official data, court records, credible news and fact-checkers, and writes on the claim's card:
+
+- a **proposed verdict** and a **confidence** (high, medium, low);
+- the claim as it will be read on air, and the fact-check in plain words, naming who found what;
+- **every source**, linked. A link Claude cites that its searches never returned is dropped; with no confirmed source
+  the verdict becomes Unverified;
+- what couldn't be confirmed, whether a named public figure should be offered a right of reply, and **warnings** (low
+  confidence, sources disagree, violence or incitement, one source, old evidence) that call for a closer look.
+
+The editor then selects **Approve and shortlist**, edits the fact-check in the form below it (the form is pre-filled),
+or writes what to check and selects **Send back to Claude** under **Ask Claude to dig further**. Nothing reaches an
+episode before an editor approves it. The episode draft takes the whole fact-check, including the sources and what
+couldn't be confirmed, so the script names who found what and says plainly what is still open.
+
+Setup: run `supabase/migrations/20261230150000_chanzo_research.sql`; add the GitHub secret `ANTHROPIC_API_KEY`. The model
+is `claude-sonnet-5-6` (change it with the workflow variable `CHANZO_RESEARCH_MODEL`). A fact-check costs a few US cents
+to a few tens of cents, depending on how much searching it needs.
 
 ## Where an episode's claims come from
 Every shortlisted claim with a verdict goes into Wednesday's draft, whichever way it arrived:

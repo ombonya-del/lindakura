@@ -131,10 +131,28 @@ function chzCard(r) {
     <p class="sum">${esc(r.summary || (r.status === "new" ? "Being transcribed…" : "No summary yet."))}</p>
     ${Array.isArray(r.seen_in) && r.seen_in.length ? `<details><summary>Where it was seen (${r.seen_in.length})</summary><ul>${r.seen_in.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.source || x.kind)}</a>${x.kind === "x" ? " · X" + (x.views ? " · " + Number(x.views).toLocaleString() + " views" : "") : x.kind === "show" ? " · show" : " · news"}</li>`).join("")}</ul></details>`
       : r.source_url ? `<a class="x" href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">${r.channel === "factcheck" ? "Read the fact-check" : "Open the source"}</a>` : ""}
-    ${body ? `<details><summary>${r.kind === "voice" ? "Transcript" : r.channel === "radar" ? "The claim, in our words" : r.channel === "factcheck" ? "The claim, in our words" : "What they wrote"}</summary><p>${esc(body)}</p>${r.transcript_clean ? `<p class="muted"><b>Cleaned up by an editor:</b> ${esc(r.transcript_clean)}</p>` : ""}</details>` : ""}${audio}${vform}<div class="acts">${acts}</div></article>`;
+    ${body ? `<details><summary>${r.kind === "voice" ? "Transcript" : r.channel === "radar" ? "The claim, in our words" : r.channel === "factcheck" ? "The claim, in our words" : "What they wrote"}</summary><p>${esc(body)}</p>${r.transcript_clean ? `<p class="muted"><b>Cleaned up by an editor:</b> ${esc(r.transcript_clean)}</p>` : ""}</details>` : ""}${audio}${chzResearch(r)}${vform}<div class="acts">${acts}</div></article>`;
+}
+// Claude's research: a complete, sourced fact-check with a proposed verdict. The editor approves, edits or asks for more.
+function chzResearch(r) {
+  if (!["transcribed", "shortlisted"].includes(r.status) || r.channel === "factcheck") return "";
+  const id = esc(r.id), st = r.research_status, x = r.research || {};
+  const dig = `<details style="margin-top:6px"><summary>Ask Claude to dig further</summary><textarea name="dignote" rows="2" maxlength="1000" placeholder="e.g. Check IEBC's latest notice on registration dates, and whether this applies to 2027."></textarea>
+      <div class="acts"><button type="button" data-zdig="${id}">Send back to Claude</button></div></details>`;
+  if (st === "queued" || st === "researching") return `<div class="card" style="background:var(--mist);margin:10px 0"><b>Claude is researching this claim…</b><p class="muted" style="margin:4px 0 0">Usually a few minutes. Press Refresh in Chanzo to see it.</p></div>`;
+  if (st === "failed") return `<div class="card" style="background:#FFF4EF;margin:10px 0"><b class="bad">Claude couldn't finish the research.</b><div class="acts"><button type="button" data-zdig="${id}">Try again</button></div></div>`;
+  if (st !== "done") return r.status === "transcribed" ? `<div class="acts"><button type="button" data-zdig="${id}">Ask Claude to research this claim</button></div>` : "";
+  const warn = (x.warnings || []).length ? `<p class="bad" style="margin:6px 0">⚠ Look closely: ${esc(x.warnings.join("; "))}</p>` : "";
+  return `<div class="card" data-zres="${id}" style="background:var(--mist);margin:10px 0">
+      <div class="meta"><b>Claude's fact-check</b><b class="${x.verdict === "TRUE" ? "ok" : "hot"}">Proposed verdict: ${esc(VERD[x.verdict] || x.verdict || "")}</b><span>Confidence: ${esc(x.confidence || "")}</span>${x.researched_at ? `<span>${when(x.researched_at)}</span>` : ""}</div>${warn}
+      ${x.on_air ? `<p><b>On air:</b> ${esc(x.on_air)}</p>` : ""}<p>${esc(x.evidence || "")}</p>
+      ${(x.sources || []).length ? `<p style="margin:6px 0 2px"><b>Sources</b></p><ol style="margin:0 0 6px;padding-left:20px">${x.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.url)}</a>${s.publisher ? " · " + esc(s.publisher) : ""}${s.date ? " · " + esc(s.date) : ""}</li>`).join("")}</ol>` : ""}
+      ${x.unconfirmed ? `<p class="muted"><b>Not confirmed:</b> ${esc(x.unconfirmed)}</p>` : ""}${x.right_of_reply ? `<p class="muted"><b>Offer a right of reply to:</b> ${esc(x.right_of_reply)}</p>` : ""}${x.other_claims ? `<p class="muted"><b>Other claims in this note, not covered:</b> ${esc(x.other_claims)}</p>` : ""}
+      <div class="acts">${r.status === "transcribed" ? `<button type="button" class="go" data-zapprove="${id}">Approve and shortlist</button>` : `<span class="ok">Shortlisted</span>`}<span class="muted">or edit it in the form below before saving</span></div>${dig}</div>`;
 }
 function chzForm(r) {
-  const id = esc(r.id), text = chzW.text[r.id] ?? r.evidence ?? "", parts = chzParts(chzSaid(r));
+  const res = r.research_status === "done" ? r.research || {} : {};
+  const id = esc(r.id), text = chzW.text[r.id] ?? r.evidence ?? res.evidence ?? "", parts = chzParts(chzSaid(r));
   const fix = chz.fixing === r.id ? `<div class="card" style="background:#FFF4EF;margin:8px 0">
       <b>Ask the AI to cover everything</b><p class="muted" style="margin:2px 0 8px">The AI rewrites the draft in the box, keeping what was right. Your current text is kept so you can restore it.</p>
       ${parts.length ? `<p class="muted" style="margin:0 0 6px"><b>This note raises ${parts.length} things. Tick the ones the draft missed or covered badly:</b></p>
@@ -143,13 +161,13 @@ function chzForm(r) {
       <div class="acts"><button type="button" class="go" data-zfix="${id}">✨ Redraft: cover everything</button><button type="button" data-znotfix="1">Cancel</button></div></div>` : "";
   return `<form class="card" style="background:var(--bg);margin:10px 0" data-zv="${id}">
       <label for="v-s-${id}">What they said (correct transcription mistakes here; the AI reads this)</label><textarea id="v-s-${id}" name="said" rows="3" maxlength="4000">${esc(chzSaid(r))}</textarea>
-      <label for="v-a-${id}">The claim as it will be read on air</label><textarea id="v-a-${id}" name="on_air" rows="2" maxlength="300" required>${esc(r.on_air || r.summary || r.text || "")}</textarea>
+      <label for="v-a-${id}">The claim as it will be read on air</label><textarea id="v-a-${id}" name="on_air" rows="2" maxlength="300" required>${esc(r.on_air || res.on_air || r.summary || r.text || "")}</textarea>
       <label for="v-e-${id}">The fact-check, in plain words</label><textarea id="v-e-${id}" name="evidence" rows="8" maxlength="1000" placeholder="What the evidence shows, and who says so. Press ✨ AI draft for a first draft.">${esc(text)}</textarea>
       ${chzW.ai[r.id] ? `<p class="muted" style="margin:2px 0">AI draft: check it covers everything they said, replace every [CHECK: …], then edit before saving.</p>` : ""}
       <div class="acts"><button type="button" data-zdraft="${id}">${text ? "✨ Redraft" : "✨ AI draft"}</button>${text ? `<button type="button" data-znotdone="${id}">⚠ Not complete?</button>` : ""}${chzW.prev[r.id] != null ? `<button type="button" data-zrestore="${id}">↩ Restore my own draft</button>` : ""}</div>
       ${fix}
-      <label for="v-v-${id}">Verdict</label><select id="v-v-${id}" name="verdict"><option value="">Choose…</option>${Object.entries(VERD).map(([k, l]) => `<option value="${k}"${r.verdict === k ? " selected" : ""}>${l}</option>`).join("")}</select>
-      <label for="v-u-${id}">Link to the evidence (archive copy or official page)</label><input id="v-u-${id}" name="evidence_url" type="url" placeholder="https://" value="${esc(r.evidence_url || "")}">
+      <label for="v-v-${id}">Verdict</label><select id="v-v-${id}" name="verdict"><option value="">Choose…</option>${Object.entries(VERD).map(([k, l]) => `<option value="${k}"${(r.verdict || res.verdict) === k ? " selected" : ""}>${l}</option>`).join("")}</select>
+      <label for="v-u-${id}">Link to the evidence (archive copy or official page)</label><input id="v-u-${id}" name="evidence_url" type="url" placeholder="https://" value="${esc(r.evidence_url || ((res.sources || [])[0] || {}).url || "")}">
       <div class="acts edit"><button class="go">${r.status === "shortlisted" ? "Save verdict" : "Save and shortlist"}</button></div></form>`;
 }
 const EP_ST = { drafting: "Drafting the script…", ready: "Script ready to check", approved: "Approved, not voiced yet", voicing: "Voicing…", voiced: "Voiced: listen, then publish", published: "Published in KuraMaisha", failed: "Drafting failed" };
@@ -538,6 +556,15 @@ main.addEventListener("click", e => {
     const out = await api("/rest/v1/chanzo_desk?id=eq." + encodeURIComponent(id), { method: "PATCH", body: { status: d.deskset }, prefer: "return=representation" });
     if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(x, out[0]);
     if (x.status === "dismissed") chz.desk = chz.desk.filter(y => y.id !== id); const y = scrollY; drawChanzo(); scrollTo(0, y); toast(d.deskset === "dismissed" ? "Dismissed" : "Taken off the desk"); });
+  else if (d.zapprove) busy(b, async () => { const r = chz.rows.find(x => x.id === d.zapprove), x = r.research || {};
+    if (!x.verdict || (x.evidence || "").length < 10) throw new Error("This fact-check is incomplete: edit it in the form below.");
+    const out = await api("/rest/v1/chanzo_submissions?id=eq." + encodeURIComponent(r.id), { method: "PATCH", prefer: "return=representation",
+      body: { status: "shortlisted", on_air: (x.on_air || r.on_air || r.summary || "").slice(0, 300), verdict: x.verdict, evidence: x.evidence.slice(0, 1000), evidence_url: ((x.sources || [])[0] || {}).url || null, claims: [] } });
+    if (!out || !out.length) throw new Error("That change wasn't saved. Sign out and in again."); Object.assign(r, out[0]);
+    const y = scrollY; drawChanzo(); scrollTo(0, y); toast("Approved and shortlisted: it goes into the next episode's draft"); });
+  else if (d.zdig) busy(b, async () => { const r = chz.rows.find(x => x.id === d.zdig), card = b.closest("[data-zid]"), note = card && card.querySelector("[name=dignote]");
+    await rpc("chanzo_research", { p_id: r.id, p_note: note ? note.value : null }); r.research_status = "queued";
+    const y = scrollY; drawChanzo(); scrollTo(0, y); toast("Sent to Claude. The fact-check appears here in a few minutes."); });
   else if (d.fcuse) busy(b, async () => { await rpc("chanzo_claim_from_fact_check", { p_id: d.fcuse }); await loadChanzo(); const y = scrollY; drawChanzo(); scrollTo(0, y);
     toast("Shortlisted with the fact-checker's verdict: it goes into Wednesday's draft"); });
   else if (d.fcset) busy(b, async () => { const id = b.closest("[data-fc]").dataset.fc, f = chz.fc.find(x => x.id === id);

@@ -228,6 +228,21 @@ CREDIT_LINE = {
 AND = {"en": "and", "sw": "na"}
 
 
+def claim_brief(i, c):
+    """One claim for the script prompt: verdict and evidence, plus the full fact-check where Claude researched it (who
+    found what, and what couldn't be confirmed), so the script can name its sources and stay honest about the gaps."""
+    out = (f"{i}. Claim: {c['claim']}\n   Verdict: {VERDICT_WORDS.get(c.get('verdict'), c.get('verdict'))}\n"
+           f"   Evidence: {c.get('evidence') or '(none given)'}")
+    src = [s for s in (c.get("sources") or []) if isinstance(s, dict)][:5]
+    if src:
+        out += "\n   Sources: " + "; ".join(" - ".join(x for x in (s.get("publisher"), s.get("title"), s.get("date")) if x) for s in src)
+    elif c.get("source_name"):
+        out += f"\n   Fact-checked by: {c['source_name']}"
+    if c.get("unconfirmed"):
+        out += f"\n   Not yet confirmed (say so, don't fill the gap): {c['unconfirmed']}"
+    return out
+
+
 def short_name(name):
     """'Kenya National Bureau of Statistics (KNBS)' -> 'KNBS'; 'Politikali Konekted (hosted by ...)' -> 'Politikali Konekted'."""
     m = re.search(r"\(([A-Z][A-Za-z-]{1,10})\)$", name)
@@ -244,10 +259,11 @@ def source_names(claims, debate, credits=None):
     names = [i["name"] for g in credits["groups"] for i in g["items"]]
     out = []
     for c in claims:
-        host = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", c.get("evidence_url") or ""))
-        hit = next((n for d, n in by_domain.items() if host == d or host.endswith("." + d)), None)
-        if hit and hit not in out:
-            out.append(hit)
+        for u in [c.get("evidence_url")] + [x.get("url") for x in (c.get("sources") or []) if isinstance(x, dict)]:
+            host = re.sub(r"^www\.", "", re.sub(r"^https?://([^/]+).*$", r"\1", u or ""))
+            hit = next((n for d, n in by_domain.items() if host and (host == d or host.endswith("." + d))), None)
+            if hit and hit not in out:
+                out.append(hit)
     for d in debate:
         src = (d.get("source") or "").lower()
         hit = next((n for n in names if src and (src in n.lower() or n.lower().startswith(src))), None)
@@ -304,10 +320,7 @@ class Studio:
 
     # ---------- drafting ----------
     def write(self, lang, claims, debate, kind="episode"):
-        lines = []
-        for i, c in enumerate(claims, 1):
-            lines.append(f"{i}. Claim: {c['claim']}\n   Verdict: {VERDICT_WORDS.get(c.get('verdict'), c.get('verdict'))}\n"
-                         f"   Evidence: {c.get('evidence') or '(none given)'}")
+        lines = [claim_brief(i, c) for i, c in enumerate(claims, 1)]
         deb = "\n".join(f"- {d['title'].get(lang) or d['title']['en']} (from: {d['source']}). Context: {d['why'].get(lang) or d['why']['en']}"
                         for d in debate) or "(none)"
         name, note = LANG[lang]

@@ -1,0 +1,37 @@
+name: Chanzo research
+
+# Claude researches Chanzo? claims and proposes a sourced verdict for an editor to approve (scripts/chanzo_research.py).
+# Supabase starts it hourly when a claim is waiting ('theluthi-chanzo-research'), and the admin app's
+# "Ask Claude to dig further" starts it for one claim. Counts only in this log.
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "One claim's id (empty: every claim waiting)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: chanzo-research
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Research
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAIM_ID: ${{ inputs.id }}
+        run: python3 scripts/chanzo_research.py $CLAIM_ID
