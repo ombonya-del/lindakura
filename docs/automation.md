@@ -82,13 +82,15 @@ register model. "How they're calculated" on the dashboard explains each one.
 
 ## Flagged X posts (ElectionWatch folder)
 
-`data/x_watch.json` holds posts from the ElectionWatch bookmark folder on X, each with a
-provisional label (threat, ethnic incitement, unverified claim, disputed, news and so on), a
-summary written by us, the date, views and a link to the original. Post text is not copied, and
-handles of small accounts (under 1,000 views) are withheld. The posts appear as "Flagged on X"
-panels in Incidents, Disinformation, Polling stations, Results, Register red flags and
-Nominations, and the index tiles show how many are flagged. To refresh, bookmark new posts into
-the folder and ask Claude to pull them again.
+`x_watch_items` holds posts from the ElectionWatch bookmark folder on X, each with a provisional label (threat,
+ethnic incitement, unverified claim, disputed, news and so on), a summary written by us, the date, views and a link
+to the original. Post text is not copied, and handles of small accounts (under 1,000 views) are withheld. The posts
+appear as "Flagged on X" panels in Incidents, Disinformation, Polling stations, Results, Register red flags and
+Nominations, and the index tiles show how many are flagged.
+
+The **X watch** fills it five times a day without any computer: Supabase job `theluthi-x-watch` starts
+`.github/workflows/x-watch.yml` (`scripts/x_watch.py`), which reads the folder through the X API and labels new posts
+with the rulebook in `docs/x-watch.md`. Setup, costs and the one-time X sign-in: `docs/x-watch.md`.
 
 ## Evidence archive (every 30 minutes)
 
@@ -105,7 +107,7 @@ signs them after one approval in the admin app (`scripts/sign_certificates.py`, 
 GitHub's own schedules skip most runs on this repository, so Supabase starts the workflows
 instead (`supabase/migrations/20261130180000_workflow_clock.sql`): radar every 15 minutes,
 evidence archive at :11 and :41, the evidence anchor daily at 06:53 and the gazette watch daily
-at 07:17 Nairobi time. GitHub's schedules stay as a backup.
+at 07:17 Nairobi time; the X watch (`theluthi-x-watch`) five times a day. GitHub's schedules stay as a backup.
 
 It needs a GitHub token kept in Supabase Vault (never in this repo):
 1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens →

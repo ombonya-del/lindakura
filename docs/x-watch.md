@@ -1,22 +1,36 @@
 # Flagged X posts: ElectionWatch automation
 
-Posts bookmarked into the **ElectionWatch** folder on X (@vombonya) are picked up by a
-scheduled Claude run on Victor's Mac. It reads the folder in Chrome, labels each new post with
-the rulebook below, and adds it to the Supabase table `x_watch_items`. The dashboards read
-that table every five minutes, so nothing needs pushing to GitHub.
+Posts bookmarked into the **ElectionWatch** folder on X (@vombonya) are picked up by the **X watch**, which runs
+from Supabase and GitHub Actions, not from a computer: Supabase's clock (`theluthi-x-watch`) starts
+`.github/workflows/x-watch.yml` at 07:43, 11:43, 15:43, 19:43 and 23:43 Nairobi time. `scripts/x_watch.py` reads the
+folder through the X API, labels each new post with the rulebook below (OpenAI, the repository's existing key) and
+adds it to the Supabase table `x_watch_items`. The dashboards read that table every five minutes.
 
 Folder URL: https://x.com/i/history/bookmarks/2126923578222182825
 
+## What it costs and what it touches
+- X API, pay-per-use credits on @vombonya's developer account: reading your own bookmarks is $0.001 a post
+  (repeats within a UTC day are free), looking up a new post $0.005. A few dollars a month at most.
+- Read only on X: nothing is posted, liked, bookmarked or removed.
+- Skipped posts are remembered in `x_watch_seen`, so they are not looked up or labelled again.
+- The review queue and its emails are unchanged. A failed run shows on the admin app's Health screen and emails the
+  editors; **Run now** there starts the workflow.
+
 ## One-time setup
-1. Apply the migration: `supabase db push` (creates `x_watch_items`, `x_watch_editors`
-   and loads the first 27 posts).
-2. In Supabase → SQL Editor, allow your own account to write. Use the address you sign in to
-   theluthi.org with:
-   ```sql
-   insert into x_watch_editors (email) values ('you@example.org');
-   ```
-3. Stay signed in to theluthi.org in the same Chrome profile as X. The scheduled run writes
-   with that sign-in, so no keys are stored anywhere.
+1. Apply the migrations: `supabase db push` (adds `x_api_tokens`, `x_watch_seen` and the clock).
+2. X developer console → your app (owned by @vombonya) → **User authentication settings**: OAuth 2.0 on, type
+   **Web App** (confidential), permissions **Read**, callback URL
+   `https://admin.theluthi.org/admin/x-callback.html`. Copy the OAuth 2.0 **Client ID** and **Client Secret**.
+3. GitHub → Settings → Secrets and variables → Actions: add `X_CLIENT_ID` and `X_CLIENT_SECRET`.
+   (`SUPABASE_URL`, `SUPABASE_SERVICE_KEY` and `OPENAI_API_KEY` are already there.)
+4. GitHub → Actions → **X sign-in** → Run workflow, step `start`. Open the link in the run summary while signed in
+   to X as @vombonya and select **Authorize app**. The page X opens shows a code: copy it.
+5. Run **X sign-in** again with step `finish` and paste the code, within a few minutes. The summary should say
+   "signed in as @vombonya".
+6. Actions → **X watch** → Run workflow, first with **dry run** ticked (stores nothing), then without.
+
+Run **X sign-in** again only if the X watch reports that the sign-in is missing or was refused. A 402 answer means
+the X credits have run out.
 
 ## Rulebook (used by every run)
 **Keep** posts about Kenya's elections, voting, IEBC, registration, ID cards, polling stations,
@@ -51,7 +65,7 @@ outlets; otherwise store `null` (shown as "Small account, handle withheld").
 time; a date without a year is the current year unless that would be in the future, in which
 case it is last year.
 
-Every row from the scheduled run is stored with `source = 'auto'` and `reviewed = false`, and goes
+Every row from the X watch is stored with `source = 'auto'` and `reviewed = false`, and goes
 straight to the dashboards. A post is also queued for review in the admin app when its label is
 `Threat`, `Ethnic incitement` or `Unverified allegation` and it has 1,000 views or more. The queue
 holds at most 9; editors get one email when a post has waited 30 minutes.

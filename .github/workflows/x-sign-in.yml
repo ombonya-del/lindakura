@@ -1,0 +1,46 @@
+name: X sign-in
+
+# One-time sign-in for the X watch, in two steps (scripts/x_auth.py, guide in docs/x-watch.md):
+#   1. Run with step "start", open the link in the run summary while signed in to X as @vombonya, approve.
+#   2. Run with step "finish" and paste the code the·lu·thi's page shows. Do it within a few minutes.
+# Run it again only if the X watch reports that the sign-in is missing or was refused.
+
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "start, or finish"
+        type: choice
+        options: [start, finish]
+        default: start
+      code:
+        description: "For finish: the code from the the·lu·thi page"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: x-watch          # never while the watch is renewing the sign-in
+  cancel-in-progress: false
+
+jobs:
+  sign-in:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Sign in
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          STEP: ${{ inputs.step }}
+          CODE: ${{ inputs.code }}
+        run: |
+          if [ "$STEP" = "finish" ]; then python3 scripts/x_auth.py finish "$CODE"; else python3 scripts/x_auth.py start; fi
