@@ -243,6 +243,23 @@ def claim_brief(i, c):
     return out
 
 
+def eleven_refusal(e):
+    """A plain reason, for the admin app, when ElevenLabs refuses the key."""
+    try:
+        d = json.loads(e.read() or b"{}").get("detail") or {}
+    except Exception:  # noqa: BLE001
+        d = {}
+    status = (d.get("status") if isinstance(d, dict) else "") or ""
+    reasons = {
+        "quota_exceeded": "the ElevenLabs account has run out of credits. Top it up (or wait for the monthly reset), then press Voice it again",
+        "invalid_api_key": "ElevenLabs doesn't recognise the key in GitHub (ELEVENLABS_API_KEY): it may have been deleted or mistyped",
+        "missing_permissions": "the ElevenLabs key isn't allowed to make speech. In ElevenLabs, give the key the Text to Speech permission (and Voices: read)",
+        "detected_unusual_activity": "ElevenLabs has paused the free tier for this account; a paid plan is needed",
+    }
+    why = reasons.get(status) or (f"ElevenLabs refused the key ({e.code}{', ' + status if status else ''})")
+    return why
+
+
 def short_name(name):
     """'Kenya National Bureau of Statistics (KNBS)' -> 'KNBS'; 'Politikali Konekted (hosted by ...)' -> 'Politikali Konekted'."""
     m = re.search(r"\(([A-Z][A-Za-z-]{1,10})\)$", name)
@@ -466,6 +483,8 @@ class Studio:
                                   {"xi-api-key": self.xi, "Content-Type": "application/json", "Accept": "audio/mpeg"},
                                   json.dumps({**body, "model_id": m}).encode(), timeout=180)
             except urllib.error.HTTPError as e:
+                if e.code in (401, 402, 403):
+                    raise RuntimeError(eleven_refusal(e)) from None
                 if e.code in (400, 404, 422) and m != VOICE_FALLBACK:
                     print(f"  {m} refused a line ({e.code}); trying {VOICE_FALLBACK}", file=sys.stderr)
                     continue
@@ -480,6 +499,8 @@ class Studio:
                                   {"xi-api-key": self.xi, "Content-Type": "application/json", "Accept": "audio/mpeg"},
                                   json.dumps({"inputs": inputs, "model_id": m}).encode(), timeout=240)
             except urllib.error.HTTPError as e:
+                if e.code in (401, 402, 403):
+                    raise RuntimeError(eleven_refusal(e)) from None
                 if e.code in (400, 404, 422) and m != VOICE_FALLBACK:
                     print(f"  {m} refused a request ({e.code}); trying {VOICE_FALLBACK}", file=sys.stderr)
                     continue
