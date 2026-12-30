@@ -43,6 +43,12 @@ Remaining risk: someone with the Supabase database owner password could switch o
 triggers. The daily anchor and the Wayback copies would still expose that. Keep the owner
 password with two people at most, and turn on Supabase's daily backups.
 
+- **Older files moved to Backblaze only (30 December 2026).** To stay within Supabase's free storage, files captured
+  before 8 December (radar, Gazette, source and X captures) are kept only in their locked Backblaze copy: Actions →
+  **Evidence move** (`scripts/evidence_move.py`) checks each copy's fingerprint and its lock (until 31 December 2028),
+  records the move in `evidence_moved` (append-only) and only then removes the Supabase copy. The archive's records and
+  hash chain are unchanged. The admin app and the certificate signer read those files from Backblaze, and certificates
+  for them say where the file was kept and from when. Reports and certificates stay in Supabase.
 - **Locked files.** Since 8 December 2026 new files are saved straight to a private Backblaze B2 bucket
   (`meta.stored = backblaze`), downloaded back and checked against their fingerprint, then locked (Object Lock, governance mode)
   until 31 December 2028 (`scripts/offsite_copy.py`). If Backblaze is unavailable the file goes to Supabase and is copied on

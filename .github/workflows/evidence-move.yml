@@ -1,0 +1,40 @@
+name: Evidence move
+
+# Frees Supabase storage: older evidence files whose Backblaze copy matches its fingerprint and is locked until 2028 are
+# kept only in Backblaze (scripts/evidence_move.py). Run by hand. Without "confirm" it is a dry run that only checks.
+# The archive's records are never changed. Counts and item numbers only in this log.
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Remove the Supabase copies that passed (leave unticked for a dry run)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-move
+  cancel-in-progress: false
+
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q "boto3>=1.36,<2"
+      - name: Check and move
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          B2_KEY_ID: ${{ secrets.B2_KEY_ID }}
+          B2_APP_KEY: ${{ secrets.B2_APP_KEY }}
+          B2_BUCKET: ${{ secrets.B2_BUCKET }}
+          B2_ENDPOINT: ${{ secrets.B2_ENDPOINT }}
+        run: python3 scripts/evidence_move.py ${{ inputs.confirm && '--confirm' || '' }}

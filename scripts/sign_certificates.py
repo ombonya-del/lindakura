@@ -72,10 +72,26 @@ class DB(A.Supa):
         st, _, _, body = A.http(f"{self.base}/storage/v1/object/evidence/{urllib.parse.quote(path)}",
                                 headers={"apikey": self.key, "Authorization": f"Bearer {self.key}"}, timeout=120, limit=200 * 1024 * 1024)
         if st != 200:
-            if (item.get("meta") or {}).get("stored") == "backblaze":
+            if (item.get("meta") or {}).get("stored") == "backblaze" or item.get("_moved"):
+                if os.environ.get("B2_KEY_ID") and item.get("_moved"):   # older files now kept only in the locked Backblaze copy
+                    import offsite_copy as off
+                    return off.b2().get_object(Bucket=os.environ["B2_BUCKET"].strip(), Key=path)["Body"].read()
                 raise RuntimeError("stored in Backblaze, and the Backblaze key is missing")
             raise RuntimeError(f"download refused ({st})")
         return body
+
+    def with_moved(self, items):
+        """Mark items whose Supabase file was moved to the locked Backblaze copy (evidence_moved)."""
+        seqs = [str(s) for s in items]
+        if seqs:
+            try:
+                moved = {r["seq"]: r for r in self.get(f"evidence_moved?select=seq,moved_at&seq=in.({','.join(seqs)})")}
+            except Exception:  # noqa: BLE001  (before the table exists)
+                moved = {}
+            for s, it in items.items():
+                if s in moved:
+                    it["_moved"] = moved[s]["moved_at"]
+        return items
 
 
 ITEM_COLS = "seq,kind,ref,url,method,content_sha256,bytes,storage_path,meta,captured_at,row_hash"
@@ -196,6 +212,10 @@ def describe(item):
 
 
 def stored_where(item):
+    if item.get("_moved"):
+        return ("stored it unaltered in a Supabase database and storage bucket (hosted by Supabase Inc.), copied it to a private, "
+                "locked storage bucket (hosted by Backblaze, Inc.) where the copy was checked against the fingerprint, and from "
+                f"{str(item['_moved'])[:10]} kept the file only in that locked bucket, with its record in the Supabase database")
     if (item.get("meta") or {}).get("stored") == "backblaze":
         return ("stored it unaltered in a private, locked storage bucket (hosted by Backblaze, Inc.) and recorded it in a "
                 "Supabase database (hosted by Supabase Inc.)")
@@ -306,7 +326,7 @@ def check(db, batch):
         return
     chain = db.verify_chain()
     chain_ok = bool(chain) and all(r["ok"] for r in chain.values())
-    items = {r["seq"]: r for r in db.get(f"evidence_items?select={ITEM_COLS}&seq=in.({','.join(map(str, seqs))})")}
+    items = db.with_moved({r["seq"]: r for r in db.get(f"evidence_items?select={ITEM_COLS}&seq=in.({','.join(map(str, seqs))})")})
     report = []
     for s in seqs:
         it, v = items.get(s), chain.get(s)
@@ -353,7 +373,7 @@ def sign(db, batch, key, timestamper, store_b2=True):
     db.patch(f"cert_batches?id=eq.{batch['id']}&status=eq.approved", {"status": "signing"})
     passed = [r["seq"] for r in batch["report"]["items"] if r["ok"]]
     chain = db.verify_chain()   # one last look: never sign an item that has failed since the check
-    items = {r["seq"]: r for r in db.get(f"evidence_items?select={ITEM_COLS}&seq=in.({','.join(map(str, passed))})")}
+    items = db.with_moved({r["seq"]: r for r in db.get(f"evidence_items?select={ITEM_COLS}&seq=in.({','.join(map(str, passed))})")})
     mirrors = {}
     for m in db.get(f"evidence_mirrors?select=evidence_seq,mirror_url&evidence_seq=in.({','.join(map(str, passed))})&order=id"):
         mirrors.setdefault(m["evidence_seq"], m["mirror_url"])
