@@ -203,7 +203,7 @@ class Poster:
         todo = self.todo()
         stats = {"waiting": len(todo), "posted": {}, "failed": {}, "not_connected": [], "left": 0}
         if self.dry_run or not todo:
-            stats["plan"] = [f"{t['platform']}:{t['item']}" for t in todo]
+            stats["plan"] = [f"{t['platform']}:episode-{t['number']}:{t['item']}" for t in todo]
             return stats
         live = {}
         for p, connect in (("x", self.x_connect), ("instagram", self.ig_connect)):
@@ -263,7 +263,9 @@ def main(argv):
             except Exception:  # noqa: BLE001
                 pass
         return 1
-    print(json.dumps({k: v for k, v in stats.items() if k != "plan"}), "| plan:", len(stats.get("plan", [])))
+    print(json.dumps({k: v for k, v in stats.items() if k != "plan"}))
+    for line in stats.get("plan", []):
+        print("would post", line)           # platform, episode number and clip only: nothing private
     if not p.dry_run:
         p.heartbeat(not stats["failed"], detail(stats))
     return 1 if stats["failed"] else 0
