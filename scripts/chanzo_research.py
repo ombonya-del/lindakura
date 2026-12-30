@@ -28,6 +28,8 @@ from x_watch import XError, http  # noqa: E402
 API = "https://api.anthropic.com/v1/messages"
 MODEL = os.environ.get("CHANZO_RESEARCH_MODEL", "claude-sonnet-5-6")
 PER_RUN = 8
+WHERE = {"public": "a member of the public, through KuraMaisha", "signed_in": "a member of the public, through KuraMaisha",
+         "editor": "an editor heard it and added it"}
 VERSION = 2              # raise when the instructions change: claims researched under an older version are redone
 VERDICTS = ("FALSE", "MISLEADING", "TRUE", "UNVERIFIED")
 TOOLS = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 8},
@@ -130,7 +132,7 @@ class Researcher:
 
     # ---------- which claims ----------
     def waiting(self, one=None):
-        cols = "id,kind,channel,text,transcript,transcript_clean,summary,on_air,source_name,seen_in,research_note,research_status"
+        cols = "id,kind,channel,text,transcript,transcript_clean,summary,on_air,source_name,source_url,seen_in,research_note,research_status"
         if one:
             return self.get(f"chanzo_submissions?select={cols}&id=eq.{one}")
         return self.get(f"chanzo_submissions?select={cols}&status=eq.transcribed&channel=neq.factcheck"
@@ -155,9 +157,11 @@ class Researcher:
     def research(self, r):
         said = r.get("transcript_clean") or r.get("transcript") or r.get("text") or ""
         prompt = (f"Claim to check: {r.get('on_air') or r.get('summary') or said}\n\n"
-                  f"Where it comes from: {'a member of the public, through KuraMaisha' if r['channel'] in ('public', 'signed_in') else r.get('source_name') or 'the news radar'}\n")
+                  f"Where it comes from: {WHERE.get(r['channel']) or r.get('source_name') or 'the news radar'}\n")
         if said and said != (r.get("summary") or ""):
             prompt += f"\nThe full note, as sent:\n{said[:3000]}\n"
+        if r.get("source_url") and not r.get("seen_in"):
+            prompt += f"\nSeen at: {r['source_url']}"
         for s in (r.get("seen_in") or [])[:8]:
             prompt += f"\nSeen at: {s.get('source')} {s.get('url')}"
         if r.get("research_note"):
