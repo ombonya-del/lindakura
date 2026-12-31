@@ -219,7 +219,7 @@ def test_long_lines_show_only_the_words_that_matter_with_icons():
     assert h("A Facebook post says a girl was shot, several people were hurt and four vehicles were damaged in a "
              "political confrontation in Bumula Constituency, Bungoma County.") == \
         [("Facebook", "phone"), ("Girl", "person"), ("Shot", "target"), ("Hurt", "medical"), ("4 vehicles", "car"),
-         ("Confrontation", "alert"), ("Bumula", "pin"), ("Bungoma", "pin")]
+         ("Confrontation", "alert"), ("Bumula", "pin"), ("Bungoma", "county")]
     assert h("According to reports from The Star, Nation, and others, the Public Procurement Administrative Review Board "
              "dismissed challenges by two losing bidders, Laxton and Smartmatic.") == \
         [("Public Procurement Administrative Review Board", "gavel"), ("Laxton", "company"), ("Smartmatic", "company")]
@@ -231,8 +231,17 @@ def test_long_lines_show_only_the_words_that_matter_with_icons():
         [("Msichana", "person"), ("Alipigwa risasi", "target"), ("Magari 4", "car"), ("Bumula", "pin")]
     assert h("In TIFA's June survey, fifty-seven percent of eighteen to twenty-four-year-olds said they were registered.") == \
         [("June", "calendar"), ("57%", "chart"), ("18–24", "youth")]
-    assert h("Between 2022 and 2024, applications more than doubled in Wajir.") == [("2022–2024", "calendar"), ("Wajir", "pin")]
+    assert h("Between 2022 and 2024, applications more than doubled in Wajir.") == [("2022–2024", "calendar"), ("Wajir", "county")]
     assert h("The nation is watching") == []
+    # who makes the claim is shown in the claim itself ("who says so?"); outlets confirming it later are not
+    c = "Dawan Africa reports that Kenya's procurement review board has cleared the way for Miru Systems."
+    assert [x[0] for x in S.highlights(c, claim=True)][:2] == ["Dawan Africa", "Procurement review board"]
+    assert "Dawan Africa" not in [x[0] for x in S.highlights(c)]
+    assert [x[0] for x in S.highlights("In DR Congo's December 2023 election, problems hit 45% of stations, and the Carter "
+                                       "Center noted issues at 24 of 109 stations.")] == \
+        ["DR Congo", "December 2023", "45%", "Carter Center", "24 of 109"]
+    got = [x[0] for x in S.highlights("The Kenya News Agency confirms 311 of over 90,000 machines were replaced on 28 December 2026.")]
+    assert got[:3] == ["KNA", "311 of 90,000", "Machines"] and "28 December 2026" in got
 
 
 def test_a_fact_shows_once_per_segment(tmp_path):

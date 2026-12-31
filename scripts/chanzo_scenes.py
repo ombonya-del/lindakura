@@ -461,9 +461,13 @@ def _count(fn, text):
 FIGURES = [
     (DATE_EN, _date_en, "calendar"),
     (DATE_SW, _date_sw, "calendar"),
+    (re.compile(r"\b(\d{1,2})\s+(" + MON_EN + "|" + MON_SW + r")(?:,?\s+(20\d\d))?\b"),
+     lambda m: " ".join(x for x in (m.group(1), m.group(2).capitalize(), m.group(3)) if x), "calendar"),
     (MONTH_YEAR, lambda m: f"{m.group(1).capitalize()} {m.group(2)}", "calendar"),
+    (re.compile(r"(?i)\b(\d[\d,]*)\s+(of|out of|kati ya)\s+(?:over |more than |zaidi ya )?(\d[\d,]*)\b"),
+     lambda m: f"{m.group(1)} {'kati ya' if m.group(2).lower() == 'kati ya' else 'of'} {m.group(3)}", "chart"),
     (re.compile(r"(?i)\b(?:between|kati ya)\s+(20\d\d)\s+(?:and|na)\s+(20\d\d)\b"), lambda m: f"{m.group(1)}–{m.group(2)}", "calendar"),
-    (re.compile(r"\b(?:[Ii]n|[Oo]f|wa|[Mm]wezi|'s)\s+(" + "|".join(m for m in MONTHS_EN + MONTHS_SW if m != "May") + r")\b"),
+    (re.compile(r"\b(?:[Ii]n|[Oo]f|wa|[Mm]wezi|'s)\s+(" + "|".join(m for m in MONTHS_EN + MONTHS_SW if m != "May") + r")\b(?!,?\s+20\d\d)"),
      lambda m: m.group(1), "calendar"),
     (re.compile(r"(?i)\b(?:in\s+|mwaka\s+)?(20\d\d)\b"), lambda m: m.group(1), "calendar"),
     (re.compile(r"(?i)\b" + SW_YEAR + r"\b"), lambda m: str(year_int(re.sub(r"(?i)^mwaka\s+", "", m.group(0)))), "calendar"),
@@ -504,10 +508,11 @@ ORGS = [   # (pattern, label or None for the words as said, icon); case matters
     (r"IEBC", None, "ballot"),                       # the electoral body as part of the story (a tender, a register)
     # a named body, written out in full: "Public Procurement Administrative Review Board", "Electoral Commission"
     (r"\b(?:[A-Z][a-z]+ ){1,5}(?:Board|Tribunal)\b", None, "gavel"),
-    (r"\b(?:[A-Z][a-z]+ ){1,5}(?:Commission|Authority|Council|Committee|Agency|Coalition|Alliance|Movement)\b", None, "office"),
+    (r"\b(?:[A-Z][a-z]+ ){1,5}(?:Commission|Authority|Council|Committee|Agency|Coalition|Alliance|Movement|Center|Centre|Foundation|Institute)\b", None, "office"),
+    (r"Kenya News Agency|\bKNA\b", "KNA", "news"),
 ]
-NAMED = {"company", "pin", "globe", "calendar", "chart", "money"}     # names and figures: two in a row is fine
-SOURCE_IN = re.compile(r"Nairobi Law Monthly|The Star\b|The Standard|Daily Nation|Tech-?ish|254 News|Dawan Africa|Africa Uncensored|"
+NAMED = {"company", "pin", "county", "globe", "calendar", "chart", "money", "news"}     # names and figures: two in a row is fine
+SOURCE_IN = re.compile(r"Eastleigh Voice|Nation Media Group|Kenya Times|Business Today|Under The Acacia|Streamline|TV47|Nairobi Law Monthly|The Star\b|The Standard|Daily Nation|Tech-?ish|254 News|Dawan Africa|Africa Uncensored|"
                        r"Citizen TV|Citizen Digital|Kenyans\.co\.ke|Africa Check|TIFA Research|Capital FM|People Daily|Business Daily")
 # who reported it: never on screen, even when a pattern above would match it
 SOURCES = re.compile(r"(?i)^(?:the )?(?:Nairobi Law Monthly|Star|Standard|Nation|Daily Nation|Tech-?ish|254 News|Dawan Africa|"
@@ -517,7 +522,7 @@ SOURCES = re.compile(r"(?i)^(?:the )?(?:Nairobi Law Monthly|Star|Standard|Nation
 EN_COUNT = r"(?:(one|two|three|four|five|six|seven|eight|nine|ten|several|many|\d+)\s+)?"
 SW_MA = {"mawili": 2, "matatu": 3, "manne": 4, "matano": 5, "sita": 6, "saba": 7, "nane": 8, "tisa": 9, "kumi": 10}
 EVENTS = [
-    (r"(?i)\b(?:girls?|boys?|wom[ae]n|m[ae]n|child(?:ren)?|students?|mothers?|fathers?|pupils?|msichana|wasichana|mvulana|wavulana|"
+    (r"(?i)\b(?:girls?|boys?|wom[ae]n|young people|m[ae]n|child(?:ren)?|students?|mothers?|fathers?|pupils?|msichana|wasichana|mvulana|wavulana|"
      r"mwanamke|wanawake|mwanaume|wanaume|mtoto|watoto|mwanafunzi|wanafunzi)\b", "person"),
     (r"(?i)\b(?:shot|shooting|shootings|gunfire|gunshots?|bullets?|alipigwa risasi|walipigwa risasi|risasi)\b", "target"),
     (r"(?i)\b(?:hurt|injured|wounded|injuries|hospitali[sz]ed|walijeruhiwa|alijeruhiwa|kujeruhiwa|majeraha|hospitali)\b", "medical"),
@@ -526,13 +531,13 @@ EVENTS = [
     (r"(?i)\b(?:killed|died|dead|deaths|waliuawa|aliuawa|walikufa|vifo)\b", "alert"),
     (r"(?i)\b(?:clash(?:es)?|violence|violent|chaos|riots?|fighting|vurugu|ghasia|makabiliano|mapigano|taharuki|fujo)\b", "alert"),
     (r"(?i)\b(?:police|officers|polisi|askari)\b", "police"),
-    (r"(?i)\b(?:courts?|judges?|ruling|tribunal|review board|mahakama|jaji|bodi ya mapitio|uamuzi)\b", "gavel"),
+    (r"(?i)\b(?:(?:procurement )?review board|courts?|judges?|ruling|tribunal|mahakama|jaji|bodi ya mapitio|uamuzi)\b", "gavel"),
     (r"(?i)\b(?:cleared|approved|allowed|ruhusa|imeidhinisha|kibali)\b", "check"),
     (r"(?i)\b(?:tenders?|contracts?|deal|procurement|zabuni|mkataba|ununuzi)\b", "contract"),
     (r"(?i)\b(?:Sh|KSh)\s?\d+(?:[.,]\d+)?(?:\s?(?:billion|bilioni|million|milioni))?|\b(?:shillings|shilingi)\b", "money"),
     (r"\b\d{1,3}(?:,\d{3})+\b", "chart"),
     (r"(?i)\b(?:claims?|madai|dai|rumou?rs?|uvumi)\b", "magnify"),
-    (r"(?i)\b(?:youth|young people|vijana)\b", "youth"),
+    (r"(?i)\b(?:youth|vijana)\b", "youth"),
     (r"(?i)\b(?:confrontations?|clash(?:es)?|mzozo|mizozo)\b", "alert"),
     (r"(?i)\b(?:technology|technologies|teknolojia|kits?|KIEMS|machines|devices|mashine|vifaa|software|servers?)\b", "chip"),
     (r"(?i)\b(?:failed|failure|failures|collapsed|broke down|glitch(?:es)?|imeshindwa|ilishindwa|zilifeli|hitilafu)\b", "broken"),
@@ -541,13 +546,34 @@ EVENTS = [
     (r"\b(?:Facebook|WhatsApp|TikTok|Instagram)\b", "phone"),
     (r"(?i)\b(?:protests?|maandamano|demonstrations?)\b", "protest"),
     (r"(?i)\b(?:ballots?|polling stations?|vituo vya kupigia kura|kura)\b", "ballot"),
+    (r"(?i)\bvoting or counting(?: machines)?\b", "ballot"),
+    (r"(?i)\bqualifying to voting\b", "ballot"),
+    (r"(?i)\b(?:fired|alifyatua|aliyefyatua)\b", "target"),
+    (r"(?i)\bno court\b", "gavel"),
+    (r"(?i)\b(?:instructed|ordered|directed|iliagiza)\b", "gavel"),
+    (r"(?i)\b(?:legal challenges?|petitions?|kesi|ombi la mahakama)\b", "gavel"),
+    (r"(?i)\b(?:procurement rules|sheria za ununuzi)\b", "contract"),
+    (r"(?i)\b(?:signed contract|not signed|no contract|haijasainiwa)\b", "contract"),
+    (r"(?i)\bstatus\b", "clock"),
+    (r"(?i)\b(?:voter registration|usajili wa wapiga kura)\b", "register"),
+    (r"(?i)\b(?:identifying voters|voter identification|kutambua wapiga kura)\b", "id"),
+    (r"(?i)\b(?:sending results|transmission|kutuma matokeo)\b", "upload"),
+    (r"(?i)\b(?:unemployment|jobless|ukosefu wa ajira)\b", "briefcase"),
+    (r"(?i)\b(?:distrust|mistrust|trust|kutoaminiana|imani)\b", "handshake"),
+    (r"(?i)\b(?:barriers?|vikwazo)\b", "barrier"),
+    (r"(?i)\b(?:perceptions?|mtazamo)\b", "eye"),
+    (r"(?i)\b(?:political institutions|governance|utawala|taasisi za kisiasa)\b", "office"),
+    (r"(?i)\b(?:disconnected|kutengwa)\b", "unplug"),
+    (r"(?i)\b(?:growing interest|rising|increase|ongezeko)\b", "up"),
+    (r"(?i)\b(?:civic education|elimu ya uraia)\b", "register"),
 ]
 CUE_PLACE = re.compile(r"(?:\b(?:in|at|katika|huko|kwenye)\s+(?!Eneo |Kaunti |Wadi )|Eneo Bunge la\s+|kaunti ya\s+|wadi ya\s+)([A-Z][a-z]{2,}(?: [A-Z][a-z]{2,})?)")
 NOT_PLACE = {"Eneo", "Kaunti", "Wadi", "County", "Constituency", "The", "June", "July", "May", "Kenya", "Facebook", "WhatsApp", "TikTok", "Instagram", "Chanzo", "IEBC", "Rais"}
 RESPONDERS = [   # who answers a claim
     (r"(?i)\b(?:the\s+)?government\b", "Government"), (r"(?i)\bserikali\b", "Serikali"),
     (r"(?i)\bruling party\b", "Ruling party"), (r"(?i)\bchama tawala\b", "Chama tawala"),
-    (r"(?i)\bopposition(?: leaders)?\b", "Opposition"), (r"(?i)\b(?:viongozi wa )?upinzani\b", "Upinzani"),
+    (r"(?i)\bopposition leaders\b", "Opposition leaders"), (r"(?i)\bopposition\b", "Opposition"),
+    (r"(?i)\bcivil society(?: groups)?\b", "Civil society"), (r"(?i)\bmakundi ya kijamii\b", "Makundi ya kijamii"), (r"(?i)\b(?:viongozi wa )?upinzani\b", "Upinzani"),
     (r"(?i)\bthe President\b", "The President"), (r"(?<![.!?]\s)\bRais\b", "Rais"),
 ]
 COUNTRIES = {"DRC": "DRC", "DR Congo": "DR Congo", "Democratic Republic of the Congo": "DR Congo", "Congo": "Congo",
@@ -586,8 +612,10 @@ def event_label(m):
     return t[:1].upper() + t[1:]
 
 
-def highlights(text, most=8):
-    """The words that matter in a line, in the order they are said: [(label, start, end, icon)]."""
+def highlights(text, most=14, claim=False):
+    """The words that matter in a line, in the order they are said: [(label, start, end, icon)].
+    claim: the line puts a claim; whoever it says made the claim is shown too ("Dawan Africa reports..."), since
+    "who says so?" is the question. Elsewhere sources are never shown."""
     found = []
 
     def add(m, label, ic, prio):
@@ -617,12 +645,15 @@ def highlights(text, most=8):
             add(m, label or name, "globe", 0)
     for name in list(counties()) + list(ALIAS) + NEIGHBOURHOODS:
         for m in re.finditer(r"(?<![A-Za-z])" + re.escape(name) + r"(?![A-Za-z])", text):
-            add(m, ALIAS.get(name, name), "pin", 1)
+            add(m, ALIAS.get(name, name), "pin" if name in NEIGHBOURHOODS else "county", 1)
     for pat, label in REGION_LABEL:
         for m in re.finditer(pat, text):
             add(m, label, "pin", 0)
     quiet = [(m.start(), m.end()) for m in SOURCE_IN.finditer(text)]       # words inside a source's name
     found = [f for f in found if not SOURCES.match(f[2].strip()) and not any(f[0] < e and f[1] > s for s, e in quiet)]
+    if claim:
+        found += [(m.start(), m.end(), m.group(0), "news", 0) for m in SOURCE_IN.finditer(text)]
+    found = [(a, b, "KNA" if lab == "Kenya News Agency" else lab, ic, pr) for a, b, lab, ic, pr in found]
     found.sort(key=lambda f: (f[0], -(f[1] - f[0]), f[4]))
     out, end, seen = [], -1, set()
     for s, e, label, ic, prio in found:
@@ -846,6 +877,44 @@ def icon(d, kind, cx, cy, r, colour, bg):
         d.ellipse([cx - s * 0.2, cy - s * 0.4, cx + s * 0.6, cy + s * 0.4], fill=colour, outline=ink, width=w)
         d.line([cx + s * 0.48, cy + s * 0.3, cx + s * 0.95, cy + s * 0.8], fill=ink, width=w + 4)
         d.text((cx + s * 0.2, cy + s * 0.02), "?", font=V.font(max(12, int(s * 0.55)), bold=True), fill=ink, anchor="mm")
+    elif kind == "briefcase":
+        d.rounded_rectangle([cx - s * 0.9, cy - s * 0.45, cx + s * 0.9, cy + s * 0.75], radius=int(s * 0.12), fill=ink)
+        d.rounded_rectangle([cx - s * 0.35, cy - s * 0.8, cx + s * 0.35, cy - s * 0.4], radius=int(s * 0.1), outline=ink, width=w)
+        d.line([cx - s * 0.9, cy + s * 0.1, cx + s * 0.9, cy + s * 0.1], fill=colour, width=max(3, w - 2))
+    elif kind == "handshake":
+        d.polygon([(cx - s * 0.95, cy - s * 0.2), (cx - s * 0.4, cy - s * 0.5), (cx + s * 0.1, cy - s * 0.15), (cx - s * 0.3, cy + s * 0.5),
+                   (cx - s * 0.95, cy + s * 0.15)], fill=ink)
+        d.polygon([(cx + s * 0.95, cy - s * 0.2), (cx + s * 0.4, cy - s * 0.5), (cx - s * 0.2, cy - s * 0.2), (cx + s * 0.25, cy + s * 0.55),
+                   (cx + s * 0.95, cy + s * 0.15)], fill=ink, outline=colour, width=max(2, w // 2))
+    elif kind == "barrier":
+        d.rectangle([cx - s * 0.95, cy - s * 0.35, cx + s * 0.95, cy + s * 0.1], fill=ink)
+        for x in (-0.6, 0.0, 0.6):
+            d.polygon([(cx + s * (x - 0.12), cy - s * 0.35), (cx + s * (x + 0.12), cy - s * 0.35), (cx + s * (x - 0.05), cy + s * 0.1),
+                       (cx + s * (x - 0.29), cy + s * 0.1)], fill=colour)
+        for x in (-0.7, 0.7):
+            d.rectangle([cx + s * x - s * 0.08, cy + s * 0.1, cx + s * x + s * 0.08, cy + s * 0.9], fill=ink)
+    elif kind == "eye":
+        d.chord([cx - s * 0.95, cy - s * 0.75, cx + s * 0.95, cy + s * 0.75], 200, 340, fill=ink)
+        d.chord([cx - s * 0.95, cy - s * 0.75, cx + s * 0.95, cy + s * 0.75], 20, 160, fill=ink)
+        d.polygon([(cx - s * 0.95, cy), (cx - s * 0.6, cy - s * 0.42), (cx + s * 0.6, cy - s * 0.42), (cx + s * 0.95, cy),
+                   (cx + s * 0.6, cy + s * 0.42), (cx - s * 0.6, cy + s * 0.42)], fill=ink)
+        d.ellipse([cx - s * 0.33, cy - s * 0.33, cx + s * 0.33, cy + s * 0.33], fill=colour)
+        d.ellipse([cx - s * 0.14, cy - s * 0.14, cx + s * 0.14, cy + s * 0.14], fill=ink)
+    elif kind == "up":
+        d.line([cx - s * 0.85, cy + s * 0.6, cx - s * 0.3, cy + s * 0.05, cx + s * 0.1, cy + s * 0.35, cx + s * 0.75, cy - s * 0.4],
+               fill=ink, width=w + 3, joint="curve")
+        d.polygon([(cx + s * 0.95, cy - s * 0.65), (cx + s * 0.45, cy - s * 0.55), (cx + s * 0.85, cy - s * 0.15)], fill=ink)
+    elif kind == "unplug":
+        d.rounded_rectangle([cx - s * 0.95, cy - s * 0.3, cx - s * 0.25, cy + s * 0.3], radius=int(s * 0.1), fill=ink)
+        for y in (-0.15, 0.15):
+            d.line([cx - s * 0.25, cy + s * y, cx - s * 0.05, cy + s * y], fill=ink, width=max(3, w - 1))
+        d.rounded_rectangle([cx + s * 0.25, cy - s * 0.3, cx + s * 0.95, cy + s * 0.3], radius=int(s * 0.1), outline=ink, width=w)
+        for (a, b) in (((-0.1, -0.75), (0.05, -0.45)), ((0.1, 0.45), (-0.05, 0.75))):
+            d.line([cx + s * a[0], cy + s * a[1], cx + s * b[0], cy + s * b[1]], fill=ink, width=max(3, w - 1))
+    elif kind == "upload":
+        d.rounded_rectangle([cx - s * 0.5, cy - s * 0.9, cx + s * 0.5, cy + s * 0.9], radius=int(s * 0.15), outline=ink, width=w)
+        d.line([cx, cy + s * 0.45, cx, cy - s * 0.4], fill=ink, width=w + 2)
+        d.polygon([(cx - s * 0.3, cy - s * 0.15), (cx + s * 0.3, cy - s * 0.15), (cx, cy - s * 0.55)], fill=ink)
     elif kind == "company":
         d.rectangle([cx - s * 0.6, cy - s * 0.9, cx + s * 0.25, cy + s * 0.85], outline=ink, width=w)
         d.rectangle([cx + s * 0.25, cy - s * 0.3, cx + s * 0.8, cy + s * 0.85], outline=ink, width=w)
@@ -873,6 +942,8 @@ def kenya(d, box, lit, accent, muted):
         on = name in lit
         for r in rings:
             d.polygon([pt(x, y) for x, y in r], fill=accent if on else muted, outline=("#FFFFFF" if THEME is not THEMES["dark"] else "#0A0A0A") if on else None)
+    pts = [pt(x, y) for name in lit if name in shapes for r in shapes[name] for x, y in r]
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
 
 
 def pull_quote(text):
@@ -892,7 +963,7 @@ def words_lit(d, text, lit, x, y, width, height, accent):
     """A short line in big bold words; the words that matter turn to the accent colour once said."""
     spans = [(s, e) for _, s, e, _ in lit]
     toks = [(m.group(0), any(m.start() < e and m.end() > s for s, e in spans)) for m in re.finditer(r"\S+", text)]
-    for size in range(60, 30, -4):
+    for size in range(60, 22, -4):
         f = bold(size)
         sp = d.textlength(" ", font=f)
         rows, cur, cw = [], [], 0
@@ -951,15 +1022,26 @@ def beat(d, label, ic, cx, cy, accent, ink, word_fill, pop=False, size=104, r=11
             break
     lines = lines[:2]
     lh = int(size * 1.08)
+    if ic == "county":                # a county: Kenya with that county lit, in place of the disc
+        def disc(xc, yc, rr, *_):
+            muted = "#2E5443" if word_fill.upper() in ("#F4EFE6", "#FFFFFF") else "#DADDD8"
+            c = kenya(d, (xc - rr * 1.05, yc - rr * 1.15, xc + rr * 1.05, yc + rr * 0.95), {ALIAS.get(label, label)}, accent, muted)
+            if c:                     # the county is small on a map of Kenya: ring it and pin it
+                q = max(10, rr * 0.22)
+                d.ellipse([c[0] - q, c[1] - q, c[0] + q, c[1] + q], outline=accent, width=max(3, int(rr / 18)))
+                d.ellipse([c[0] - q * 0.35, c[1] - q * 0.35, c[0] + q * 0.35, c[1] + q * 0.35], fill=accent)
+    else:
+        def disc(xc, yc, rr, *_):
+            icon(d, ic, xc, yc, rr, accent, ink)
     if row:
         tw = max(d.textlength(x, font=f) for x in lines)
         x0 = left if left is not None else cx - (2 * r + 30 + tw) / 2
-        icon(d, ic, x0 + r, cy, r, accent, ink)
+        disc(x0 + r, cy, r)
         y0 = cy - lh * len(lines) / 2 + lh / 2
         for i, x in enumerate(lines):
             d.text((x0 + 2 * r + 30, y0 + i * lh), x, font=f, fill=word_fill, anchor="lm")
     else:
-        icon(d, ic, cx, cy - size * 0.55, r, accent, ink)
+        disc(cx, cy - size * 0.55, r)
         for i, x in enumerate(lines):
             d.text((cx, cy + r * 0.62 + size * 0.1 + i * lh), x, font=f, fill=word_fill, anchor="mt")
 
@@ -1046,7 +1128,7 @@ def scene_line(path, speaker, text, section, pal, lang, label, step=0, vis=None,
         im.save(path)
         return
     if words_of(text) <= SHORT_LINE or not hl:
-        say = text if (words_of(text) <= SHORT_LINE or hl) else pull_quote(text)
+        say = text if (words_of(text) <= SHORT_LINE or hl or section == "OUTRO") else pull_quote(text)   # the outro's credits, whole
         words_lit(d, say, [h for h in hl[:lit]] if say == text else [], 48, 190, tx1 - 48, 380, accent)
     draw_visual(d, kind, data, lang, bg, accent, on_accent)
     d.rectangle([48, 590, W - 48, 591], fill=THEME["rule"])
@@ -1308,6 +1390,7 @@ def build(timeline, title, kicker, lang, label, claims, work):
     Returns [(start seconds, card path)] for render_scenes(): one card per event, and a new frame each time a fact is said."""
     work = Path(work)
     out, recent, used, shown = [], [], {}, {}      # shown: labels already put up in each segment, so none comes back
+    cur_sec, past_verdict = None, False
     ends = [timeline[i + 1][0] if i + 1 < len(timeline) else timeline[i][0] + 6.0 for i in range(len(timeline))]
 
     def spoken_end(j):          # when a line spoken under the verdict card really ends (its re-entry after the hold is no end)
@@ -1323,7 +1406,10 @@ def build(timeline, title, kicker, lang, label, claims, work):
         if kind == "line":
             sp, text, sec, idx = data[:4]
             start = data[4] if len(data) > 4 else t
-            hl = fresh(highlights(text), shown.setdefault(idx, set()), keep=len(data) > 4)
+            if sec != cur_sec:
+                cur_sec, past_verdict = sec, False
+            hl = [] if sec == "OUTRO" else \
+                fresh(highlights(text, claim=sec.startswith("CLAIM") and not past_verdict), shown.setdefault(idx, set()), keep=len(data) > 4)
             options = visuals(text)
             if any(ic == "chart" for *_, ic in hl) and words_of(text) > SHORT_LINE:
                 options = [v for v in options if v[0] != "number"]     # the figure is already up, big, on the left
@@ -1351,6 +1437,7 @@ def build(timeline, title, kicker, lang, label, claims, work):
             name, idx = data
             scene_section(p, name, palette(idx), label)
         elif kind == "verdict":
+            past_verdict = True
             c = claims[data] if data is not None and data < len(claims) else {}
             pick = lambda k: (c.get(k + "_sw") if lang == "sw" and c.get(k + "_sw") else c.get(k, "")) or ""
             if THEME is THEMES["dark"]:

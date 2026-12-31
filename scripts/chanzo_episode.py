@@ -617,7 +617,7 @@ class Studio:
                 t0 = at
                 for _, text in group:
                     dur = secs * len(text) / total
-                    hl = chanzo_scenes.highlights(text)
+                    hl = chanzo_scenes.highlights(text, claim=j < after)
                     for when, (label, _, _, ic) in zip(chanzo_scenes.said_at(hl, text, t0, t0 + dur), hl):
                         if label.lower() not in seen:
                             seen.add(label.lower())
