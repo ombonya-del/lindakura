@@ -507,6 +507,11 @@ ORGS = [   # (pattern, label or None for the words as said, icon); case matters
     (r"\b(?:Smartmatic|Safaricom|IDEMIA|OT-Morpho|Huawei|Laxton)\b", None, "company"),
     (r"\bMiru\b(?! Systems)", "Miru", "company"),
     (r"IEBC", None, "ballot"),
+    (r"State Department for Immigration(?: and Citizen Services)?|State Department\b", "State Department for Immigration", "office"),
+    (r"Idara ya Uhamiaji", None, "office"), (r"Huduma(?: Centres?| Namba)?", None, "id"),
+    (r"\b(?:ODPC|NCIC|EACC|DCI|ELOG)\b", None, "office"), (r"Auditor[- ]General", "Auditor-General", "office"),
+    (r"Communications Authority", None, "office"), (r"EU Election Observation Mission|\bEU EOM\b", "EU Election Observation Mission", "globe"),
+    (r"\bYouTube\b", None, "phone"),
     (r"\bPPA?RB\b|\bPPRA\b", None, "gavel"),
     (r"Court of Appeal", None, "gavel"), (r"Mahakama ya Rufaa", None, "gavel"),                       # the electoral body as part of the story (a tender, a register)
     # a named body, written out in full: "Public Procurement Administrative Review Board", "Electoral Commission"
@@ -1035,6 +1040,38 @@ def logo_image(name):
         return None
 
 
+# Other names for a file in the logo folder: the words on screen -> the file's name as said.
+LOGO_ALIASES = {"polisi": "police", "national police service": "police", "kenya news agency": "kna",
+                "idara ya uhamiaji": "state department for immigration", "state department": "state department for immigration",
+                "ati act": "commission on administrative justice", "sheria ya ati": "commission on administrative justice",
+                "bunge": "parliament", "huduma centre": "huduma", "huduma centres": "huduma", "huduma namba": "huduma",
+                "eu election observation mission": "eu eom", "office of the auditor general": "auditor general"}
+FLAG_DIR = ROOT / "assets" / "chanzo_flags"
+FLAGS = {"dr congo": "cd", "drc": "cd", "democratic republic of the congo": "cd", "congo": "cg", "iraq": "iq", "philippines": "ph",
+         "ufilipino": "ph", "south korea": "kr", "korea kusini": "kr", "korea": "kr", "uganda": "ug", "tanzania": "tz", "rwanda": "rw",
+         "burundi": "bi", "ethiopia": "et", "somalia": "so", "south sudan": "ss", "sudan kusini": "ss", "sudan": "sd", "nigeria": "ng",
+         "ghana": "gh", "zambia": "zm", "malawi": "mw", "zimbabwe": "zw", "mozambique": "mz", "msumbiji": "mz", "south africa": "za",
+         "afrika kusini": "za", "senegal": "sn", "ivory coast": "ci", "côte d'ivoire": "ci", "cameroon": "cm", "egypt": "eg",
+         "misri": "eg", "india": "in", "brazil": "br", "indonesia": "id", "mexico": "mx", "united states": "us", "usa": "us",
+         "marekani": "us", "united kingdom": "gb", "uingereza": "gb", "britain": "gb", "germany": "de", "ujerumani": "de",
+         "france": "fr", "ufaransa": "fr", "china": "cn", "uchina": "cn", "estonia": "ee", "namibia": "na", "botswana": "bw",
+         "liberia": "lr", "sierra leone": "sl", "gambia": "gm", "madagascar": "mg", "tunisia": "tn", "morocco": "ma",
+         "venezuela": "ve", "bolivia": "bo", "peru": "pe", "argentina": "ar", "japan": "jp", "japani": "jp"}
+
+
+def flag_for(label):
+    code = FLAGS.get(label.lower().strip())
+    return logo_image_at(FLAG_DIR, code + ".png") if code else None
+
+
+@lru_cache(maxsize=64)
+def logo_image_at(folder, name):
+    try:
+        return Image.open(folder / name).convert("RGBA")
+    except Exception:
+        return None
+
+
 @lru_cache(maxsize=1)
 def logo_files():
     """Every picture in the logo folder by its name as said: "KNA.png" -> "kna", "national-police-service.png" ->
@@ -1048,7 +1085,7 @@ def logo_files():
 
 def logo_for(label, ic):
     key = label.lower().strip()
-    name = LOGOS.get(key) or logo_files().get(key) or next((f for pat, f in LOGO_PATTERNS if re.search(pat, label)), None) \
+    name = LOGOS.get(key) or logo_files().get(key) or logo_files().get(LOGO_ALIASES.get(key, "")) or next((f for pat, f in LOGO_PATTERNS if re.search(pat, label)), None) \
         or KIND_LOGOS.get(ic)
     return logo_image(name) if name else None
 
@@ -1084,7 +1121,14 @@ def beat(d, label, ic, cx, cy, accent, ink, word_fill, pop=False, size=104, r=11
     lines = lines[:2]
     lh = int(size * 1.08)
     logo = logo_for(label, ic)
-    if logo is not None:              # the editors' logo or picture, in place of the drawn icon
+    flag = flag_for(label) if ic == "globe" and logo is None else None
+    if flag is not None:              # a country: its flag, on a thin frame, in place of the globe
+        def disc(xc, yc, rr, *_):
+            fw, fh = int(rr * 2.3), int(rr * 2.3 * 0.75)
+            im = flag.resize((fw, fh), Image.LANCZOS)
+            d.rectangle([xc - fw / 2 - 3, yc - fh / 2 - 3, xc + fw / 2 + 2, yc + fh / 2 + 2], fill="#D9DCD8")
+            d._image.paste(im, (int(xc - fw / 2), int(yc - fh / 2)), im)
+    elif logo is not None:            # the editors' logo or picture, in place of the drawn icon
         def disc(xc, yc, rr, *_):
             draw_logo(d, logo, xc, yc, rr)
     elif ic == "county":              # a county: Kenya with that county lit, in place of the disc

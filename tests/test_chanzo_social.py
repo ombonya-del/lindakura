@@ -288,3 +288,12 @@ def test_editors_logos_replace_icons_however_the_body_is_named():
     assert S.logo_for("Supreme Court", "gavel") is S.logo_image("supreme-court.png")            # each court its own emblem
     assert S.logo_for("Mahakama ya Juu", "gavel") is S.logo_image("supreme-court.png")
     assert S.logo_for("High Court", "gavel") is S.logo_image("high-court.png")
+
+
+def test_countries_show_their_flag_and_new_logo_files_match_by_name():
+    import chanzo_scenes as S
+    assert all(S.flag_for(c) is not None for c in ("DR Congo", "Iraq", "Philippines", "South Korea", "Korea Kusini"))
+    assert S.flag_for("Bungoma") is None
+    assert S.LOGO_ALIASES["polisi"] == "police" and S.LOGO_ALIASES["kenya news agency"] == "kna"
+    assert [x[0] for x in S.highlights("The State Department says IDs take ten days at Huduma Centres.")][::2] == \
+        ["State Department for Immigration", "Huduma Centres"]

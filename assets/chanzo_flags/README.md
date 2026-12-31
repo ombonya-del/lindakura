@@ -1,0 +1,1 @@
+National flags for the Chanzo? episode videos, from flag-icons 7.10.0 (MIT licence, https://github.com/lipis/flag-icons), rendered to PNG. `scripts/chanzo_scenes.py` (FLAGS) maps country names to these files.
