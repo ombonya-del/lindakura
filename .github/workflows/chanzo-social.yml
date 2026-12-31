@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+      - name: Pillow for the clip videos
+        run: python3 -m pip install -q --user pillow || true
       - name: Pack
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
