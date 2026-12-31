@@ -297,3 +297,15 @@ def test_countries_show_their_flag_and_new_logo_files_match_by_name():
     assert S.LOGO_ALIASES["polisi"] == "police" and S.LOGO_ALIASES["kenya news agency"] == "kna"
     assert [x[0] for x in S.highlights("The State Department says IDs take ten days at Huduma Centres.")][::2] == \
         ["State Department for Immigration", "Huduma Centres"]
+
+
+def test_new_logos_parties_and_bodies():
+    import chanzo_scenes as S
+    S.logo_files.cache_clear()
+    logo = lambda t, **k: [(label, S.logo_for(label, ic) is not None) for label, _, _, ic in S.highlights(t, **k)]
+    assert logo("The UDA and ODM disputed it; Wiper, Jubilee, DCP and Linda Mwananchi stayed quiet.") == \
+        [("UDA", True), ("ODM", True), ("Wiper", True), ("Jubilee", True), ("DCP", True), ("Linda Mwananchi", True)]
+    assert logo("Under the ATI Act, the State Department for Immigration must reply.") == \
+        [("ATI Act", True), ("State Department for Immigration", True)]
+    assert logo("Dawan Africa reports that 254 News said so.", claim=True) == [("Dawan Africa", True), ("254 News", True)]
+    assert "Huduma" not in [x[0] for x in S.highlights("Huduma ya Infotrak ya kuhakiki kura ilionyesha kuwa ni bandia.")]

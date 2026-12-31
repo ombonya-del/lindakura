@@ -499,7 +499,7 @@ FIGURES = [
 # says so, not what happened (asked 31 Dec 2026). Organisations that are part of the story still are.
 ORGS = [   # (pattern, label or None for the words as said, icon); case matters
     (r"Finance Bill", None, "protest"), (r"Mswada wa Fedha", None, "protest"),
-    (r"Access to Information Act", "ATI Act", "ati"), (r"Sheria ya Kupata Habari", "Sheria ya ATI", "ati"),
+    (r"Access to Information Act|\bATI Act\b", "ATI Act", "ati"), (r"Sheria ya Kupata Habari", "Sheria ya ATI", "ati"),
     (r"Gen Z", None, "youth"), (r"Supreme Court", None, "gavel"), (r"High Court", None, "gavel"),
     (r"Mahakama ya Juu", None, "gavel"), (r"Mahakama Kuu", None, "gavel"), (r"Parliament", None, "office"), (r"Bunge\b(?! la)", "Bunge", "office"),
     (r"(?:the )?African Union", "African Union", "globe"), (r"(?:the )?United Nations", "United Nations", "globe"),
@@ -508,10 +508,17 @@ ORGS = [   # (pattern, label or None for the words as said, icon); case matters
     (r"\bMiru\b(?! Systems)", "Miru", "company"),
     (r"IEBC", None, "ballot"),
     (r"State Department for Immigration(?: and Citizen Services)?|State Department\b", "State Department for Immigration", "office"),
-    (r"Idara ya Uhamiaji", None, "office"), (r"Huduma(?: Centres?| Namba)?", None, "id"),
+    (r"Idara ya Uhamiaji", None, "office"), (r"Huduma (?:Centres?|Namba|Kenya)|\bHuduma\b(?! ya| za| wa| la| hii| hiyo)", None, "id"),
     (r"\b(?:ODPC|NCIC|EACC|DCI|ELOG)\b", None, "office"), (r"Auditor[- ]General", "Auditor-General", "office"),
     (r"Communications Authority", None, "office"), (r"EU Election Observation Mission|\bEU EOM\b", "EU Election Observation Mission", "globe"),
     (r"\bYouTube\b", None, "phone"),
+    # political parties and movements, by acronym or full name; every party named gets the same treatment
+    (r"\bUDA\b|United Democratic Alliance", None, "office"), (r"\bODM\b|Orange Democratic Movement", None, "office"),
+    (r"\bDCP\b|Democracy for Citizens Party", None, "office"), (r"\bLMM\b|Linda Mwananchi(?: Movement)?", None, "office"),
+    (r"\bJubilee(?: Party)?\b", None, "office"), (r"\bWiper(?: Democratic Movement| Patriotic Front)?\b", None, "office"),
+    (r"\b(?:FORD[- ]Kenya|ANC|KANU|Roots Party|Safina|Kenya Kwanza|Azimio(?: la Umoja)?|United Opposition)\b", None, "office"),
+    (r"\bCAJ\b|Commission on Administrative Justice|\bOmbudsman\b", None, "ati"),
+    (r"\bKenya Police\b|National Police Service", None, "police"),
     (r"\bPPA?RB\b|\bPPRA\b", None, "gavel"),
     (r"Court of Appeal", None, "gavel"), (r"Mahakama ya Rufaa", None, "gavel"),                       # the electoral body as part of the story (a tender, a register)
     # a named body, written out in full: "Public Procurement Administrative Review Board", "Electoral Commission"
@@ -519,7 +526,7 @@ ORGS = [   # (pattern, label or None for the words as said, icon); case matters
     (r"\b(?:[A-Z][a-z]+ ){1,5}(?:Commission|Authority|Council|Committee|Agency|Coalition|Alliance|Movement|Center|Centre|Foundation|Institute)\b", None, "office"),
     (r"Kenya News Agency|\bKNA\b", "KNA", "news"),
 ]
-NAMED = {"company", "pin", "county", "globe", "calendar", "chart", "money", "news"}     # names and figures: two in a row is fine
+NAMED = {"company", "pin", "county", "globe", "calendar", "chart", "money", "news", "phone", "office"}     # names and figures: two in a row is fine
 SOURCE_IN = re.compile(r"Eastleigh Voice|Nation Media Group|Kenya Times|Business Today|Under The Acacia|Streamline|TV47|Nairobi Law Monthly|The Star\b|The Standard|Daily Nation|Tech-?ish|254 News|Dawan Africa|Africa Uncensored|"
                        r"Citizen TV|Citizen Digital|Kenyans\.co\.ke|Africa Check|TIFA Research|Capital FM|People Daily|Business Daily")
 # who reported it: never on screen, even when a pattern above would match it
@@ -1041,11 +1048,16 @@ def logo_image(name):
 
 
 # Other names for a file in the logo folder: the words on screen -> the file's name as said.
-LOGO_ALIASES = {"polisi": "police", "national police service": "police", "kenya news agency": "kna",
-                "idara ya uhamiaji": "state department for immigration", "state department": "state department for immigration",
-                "ati act": "commission on administrative justice", "sheria ya ati": "commission on administrative justice",
-                "bunge": "parliament", "huduma centre": "huduma", "huduma centres": "huduma", "huduma namba": "huduma",
-                "eu election observation mission": "eu eom", "office of the auditor general": "auditor general"}
+LOGO_ALIASES = {"polisi": "police", "national police service": "police", "kenya police": "police", "kenya news agency": "kna",
+                "idara ya uhamiaji": "immigration dept", "state department": "immigration dept",
+                "state department for immigration": "immigration dept", "immigration department": "immigration dept",
+                "ati act": "caj", "sheria ya ati": "caj", "commission on administrative justice": "caj", "ombudsman": "caj",
+                "bunge": "parliament", "parliament of kenya": "parliament", "huduma centre": "huduma", "huduma centres": "huduma",
+                "huduma namba": "huduma", "eu election observation mission": "eu eom", "office of the auditor general": "auditor general",
+                "auditor general": "auditor general", "african union": "au", "united democratic alliance": "uda",
+                "orange democratic movement": "odm", "democracy for citizens party": "dcp", "linda mwananchi": "lmm",
+                "linda mwananchi movement": "lmm", "jubilee party": "jubilee", "wiper democratic movement": "wiper",
+                "wiper patriotic front": "wiper", "the kenya news agency": "kna"}
 FLAG_DIR = ROOT / "assets" / "chanzo_flags"
 FLAGS = {"dr congo": "cd", "drc": "cd", "democratic republic of the congo": "cd", "congo": "cg", "iraq": "iq", "philippines": "ph",
          "ufilipino": "ph", "south korea": "kr", "korea kusini": "kr", "korea": "kr", "uganda": "ug", "tanzania": "tz", "rwanda": "rw",
@@ -1084,7 +1096,7 @@ def logo_files():
 
 
 def logo_for(label, ic):
-    key = label.lower().strip()
+    key = re.sub(r"\s*-\s*", " ", label.lower().strip())
     name = LOGOS.get(key) or logo_files().get(key) or logo_files().get(LOGO_ALIASES.get(key, "")) or next((f for pat, f in LOGO_PATTERNS if re.search(pat, label)), None) \
         or KIND_LOGOS.get(ic)
     return logo_image(name) if name else None
