@@ -272,3 +272,16 @@ def test_clip_verdict_card_shows_facts_as_they_are_said(tmp_path):
     assert out.stat().st_size <= chanzo_video.MAX_BYTES
     frames = (tmp_path / "clip-frames.txt").read_text()
     assert frames.count("card-verdict-") == 1 + 3 * 2 and "card-end.png" in frames   # each fact pops in, then settles
+
+
+def test_editors_logos_replace_icons_however_the_body_is_named():
+    import chanzo_scenes as S
+    logo = lambda t: [(label, S.logo_for(label, ic) is not None) for label, _, _, ic in S.highlights(t)]
+    assert logo("Kenya's procurement review board has cleared the way") == [("Procurement review board", True), ("Cleared", False)]
+    assert logo("Bodi ya Mapitio ya Ununuzi wa Umma ilitupilia mbali malalamiko") == [("Bodi ya Mapitio ya Ununuzi wa Umma", True)]
+    assert logo("the Public Procurement Administrative Review Board (PPARB) dismissed it") == \
+        [("Public Procurement Administrative Review Board", True)]                    # the acronym does not repeat the logo
+    assert logo("a High Court review request") == [("High Court", True)]
+    assert logo("ombi katika Mahakama Kuu") == [("Mahakama Kuu", True)]
+    assert logo("No court has ruled against Miru") == [("No court", False), ("Miru", True)]   # courts abroad keep the gavel
+    assert S.logo_for("IEBC", "ballot") is not None and S.logo_for("Technology", "chip") is not None

@@ -506,7 +506,9 @@ ORGS = [   # (pattern, label or None for the words as said, icon); case matters
     (r"\b[A-Z][a-z]+(?: [A-Z][a-z]+)? (?:Systems|Technologies|Technology|Limited|Ltd|Corporation|Holdings|Inc)\b", None, "company"),
     (r"\b(?:Smartmatic|Safaricom|IDEMIA|OT-Morpho|Huawei|Laxton)\b", None, "company"),
     (r"\bMiru\b(?! Systems)", "Miru", "company"),
-    (r"IEBC", None, "ballot"),                       # the electoral body as part of the story (a tender, a register)
+    (r"IEBC", None, "ballot"),
+    (r"\bPPA?RB\b|\bPPRA\b", None, "gavel"),
+    (r"Court of Appeal", None, "gavel"), (r"Mahakama ya Rufaa", None, "gavel"),                       # the electoral body as part of the story (a tender, a register)
     # a named body, written out in full: "Public Procurement Administrative Review Board", "Electoral Commission"
     (r"\b(?:[A-Z][a-z]+ ){1,5}(?:Board|Tribunal)\b", None, "gavel"),
     (r"\b(?:[A-Z][a-z]+ ){1,5}(?:Commission|Authority|Council|Committee|Agency|Coalition|Alliance|Movement|Center|Centre|Foundation|Institute)\b", None, "office"),
@@ -532,7 +534,8 @@ EVENTS = [
     (r"(?i)\b(?:killed|died|dead|deaths|waliuawa|aliuawa|walikufa|vifo)\b", "alert"),
     (r"(?i)\b(?:clash(?:es)?|violence|violent|chaos|riots?|fighting|vurugu|ghasia|makabiliano|mapigano|taharuki|fujo)\b", "alert"),
     (r"(?i)\b(?:police|officers|polisi|askari)\b", "police"),
-    (r"(?i)\b(?:(?:procurement )?review board|courts?|judges?|ruling|tribunal|mahakama|jaji|bodi ya mapitio|uamuzi)\b", "gavel"),
+    (r"(?i)\bbodi ya (?:mapitio|kusikiliza malalamiko)(?: ya ununuzi(?: wa umma| ya kenya)?)?\b", "gavel"),
+    (r"(?i)\b(?:(?:procurement )?review board|courts?|judges?|ruling|tribunal|mahakama|jaji|uamuzi)\b", "gavel"),
     (r"(?i)\b(?:cleared|approved|allowed|ruhusa|imeidhinisha|kibali)\b", "check"),
     (r"(?i)\b(?:tenders?|contracts?|deal|procurement|zabuni|mkataba|ununuzi)\b", "contract"),
     (r"(?i)\b(?:Sh|KSh)\s?\d+(?:[.,]\d+)?(?:\s?(?:billion|bilioni|million|milioni))?|\b(?:shillings|shilingi)\b", "money"),
@@ -662,6 +665,9 @@ def highlights(text, most=14, claim=False):
         if s < end or low in seen or any(low in x for x in seen):
             continue
         if out and prio == 1 and ic == out[-1][3] and ic not in NAMED:   # "Ruling" right after "High Court": one gavel is enough
+            continue
+        if out and logo_for(label, ic) is not None and logo_for(label, ic) is logo_for(out[-1][0], out[-1][3]) \
+                and ic != "chip":         # "(PPARB)" right after the board's full name: the same logo twice
             continue
         out.append((label, s, e, ic))
         end = e
@@ -1014,6 +1020,10 @@ LOGOS = {"iebc": "iebc.png", "laxton": "laxton.png", "smartmatic": "smartmatic.p
          "public procurement administrative review board": "ppra.png", "procurement review board": "ppra.png",
          "ppra": "ppra.png", "ppard": "ppra.png", "pparb": "ppra.png"}
 KIND_LOGOS = {"chip": "election-technology.png"}
+LOGO_PATTERNS = [   # however the body is named, in either language
+    (r"(?i)review board|\bbodi ya mapitio|\bPPA?RB\b|\bPPRA\b|procurement (?:administrative )?(?:review )?board", "ppra.png"),
+    (r"(?i)^(?:the )?(?:high court|supreme court|court of appeal)$|^mahakama (?:kuu|ya juu|ya rufaa)$", "high-court.png"),
+]
 
 
 @lru_cache(maxsize=32)
@@ -1025,7 +1035,8 @@ def logo_image(name):
 
 
 def logo_for(label, ic):
-    name = LOGOS.get(label.lower().strip()) or KIND_LOGOS.get(ic)
+    name = LOGOS.get(label.lower().strip()) or next((f for pat, f in LOGO_PATTERNS if re.search(pat, label)), None) \
+        or KIND_LOGOS.get(ic)
     return logo_image(name) if name else None
 
 
