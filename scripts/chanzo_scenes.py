@@ -572,7 +572,7 @@ EVENTS = [
     (r"(?i)\b(?:civic education|elimu ya uraia)\b", "register"),
 ]
 CUE_PLACE = re.compile(r"(?:\b(?:in|at|katika|huko|kwenye)\s+(?!Eneo |Kaunti |Wadi )|Eneo Bunge la\s+|kaunti ya\s+|wadi ya\s+)([A-Z][a-z]{2,}(?: [A-Z][a-z]{2,})?)")
-NOT_PLACE = {"Eneo", "Kaunti", "Wadi", "County", "Constituency", "The", "June", "July", "May", "Kenya", "Facebook", "WhatsApp", "TikTok", "Instagram", "Chanzo", "IEBC", "Rais"}
+NOT_PLACE = {"English", "Kiswahili", "Swahili", "Sheng", "Kura", "KuraMaisha", "Eneo", "Kaunti", "Wadi", "County", "Constituency", "The", "June", "July", "May", "Kenya", "Facebook", "WhatsApp", "TikTok", "Instagram", "Chanzo", "IEBC", "Rais"}
 RESPONDERS = [   # who answers a claim
     (r"(?i)\b(?:the\s+)?government\b", "Government"), (r"(?i)\bserikali\b", "Serikali"),
     (r"(?i)\bruling party\b", "Ruling party"), (r"(?i)\bchama tawala\b", "Chama tawala"),
@@ -1035,8 +1035,20 @@ def logo_image(name):
         return None
 
 
+@lru_cache(maxsize=1)
+def logo_files():
+    """Every picture in the logo folder by its name as said: "KNA.png" -> "kna", "national-police-service.png" ->
+    "national police service". A file named like the words on screen is used with no code change."""
+    try:
+        return {re.sub(r"[-_]+", " ", f.stem).lower().strip(): f.name for f in LOGO_DIR.iterdir()
+                if f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp")}
+    except Exception:
+        return {}
+
+
 def logo_for(label, ic):
-    name = LOGOS.get(label.lower().strip()) or next((f for pat, f in LOGO_PATTERNS if re.search(pat, label)), None) \
+    key = label.lower().strip()
+    name = LOGOS.get(key) or logo_files().get(key) or next((f for pat, f in LOGO_PATTERNS if re.search(pat, label)), None) \
         or KIND_LOGOS.get(ic)
     return logo_image(name) if name else None
 
