@@ -285,3 +285,6 @@ def test_editors_logos_replace_icons_however_the_body_is_named():
     assert logo("ombi katika Mahakama Kuu") == [("Mahakama Kuu", True)]
     assert logo("No court has ruled against Miru") == [("No court", False), ("Miru", True)]   # courts abroad keep the gavel
     assert S.logo_for("IEBC", "ballot") is not None and S.logo_for("Technology", "chip") is not None
+    assert S.logo_for("Supreme Court", "gavel") is S.logo_image("supreme-court.png")            # each court its own emblem
+    assert S.logo_for("Mahakama ya Juu", "gavel") is S.logo_image("supreme-court.png")
+    assert S.logo_for("High Court", "gavel") is S.logo_image("high-court.png")

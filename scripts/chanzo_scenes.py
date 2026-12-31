@@ -1022,7 +1022,8 @@ LOGOS = {"iebc": "iebc.png", "laxton": "laxton.png", "smartmatic": "smartmatic.p
 KIND_LOGOS = {"chip": "election-technology.png"}
 LOGO_PATTERNS = [   # however the body is named, in either language
     (r"(?i)review board|\bbodi ya mapitio|\bPPA?RB\b|\bPPRA\b|procurement (?:administrative )?(?:review )?board", "ppra.png"),
-    (r"(?i)^(?:the )?(?:high court|supreme court|court of appeal)$|^mahakama (?:kuu|ya juu|ya rufaa)$", "high-court.png"),
+    (r"(?i)^(?:the )?supreme court$|^mahakama ya juu$", "supreme-court.png"),
+    (r"(?i)^(?:the )?(?:high court|court of appeal)$|^mahakama (?:kuu|ya rufaa)$", "high-court.png"),
 ]
 
 
