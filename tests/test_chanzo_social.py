@@ -236,3 +236,15 @@ def test_each_fact_comes_up_when_it_is_said(tmp_path):
     pos = text.index("DRC") / len(text) * 10 + 2.0                  # where "DRC" falls in the line's ten seconds
     assert times[0] == 0.0 and times[1] == 2.0 and abs(times[2] - (pos - S.LEAD)) < 0.01
     assert len(scenes) == 2 + 3 * 2 + 1                             # each of three facts pops in, then settles
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="ffmpeg not installed")
+def test_clip_verdict_card_shows_facts_as_they_are_said(tmp_path):
+    audio = tmp_path / "c.mp3"
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "sine=f=220:d=20", str(audio)], check=True)
+    facts = [(8.0, "TIFA", "chart"), (9.5, "57%", "chart"), (12.0, "Mathare", "pin")]
+    out = chanzo_video.render_clip(audio, tmp_path / "v.mp4", CLAIM, "MISLEADING", EVIDENCE, "en", 5.0, "Episode 1 · English",
+                                   tmp_path, facts=facts)
+    assert out.stat().st_size <= chanzo_video.MAX_BYTES
+    frames = (tmp_path / "clip-frames.txt").read_text()
+    assert frames.count("card-verdict-") == 1 + 3 * 2 and "card-end.png" in frames   # each fact pops in, then settles

@@ -103,7 +103,9 @@ def card_claim(path, claim, lang, label):
     im.save(path)
 
 
-def card_verdict(path, verdict, evidence, lang, label):
+def card_verdict(path, verdict, evidence, lang, label, facts=None, pop=False):
+    """The verdict word, then either the facts said so far (facts: [(label, icon)], since 31 Dec 2026: big, bold, an
+    icon each, popping in as FACTCHEKA says them) or, when no timing is known, the evidence as text."""
     im, d = base(label)
     t, v = TXT[lang], VERDICT.get(verdict, VERDICT["UNVERIFIED"])
     word = v.get(lang) or v["en"]
@@ -112,6 +114,18 @@ def card_verdict(path, verdict, evidence, lang, label):
     d.rounded_rectangle([80, 330, 80 + tw + 80, 330 + f.size + 70], radius=28, fill=v["colour"])
     d.text((120, 362), word, font=f, fill=CREAM)
     y = 330 + f.size + 140
+    if facts is not None:
+        if facts:
+            import chanzo_scenes as S      # here, not at the top: chanzo_scenes imports this module
+            d.text((80, y), t["evidence"], font=font(34, bold=True), fill="#9FB5A8")
+            ink = "#1C1B17" if verdict == "MISLEADING" else "#FFFFFF"
+            yy, shown = y + 70, facts[-5:]
+            for i, (lab, ic) in enumerate(shown):
+                newest = i == len(shown) - 1
+                size = 96 if newest and pop else 86
+                yy += S.chip(d, lab, ic, 80, yy, size, v["colour"], ink, newest, W - 160, CREAM) + 30
+        im.save(path)
+        return
     d.text((80, y), t["evidence"], font=font(34, bold=True), fill="#9FB5A8")
     fe, lines = fit(d, evidence, W - 160, 12, 50, 34)
     y += 64
@@ -145,16 +159,48 @@ def ffprobe_seconds(path):
     return float(out)
 
 
-def render_clip(audio, out, claim, verdict, evidence, lang, reveal, label, work):
-    """audio: the clip's MP3. reveal: seconds into the audio where the buzzer sounds (the verdict card appears)."""
+def render_clip(audio, out, claim, verdict, evidence, lang, reveal, label, work, facts=None):
+    """audio: the clip's MP3. reveal: seconds into the audio where the buzzer sounds (the verdict card appears).
+    facts: [(seconds into the audio, label, icon)] said after the buzzer; each pops up on the verdict card when it is said.
+    Without facts the verdict card shows the evidence as text."""
     work = Path(work)
     total = ffprobe_seconds(audio)
     reveal = max(1.0, min(reveal, total - 1.0))
     end = 3.0
     a, b, c = work / "card-claim.png", work / "card-verdict.png", work / "card-end.png"
     card_claim(a, claim, lang, label)
-    card_verdict(b, verdict, evidence, lang, label)
     card_end(c, lang, label)
+    if facts is not None:
+        import chanzo_scenes as S
+        n = [0]
+
+        def draw(done, pop):
+            q = work / f"card-verdict-{n[0]:02d}.png"
+            n[0] += 1
+            card_verdict(q, verdict, evidence, lang, label, facts=[(lab, ic) for lab, ic in done], pop=pop)
+            return q
+        frames = [(0.0, a)] + S.fact_frames(reveal, total, [(t, (lab, ic)) for t, lab, ic in facts if t >= reveal - 0.5], draw) \
+            + [(total, c)]
+        lst = work / "clip-frames.txt"
+        with open(lst, "w") as fh:
+            for (t, p), nxt in zip(frames, [x[0] for x in frames[1:]] + [total + end]):
+                fh.write(f"file '{Path(p).resolve()}'\nduration {max(nxt - t, 0.05):.3f}\n")
+            fh.write(f"file '{Path(frames[-1][1]).resolve()}'\n")
+        for crf in (30, 34, 38):
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-i", str(audio),
+                            "-filter_complex",
+                            "[0]fps=24,format=yuv420p[bg];"
+                            "[1]aformat=channel_layouts=mono,showwaves=s=920x300:mode=cline:rate=24:colors=0xF4EFE6,format=rgba,"
+                            "colorkey=0x000000:0.1:0.0[w];"
+                            f"[bg][w]overlay=80:1470:enable='lt(t,{total:.3f})'[v];"
+                            f"[1]apad=pad_dur={end}[a]",
+                            "-map", "[v]", "-map", "[a]", "-t", f"{total + end:.3f}",
+                            "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", str(crf), "-pix_fmt", "yuv420p",
+                            "-c:a", "aac", "-b:a", "64k", "-ac", "1", "-movflags", "+faststart", str(out)], check=True)
+            if Path(out).stat().st_size <= MAX_BYTES:
+                break
+        return Path(out)
+    card_verdict(b, verdict, evidence, lang, label)
     for crf in (30, 34, 38):
         cmd = ["ffmpeg", "-y", "-loglevel", "error",
                "-loop", "1", "-framerate", "24", "-t", f"{reveal:.3f}", "-i", str(a),

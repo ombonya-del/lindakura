@@ -590,7 +590,8 @@ class Studio:
             if ep.get("kind") == "bulletin":
                 label = {"en": "Election bulletin", "sw": "Taarifa ya uchaguzi", "sheng": "Taarifa ya uchaguzi"}[lang]
             mp4 = work / f"video-{n}-{lang}.mp4"
-            chanzo_video.render_clip(audio, mp4, text, claim.get("verdict") or "UNVERIFIED", evidence, lang, reveal, label, work)
+            chanzo_video.render_clip(audio, mp4, text, claim.get("verdict") or "UNVERIFIED", evidence, lang, reveal, label, work,
+                                     facts=self.clip_facts(parts, idx))
             path = f"{eid}/video-{n}-{lang}.mp4"
             self.upload(path, mp4.read_bytes(), "video/mp4")
             names = source_names([claim], [])
@@ -600,6 +601,30 @@ class Studio:
         except Exception as e:      # counts and error types only in this public log
             print(f"Video {n}-{lang} failed: {type(e).__name__}", file=sys.stderr)
             return {}
+
+    def clip_facts(self, parts, after):
+        """The facts said after the buzzer in a clip, with when: [(seconds, label, icon)], each label once.
+        None when the lines of the parts are not known (the verdict card then shows the evidence as text)."""
+        lines_of = getattr(self, "file_lines", {})
+        if chanzo_scenes is None or not any(p in lines_of for p in parts[after + 1:]):
+            return None
+        out, seen, at = [], set(), 0.0
+        for j, p in enumerate(parts):            # join() puts a 0.35 s gap between parts
+            secs = self.seconds(p)
+            if j > after and p in lines_of:
+                group = lines_of[p]
+                total = sum(len(t) for _, t in group) or 1
+                t0 = at
+                for _, text in group:
+                    dur = secs * len(text) / total
+                    hl = chanzo_scenes.highlights(text)
+                    for when, (label, _, _, ic) in zip(chanzo_scenes.said_at(hl, text, t0, t0 + dur), hl):
+                        if label.lower() not in seen:
+                            seen.add(label.lower())
+                            out.append((when, label, ic))
+                    t0 += dur
+            at += secs + 0.35
+        return out
 
     def scene_timeline(self, whole, starts, secs, marks):
         """Events for the episode video: a card per spoken line (time shared out by length within each voiced part),
