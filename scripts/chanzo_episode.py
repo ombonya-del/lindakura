@@ -603,15 +603,15 @@ class Studio:
             return {}
 
     def clip_facts(self, parts, after):
-        """The facts said after the buzzer in a clip, with when: [(seconds, label, icon)], each label once.
+        """The facts said in a clip, before and after the buzzer, with when: [(seconds, label, icon)], each label once.
         None when the lines of the parts are not known (the verdict card then shows the evidence as text)."""
         lines_of = getattr(self, "file_lines", {})
-        if chanzo_scenes is None or not any(p in lines_of for p in parts[after + 1:]):
+        if chanzo_scenes is None or not any(p in lines_of for p in parts):
             return None
         out, seen, at = [], set(), 0.0
         for j, p in enumerate(parts):            # join() puts a 0.35 s gap between parts
             secs = self.seconds(p)
-            if j > after and p in lines_of:
+            if j != after and p in lines_of:     # the claim as said before the buzzer, the facts after it
                 group = lines_of[p]
                 total = sum(len(t) for _, t in group) or 1
                 t0 = at

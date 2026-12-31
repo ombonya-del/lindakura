@@ -90,10 +90,25 @@ def base(label):
     return im, d
 
 
-def card_claim(path, claim, lang, label):
+def card_claim(path, claim, lang, label, facts=None, pop=False):
+    """The claim as said. With facts (timed, since 31 Dec 2026), the quote is smaller at the top and the words that
+    matter come up under it, big and one at a time, as Chanzo says them."""
     im, d = base(label)
     t = TXT[lang]
     d.text((80, 360), t["claim"], font=font(34, bold=True), fill=RED)
+    if facts is not None:
+        f, lines = fit(d, f"“{claim}”", W - 160, 5, 54, 38, serif=True)
+        y = 420
+        for ln in lines:
+            d.text((80, y), ln, font=f, fill=CREAM)
+            y += int(f.size * 1.22)
+        d.text((80, y + 24), t["ask"], font=font(40, bold=True), fill=AMBER)
+        if facts:
+            import chanzo_scenes as S
+            lab, ic = facts[-1]
+            S.beat(d, lab, ic, W // 2, max(y + 380, 1080), AMBER, INK, CREAM, pop, size=110, r=150, width=W - 140)
+        im.save(path)
+        return
     f, lines = fit(d, f"“{claim}”", W - 160, 9, 78, 46, serif=True)
     y = 430
     for ln in lines:
@@ -115,15 +130,11 @@ def card_verdict(path, verdict, evidence, lang, label, facts=None, pop=False):
     d.text((120, 362), word, font=f, fill=CREAM)
     y = 330 + f.size + 140
     if facts is not None:
-        if facts:
+        if facts:                          # only the latest fact, big, until the next one replaces it
             import chanzo_scenes as S      # here, not at the top: chanzo_scenes imports this module
-            d.text((80, y), t["evidence"], font=font(34, bold=True), fill="#9FB5A8")
-            ink = "#1C1B17" if verdict == "MISLEADING" else "#FFFFFF"
-            yy, shown = y + 70, facts[-5:]
-            for i, (lab, ic) in enumerate(shown):
-                newest = i == len(shown) - 1
-                size = 96 if newest and pop else 86
-                yy += S.chip(d, lab, ic, 80, yy, size, v["colour"], ink, newest, W - 160, CREAM) + 30
+            lab, ic = facts[-1]
+            S.beat(d, lab, ic, W // 2, 960, v["colour"], "#1C1B17" if verdict == "MISLEADING" else "#FFFFFF", CREAM, pop,
+                   size=120, r=170, width=W - 140)
         im.save(path)
         return
     d.text((80, y), t["evidence"], font=font(34, bold=True), fill="#9FB5A8")
@@ -179,8 +190,15 @@ def render_clip(audio, out, claim, verdict, evidence, lang, reveal, label, work,
             n[0] += 1
             card_verdict(q, verdict, evidence, lang, label, facts=[(lab, ic) for lab, ic in done], pop=pop)
             return q
-        frames = [(0.0, a)] + S.fact_frames(reveal, total, [(t, (lab, ic)) for t, lab, ic in facts if t >= reveal - 0.5], draw) \
-            + [(total, c)]
+
+        def draw_claim(done, pop):
+            q = work / f"card-claim-{n[0]:02d}.png"
+            n[0] += 1
+            card_claim(q, claim, lang, label, facts=[(lab, ic) for lab, ic in done], pop=pop)
+            return q
+        before = [(t, (lab, ic)) for t, lab, ic in facts if t < reveal - 0.3]
+        after = [(t, (lab, ic)) for t, lab, ic in facts if t >= reveal - 0.3]
+        frames = S.fact_frames(0.0, reveal, before, draw_claim) + S.fact_frames(reveal, total, after, draw) + [(total, c)]
         lst = work / "clip-frames.txt"
         with open(lst, "w") as fh:
             for (t, p), nxt in zip(frames, [x[0] for x in frames[1:]] + [total + end]):

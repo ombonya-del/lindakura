@@ -215,16 +215,31 @@ def test_no_picture_comes_back_too_soon(tmp_path):
 def test_long_lines_show_only_the_words_that_matter_with_icons():
     import chanzo_scenes as S
     h = lambda t: [(label, ic) for label, _, _, ic in S.highlights(t)]
-    assert h("In TIFA's June survey, fifty-seven percent of eighteen to twenty-four-year-olds said they were registered, "
-             "against ninety-seven percent of those forty-five and over.") == \
-        [("TIFA", "chart"), ("June", "calendar"), ("57%", "chart"), ("18–24", "youth"), ("97%", "chart"), ("45+", "youth")]
-    assert h("Utafiti wa Africa Uncensored huko Mathare ulipata kwamba vijana watatu kati ya kila wanne walinuia kupiga kura, "
-             "lakini ni takriban mmoja tu kati ya watatu aliyesajiliwa.") == \
-        [("Africa Uncensored", "news"), ("Mathare", "pin"), ("3 kati ya 4", "chart"), ("1 kati ya 3", "chart")]
-    assert h("Observers in the DRC and the Philippines say the government responded within days.") == \
-        [("DRC", "globe"), ("Philippines", "globe"), ("Government", "speech")]
+    # what happened, not who reported it (31 Dec 2026): no outlets, pollsters or statistics offices on screen
+    assert h("A Facebook post says a girl was shot, several people were hurt and four vehicles were damaged in a "
+             "political confrontation in Bumula Constituency, Bungoma County.") == \
+        [("Facebook", "phone"), ("Girl", "person"), ("Shot", "target"), ("Hurt", "medical"), ("4 vehicles", "car"),
+         ("Confrontation", "alert"), ("Bumula", "pin"), ("Bungoma", "pin")]
+    assert h("According to reports from The Star, Nation, and others, the Public Procurement Administrative Review Board "
+             "dismissed challenges by two losing bidders, Laxton and Smartmatic.") == \
+        [("Public Procurement Administrative Review Board", "gavel"), ("Laxton", "company"), ("Smartmatic", "company")]
+    assert h("Nairobi Law Monthly reports that IEBC has been cleared to go ahead with a Sh14 billion election technology "
+             "deal with a South Korean company.") == \
+        [("IEBC", "ballot"), ("Cleared", "check"), ("Sh14B", "money"), ("Technology", "chip"), ("Deal", "contract"),
+         ("South Korea", "globe")]
+    assert h("Msichana alipigwa risasi na magari manne yaliharibiwa katika Eneo Bunge la Bumula.") == \
+        [("Msichana", "person"), ("Alipigwa risasi", "target"), ("Magari 4", "car"), ("Bumula", "pin")]
+    assert h("In TIFA's June survey, fifty-seven percent of eighteen to twenty-four-year-olds said they were registered.") == \
+        [("June", "calendar"), ("57%", "chart"), ("18–24", "youth")]
     assert h("Between 2022 and 2024, applications more than doubled in Wajir.") == [("2022–2024", "calendar"), ("Wajir", "pin")]
-    assert h("The nation is watching") == []                       # the word, not the newspaper
+    assert h("The nation is watching") == []
+
+
+def test_a_fact_shows_once_per_segment(tmp_path):
+    import chanzo_scenes as S
+    seen = set()
+    assert [x[0] for x in S.fresh(S.highlights("IEBC has been cleared to sign the tender."), seen)] == ["IEBC", "Cleared", "Tender"]
+    assert [x[0] for x in S.fresh(S.highlights("IEBC says the tender is for 60,000 devices."), seen)] == ["60,000", "Devices"]
 
 
 def test_each_fact_comes_up_when_it_is_said(tmp_path):
