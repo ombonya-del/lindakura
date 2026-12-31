@@ -148,7 +148,7 @@ def test_episode_video_has_a_card_per_line(tmp_path):
         at += secs[f] + 0.35
     tl = st.scene_timeline(whole, starts, secs, [(2, "verdict", 0)])
     kinds = [k for _, k, _ in tl]
-    assert kinds == ["intro", "line", "line", "verdict", "line", "outro"]      # the title over the opening music
+    assert kinds == ["intro", "line", "line", "verdict", "vline", "line", "outro"]  # the title over the opening music
     assert S.visual(tl[1][2][1])[0] == "map" and S.visual(tl[2][2][1]) == ("number", ("55%", "young Kenyans are registered"))
     audio = tmp_path / "ep.mp3"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "lavfi", "-i", f"sine=f=200:d={at:.1f}", str(audio)], check=True)
@@ -157,7 +157,8 @@ def test_episode_video_has_a_card_per_line(tmp_path):
     out = chanzo_video.render_scenes(audio, tmp_path / "ep.mp4", scenes, tmp_path)
     probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
                             "-of", "csv=p=0", str(out)], capture_output=True, text=True, check=True).stdout.strip()
-    assert probe == "1280,720" and len(scenes) == 6
+    assert probe == "1280,720" and len(scenes) >= 6
+    assert [t for t, _ in scenes] == sorted(t for t, _ in scenes)          # facts come up in order, never backwards
 
 
 def test_paper_style_is_the_default():
@@ -173,11 +174,11 @@ def test_verdict_card_stays_long_enough_to_read():
           (24.0, "line", ("FACTCHEKA", "The survey found...", "CLAIM 1", 1)),
           (30.0, "line", ("FACTCHEKA", "So check the source.", "CLAIM 1", 1)), (40.0, "outro", None)]
     out = st.hold_verdicts(tl)
-    assert [(t, k) for t, k, _ in out] == [(0.0, "intro"), (10.0, "line"), (20.0, "verdict"), (27.0, "line"),
-                                           (30.0, "line"), (40.0, "outro")]
-    assert out[3][2][1] == "The survey found..."             # the line being spoken when the hold ends
+    assert [(t, k) for t, k, _ in out] == [(0.0, "intro"), (10.0, "line"), (20.0, "verdict"), (21.0, "vline"), (24.0, "vline"),
+                                           (27.0, "line"), (30.0, "line"), (40.0, "outro")]
+    assert out[5][2][1] == "The survey found..." and out[5][2][4] == 24.0   # the line being spoken when the hold ends
     seg = st.hold_verdicts([(5.0, "verdict", 0), (6.0, "line", ("F", "x", "C", 1)), (8.0, "section", ("NEXT", 2))])
-    assert [k for _, k, _ in seg] == ["verdict", "section"]  # a new segment still comes in on time
+    assert [k for _, k, _ in seg] == ["verdict", "vline", "section"]  # a new segment still comes in on time
 
 
 def test_dates_numbers_and_hurdles_get_their_own_pictures():
@@ -202,10 +203,36 @@ def test_no_picture_comes_back_too_soon(tmp_path):
     tl = [(0.0, "intro", None)] + [(float(i + 1), "line", ("CHANZO", "Register with IEBC before the deadline.", "INTRO", 0)) for i in range(8)]
     picks = []
     orig = S.scene_line
-    S.scene_line = lambda p, sp, t, sec, pal, lang, label, step=0, vis=None: picks.append(vis)
+    S.scene_line = lambda p, sp, t, sec, pal, lang, label, step=0, vis=None, **k: picks.append(vis) if p.stem.endswith("-00") else None
     try:
         S.build(tl, "T", "EPISODE 1", "en", "Episode 1 · English", [], tmp_path)
     finally:
         S.scene_line = orig
     icons = [v[1] for v in picks if v and v[0] == "icon"]
     assert all(icons.count(k) <= 3 for k in set(icons)) and all(a != b for a, b in zip(picks, picks[1:]))
+
+
+def test_long_lines_show_only_the_words_that_matter_with_icons():
+    import chanzo_scenes as S
+    h = lambda t: [(label, ic) for label, _, _, ic in S.highlights(t)]
+    assert h("In TIFA's June survey, fifty-seven percent of eighteen to twenty-four-year-olds said they were registered, "
+             "against ninety-seven percent of those forty-five and over.") == \
+        [("TIFA", "chart"), ("June", "calendar"), ("57%", "chart"), ("18–24", "youth"), ("97%", "chart"), ("45+", "youth")]
+    assert h("Utafiti wa Africa Uncensored huko Mathare ulipata kwamba vijana watatu kati ya kila wanne walinuia kupiga kura, "
+             "lakini ni takriban mmoja tu kati ya watatu aliyesajiliwa.") == \
+        [("Africa Uncensored", "news"), ("Mathare", "pin"), ("3 kati ya 4", "chart"), ("1 kati ya 3", "chart")]
+    assert h("Observers in the DRC and the Philippines say the government responded within days.") == \
+        [("DRC", "globe"), ("Philippines", "globe"), ("Government", "speech")]
+    assert h("Between 2022 and 2024, applications more than doubled in Wajir.") == [("2022–2024", "calendar"), ("Wajir", "pin")]
+    assert h("The nation is watching") == []                       # the word, not the newspaper
+
+
+def test_each_fact_comes_up_when_it_is_said(tmp_path):
+    import chanzo_scenes as S
+    text = "Observers in the DRC said so, and much later the Philippines and Ghana followed with their own reports on it."
+    tl = [(0.0, "intro", None), (2.0, "line", ("FACTCHEKA", text, "CLAIM 1", 1)), (12.0, "outro", None)]
+    scenes = S.build(tl, "T", "EPISODE 2", "en", "Episode 2 · English", [], tmp_path)
+    times = [t for t, _ in scenes]
+    pos = text.index("DRC") / len(text) * 10 + 2.0                  # where "DRC" falls in the line's ten seconds
+    assert times[0] == 0.0 and times[1] == 2.0 and abs(times[2] - (pos - S.LEAD)) < 0.01
+    assert len(scenes) == 2 + 3 * 2 + 1                             # each of three facts pops in, then settles

@@ -632,9 +632,10 @@ class Studio:
     VERDICT_HOLD = 7.0      # seconds the verdict card stays up: the buzzer alone is about one second, too quick to read
 
     def hold_verdicts(self, tl, hold=None):
-        """Keep each verdict card on screen while FACTCHEKA says the verdict: line cards that would replace it within
-        the hold are dropped (the card already shows that verdict), and the line being spoken when the hold ends comes in then.
-        A new segment or the end card still comes in on time."""
+        """Keep each verdict card on screen while FACTCHEKA says the verdict: lines spoken within the hold become "vline"
+        events, whose facts come up on the verdict card itself, and the line being spoken when the hold ends comes in
+        then as its own card (carrying when it started, so its facts keep their timing). A new segment or the end card
+        still comes in on time."""
         hold = self.VERDICT_HOLD if hold is None else hold
         out, until, waiting = [], None, None
         for ev in tl:
@@ -645,7 +646,8 @@ class Studio:
                 until, waiting = None, None
             if until is not None:
                 if kind == "line":
-                    waiting = n
+                    out.append((t, "vline", n))
+                    waiting = (*n[:4], t)
                     continue
                 until, waiting = None, None          # a segment card, the end card or another verdict ends the hold
             out.append(ev)

@@ -1,6 +1,11 @@
 """Scenes for the Chanzo? episode video (16:9): one card per spoken line, so the screen moves with the conversation.
 
-Each card shows who is speaking, the words being said, and one visual picked from the line itself:
+Each card shows who is speaking and, on the left, the words that matter (since 31 Dec 2026): a long line is no longer
+printed whole; its figures, dates, ages, places, countries, organisations and who is answering come up one at a time,
+big and bold with a small icon each, at the moment the host says them (timed by where they fall in the line). A short
+line (12 words or fewer) is shown whole in bold, its key words lighting up as they are said. The verdict card shows the
+verdict and the claim, and the facts FACTCHEKA gives come up on it in the same way, instead of a paragraph of evidence.
+On the right, one visual picked from the line itself:
   - a big number, when the line quotes a figure ("55%", "1.2 million", "asilimia 40");
   - a map of Kenya with the counties or regions it names lit up;
   - a calendar page for a date to remember (two pages for a range, the year under them);
@@ -124,7 +129,7 @@ SPOKEN_BIG = re.compile(r"(?i)\b(" + SPOKEN_N + r")(?:\s+point\s+(one|two|three|
 SPOKEN_PCT = re.compile(r"(?i)\b(" + SPOKEN_N + r")\s+(?:percent|per cent)\b")
 # Kiswahili numbers in words: "asilimia hamsini na saba", "milioni ishirini na tano nukta nne", "mmoja kati ya watano"
 SW_UNITS = {"moja": 1, "mmoja": 1, "mbili": 2, "wawili": 2, "tatu": 3, "watatu": 3, "nne": 4, "wanne": 4, "tano": 5, "watano": 5,
-            "sita": 6, "saba": 7, "nane": 8, "tisa": 9}
+            "sita": 6, "saba": 7, "nane": 8, "tisa": 9, "miwili": 2, "mitatu": 3, "minne": 4, "mitano": 5, "wanane": 8, "minane": 8}
 SW_TENS = {"kumi": 10, "ishirini": 20, "thelathini": 30, "arobaini": 40, "hamsini": 50, "sitini": 60, "sabini": 70, "themanini": 80, "tisini": 90}
 SW_N = r"(?:kumi|ishirini|thelathini|arobaini|hamsini|sitini|sabini|themanini|tisini)(?:\s+na\s+(?:moja|mbili|tatu|nne|tano|sita|saba|nane|tisa))?|moja|mbili|tatu|nne|tano|sita|saba|nane|tisa"
 SW_PCT = re.compile(r"(?i)\basilimia\s+(" + SW_N + r")\b")
@@ -391,6 +396,180 @@ def visual(text):
     return v[0] if v else (None, None)
 
 
+# ---------- the words that matter: shown big, with an icon, at the moment they are said ----------
+# A long line is not printed whole any more (asked for 31 Dec 2026: "nobody wants to read it"). Its figures, dates, ages,
+# places, countries, organisations and who is answering come up one by one as the host says them, big and bold.
+SW_U_ALL = "|".join(sorted(SW_UNITS, key=len, reverse=True))
+SWW = r"(?:kumi|ishirini|thelathini|arobaini|hamsini|sitini|sabini|themanini|tisini)(?:\s+na\s+(?:" + SW_U_ALL + r"))?|" + SW_U_ALL
+ENW = SPOKEN_N + r"|\d{1,3}"
+SW_YEAR = r"(?:mwaka\s+)?elfu mbili(?: na)? ishirini(?: na (?:" + SW_U_ALL + r"))?"
+EN_YEAR = r"twenty (?:twenty|nineteen)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?"
+SHORT_LINE = 12          # words: a line this short is shown whole, its key words lighting up
+LEAD = 0.12              # seconds: a word comes up a moment before it is heard
+
+
+def n_of(w):
+    w = w.strip().lower()
+    if w.isdigit():
+        return int(w)
+    return words_to_int(w) or sw_int(w)
+
+
+def _month(name):
+    name = name.capitalize()
+    return MONTHS_EN.index(name) if name in MONTHS_EN else MONTHS_SW.index(name)
+
+
+def _date_en(m):
+    yr = year_int(m.group(4))
+    return " ".join(x for x in (m.group(1), str(ord_int(m.group(2))), m.group(3).capitalize(), str(yr) if yr else "") if x)
+
+
+def _date_sw(m):
+    day = int(m.group(2)) if m.group(2).isdigit() else sw_int(m.group(2))
+    yr = year_int(m.group(4))
+    return " ".join(x for x in (m.group(1), str(day), m.group(3).capitalize(), str(yr) if yr else "") if x)
+
+
+def _range(m):
+    a, b = n_of(m.group(1)), n_of(m.group(2))
+    return f"{a}–{b}" if 10 <= a < b <= 99 else None
+
+
+def _big_en(m):
+    return f"{words_to_int(m.group(1))}{'.' + str(UNITS[m.group(2).lower()]) if m.group(2) else ''} {m.group(3).lower()}"
+
+
+def _big_sw(m):
+    return f"{sw_int(m.group(1))}{'.' + str(SW_UNITS[m.group(2).lower()]) if m.group(2) else ''} milioni"
+
+
+def _count(fn, text):
+    def f(m):
+        n = fn(m.group(1))
+        if n < 1000:
+            return None
+        lead = re.search(r"(?i)(nearly|almost|about|over|more than|fewer than|karibu|zaidi ya)\s*$", text[:m.start()])
+        return ("~" if lead else "") + f"{n:,}"
+    return f
+
+
+# (pattern, label maker, icon). A label maker returning None drops the match.
+FIGURES = [
+    (DATE_EN, _date_en, "calendar"),
+    (DATE_SW, _date_sw, "calendar"),
+    (MONTH_YEAR, lambda m: f"{m.group(1).capitalize()} {m.group(2)}", "calendar"),
+    (re.compile(r"(?i)\b(?:between|kati ya)\s+(20\d\d)\s+(?:and|na)\s+(20\d\d)\b"), lambda m: f"{m.group(1)}–{m.group(2)}", "calendar"),
+    (re.compile(r"\b(?:[Ii]n|[Oo]f|wa|[Mm]wezi|'s)\s+(" + "|".join(m for m in MONTHS_EN + MONTHS_SW if m != "May") + r")\b"),
+     lambda m: m.group(1), "calendar"),
+    (re.compile(r"(?i)\b(?:in\s+|mwaka\s+)?(20\d\d)\b"), lambda m: m.group(1), "calendar"),
+    (re.compile(r"(?i)\b" + SW_YEAR + r"\b"), lambda m: str(year_int(re.sub(r"(?i)^mwaka\s+", "", m.group(0)))), "calendar"),
+    (re.compile(r"(?i)\b" + EN_YEAR + r"\b"), lambda m: str(year_int(m.group(0))), "calendar"),
+    # ages: "eighteen to thirty-five", "miaka kumi na minane hadi ishirini na minne", "45 and over"
+    (re.compile(r"(?i)\b(" + ENW + r")\s*(?:to|-|–)\s*(" + ENW + r")(?=[- ]year|\b)"), _range, "youth"),
+    (re.compile(r"(?i)\b(?:miaka\s+)?(" + SWW + r")\s+hadi\s+(" + SWW + r")\b"), _range, "youth"),
+    (re.compile(r"(?i)\b(?:miaka\s+)?(" + SWW + r")\s+na\s+zaidi\b"), lambda m: f"{n_of(m.group(1))}+", "youth"),
+    (re.compile(r"(?i)\b(" + ENW + r")\s+and\s+(?:over|older|above)\b"), lambda m: f"{n_of(m.group(1))}+", "youth"),
+    # shares
+    (SPOKEN_PCT, lambda m: f"{words_to_int(m.group(1))}%", "chart"),
+    (SW_PCT, lambda m: f"{sw_int(m.group(1))}%", "chart"),
+    (re.compile(r"(\d+(?:[.,]\d+)?)\s?(?:%|per ?cent)"), lambda m: f"{m.group(1)}%", "chart"),
+    (re.compile(r"(?i)\b(" + SPOKEN_N + r")\s+in\s+every\s+hundred\b"), lambda m: f"{words_to_int(m.group(1))}%", "chart"),
+    (re.compile(r"(?i)\b(" + SWW + r")(?:\s+tu)?\s+kati\s+ya\s+(?:kila\s+)?mia(?:\s+moja)?\b"), lambda m: f"{sw_int(m.group(1))}%", "chart"),
+    (re.compile(r"(?i)\b(one|two|three|four|five)\s+in\s+(?:every\s+)?(two|three|four|five|ten)\b"),
+     lambda m: f"{words_to_int(m.group(1))} in {words_to_int(m.group(2))}", "chart"),
+    (re.compile(r"(?i)\b(mmoja|wawili|watatu|wanne|watano)(?:\s+tu)?\s+kati\s+ya\s+(?:kila\s+)?(wawili|watatu|wanne|watano|kumi)\b"),
+     lambda m: f"{sw_int(m.group(1))} kati ya {SW_UNITS.get(m.group(2).lower(), 10)}", "chart"),
+    (HALF, lambda m: "Nusu" if m.group(0).lower().endswith("nusu") else "Half", "chart"),
+    # counts
+    (SPOKEN_BIG, _big_en, "chart"),
+    (SW_BIG, _big_sw, "chart"),
+    (re.compile(r"(?i)\b(\d+(?:\.\d+)?)\s+(million|milioni|billion|bilioni)\b"), lambda m: f"{m.group(1)} {m.group(2).lower()}", "chart"),
+    (re.compile(r"(?i)\b(" + ENW + r")\s+days\b"), lambda m: f"{n_of(m.group(1))} days", "clock"),
+    (re.compile(r"(?i)\bsiku\s+(" + SWW + r"|\d+)\b"), lambda m: f"siku {n_of(m.group(1))}", "clock"),
+]
+ORGS = [   # (pattern, label or None for the words as said, icon); case matters, so "nation" the word is not Nation the paper
+    (r"IEBC", None, "register"), (r"KNBS", None, "chart"), (r"TIFA(?: Research)?", "TIFA", "chart"),
+    (r"Africa Uncensored", None, "news"), (r"(?<=\s)Nation\b", "Nation", "news"), (r"The Standard", None, "news"),
+    (r"The Star", None, "news"), (r"Citizen TV", None, "news"), (r"\bKTN\b", None, "news"), (r"\bNTV\b", None, "news"),
+    (r"State Department(?: for Immigration)?", "State Department", "office"), (r"Idara ya Uhamiaji", None, "office"),
+    (r"Immigration Department", None, "office"), (r"Registrar of Persons", None, "office"), (r"Ministry of Interior", None, "office"),
+    (r"Finance Bill", None, "protest"), (r"Mswada wa Fedha", None, "protest"),
+    (r"Access to Information Act", "ATI Act", "ati"), (r"Sheria ya Kupata Habari", "Sheria ya ATI", "ati"),
+    (r"ODPC", None, "office"), (r"NCIC", None, "office"), (r"ELOG", None, "office"), (r"Gen Z", None, "youth"),
+    (r"Huduma(?: Centres?| Namba)?", None, "id"), (r"Parliament", None, "office"), (r"Bunge", None, "office"),
+    (r"Supreme Court", None, "office"), (r"Mahakama ya Juu", None, "office"), (r"(?:the )?African Union", "African Union", "globe"),
+    (r"(?:the )?United Nations", "United Nations", "globe"), (r"\bUN\b", None, "globe"), (r"Commonwealth", None, "globe"),
+]
+RESPONDERS = [   # who answers a claim
+    (r"(?i)\b(?:the\s+)?government\b", "Government"), (r"(?i)\bserikali\b", "Serikali"),
+    (r"(?i)\bruling party\b", "Ruling party"), (r"(?i)\bchama tawala\b", "Chama tawala"),
+    (r"(?i)\bopposition(?: leaders)?\b", "Opposition"), (r"(?i)\b(?:viongozi wa )?upinzani\b", "Upinzani"),
+    (r"(?i)\bthe President\b", "The President"), (r"(?<![.!?]\s)\bRais\b", "Rais"),
+]
+COUNTRIES = {"DRC": "DRC", "DR Congo": "DR Congo", "Democratic Republic of the Congo": "DR Congo", "Congo": "Congo",
+             "Uganda": None, "Tanzania": None, "Rwanda": None, "Burundi": None, "Ethiopia": None, "Somalia": None,
+             "South Sudan": None, "Sudan Kusini": None, "Sudan": None, "Nigeria": None, "Ghana": None, "Zambia": None,
+             "Malawi": None, "Zimbabwe": None, "Mozambique": None, "Msumbiji": None, "South Africa": None,
+             "Afrika Kusini": None, "Senegal": None, "Ivory Coast": None, "Côte d'Ivoire": None, "Cameroon": None,
+             "Egypt": None, "Misri": None, "Iraq": None, "Philippines": None, "Ufilipino": None, "India": None,
+             "Brazil": None, "Indonesia": None, "Mexico": None, "United States": None, "USA": None, "Marekani": None,
+             "United Kingdom": None, "Uingereza": None, "Britain": None, "Germany": None, "Ujerumani": None,
+             "France": None, "Ufaransa": None, "China": None, "Uchina": None, "Estonia": None, "Namibia": None,
+             "Botswana": None, "Liberia": None, "Sierra Leone": None, "Gambia": None, "Madagascar": None,
+             "Tunisia": None, "Morocco": None, "Venezuela": None, "Bolivia": None, "Peru": None, "Argentina": None}
+NEIGHBOURHOODS = ["Mathare", "Kibera", "Kawangware", "Eastleigh", "Mukuru", "Korogocho", "Kayole", "Githurai", "Rongai"]
+REGION_LABEL = [(r"(?i)\bmt\.? kenya\b|\bmount kenya\b", "Mt Kenya"), (r"(?i)\bmlima kenya\b", "Mlima Kenya"),
+                (r"(?i)\brift valley\b", "Rift Valley"), (r"(?i)\bbonde la ufa\b", "Bonde la Ufa"),
+                (r"\bWestern\b", "Western"), (r"(?i)\bmagharibi\b", "Magharibi"), (r"(?i)\bnyanza\b", "Nyanza"),
+                (r"(?i)\bukambani\b", "Ukambani"), (r"(?i)\bnorth[- ]eastern\b", "North Eastern"),
+                (r"(?i)\bkaskazini\b", "Kaskazini"), (r"(?i)\bthe north\b", "The north"), (r"\bCoast\b", "Coast"),
+                (r"(?i)\bpwani\b", "Pwani")]
+
+
+def highlights(text, most=6):
+    """The words that matter in a line, in the order they are said: [(label, start, end, icon)]."""
+    found = []
+
+    def add(m, label, ic, prio):
+        if label:
+            found.append((m.start(), m.end(), label, ic, prio))
+    for rx, fn, ic in FIGURES:
+        for m in rx.finditer(text):
+            add(m, fn(m), ic, 0)
+    for fn, rx in ((_count(en_count, text), EN_BIG), (_count(sw_count, text), SW_BIGWORDS)):
+        for m in rx.finditer(text):
+            add(m, fn(m), "chart", 1)
+    for pat, label, ic in ORGS:
+        for m in re.finditer(pat, text):
+            add(m, label or re.sub(r"^(?:the|The) ", "", m.group(0)), ic, 0)
+    for pat, label in RESPONDERS:
+        for m in re.finditer(pat, text):
+            add(m, label, "speech", 2)
+    for name, label in COUNTRIES.items():
+        for m in re.finditer(r"(?<![A-Za-z])" + re.escape(name) + r"(?![A-Za-z])", text):
+            add(m, label or name, "globe", 0)
+    for name in list(counties()) + list(ALIAS) + NEIGHBOURHOODS:
+        for m in re.finditer(r"(?<![A-Za-z])" + re.escape(name) + r"(?![A-Za-z])", text):
+            add(m, ALIAS.get(name, name), "pin", 1)
+    for pat, label in REGION_LABEL:
+        for m in re.finditer(pat, text):
+            add(m, label, "pin", 0)
+    found.sort(key=lambda f: (f[0], -(f[1] - f[0]), f[4]))
+    out, end, seen = [], -1, set()
+    for s, e, label, ic, _ in found:
+        if s < end or label.lower() in seen:
+            continue
+        out.append((label, s, e, ic))
+        end = e
+        seen.add(label.lower())
+    return out[:most]
+
+
+def words_of(text):
+    return len(text.split())
+
+
 # ---------- drawing ----------
 def hexrgb(h):
     h = h.lstrip("#")
@@ -503,6 +682,28 @@ def icon(d, kind, cx, cy, r, colour, bg):
         d.text((cx - s * 0.05, cy - s * 0.25), "ATI", font=V.font(int(s * 0.42), bold=True), fill=ink, anchor="mm")
         d.ellipse([cx + s * 0.05, cy + s * 0.05, cx + s * 0.65, cy + s * 0.65], fill=colour, outline=ink, width=w)
         d.line([cx + s * 0.58, cy + s * 0.58, cx + s * 0.95, cy + s * 0.95], fill=ink, width=w + 3)
+    elif kind == "pin":
+        d.ellipse([cx - s * 0.55, cy - s * 0.95, cx + s * 0.55, cy + s * 0.15], outline=ink, width=w)
+        d.polygon([(cx - s * 0.42, cy - s * 0.1), (cx + s * 0.42, cy - s * 0.1), (cx, cy + s * 0.9)], fill=ink)
+        d.ellipse([cx - s * 0.2, cy - s * 0.6, cx + s * 0.2, cy - s * 0.2], fill=ink)
+    elif kind == "globe":
+        d.ellipse([cx - s * 0.9, cy - s * 0.9, cx + s * 0.9, cy + s * 0.9], outline=ink, width=w)
+        d.ellipse([cx - s * 0.4, cy - s * 0.9, cx + s * 0.4, cy + s * 0.9], outline=ink, width=w)
+        d.line([cx - s * 0.9, cy, cx + s * 0.9, cy], fill=ink, width=w)
+        d.line([cx - s * 0.75, cy - s * 0.48, cx + s * 0.75, cy - s * 0.48], fill=ink, width=max(3, w - 1))
+        d.line([cx - s * 0.75, cy + s * 0.48, cx + s * 0.75, cy + s * 0.48], fill=ink, width=max(3, w - 1))
+    elif kind == "speech":
+        d.rounded_rectangle([cx - s * 0.9, cy - s * 0.75, cx + s * 0.9, cy + s * 0.4], radius=int(s * 0.3), outline=ink, width=w)
+        d.polygon([(cx - s * 0.45, cy + s * 0.35), (cx - s * 0.05, cy + s * 0.35), (cx - s * 0.55, cy + s * 0.9)], fill=ink)
+        for x in (-0.4, 0, 0.4):
+            d.ellipse([cx + s * x - s * 0.1, cy - s * 0.27, cx + s * x + s * 0.1, cy - s * 0.07], fill=ink)
+    elif kind == "news":
+        d.rounded_rectangle([cx - s * 0.85, cy - s * 0.75, cx + s * 0.85, cy + s * 0.75], radius=int(s * 0.1), outline=ink, width=w)
+        d.rectangle([cx - s * 0.6, cy - s * 0.5, cx - s * 0.05, cy + s * 0.05], fill=ink)
+        for yy in (-0.45, -0.2, 0.05):
+            d.line([cx + s * 0.1, cy + s * yy, cx + s * 0.6, cy + s * yy], fill=ink, width=max(3, w - 1))
+        for yy in (0.3, 0.52):
+            d.line([cx - s * 0.6, cy + s * yy, cx + s * 0.6, cy + s * yy], fill=ink, width=max(3, w - 1))
     else:  # question
         f = V.font(int(r * 1.3), bold=True)
         d.text((cx, cy + r * 0.05), "?", font=f, fill=ink, anchor="mm")
@@ -525,8 +726,98 @@ def kenya(d, box, lit, accent, muted):
             d.polygon([pt(x, y) for x, y in r], fill=accent if on else muted, outline=("#FFFFFF" if THEME is not THEMES["dark"] else "#0A0A0A") if on else None)
 
 
-def scene_line(path, speaker, text, section, pal, lang, label, step=0, vis=None):
-    """One spoken line: speaker, words, and the visual picked from the line."""
+def pull_quote(text):
+    """For a long line with nothing to highlight: its shortest sentence, if that is short, or its opening words."""
+    sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+    best = min(sents, key=words_of) if sents else text
+    if words_of(best) <= SHORT_LINE:
+        return best
+    return " ".join(best.split()[:9]).rstrip(",;:") + "…"
+
+
+def bold(size):
+    return V.font(size, bold=True)
+
+
+def words_lit(d, text, lit, x, y, width, height, accent):
+    """A short line in big bold words; the words that matter turn to the accent colour once said."""
+    spans = [(s, e) for _, s, e, _ in lit]
+    toks = [(m.group(0), any(m.start() < e and m.end() > s for s, e in spans)) for m in re.finditer(r"\S+", text)]
+    for size in range(60, 30, -4):
+        f = bold(size)
+        sp = d.textlength(" ", font=f)
+        rows, cur, cw = [], [], 0
+        for w, on in toks:
+            tw = d.textlength(w, font=f)
+            if cur and cw + sp + tw > width:
+                rows.append(cur)
+                cur, cw = [], 0
+            cur.append((w, on, tw))
+            cw += (sp if cw else 0) + tw
+        if cur:
+            rows.append(cur)
+        if len(rows) * size * 1.2 <= height:
+            break
+    for row in rows:
+        xx = x
+        for w, on, tw in row:
+            d.text((xx, y), w, font=f, fill=accent if on else THEME["text"])
+            xx += tw + sp
+        y += int(size * 1.2)
+
+
+def chip(d, label, ic, x, y, size, accent, ink, newest, width, label_fill=None):
+    """One fact: its icon in a disc, then the words; the newest sits on a filled bar."""
+    f = bold(size)
+    while d.textlength(label, font=f) > width - size * 1.9 and size > 28:
+        size -= 4
+        f = bold(size)
+    h = int(size * 1.34)
+    r = h // 2
+    tw = d.textlength(label, font=f)
+    if newest:
+        d.rounded_rectangle([x, y, x + h + tw + size * 0.7, y + h], radius=r, fill=accent)
+        icon(d, ic, x + r, y + r, r - 5, ink, accent)
+        d.text((x + h + size * 0.25, y + r), label, font=f, fill=ink, anchor="lm")
+    else:
+        icon(d, ic, x + r, y + r, r - 5, accent, ink)
+        d.text((x + h + size * 0.25, y + r), label, font=f, fill=label_fill or accent, anchor="lm")
+    return h
+
+
+def chip_stack(d, chips, x, y, width, height, accent, ink, pop=False):
+    """The facts said so far in a line, one under another, the latest on its bar (a touch bigger as it comes in)."""
+    if not chips:
+        return
+    shown = chips[-4:]
+    size = {1: 76, 2: 72, 3: 64}.get(len(shown), 56)
+    gap = int(size * 0.32)
+    for i, (label, _, _, ic) in enumerate(shown):
+        newest = i == len(shown) - 1
+        s = int(size * 1.12) if newest and pop else size
+        y += chip(d, label, ic, x, y, s, accent, ink, newest, width) + gap
+
+
+def chip_flow(d, chips, x, y, width, bottom, size, accent, ink, pop=False):
+    """Facts side by side, wrapping, for the verdict card; the oldest give way when they do not fit."""
+    while chips:
+        rows, cx, cy = [], x, y
+        for i, (label, _, _, ic) in enumerate(chips):
+            s = int(size * 1.1) if pop and i == len(chips) - 1 else size
+            w = int(s * 1.34) + d.textlength(label, font=bold(s)) + s * 0.7
+            if cx > x and cx + w > x + width:
+                cx, cy = x, cy + int(size * 1.34) + 14
+            rows.append((label, ic, cx, cy, s, i == len(chips) - 1))
+            cx += w + 16
+        if cy + size * 1.34 <= bottom:
+            break
+        chips = chips[1:]
+    for label, ic, cx, cy, s, newest in rows if chips else []:
+        chip(d, label, ic, cx, cy, s, accent, ink, newest, width, THEME["text"])
+
+
+def scene_line(path, speaker, text, section, pal, lang, label, step=0, vis=None, hl=None, lit=None, pop=False):
+    """One spoken line: speaker, the words that matter (lit as they are said, lit = how many so far) and a picture."""
     bg, band, accent, on_accent = pal
     im = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(im)
@@ -557,11 +848,13 @@ def scene_line(path, speaker, text, section, pal, lang, label, step=0, vis=None)
 
     kind, data = vis if vis is not None else visual(text)
     tx1 = 690 if kind else W - 48
-    f, lines = V.fit(d, text, tx1 - 48, 8, 40, 24, serif=True)
-    y = 190
-    for ln in lines:
-        d.text((48, y), ln, font=f, fill=THEME["text"])
-        y += int(f.size * 1.22)
+    hl = highlights(text) if hl is None else hl
+    lit = len(hl) if lit is None else lit
+    if words_of(text) <= SHORT_LINE or not hl:
+        say = text if (words_of(text) <= SHORT_LINE or hl) else pull_quote(text)
+        words_lit(d, say, [h for h in hl[:lit]] if say == text else [], 48, 190, tx1 - 48, 380, accent)
+    else:
+        chip_stack(d, hl[:lit], 48, 188, tx1 - 48, 392, accent, on_accent if THEME is not THEMES["dark"] else bg, pop)
     if kind == "map":
         quiet = THEME["quiet"] or tuple(int(a * 0.72 + b * 0.28) for a, b in zip(hexrgb(bg), hexrgb(THEME["text"])))
         kenya(d, (760, 118, W - 60, 540), set(data), accent, quiet)
@@ -702,7 +995,9 @@ def scene_title(path, title, kicker, lang, label):
     im.save(path)
 
 
-def scene_verdict(path, claim, verdict, evidence, lang, label):
+def scene_verdict(path, claim, verdict, evidence, lang, label, hl=None, pop=False):
+    """The verdict at the buzzer: the word, the claim, and, instead of a paragraph of evidence, the facts FACTCHEKA
+    gives as they are said (hl: the ones said so far). With hl None the evidence is shown as text (the clip style)."""
     bg, band = "#FFFFFF", "#F5F5F3"
     v = V.VERDICT.get(verdict, V.VERDICT["UNVERIFIED"])
     word = v.get(lang) or v["en"]
@@ -726,6 +1021,13 @@ def scene_verdict(path, claim, verdict, evidence, lang, label):
     sym = {"FALSE": "✕", "MISLEADING": "!", "TRUE": "✓"}.get(verdict, "?")
     d.ellipse([W - 300, 330, W - 80, 550], fill=v["colour"])
     d.text((W - 190, 442), sym, font=V.font(150, bold=True), fill="#1C1B17" if verdict == "MISLEADING" else "#FFFFFF", anchor="mm")
+    if hl is not None:
+        if hl:
+            d.text((48, y), V.TXT[lang]["evidence"], font=V.font(20, bold=True), fill=THEME["sub"])
+            ink = "#1C1B17" if verdict == "MISLEADING" else "#FFFFFF"
+            chip_flow(d, list(hl), 48, y + 34, W - 400, 585, 46, v["colour"], ink, pop)
+        im.save(path)
+        return
     d.text((48, y), V.TXT[lang]["evidence"], font=V.font(20, bold=True), fill=THEME["sub"])
     fe, el = V.fit(d, evidence or "", W - 420, max(2, (570 - y - 30) // 40), 32, 22)
     y += 32
@@ -753,18 +1055,67 @@ def scene_end(path, lang, label):
     im.save(path)
 
 
+POP = 0.17          # seconds a new fact shows a touch bigger before it settles
+MIN_STEP = 0.25     # seconds between two facts coming up
+
+
+def said_at(hl, text, start, end):
+    """When each highlight is heard: its place in the line, shared out over the line's time (speech runs evenly enough)."""
+    n = max(len(text), 1)
+    return [max(start, start + (end - start) * s / n - LEAD) for _, s, _, _ in hl]
+
+
+def fact_frames(t0, end, items, draw):
+    """Frames for one card while its facts come up: [(t, path)]. items: [(said at, fact)] in order; draw(facts, pop) -> path.
+    Facts already said by t0 are there from the start; each later one pops in, then settles."""
+    done = [f for at, f in items if at <= t0 + 0.05]
+    frames = [(t0, draw(list(done), False))]
+    for at, f in items:
+        if at <= t0 + 0.05:
+            continue
+        at = max(at, frames[-1][0] + MIN_STEP)
+        if at >= end - 0.15:
+            break
+        done.append(f)
+        frames.append((at, draw(list(done), True)))
+        if at + POP < end - 0.1:
+            frames.append((at + POP, draw(list(done), False)))
+    frames.sort(key=lambda x: x[0])
+    out = []
+    for t, p in frames:                      # a settle frame overtaken by the next pop gives way
+        if out and t - out[-1][0] < 0.08:
+            out[-1] = (out[-1][0], p)
+        else:
+            out.append((t, p))
+    return out
+
+
 def build(timeline, title, kicker, lang, label, claims, work):
     """timeline: time-ordered events (seconds, kind, data):
-         (t, "intro", None) · (t, "section", (name, index)) · (t, "line", (speaker, text, section, index))
-         (t, "verdict", claim index) · (t, "outro", None)
-    Returns [(start seconds, card path)] for render_scenes()."""
+         (t, "intro", None) · (t, "section", (name, index)) · (t, "line", (speaker, text, section, index[, said from]))
+         (t, "verdict", claim index) · (t, "vline", line) for a line spoken while the verdict card is up · (t, "outro", None)
+    Returns [(start seconds, card path)] for render_scenes(): one card per event, and a new frame each time a fact is said."""
     work = Path(work)
     out, recent, used = [], [], {}
+    ends = [timeline[i + 1][0] if i + 1 < len(timeline) else timeline[i][0] + 6.0 for i in range(len(timeline))]
+
+    def spoken_end(j):          # when a line spoken under the verdict card really ends (its re-entry after the hold is no end)
+        k = next((k for k in range(j + 1, len(timeline)) if not (timeline[k][1] == "line" and len(timeline[k][2]) > 4)), None)
+        return timeline[k][0] if k is not None else timeline[j][0] + 6.0
     for i, (t, kind, data) in enumerate(timeline):
         p = work / f"sc-{lang}-{i:03d}.png"
+        frames = None
+        if kind == "vline":
+            continue                              # drawn on the verdict card
+        if kind == "line" and len(data) > 4 and ends[i] - t < 1.2:
+            continue                              # the rest of a line said under the verdict card: too short to cut to
         if kind == "line":
-            sp, text, sec, idx = data
+            sp, text, sec, idx = data[:4]
+            start = data[4] if len(data) > 4 else t
+            hl = highlights(text)
             options = visuals(text)
+            if any(ic == "chart" for *_, ic in hl) and words_of(text) > SHORT_LINE:
+                options = [v for v in options if v[0] != "number"]     # the figure is already up, big, on the left
             key = lambda v: (v[0], json.dumps(v[1], sort_keys=True, default=str))
             seen = [key(v) for v in recent]
             # a picture shown in the last four cards waits its turn; an icon already used three times gives way too
@@ -776,7 +1127,15 @@ def build(timeline, title, kicker, lang, label, claims, work):
             recent = (recent + [vis])[-4:]
             if vis[0] == "icon":
                 used[vis[1]] = used.get(vis[1], 0) + 1
-            scene_line(p, sp, text, sec, palette(idx), lang, label, step=i, vis=vis)
+            times = said_at(hl, text, start, ends[i])
+            n = [0]
+
+            def draw(done, pop, p=p, sp=sp, text=text, sec=sec, idx=idx, hl=hl, vis=vis, step=i):
+                q = p.with_name(f"{p.stem}-{n[0]:02d}.png")
+                n[0] += 1
+                scene_line(q, sp, text, sec, palette(idx), lang, label, step=step, vis=vis, hl=hl, lit=len(done), pop=pop)
+                return q
+            frames = fact_frames(t, ends[i], list(zip(times, hl)), draw)
         elif kind == "section":
             name, idx = data
             scene_section(p, name, palette(idx), label)
@@ -786,7 +1145,26 @@ def build(timeline, title, kicker, lang, label, claims, work):
             if THEME is THEMES["dark"]:
                 V.land_verdict(p, c.get("verdict"), pick("evidence"), lang, label)
             else:
-                scene_verdict(p, pick("claim"), c.get("verdict"), pick("evidence"), lang, label)
+                items, j = [], i + 1               # the facts of the lines said while the card is up
+                while j < len(timeline) and timeline[j][1] == "vline":
+                    vt, _, ln = timeline[j]
+                    vh = highlights(ln[1])
+                    items += list(zip(said_at(vh, ln[1], vt, spoken_end(j)), vh))
+                    j += 1
+                end = timeline[j][0] if j < len(timeline) else t + 8.0
+                n = [0]
+
+                def draw(done, pop, p=p, c=c, pick=pick):
+                    q = p.with_name(f"{p.stem}-{n[0]:02d}.png")
+                    n[0] += 1
+                    seen, uniq = set(), []
+                    for f in done:
+                        if f[0].lower() not in seen:
+                            seen.add(f[0].lower())
+                            uniq.append(f)
+                    scene_verdict(q, pick("claim"), c.get("verdict"), pick("evidence"), lang, label, hl=uniq, pop=pop)
+                    return q
+                frames = fact_frames(t, end, items, draw)
         elif kind == "outro":
             (V.land_end if THEME is THEMES["dark"] else scene_end)(p, lang, label)
         else:
@@ -794,10 +1172,13 @@ def build(timeline, title, kicker, lang, label, claims, work):
                 V.land_title(p, title, kicker, lang, label)
             else:
                 scene_title(p, title, kicker, lang, label)
-        if out and abs(t - out[-1][0]) < 0.4:      # two events at the same moment: keep the later card
-            out[-1] = (out[-1][0], p)
+        frames = frames or [(t, p)]
+        t0, p0 = frames[0]
+        if out and abs(t0 - out[-1][0]) < 0.4:      # two events at the same moment: keep the later card
+            out[-1] = (out[-1][0], p0)
         else:
-            out.append((max(0.0, t), p))
+            out.append((max(0.0, t0), p0))
+        out += [(ft, fp) for ft, fp in frames[1:] if ft > out[-1][0]]
     if out:
         out[0] = (0.0, out[0][1])
     return out
