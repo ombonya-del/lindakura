@@ -505,6 +505,7 @@ ORGS = [   # (pattern, label or None for the words as said, icon); case matters
     (r"(?:the )?African Union", "African Union", "globe"), (r"(?:the )?United Nations", "United Nations", "globe"),
     (r"\b[A-Z][a-z]+(?: [A-Z][a-z]+)? (?:Systems|Technologies|Technology|Limited|Ltd|Corporation|Holdings|Inc)\b", None, "company"),
     (r"\b(?:Smartmatic|Safaricom|IDEMIA|OT-Morpho|Huawei|Laxton)\b", None, "company"),
+    (r"\bMiru\b(?! Systems)", "Miru", "company"),
     (r"IEBC", None, "ballot"),                       # the electoral body as part of the story (a tender, a register)
     # a named body, written out in full: "Public Procurement Administrative Review Board", "Electoral Commission"
     (r"\b(?:[A-Z][a-z]+ ){1,5}(?:Board|Tribunal)\b", None, "gavel"),
@@ -1005,6 +1006,42 @@ def chip(d, label, ic, x, y, size, accent, ink, newest, width, label_fill=None):
     return h
 
 
+# Editors' logos and pictures (assets/chanzo_logos), used in place of a drawn icon. By the fact's words (any case), and
+# by kind of icon for the election-technology picture.
+LOGO_DIR = ROOT / "assets" / "chanzo_logos"
+LOGOS = {"iebc": "iebc.png", "laxton": "laxton.png", "smartmatic": "smartmatic.png", "miru systems": "miru.png", "miru": "miru.png",
+         "carter center": "carter-center.png", "the carter center": "carter-center.png",
+         "public procurement administrative review board": "ppra.png", "procurement review board": "ppra.png",
+         "ppra": "ppra.png", "ppard": "ppra.png", "pparb": "ppra.png"}
+KIND_LOGOS = {"chip": "election-technology.png"}
+
+
+@lru_cache(maxsize=32)
+def logo_image(name):
+    try:
+        return Image.open(LOGO_DIR / name).convert("RGBA")
+    except Exception:
+        return None
+
+
+def logo_for(label, ic):
+    name = LOGOS.get(label.lower().strip()) or KIND_LOGOS.get(ic)
+    return logo_image(name) if name else None
+
+
+def draw_logo(d, logo, cx, cy, rr):
+    """A logo on a white rounded card about the size of an icon disc, centred on (cx, cy)."""
+    w = h = int(rr * 2)
+    if logo.width > logo.height * 1.2:              # wide logos get a wider card
+        w = int(rr * 2.6)
+    d.rounded_rectangle([cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2], radius=int(rr * 0.28), fill="#FFFFFF",
+                        outline="#E3E5E2", width=2)
+    pad = rr * 0.18
+    im = logo.copy()
+    im.thumbnail((int(w - 2 * pad), int(h - 2 * pad)), Image.LANCZOS)
+    d._image.paste(im, (int(cx - im.width / 2), int(cy - im.height / 2)), im)
+
+
 def beat(d, label, ic, cx, cy, accent, ink, word_fill, pop=False, size=104, r=118, width=900, row=False, left=None):
     """One fact, alone on screen: a big icon disc and the word, bold. pop: the moment it comes in, a touch bigger.
     row: icon on the left of the word (for tight spaces); otherwise the icon sits above the word."""
@@ -1022,7 +1059,11 @@ def beat(d, label, ic, cx, cy, accent, ink, word_fill, pop=False, size=104, r=11
             break
     lines = lines[:2]
     lh = int(size * 1.08)
-    if ic == "county":                # a county: Kenya with that county lit, in place of the disc
+    logo = logo_for(label, ic)
+    if logo is not None:              # the editors' logo or picture, in place of the drawn icon
+        def disc(xc, yc, rr, *_):
+            draw_logo(d, logo, xc, yc, rr)
+    elif ic == "county":              # a county: Kenya with that county lit, in place of the disc
         def disc(xc, yc, rr, *_):
             muted = "#2E5443" if word_fill.upper() in ("#F4EFE6", "#FFFFFF") else "#DADDD8"
             c = kenya(d, (xc - rr * 1.05, yc - rr * 1.15, xc + rr * 1.05, yc + rr * 0.95), {ALIAS.get(label, label)}, accent, muted)
