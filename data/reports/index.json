@@ -115,5 +115,21 @@
    "preserved": 517
   },
   "url": "reports/2026-11.html"
+ },
+ {
+  "id": "2026-Q4",
+  "label": "October–December 2026",
+  "kind": "quarterly",
+  "from": "2026-10-01",
+  "to": "2027-01-01",
+  "partial": false,
+  "built": "2027-01-01T05:53:11+00:00",
+  "totals": {
+   "news": 407,
+   "flagged_posts": 161,
+   "fact_checks": 39,
+   "preserved": 1000
+  },
+  "url": "reports/2026-Q4.html"
  }
 ]

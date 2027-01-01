@@ -1,0 +1,32 @@
+{
+ "id": "2026-Q4",
+ "label": "October–December 2026",
+ "kind": "quarterly",
+ "from": "2026-10-01",
+ "to": "2027-01-01",
+ "partial": false,
+ "built": "2027-01-01T05:53:11+00:00",
+ "findings": [
+  "407 election news reports on our six issues, up from 192 in the previous period. The most reported was violence and intimidation (152).",
+  "Violence and intimidation rose the most: 152 reports, 77 more than the previous period.",
+  "Uasin Gishu was named most often (12 reports); 26 counties were named at least once.",
+  "161 posts were flagged from the ElectionWatch folder, 6 of them for threats, incitement or ethnic mobilisation.",
+  "39 false claims were debunked by independent fact-checkers.",
+  "1000 items were preserved in the evidence archive, 108 with an independent Wayback copy; the integrity check passed for all 1000 archived items."
+ ],
+ "totals": {
+  "news": 407,
+  "flagged_posts": 161,
+  "fact_checks": 39,
+  "preserved": 1000
+ },
+ "by_type": {
+  "intimidation": 152,
+  "registration": 117,
+  "disinfo": 31,
+  "results": 84,
+  "station": 18,
+  "bribery": 5
+ },
+ "url": "reports/2026-Q4.html"
+}
