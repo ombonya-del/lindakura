@@ -51,6 +51,22 @@
   "image": "reports/bulletin-2026-W50.png"
  },
  {
+  "id": "2026-12",
+  "label": "December 2026",
+  "kind": "monthly",
+  "from": "2026-12-01",
+  "to": "2027-01-01",
+  "partial": false,
+  "built": "2027-01-01T05:23:14+00:00",
+  "totals": {
+   "news": 201,
+   "flagged_posts": 132,
+   "fact_checks": 18,
+   "preserved": 1000
+  },
+  "url": "reports/2026-12.html"
+ },
+ {
   "id": "bulletin-2026-W49",
   "label": "Week of 30 November 2026",
   "kind": "weekly",

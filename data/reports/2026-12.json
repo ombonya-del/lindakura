@@ -1,0 +1,32 @@
+{
+ "id": "2026-12",
+ "label": "December 2026",
+ "kind": "monthly",
+ "from": "2026-12-01",
+ "to": "2027-01-01",
+ "partial": false,
+ "built": "2027-01-01T05:23:14+00:00",
+ "findings": [
+  "201 election news reports on our six issues, up from 134 in the previous period. The most reported was register and id cards (87).",
+  "Register and ID cards rose the most: 87 reports, 73 more than the previous period.",
+  "Uasin Gishu was named most often (12 reports); 14 counties were named at least once.",
+  "132 posts were flagged from the ElectionWatch folder, 3 of them for threats, incitement or ethnic mobilisation.",
+  "18 false claims were debunked by independent fact-checkers.",
+  "1000 items were preserved in the evidence archive, 37 with an independent Wayback copy; the integrity check passed for all 1000 archived items."
+ ],
+ "totals": {
+  "news": 201,
+  "flagged_posts": 132,
+  "fact_checks": 18,
+  "preserved": 1000
+ },
+ "by_type": {
+  "intimidation": 68,
+  "registration": 87,
+  "disinfo": 17,
+  "results": 23,
+  "station": 2,
+  "bribery": 4
+ },
+ "url": "reports/2026-12.html"
+}
